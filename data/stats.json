@@ -1,12 +1,8 @@
 {
- "generated": "2026-11-28T21:52Z",
- "week": {
-  "visits": 1109,
-  "events": 872
- },
+ "generated": "2026-11-28T22:44Z",
  "month": {
-  "visits": 1810,
-  "events": 1353
+  "visits": 1814,
+  "events": 1356
  },
  "daily": [
   {
@@ -47,17 +43,17 @@
   },
   {
    "day": "2026-11-28",
-   "n": 70
+   "n": 74
   }
  ],
  "today": {
-  "visits": 70
+  "visits": 74
  },
  "pages": [
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 366,
+   "count": 367,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -69,13 +65,13 @@
     "2026-11-25": 28,
     "2026-11-26": 16,
     "2026-11-27": 20,
-    "2026-11-28": 11
+    "2026-11-28": 12
    }
   },
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 307,
+   "count": 308,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -87,13 +83,13 @@
     "2026-11-25": 32,
     "2026-11-26": 19,
     "2026-11-27": 28,
-    "2026-11-28": 12
+    "2026-11-28": 13
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 260,
+   "count": 261,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -105,7 +101,7 @@
     "2026-11-25": 27,
     "2026-11-26": 13,
     "2026-11-27": 22,
-    "2026-11-28": 9
+    "2026-11-28": 10
    }
   },
   {
@@ -165,7 +161,7 @@
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 110,
+   "count": 111,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -177,7 +173,7 @@
     "2026-11-25": 14,
     "2026-11-26": 6,
     "2026-11-27": 10,
-    "2026-11-28": 6
+    "2026-11-28": 7
    }
   },
   {
@@ -308,7 +304,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 1630
+   "count": 1634
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -322,7 +318,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 1448
+   "count": 1452
   },
   {
    "name": "Tablet",
@@ -344,7 +340,7 @@
   },
   {
    "name": "Android",
-   "count": 662
+   "count": 666
   },
   {
    "name": "macOS",
@@ -362,7 +358,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 1589
+   "count": 1593
   },
   {
    "name": "Germany",
