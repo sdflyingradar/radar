@@ -1592,6 +1592,9 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
                for h, x in hours + [(h, x) for h, x in late_w if x is not None] if 9 <= h <= 18},
         "xc_block": sum(1 for h, s in win if s["xc_block"]) >= max(1, len(win) // 2) if win else False,
         "pr": sum(s["pr"] for _, s in hours), "pr_win": window_rain, "pr_fly": sum(s["pr"] for h, s in hours if 11 <= h <= 16),
+        # rain in the site's own flying window, and after it (a front arriving late)
+        "pr_sw": sum(s["pr"] for _, s in win) if win else None,
+        "pr_after": sum(s["pr"] for _, s in hours) - (sum(s["pr"] for _, s in win) if win else 0.0),
         "wet_f": (sum(1 for _, s in win if s["pr"] >= WET_MM) / len(win)) if win else 0.0, "cape": max(s["cape"] for _, s in hours),
     }
 
@@ -2340,8 +2343,13 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             runs_all = cell["ens"] or list(D.values())
             # (only rain in the flying hours, 11 am-4 pm: morning showers behind a front don't spoil the afternoon)
             # (a run counts as showery from 0.5 mm: a trace is a sprinkle you wait out)
-            shower_p = sum(1 for a in runs_all if a.get("pr_fly", a["pr"]) >= SHOWER_MM) / len(runs_all)
-            heavy_p = sum(1 for a in runs_all if a.get("pr_fly", a["pr"]) >= REAL_RAIN_MM) / len(runs_all)
+            # the rain that counts is the rain in this site's own flying window (11-4 when it has none)
+            fly_pr = lambda a: a["pr_sw"] if a.get("pr_sw") is not None else a.get("pr_fly", a["pr"])
+            shower_p = sum(1 for a in runs_all if fly_pr(a) >= SHOWER_MM) / len(runs_all)
+            heavy_p = sum(1 for a in runs_all if fly_pr(a) >= REAL_RAIN_MM) / len(runs_all)
+            # rain after the window (a late front): a warning, no points
+            later_p = sum(1 for a in runs_all if (a.get("pr_after") or 0) >= SHOWER_MM) / len(runs_all)
+            rain_later = (later_p >= NWS_MIN_P or dstr in nws_days) and shower_p < NWS_MIN_P
             # the rating only counts rain that lasts through the flying window, weighted like the rating
             wet_by = {k: v.get("wet_f", 0.0) for k, v in D.items()}
             wet_f = blend(wet_by) if wet_by else (median([a.get("wet_f", 0.0) for a in cell["ens"]]) if cell["ens"] else 0.0)
@@ -2554,6 +2562,8 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 tags.append("windy")
             if grad_warn:
                 tags.append(grad_warn)
+            if rain_later:
+                tags.append("rain later")
             spread = (max(det_r.values()) - min(det_r.values())) if len(det_r) > 1 else 0
 
             # key values: median across the regular models (directions from the lead model)
