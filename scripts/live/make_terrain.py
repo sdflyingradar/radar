@@ -54,7 +54,7 @@ def simplify(pts, tol=0.0025):
     a, b = np.array(pts[0]), np.array(pts[-1])
     d = b - a; n = np.hypot(*d) or 1e-12
     arr = np.array(pts)
-    dist = np.abs(np.cross(d, arr - a)) / n if np.hypot(*d) > 0 else np.hypot(*(arr - a).T)
+    dist = np.abs(d[0] * (arr[:, 1] - a[1]) - d[1] * (arr[:, 0] - a[0])) / n if np.hypot(*d) > 0 else np.hypot(*(arr - a).T)
     i = int(np.argmax(dist))
     if dist[i] > tol:
         return simplify(pts[:i + 1], tol)[:-1] + simplify(pts[i:], tol)
