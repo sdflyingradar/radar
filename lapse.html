@@ -65,7 +65,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -237,7 +237,7 @@ details.more[open] summary::after{content:" ⌄"}
     S.forEach((s, i) => {
       const c = s.c[3], c0 = i > 0 ? mix(S[i - 1].c[3], c) : c, c1 = i < S.length - 1 ? mix(c, S[i + 1].c[3]) : c;
       o.push(`<linearGradient id="lg${i}" gradientUnits="userSpaceOnUse" x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i + 1][0]}" y2="${pts[i + 1][1]}"><stop offset="0" stop-color="${c0}"/><stop offset=".3" stop-color="${c}"/><stop offset=".7" stop-color="${c}"/><stop offset="1" stop-color="${c1}"/></linearGradient>`);
-      o.push(`<path d="${piece(i)}" fill="none" stroke="url(#lg${i})" stroke-width="6" stroke-linecap="round"${s.thin ? ' stroke-dasharray="8 7"' : ""}/>`);
+      o.push(`<path d="${piece(i)}" fill="none" stroke="url(#lg${i})" stroke-width="6" stroke-linecap="round"/>`);
     });
     /* stations (dot in its height colour, as on the map, and its two-letter code) and band medians */
     const lbl = [];
@@ -265,7 +265,7 @@ details.more[open] summary::after{content:" ⌄"}
     const sx = W - R + 10;
     S.forEach((s) => {
       const y0 = Y(s.b.h), y1 = Y(s.a.h);
-      o.push(`<rect x="${sx}" y="${y0 + 1}" width="10" height="${Math.max(2, y1 - y0 - 2)}" rx="3" fill="${s.c[3]}"${s.thin ? ' opacity=".55"' : ""}/>`);
+      o.push(`<rect x="${sx}" y="${y0 + 1}" width="10" height="${Math.max(2, y1 - y0 - 2)}" rx="3" fill="${s.c[3]}"/>`);
       if (y1 - y0 > 15) o.push(`<text x="${sx + 15}" y="${(y0 + y1) / 2 + 3.5}" font-size="10.5" font-weight="700" fill="${ink(s.c[3])}">${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}°</text>`);
     });
     o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text>`);
@@ -423,7 +423,7 @@ details.more[open] summary::after{content:" ⌄"}
     $("asof").textContent = `${got} of ${ids.length} stations · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
     const rows = [...B].reverse().map((b, i, a) => {
       const s = S.find((x) => x.b === b);
-      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${s.thin ? " (thin)" : ""}` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
+      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
     }).join("");
     $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Layer below</th><th>Stations</th></tr>${rows}`;
   }
