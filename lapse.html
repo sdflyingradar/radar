@@ -83,7 +83,7 @@ details.more[open] summary::after{content:" ⌄"}
       ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"]] },
     coast: { short: "Coast", name: "Coast / Torrey", site: "torrey", launches: ["torrey"], bands: [
       ["LJAC1", "46254"], ["MVNSD", "TCNSD", "BVDC1", "MSDSD"], ["KMYF", "LJHSD", "MPESD", "KNKX", "MPEC1"]] },
-    palomar: { short: "Palomar", name: "Palomar / Valley Center", site: "lb", launches: [], base: 1000, bands: [["PAUSD", "PZAC1", "MCNSD", "PMASD"], ["RCESD", "RCRSD", "KCKSD", "PCKSD", "RINSD"], ["ROVSD", "CGDSD", "CVYSD", "NHGSD", "FTVSD"], ["LHCSD", "GURSD", "HHCSD", "PMTSD"], ["POMSD", "CCRSD", "DIASD"], ["MGDSD", "HP016", "HP004"], ["HP014", "PAMSD", "PAMC1", "CLNSD"]] },
+    palomar: { short: "Palomar", name: "Palomar / Valley Center", site: null, launches: [], base: 1000, lz: [["Pauma Valley floor", 450]], bands: [["PAUSD", "PZAC1", "MCNSD", "PMASD"], ["RCESD", "RCRSD", "KCKSD", "PCKSD", "RINSD"], ["ROVSD", "CGDSD", "CVYSD", "NHGSD", "FTVSD"], ["LHCSD", "GURSD", "HHCSD", "PMTSD"], ["POMSD", "CCRSD", "DIASD"], ["MGDSD", "HP016", "HP004"], ["HP014", "PAMSD", "PAMC1", "CLNSD"]] },
     laguna: { short: "Lagunas", name: "Lagunas / Cuyamaca", site: "lagunahorse", launches: ["horse", "laguna"], lz: [["Laguna LZ", 2210], ["Horse LZ", 3300]], bands: [
       ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"], ["VGDSD", "NDCSD", "SWRSD", "DCOSD"], ["GTYSD", "PIVSD", "GVYSD", "CTMSD", "SRHSD"],
       ["LFRSD", "LCMSD", "HP030", "LAGSD"], ["MLGC1", "MLGSD"]] },
@@ -174,6 +174,7 @@ details.more[open] summary::after{content:" ⌄"}
   const fcTop = (site) => {
     try {
       const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+      if (!site) return null;
       const d = FC.days.find((x) => x.date === day); const s = d && d.sites[site];
       return s ? { top: s.top_ft, r: s.rating, label: s.label } : null;
     } catch (e) { return null; }
@@ -207,7 +208,7 @@ details.more[open] summary::after{content:" ⌄"}
     const lh = (prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).flatMap((l) => (l[4] ? l[4].map((x) => x[1]) : [l[3]]));
     const hiL = lh.length ? Math.max(...lh) : null;
     if (floor != null && hiL != null && hiL > floor) o.push(`<rect x="${L}" y="${Y(hiL)}" width="${W - L - R}" height="${Y(Math.max(bot, floor)) - Y(hiL)}" fill="#dbeafe" opacity=".6"/>`);
-    if (floor != null && floor > bot) o.push(`<rect x="${L}" y="${Y(floor)}" width="${W - L - R}" height="${Y(bot) - Y(floor)}" fill="#c8a27c" opacity=".35"/><text x="${W - R - 6}" y="${Y(bot) - 5}" text-anchor="end" font-size="9.5" fill="#8a6440">below the valley floor</text>`);
+    if (floor != null && floor > bot) o.push(`<rect x="${L}" y="${Y(floor)}" width="${W - L - R}" height="${Y(bot) - Y(floor)}" fill="#c8a27c" opacity=".35"/>${Y(bot) - Y(floor) > 26 ? `<text x="${W - R - 6}" y="${Y(bot) - 5}" text-anchor="end" font-size="9.5" fill="#8a6440">below the valley floor</text>` : ""}`);
     /* the latest Miramar balloon: the free air over the coast, for comparison */
     if (BAL) {
       const pts = BAL.rows.filter((r) => isFinite(r.t) && r.hf <= top + 500).map((r) => `${X(r.t).toFixed(1)},${Y(r.hf).toFixed(1)}`);
@@ -215,7 +216,7 @@ details.more[open] summary::after{content:" ⌄"}
     }
     /* the forecast top for today */
     const f = fcTop(prof.site);
-    if (f && f.top && f.top < top) o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(f.top)}" y2="${Y(f.top)}" stroke="#111827" stroke-width="1.8" stroke-dasharray="7 4"/><text x="${W - R - 6}" y="${Y(f.top) - 5}" text-anchor="end" font-size="11" font-weight="700" fill="#111827" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">radar top ${Math.round(f.top).toLocaleString()} ft</text>`);
+    if (f && f.top && f.top < top) o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(f.top)}" y2="${Y(f.top)}" stroke="#111827" stroke-width="1.8" stroke-dasharray="7 4"/><text x="${W - R - 6}" y="${Y(f.top) - 5}" text-anchor="end" font-size="11" font-weight="700" fill="#111827" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">predicted top of lift ${Math.round(f.top).toLocaleString()} ft</text>`);
     /* the launches this chart is for: a tick and name at launch height */
     /* (launches close in height share one label row: "Otay 1,550 · Blossom 1,500 · Whale's V 1,600") */
     const ls = (prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).flatMap((l) => (l[4] ? l[4].map(([n, ft]) => [n, l[1], l[2], ft]) : [l]))
@@ -395,7 +396,7 @@ details.more[open] summary::after{content:" ⌄"}
     const bits = [];
     const lid = up.slice(k).find((s) => s.lr < 0);
     if (lid) bits.push(`lid ${r100(lid.a.h)}–${r100(lid.b.h)} ft`);
-    if (f && f.top) bits.push(`radar top today ${r100(f.top)} ft (${f.r.toFixed(1)} ${f.label})`);
+    if (f && f.top) bits.push(`predicted top of lift ${r100(f.top)} ft (${f.r.toFixed(1)} ${f.label})`);
     return { b, s: bits.join(" · ") || "&nbsp;", chip };
   }
 
