@@ -227,11 +227,26 @@ details.more[open] summary::after{content:" ⌄"}
     });
     /* coloured lapse segments */
     S.forEach((s) => o.push(`<line x1="${X(s.a.t)}" y1="${Y(s.a.h)}" x2="${X(s.b.t)}" y2="${Y(s.b.h)}" stroke="${s.c[3]}" stroke-width="5" stroke-linecap="round"${s.thin ? ' stroke-dasharray="7 6"' : ""}/>`));
-    /* stations and band medians */
+    /* stations (dot in its height colour, as on the map, and its two-letter code) and band medians */
+    const lbl = [];
     B.forEach((b) => {
-      b.st.forEach((x) => o.push(`<circle cx="${X(x.o.t)}" cy="${Y(x.o.e * FT)}" r="3" fill="${x.out ? "#fff" : "#98a2b3"}" stroke="#98a2b3" stroke-width="1.2" opacity=".8"><title>${esc(NAMES[x.id] || x.id)} ${Math.round(x.o.e * FT)} ft ${x.o.t.toFixed(1)} °C${x.out ? " (left out)" : ""}</title></circle>`));
+      b.st.forEach((x) => {
+        const cx = X(x.o.t), cy = Y(x.o.e * FT), ft = x.o.e * FT;
+        o.push(`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${x.out ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1"><title>${esc(NAMES[x.id] || x.id)} ${Math.round(ft)} ft ${x.o.t.toFixed(1)} °C${x.out ? " (left out)" : ""}</title></circle>`);
+        if (CODES[x.id]) lbl.push([cx, cy, CODES[x.id]]);
+      });
       if (b.n > 1) o.push(`<line x1="${X(b.lo)}" x2="${X(b.hi)}" y1="${Y(b.h)}" y2="${Y(b.h)}" stroke="#344054" stroke-width="1.4" opacity=".45"/>`);
       o.push(`<circle cx="${X(b.t)}" cy="${Y(b.h)}" r="5.5" fill="#fff" stroke="#111827" stroke-width="2"/>`);
+    });
+    /* the codes where they fit (dense bands keep only some; the map and the table have them all) */
+    const taken = B.map((b) => [X(b.t) - 7, Y(b.h) - 7, 14, 14]);
+    lbl.sort((a, b) => a[1] - b[1]).forEach(([cx, cy, c]) => {
+      for (const [dx, anc] of [[5, "start"], [-5, "end"]]) {
+        const x0 = anc === "start" ? cx + dx : cx + dx - 10, box = [x0, cy - 4, 10, 8];
+        if (!taken.some((t) => box[0] < t[0] + t[2] && box[0] + box[2] > t[0] && box[1] < t[1] + t[3] && box[1] + box[3] > t[1])) {
+          taken.push(box); o.push(`<text x="${cx + dx}" y="${cy + 2.6}" text-anchor="${anc}" font-size="7.5" font-weight="600" fill="#57534e" paint-order="stroke" stroke="#fbfcfd" stroke-width="2">${c}</text>`); break;
+        }
+      }
     });
     o.push(`</g>`);
     /* the side strip: one block per segment with its rate, then the band's wind */
@@ -249,6 +264,21 @@ details.more[open] summary::after{content:" ⌄"}
     o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text>${B.some((b) => b.wind && b.wind.s != null) ? `<text x="${W - 34}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">mph</text>` : ""}`);
     o.push(`</svg>`);
     return o.join("");
+  }
+
+  /* two-letter codes for the stations of a chart (initials, or the first letters), unique within it, shared by chart and map */
+  function codesOf(ids) {
+    const out = {}, used = new Set();
+    ids.forEach((id) => {
+      const w = (STN[id] ? STN[id][0] : id).replace(/[^A-Za-z ]/g, " ").split(/\s+/).filter((x) => x && !/^(mt|of|the|de|la|el|san|rd|airport|field)$/i.test(x));
+      const word = (w.length ? w : [id]).join("").toUpperCase(), cands = [];
+      if (w.length > 1) cands.push((w[0][0] + w[1][0]).toUpperCase());
+      for (let k = 1; k < word.length; k++) cands.push(word[0] + word[k]);
+      for (let a = 0; a < word.length; a++) for (let b = a + 1; b < word.length; b++) cands.push(word[a] + word[b]);
+      const c = cands.find((x) => !used.has(x)) || id.slice(0, 2);
+      used.add(c); out[id] = c;
+    });
+    return out;
   }
 
   /* ---- map: topo tiles, height shading and contours, the stations by band and the launches ---- */
@@ -293,7 +323,7 @@ details.more[open] summary::after{content:" ⌄"}
       placed.push([x - 8, y + 5, w + 18, 16]);
     });
     byH.forEach((id) => {
-      const [nm, la, lo, ft] = STN[id], t = `${nm} ${ft.toLocaleString()}`, w = t.length * 5.3, x = X(lo), y = Y(la);
+      const [nm, la, lo, ft] = STN[id], t = `${CODES[id] ? CODES[id] + " · " : ""}${nm} ${ft.toLocaleString()}`, w = t.length * 5.3, x = X(lo), y = Y(la);
       for (const [dx, dy, anc] of [[7, 3.5, "start"], [-7, 3.5, "end"], [7, -6, "start"], [7, 12, "start"]]) {
         const bx = anc === "end" ? x + dx - w : x + dx;
         if (fits(bx, y + dy + 2, w, 11)) { placed.push([bx, y + dy + 2, w, 11]); o.push(`<text x="${f(x + dx)}" y="${f(y + dy)}" text-anchor="${anc}" font-size="9.5" fill="#2b2622" paint-order="stroke" stroke="#fff" stroke-width="2.6">${esc(t)}</text>`); break; }
@@ -333,11 +363,12 @@ details.more[open] summary::after{content:" ⌄"}
   $("mleg").innerHTML = HB.map(([h, c], i) => `<span><span class="hs" style="background:${c}"></span>${i === HB.length - 1 ? `${h.toLocaleString()}+` : `${h.toLocaleString()}–${HB[i + 1][0].toLocaleString()}`}</span>`).join("") + `<span>ft · contours every 500 ft · <b style="color:#7c3aed">▲</b> launch</span>`;
   $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.k; try { localStorage.setItem("lapseTab", cur); } catch (x) {} draw(); });
   $("reload").addEventListener("click", () => { Object.keys(OBS).forEach((k) => delete OBS[k]); draw(); });
-  let busy = 0;
+  let busy = 0, CODES = {};
   async function draw() {
     const me = ++busy, prof = P[cur];
     [...$("tabs").children].forEach((b) => b.classList.toggle("on", b.dataset.k === cur));
     const ids = [...new Set(prof.bands.flat())];
+    CODES = codesOf(ids);
     const obs = await pool(ids, 6, getObs);
     if (me !== busy) return;
     const B = bandsOf(prof, obs), S = segs(B);
@@ -358,7 +389,7 @@ details.more[open] summary::after{content:" ⌄"}
     $("asof").textContent = `${got} of ${ids.length} stations · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
     const rows = [...B].reverse().map((b, i, a) => {
       const s = S.find((x) => x.b === b);
-      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${s.thin ? " (thin)" : ""}` : ""}</td><td class="st">${b.st.map((x) => x.out ? `<s>${esc(NAMES[x.id] || x.id)}</s>` : esc(NAMES[x.id] || x.id)).join(", ")}</td></tr>`;
+      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${s.thin ? " (thin)" : ""}` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
     }).join("");
     $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Layer below</th><th>Stations</th></tr>${rows}`;
   }
