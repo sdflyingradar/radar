@@ -59,7 +59,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median, and a station more than 2&nbsp;°C off it is left out (hollow); readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest Miramar balloon (twice a day), the free air near the coast. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest Miramar balloon (twice a day), the free air near the coast. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -67,7 +67,7 @@ details.more[open] summary::after{content:" ⌄"}
 (() => {
   /* ---- profiles: height bands of three or more stations (NWS ids), low to high ---- */
   const P = {
-    county: { name: "SD County", site: "lb", launches: ["torrey", "lb", "blossom", "whalesv", "otay", "horse", "laguna"], bands: null },   // every station below, by height
+    county: { name: "SD County", site: "lb", launches: ["torrey", "lb", "blossom", "whalesv", "otay", "horse", "laguna"], bands: null, keepAll: true },   // every station below, by height, none left out
     lb: { name: "Little Black / Poway / Mt Woodson", site: "lb", launches: ["lb"], bands: [
       ["PSQC1", "SDRSD", "DDHSD"], ["HDMSD", "DDSSD", "SVCSD", "MADSD"], ["BMRSD", "WRBSD", "POWSD", "BLUSD", "RPQSD"],
       ["SYCSD", "HVWSD", "OLVSD"], ["HVYSD", "KRNM", "HVLSD", "ARHSD", "HF004", "IMTSD"], ["MWGSD", "LOGSD"]] },
@@ -150,7 +150,7 @@ details.more[open] summary::after{content:" ⌄"}
       const st = ids.map((id) => ({ id, o: obs[id] })).filter((x) => x.o && now - x.o.time <= MAXAGE);
       if (!st.length) return null;
       const m0 = med(st.map((x) => x.o.t));
-      st.forEach((x) => { x.out = st.length >= 3 && Math.abs(x.o.t - m0) > OUT_C; });
+      st.forEach((x) => { x.out = !prof.keepAll && st.length >= 3 && Math.abs(x.o.t - m0) > OUT_C; });
       const used = st.filter((x) => !x.out);
       const ws = used.filter((x) => x.o.ws != null);
       let wind = null;
