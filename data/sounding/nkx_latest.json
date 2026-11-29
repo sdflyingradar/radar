@@ -1,19 +1,19 @@
 {
   "title": "nkx_0000Z_29_Nov_2026",
   "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-11-29%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2026-11-29T08:40Z",
+  "fetched": "2026-11-29T12:42Z",
   "surface_ft": 440,
   "surface_temp_f": 70,
   "surface_dewpoint_f": 43,
   "cloudbase_ft_msl": 15400,
   "trigger_temp_f": 110,
   "forecast_high": {
-    "day": "2026-11-28",
-    "label": "Nov 28",
-    "median_f": 72.4,
-    "p10_f": 70.8,
-    "p90_f": 74.6,
-    "hrrr_f": 74.3,
+    "day": "2026-11-29",
+    "label": "today",
+    "median_f": 71.7,
+    "p10_f": 70,
+    "p90_f": 73.6,
+    "hrrr_f": null,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,11 +24,11 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-11-29T08:40Z",
+    "fetched": "2026-11-29T12:44Z",
     "thermal_tops": {
       "median_ft": 500,
       "low_ft": 500,
-      "high_ft": 1200
+      "high_ft": 1100
     }
   },
   "thermal_tops_ft": [

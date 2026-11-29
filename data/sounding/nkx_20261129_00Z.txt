@@ -1,5 +1,5 @@
 # source: https://weather.uwyo.edu/wsgi/sounding?datetime=2026-11-29%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN
-# fetched: 2026-11-29T08:40Z
+# fetched: 2026-11-29T12:42Z
 72293 NKX San Diego Observations at 00Z 29 Nov 2026
 
 
@@ -45,6 +45,7 @@ Wyoming Weather Web
 Other data for Station 72293
 
 12Z Nov 28 
+12Z Nov 29 
 
               Thermodyamic Indices
 

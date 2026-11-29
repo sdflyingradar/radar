@@ -2,7 +2,7 @@
   "day": "2026-11-28",
   "label": "Nov 28",
   "median_f": 68.5,
-  "p10_f": 66.5,
+  "p10_f": 66.3,
   "p90_f": 71.0,
   "hrrr_f": 64.9,
   "members": 122,
@@ -15,5 +15,5 @@
   "lon": -115.18,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-11-29T08:41Z"
+  "fetched": "2026-11-29T12:46Z"
 }
