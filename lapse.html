@@ -65,7 +65,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot is its stations' median, and the ribbon's width how sure that is (narrow when the stations agree); its colour runs from the best lapse rate the stations allow (left) to the worst (right); in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot is its stations' median, and the ribbon's width how sure that is (narrow when the stations agree); its colour runs from a likely better lapse rate (left) to a likely worse one (right); in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -161,17 +161,19 @@ details.more[open] summary::after{content:" ⌄"}
       const m0 = med(st.map((x) => x.o.t));
       st.forEach((x) => { x.out = !prof.keepAll && st.length >= 3 && Math.abs(x.o.t - m0) > OUT_C; });
       const used = st.filter((x) => !x.out);
-      /* how sure the band's median is: the box-plot notch, 1.58 x the middle half's spread / sqrt(n) (half the range
-         with fewer than three stations), at least 0.15 °C */
+      /* how sure the band's median is: about one standard error, 0.93 x the middle half's spread / sqrt(n) (a quarter
+         of the range with fewer than three stations), at least 0.1 °C */
       const ts = used.map((x) => x.o.t).sort((a, b) => a - b), n = ts.length, t = med(ts);
       const q = (p) => { const i = (n - 1) * p, k = Math.floor(i); return ts[k] + (ts[Math.min(n - 1, k + 1)] - ts[k]) * (i - k); };
-      const w = Math.max(0.15, n >= 3 ? 1.58 * (q(0.75) - q(0.25)) / Math.sqrt(n) : (ts[n - 1] - ts[0]) / 2);
+      const w = Math.max(0.1, n >= 3 ? 0.93 * (q(0.75) - q(0.25)) / Math.sqrt(n) : (ts[n - 1] - ts[0]) / 4);
       return { st, t, h: med(used.map((x) => x.o.e * FT)), lo: ts[0], hi: ts[n - 1], ci0: t - w, ci1: t + w, n, thin: n < 3 };
     }).filter(Boolean).sort((a, b) => a.h - b.h);
   }
-  /* each layer's lapse rate, and the best and worst the two bands' intervals allow (warm below and cold above = best) */
+  /* each layer's lapse rate, and how much better or worse it could be: the two bands' uncertainties combined
+     (square root of the sum of squares), not both extremes at once */
   const segs = (B) => B.slice(1).map((b, i) => {
-    const a = B[i], dh = (b.h - a.h) / 1000, lr = (a.t - b.t) / dh, best = (a.ci1 - b.ci0) / dh, worst = (a.ci0 - b.ci1) / dh;
+    const a = B[i], dh = (b.h - a.h) / 1000, lr = (a.t - b.t) / dh, u = Math.hypot((a.ci1 - a.ci0) / 2, (b.ci1 - b.ci0) / 2) / dh;
+    const best = lr + u, worst = lr - u;
     return { a, b, lr, best, worst, c: lrc(lr), thin: a.thin || b.thin };
   });
 
@@ -259,7 +261,7 @@ details.more[open] summary::after{content:" ⌄"}
     S.forEach((s, i) => o.push(`<path d="${ribbon(i)}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".9"/>`));
     S.forEach((s, i) => {
       const xa = Math.min(lft[i][0], lft[i + 1][0]) - 1, xb = Math.max(rgt[i][0], rgt[i + 1][0]) + 1;
-      o.push(`<linearGradient id="rg${i}" gradientUnits="userSpaceOnUse" x1="${xa}" y1="0" x2="${xb}" y2="0"><stop offset="0" stop-color="${lrc(s.best)[3]}"/><stop offset=".5" stop-color="${s.c[3]}"/><stop offset="1" stop-color="${lrc(s.worst)[3]}"/></linearGradient>`);
+      o.push(`<linearGradient id="rg${i}" gradientUnits="userSpaceOnUse" x1="${xa}" y1="0" x2="${xb}" y2="0"><stop offset="0" stop-color="${lrc(s.best)[3]}"/><stop offset=".3" stop-color="${s.c[3]}"/><stop offset=".7" stop-color="${s.c[3]}"/><stop offset="1" stop-color="${lrc(s.worst)[3]}"/></linearGradient>`);
       o.push(`<path d="${ribbon(i)}" fill="url(#rg${i})" opacity=".92" filter="url(#soft)"/>`);
     });
     /* the median as a thin line through it */
