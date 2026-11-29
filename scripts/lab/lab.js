@@ -7,7 +7,7 @@
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);
-  Promise.all([get("data/lab/forecast.json"), get("data/forecast.json")]).then(([L, F]) => {
+  get("data/lab/state.json").then((st) => Promise.all([st && st.lab ? get("data/lab/forecast.json") : null, get("data/forecast.json")])).then(([L, F]) => {
     if (!L) return;
     const sp = bar.querySelector("span");
     const t = (L.lab && L.lab.rescored) ? new Date(L.lab.rescored).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";

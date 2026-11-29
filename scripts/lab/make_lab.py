@@ -16,7 +16,7 @@ sub("<title>SD Flying Radar</title>", '<title>SD Flying Radar · lab</title>\n<m
 sub("</head>", "<style>\n" + lab_css + "\n</style>\n</head>")
 # the lab's own scores (lab.yml writes data/lab/forecast.json when the 'lab' branch's rules differ); ?live shows live
 sub("return fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })",
-    "return fetch(`data/lab/forecast.json?t=${Date.now()}`, { cache: \"no-store\" }).then((r) => (r.ok && !/[?&]live/.test(location.search) ? r : fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })))")
+    "return fetch(`data/lab/state.json?t=${Date.now()}`, { cache: \"no-store\" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((st) => fetch(`data/${st.lab && !/[?&]live/.test(location.search) ? \"lab/\" : \"\"}forecast.json?t=${Date.now()}`, { cache: \"no-store\" }))")
 # the live lapse-rate page (lapse.html), a third button next to Sounding and LAX-DAG
 LAPSE_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#eef2f6"/>'
               '<path d="M9 22 L12 17" stroke="#d8402f" stroke-width="2.6" stroke-linecap="round"/>'

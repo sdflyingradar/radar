@@ -3,6 +3,7 @@ name: Lab scores
 # The lab (lab.html) shows the radar scored with the rules on the 'lab' branch: build_forecast.py and sites.json
 # from there, the model runs the live radar already fetched (no Open-Meteo calls). It runs after every forecast
 # update and by hand. When the lab branch's rules are the same as live, the lab shows the live scores.
+# data/lab/state.json says which (so the lab page never asks for a lab file that isn't there).
 on:
   workflow_run:
     workflows: ["Update forecast"]
@@ -57,16 +58,20 @@ jobs:
           RESCORE: "1"
           LAB: "1"
           LAB_NOTE: ${{ inputs.note || steps.rules.outputs.note }}
-        run: python -u scripts/build_forecast.py --out data/lab/forecast.json
+        run: |
+          python -u scripts/build_forecast.py --out data/lab/forecast.json
+          echo '{"lab": true}' > data/lab/state.json
       - name: "Same rules as live: the lab shows the live scores"
         if: steps.rules.outputs.same == '1'
-        run: git rm -q --ignore-unmatch data/lab/forecast.json
+        run: |
+          git rm -q --ignore-unmatch data/lab/forecast.json
+          mkdir -p data/lab && echo '{"lab": false}' > data/lab/state.json
       - name: Commit
         run: |
           git checkout HEAD -- scripts/build_forecast.py sites.json
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add -A data/lab 2>/dev/null || true   # nothing there when the lab = live
+          git add -A data/lab
           git diff --cached --quiet && exit 0
           git commit -m "Lab scores $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do

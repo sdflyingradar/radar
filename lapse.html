@@ -5,8 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.svg">
 <style>
-:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;
-  --inv:#d8402f;--stab:#f0991e;--weak:#e6cb2e;--good:#3aa457;--strong:#2f7fcf}
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f4f6}
 *{box-sizing:border-box}
 body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:920px;margin:0 auto;padding:16px 12px 32px}
@@ -28,7 +27,6 @@ h1 small{font-size:11px;font-weight:700;color:#fff;background:#111827;border-rad
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#475467;margin:8px 2px 0}
 .leg i{display:inline-block;width:16px;height:5px;border-radius:3px;margin-right:5px;vertical-align:2px}
 .leg .ln{display:inline-block;width:16px;height:0;border-top:2px dashed #b8c0cc;margin-right:5px;vertical-align:3px}
-.leg .bl{display:inline-block;width:16px;height:0;border-top:2px solid #c9ced6;margin-right:5px;vertical-align:3px}
 .foot{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:11px;color:var(--muted)}
 .foot button{margin-left:auto;font:600 .74rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:6px 11px;cursor:pointer}
 .note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
@@ -60,7 +58,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live temperatures from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), grouped into height bands of three or more stations. Each band's line point is the stations' median; a station more than 2&nbsp;°C off its band is left out (hollow), and readings older than 90 minutes are dropped. The colour between two bands is how fast it cools with height: 3&nbsp;°C per 1,000&nbsp;ft is the dry adiabat (the dashed guides), where thermals rise freely. By day the stations sit in air the slopes have heated, so the live lapse rate reads a little better than the free air above the valleys.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands of up to six. A band's big dot is its stations' median, and a station more than 2&nbsp;°C off it is left out (hollow); readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below). By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
 <script>
@@ -157,7 +155,8 @@ details.more[open] summary::after{content:" ⌄"}
   }
   const segs = (B) => B.slice(1).map((b, i) => { const a = B[i]; const lr = (a.t - b.t) / ((b.h - a.h) / 1000); return { a, b, lr, c: lrc(lr), thin: a.thin || b.thin }; });
 
-  /* ---- the radar's forecast top (today, this profile's site): ---- */
+  const baseFt = (prof) => { const h = (prof.launches || []).map((k) => LAUNCH[k] && LAUNCH[k][3]).filter((x) => x != null); return h.length ? Math.min(...h) : null; };
+  /* ---- the radar's forecast top (today, this profile's site) ---- */
   let FC = null;
   const fcTop = (site) => {
     try {
@@ -188,9 +187,12 @@ details.more[open] summary::after{content:" ⌄"}
     o.push(`<g clip-path="url(#pl)">`);
     /* dry adiabats: 2.98 °C per 1,000 ft */
     for (let t = t0 - 40; t <= t1 + 10; t += 4) o.push(`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t - 2.98 * 20)}" y2="${Y(20000)}" stroke="#d7dce3" stroke-dasharray="4 4"/>`);
+    /* below the lowest launch: greyed (the headline reads from launch up) */
+    const base = baseFt(prof);
+    if (base != null && base > bot) o.push(`<rect x="${L}" y="${Y(base)}" width="${W - L - R}" height="${Y(bot) - Y(base)}" fill="#eef0f3" opacity=".7"/><text x="${W - R - 6}" y="${Y(bot) - 6}" text-anchor="end" font-size="9.5" fill="#98a2b3">below launch</text>`);
     /* the forecast top for today */
     const f = fcTop(prof.site);
-    if (f && f.top && f.top < top) o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(f.top)}" y2="${Y(f.top)}" stroke="#667085" stroke-dasharray="2 3"/><text x="${L + 5}" y="${Y(f.top) - 4}" font-size="10" fill="#667085">radar top today ${Math.round(f.top).toLocaleString()} ft</text>`);
+    if (f && f.top && f.top < top) o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(f.top)}" y2="${Y(f.top)}" stroke="#667085" stroke-dasharray="2 3"/><text x="${W - R - 6}" y="${Y(f.top) - 4}" text-anchor="end" font-size="10" fill="#667085">radar top ${Math.round(f.top).toLocaleString()} ft</text>`);
     /* the launches this chart is for: a tick and name at launch height */
     /* (launches close in height share one label row: "Otay 1,550 · Blossom 1,500 · Whale's V 1,600") */
     const ls = (prof.launches || []).map((k) => LAUNCH[k]).filter((l) => l && l[3] >= bot && l[3] <= top).sort((a, b) => a[3] - b[3]);
@@ -222,7 +224,7 @@ details.more[open] summary::after{content:" ⌄"}
       const y = Y(b.h), x = W - 30, a = b.wind.d + 180;     // arrow points where the wind blows to
       o.push(`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -7 L0 6 M-3.5 2.5 L0 6 L3.5 2.5" stroke="#475467" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="${x + 10}" y="${y + 3.5}" font-size="9.5" fill="#475467">${Math.round(b.wind.s)}${b.wind.g && b.wind.g > b.wind.s + 3 ? "g" + Math.round(b.wind.g) : ""}</text>`);
     });
-    o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text><text x="${W - 34}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">mph</text>`);
+    o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text>${B.some((b) => b.wind && b.wind.s != null) ? `<text x="${W - 34}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">mph</text>` : ""}`);
     o.push(`</svg>`);
     return o.join("");
   }
@@ -282,21 +284,23 @@ details.more[open] summary::after{content:" ⌄"}
     return o.join("");
   }
 
-  /* ---- headline: how high it thermals now ---- */
+  /* ---- headline: how high it thermals now, read from the lowest launch up ---- */
+  const r100 = (h) => (Math.round(h / 100) * 100).toLocaleString();
   function verdict(B, S, prof) {
-    const f = fcTop(prof.site);
-    if (S.length < 1) return { b: "Not enough stations reporting", s: "Try again in a few minutes.", chip: null };
-    let k = 0; while (k < S.length && S[k].lr >= 2.3) k++;
-    const lid = S.find((s) => s.lr < 0);
+    const f = fcTop(prof.site), base = baseFt(prof) || B[0].h;
+    const up = S.filter((s) => s.b.h > base + 50);                 // the layers above launch
+    if (!up.length) return { b: "No stations above launch", s: "", chip: null };
+    let k = 0; while (k < up.length && up[k].lr >= 2.3) k++;
     let b, chip;
-    if (k === 0) { b = S[0].lr < 0 ? "Inversion from the ground" : S[0].lr < 1.5 ? "Stable from the ground" : "Weak from the ground"; chip = S[0].c; }
-    else if (k === S.length) { b = `Thermal air to at least ${Math.round(B[B.length - 1].h / 100) * 100 > 0 ? (Math.round(B[B.length - 1].h / 100) * 100).toLocaleString() : ""} ft`; chip = LR[4]; }
-    else { b = `Thermals now to about ${(Math.round(S[k].a.h / 100) * 100).toLocaleString()} ft`; chip = S[k - 1].c; }
+    if (k === 0) { b = up[0].lr < 0 ? "Lid right above launch" : up[0].lr < 1.5 ? "Stable above launch" : "Weak above launch"; chip = up[0].c; }
+    else if (k === up.length) { b = `Thermals to at least ${r100(B[B.length - 1].h)} ft`; chip = up[k - 1].c; }
+    else { b = `Thermals now to about ${r100(up[k].a.h)} ft`; chip = up[k - 1].c; }
     const bits = [];
-    if (lid) bits.push(`inversion ${Math.round(lid.a.h / 100) * 100}–${Math.round(lid.b.h / 100) * 100} ft`);
-    if (f && f.top) bits.push(`radar top today ${Math.round(f.top).toLocaleString()} ft (${f.r.toFixed(1)} ${f.label})`);
+    const lid = up.slice(k).find((s) => s.lr < 0);
+    if (lid) bits.push(`lid ${r100(lid.a.h)}–${r100(lid.b.h)} ft`);
+    if (f && f.top) bits.push(`radar top today ${r100(f.top)} ft (${f.r.toFixed(1)} ${f.label})`);
     const tw = B[B.length - 1].wind;
-    if (tw && tw.s != null) bits.push(`top band wind ${["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(tw.d / 45) % 8]} ${Math.round(tw.s)} mph`);
+    if (tw && tw.s != null) bits.push(`wind at ${r100(B[B.length - 1].h)} ft ${["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(tw.d / 45) % 8]} ${Math.round(tw.s)} mph`);
     return { b, s: bits.join(" · ") || "&nbsp;", chip };
   }
 
@@ -332,7 +336,7 @@ details.more[open] summary::after{content:" ⌄"}
       const s = S.find((x) => x.b === b);
       return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${s.thin ? " (thin)" : ""}` : ""}</td><td class="st">${b.st.map((x) => x.out ? `<s>${esc(NAMES[x.id] || x.id)}</s>` : esc(NAMES[x.id] || x.id)).join(", ")}</td></tr>`;
     }).join("");
-    $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Below this band</th><th>Stations</th></tr>${rows}`;
+    $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Layer below</th><th>Stations</th></tr>${rows}`;
   }
   Promise.all([
     fetch("data/terrain/sd_contours.json").then((r) => (r.ok ? r.json() : null)).then((j) => { TER = j; }).catch(() => {}),

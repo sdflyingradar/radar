@@ -1896,7 +1896,7 @@ let lastGen = null;
 function load() {
   const btn = $("#reload");
   btn.disabled = true; btn.textContent = "Reloading…";
-  return fetch(`data/lab/forecast.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok && !/[?&]live/.test(location.search) ? r : fetch(`data/forecast.json?t=${Date.now()}`, { cache: "no-store" })))
+  return fetch(`data/lab/state.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((st) => fetch(`data/${st.lab && !/[?&]live/.test(location.search) ? "lab/" : ""}forecast.json?t=${Date.now()}`, { cache: "no-store" }))
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { const same = lastGen === d.generated; lastGen = d.generated; render(d);
       btn.textContent = same ? "No newer data" : "Reload"; })
@@ -1971,7 +1971,7 @@ document.addEventListener("click", (e) => {
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);
-  Promise.all([get("data/lab/forecast.json"), get("data/forecast.json")]).then(([L, F]) => {
+  get("data/lab/state.json").then((st) => Promise.all([st && st.lab ? get("data/lab/forecast.json") : null, get("data/forecast.json")])).then(([L, F]) => {
     if (!L) return;
     const sp = bar.querySelector("span");
     const t = (L.lab && L.lab.rescored) ? new Date(L.lab.rescored).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "";
