@@ -75,6 +75,8 @@ for lv, segs in zip(LINES, cl.allsegs):
     ls = [simplify([(round(float(y), 4), round(float(x), 4)) for x, y in s]) for s in segs if len(s) >= 6]
     lines.append({"ft": lv, "lines": [l for l in ls if len(l) >= 3]})
 out = {"box": [LA0, LA1, LO0, LO1], "source": "Copernicus DEM via Open-Meteo elevation API", "bands": bands, "lines": lines}
+import os
+os.makedirs("data/terrain", exist_ok=True)
 json.dump(out, open("data/terrain/sd_contours.json", "w"), separators=(",", ":"))
 import os
 print("wrote", os.path.getsize("data/terrain/sd_contours.json"), "bytes;", sum(len(b["polys"]) for b in bands), "polygons,", sum(len(l["lines"]) for l in lines), "lines")
