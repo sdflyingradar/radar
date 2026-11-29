@@ -3,7 +3,9 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const bar = document.createElement("div");
   bar.id = "labbar";
-  bar.innerHTML = "<b>LAB</b><span>same as live</span>";
+  /* what the lab tries besides scoring rules (keep this list current) */
+  const TRYING = ["Lapse", "one-row buttons"];
+  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);

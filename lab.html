@@ -997,6 +997,8 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
   html body #assets .asset svg { width: 21px !important; height: 21px !important; }
   html body #assets .asset b { font-size: .7rem; } html body #assets .asset small { font-size: .62rem; }
 }
+#labbar { max-width: calc(100vw - 16px); }
+#labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
 
 </style>
 </head>
@@ -1983,7 +1985,9 @@ document.addEventListener("click", (e) => {
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const bar = document.createElement("div");
   bar.id = "labbar";
-  bar.innerHTML = "<b>LAB</b><span>same as live</span>";
+  /* what the lab tries besides scoring rules (keep this list current) */
+  const TRYING = ["Lapse", "one-row buttons"];
+  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);

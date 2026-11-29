@@ -30,3 +30,5 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
   html body #assets .asset svg { width: 21px !important; height: 21px !important; }
   html body #assets .asset b { font-size: .7rem; } html body #assets .asset small { font-size: .62rem; }
 }
+#labbar { max-width: calc(100vw - 16px); }
+#labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
