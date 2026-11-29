@@ -14,9 +14,9 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 h1 small{font-size:11px;font-weight:700;color:#fff;background:#111827;border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:3px;letter-spacing:.06em}
 .back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
 .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;font:600 .78rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:7px 12px;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.tabs button{flex:none;font:600 .7rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:6px 9px;cursor:pointer}
+.pname{font-size:11px;font-weight:600;color:#98a2b3;margin:0 2px 2px;text-transform:uppercase;letter-spacing:.05em}
 .tabs button.on{background:#111827;border-color:#111827;color:#fff}
 .head{display:flex;align-items:flex-start;gap:10px;margin:2px 2px 8px}
 .verdict{flex:1}
@@ -44,6 +44,9 @@ details.more[open] summary::after{content:" ⌄"}
 .err{font-size:13px;color:#b42318;padding:20px 4px}
 .mapbox{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .mh{font-size:13px;font-weight:700;margin:0 2px 8px}
+.mkey{columns:2 150px;column-gap:14px;font-size:10.5px;color:#475467;margin:8px 2px 0;line-height:1.55}
+.mkey div{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkey b{display:inline-block;width:20px;color:#2b2622}
 #map svg{width:100%;height:auto;display:block;border-radius:10px}
 .leg .bl{display:inline-block;width:16px;height:0;border-top:2px solid #9aa4b2;margin-right:5px;vertical-align:3px}
 .leg .hs{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid rgba(0,0,0,.08)}
@@ -55,10 +58,11 @@ details.more[open] summary::after{content:" ⌄"}
 <header><h1>Live lapse rate<small>LAB</small></h1><a class="back" href="lab.html">← Lab</a></header>
 <div class="box">
   <div class="tabs" id="tabs"></div>
+  <div class="pname" id="pname"></div>
   <div class="head"><div class="verdict" id="verdict"><b>Loading stations…</b><span>&nbsp;</span></div><div class="chip" id="chip" hidden></div></div>
   <div id="chart"></div>
   <div class="leg" id="leg"></div>
-  <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div></div>
+  <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
   <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
@@ -69,21 +73,21 @@ details.more[open] summary::after{content:" ⌄"}
 (() => {
   /* ---- profiles: height bands of three or more stations (NWS ids), low to high ---- */
   const P = {
-    county: { name: "SD County", site: "lb", launches: ["torrey", "lb", "blossom", "whalesv", "otay", "horse", "laguna"], bands: null, keepAll: true },   // every station below, by height, none left out
-    lb: { name: "Little Black / Poway / Mt Woodson", site: "lb", launches: ["lb"], lz: [["LZ", 750]], bands: [
+    county: { short: "County", name: "SD County", site: "lb", launches: ["torrey", "lb", "blossom", "whalesv", "otay", "horse", "laguna"], bands: null, keepAll: true },   // every station below, by height, none left out
+    lb: { short: "LB/Poway", name: "Little Black / Poway / Mt Woodson", site: "lb", launches: ["lb"], lz: [["LZ", 750]], bands: [
       ["PSQC1", "SDRSD", "DDHSD"], ["HDMSD", "DDSSD", "SVCSD", "MADSD"], ["BMRSD", "WRBSD", "POWSD", "BLUSD", "RPQSD"],
       ["SYCSD", "HVWSD", "OLVSD"], ["HVYSD", "KRNM", "HVLSD", "ARHSD", "HF004", "IMTSD"], ["MWGSD", "LOGSD"]] },
-    blossom: { name: "Blossom / Alpine", site: "blossom", launches: ["blossom"], lz: [["LZ", 700]], bands: [
+    blossom: { short: "Blossom/Alpine", name: "Blossom / Alpine", site: "blossom", launches: ["blossom"], lz: [["LZ", 700]], bands: [
       ["KSEE", "ECJSD", "ELMSD"], ["RIOSD", "COCSD", "EUCSD", "DEHSD"], ["HARSD", "JAMSD", "BVYSD"],
       ["BNASD", "CSTSD", "WALSD", "PTZSD", "PWRSD"], ["ANESD", "LLDSD", "TAVSD", "SQTSD", "PVDSD"],
       ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"]] },
-    coast: { name: "Coast / Torrey", site: "torrey", launches: ["torrey"], bands: [
+    coast: { short: "Coast", name: "Coast / Torrey", site: "torrey", launches: ["torrey"], bands: [
       ["LJAC1", "46254"], ["MVNSD", "TCNSD", "BVDC1", "MSDSD"], ["KMYF", "LJHSD", "MPESD", "KNKX", "MPEC1"]] },
-    palomar: { name: "Palomar / Valley Center", site: "lb", launches: [], base: 1000, bands: [["PAUSD", "PZAC1", "MCNSD", "PMASD"], ["RCESD", "RCRSD", "KCKSD", "PCKSD", "RINSD"], ["ROVSD", "CGDSD", "CVYSD", "NHGSD", "FTVSD"], ["LHCSD", "GURSD", "HHCSD", "PMTSD"], ["POMSD", "CCRSD", "DIASD"], ["MGDSD", "HP016", "HP004"], ["HP014", "PAMSD", "PAMC1", "CLNSD"]] },
-    laguna: { name: "Lagunas / Cuyamaca", site: "lagunahorse", launches: ["horse", "laguna"], lz: [["Laguna LZ", 2210], ["Horse LZ", 3300]], bands: [
+    palomar: { short: "Palomar", name: "Palomar / Valley Center", site: "lb", launches: [], base: 1000, bands: [["PAUSD", "PZAC1", "MCNSD", "PMASD"], ["RCESD", "RCRSD", "KCKSD", "PCKSD", "RINSD"], ["ROVSD", "CGDSD", "CVYSD", "NHGSD", "FTVSD"], ["LHCSD", "GURSD", "HHCSD", "PMTSD"], ["POMSD", "CCRSD", "DIASD"], ["MGDSD", "HP016", "HP004"], ["HP014", "PAMSD", "PAMC1", "CLNSD"]] },
+    laguna: { short: "Lagunas", name: "Lagunas / Cuyamaca", site: "lagunahorse", launches: ["horse", "laguna"], lz: [["Laguna LZ", 2210], ["Horse LZ", 3300]], bands: [
       ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"], ["VGDSD", "NDCSD", "SWRSD", "DCOSD"], ["GTYSD", "PIVSD", "GVYSD", "CTMSD", "SRHSD"],
       ["LFRSD", "LCMSD", "HP030", "LAGSD"], ["MLGC1", "MLGSD"]] },
-    otay: { name: "Otay / Whale's V", site: "otay", launches: ["otay", "whalesv"], lz: [["LZ", 600]], bands: [
+    otay: { short: "Otay", name: "Otay / Whale's V", site: "otay", launches: ["otay", "whalesv"], lz: [["LZ", 600]], bands: [
       ["MIGSD", "KSDM", "OMBSD"], ["RODB1", "OTYSD", "JAMSD"], ["DZRSD"], ["DHVSD", "WCVSD"], ["OTYC1", "OTMSD"]] },
   };
   /* launches (name, lat, lon, ft) from sites.json, and the stations' names and positions (from the station inventory) */
@@ -289,7 +293,7 @@ details.more[open] summary::after{content:" ⌄"}
     const ids = [...new Set(prof.bands.flat())].filter((id) => STN[id]);
     const pts = ids.map((id) => [STN[id][1], STN[id][2]]).concat((prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).map((l) => [l[1], l[2]]));
     let la0 = Math.min(...pts.map((p) => p[0])), la1 = Math.max(...pts.map((p) => p[0])), lo0 = Math.min(...pts.map((p) => p[1])), lo1 = Math.max(...pts.map((p) => p[1]));
-    const W = 600, H = 400, cla = (la0 + la1) / 2, clo = (lo0 + lo1) / 2, cl = Math.cos(cla * Math.PI / 180);
+    const W = 600, H = prof.keepAll ? 560 : 400, cla = (la0 + la1) / 2, clo = (lo0 + lo1) / 2, cl = Math.cos(cla * Math.PI / 180);
     let hw = Math.max((lo1 - lo0) / 2 * 1.25, 0.08), hh = Math.max((la1 - la0) / 2 * 1.25, 0.055);
     if (hw * cl / hh > W / H) hh = hw * cl / (W / H); else hw = hh * (W / H) / cl;
     const F = basemapFrame(clo - hw, clo + hw, cla, W, H), X = F.X, Y = F.Y, f = (v) => v.toFixed(1);
@@ -310,25 +314,51 @@ details.more[open] summary::after{content:" ⌄"}
       });
     }
     /* stations: dot coloured by height, ringed; left-out ones hollow; labels where they fit */
-    const placed = [], fits = (x, y, w, h) => x > 2 && x + w < W - 2 && y - h > 2 && y < H - 14 && !placed.some((b) => x < b[0] + b[2] && x + w > b[0] && y - h < b[1] && y > b[1] - b[3]);
+    const placed = [];
     const outIds = new Set(B.flatMap((b) => b.st.filter((x) => x.out).map((x) => x.id)));
     const byH = ids.slice().sort((a, b) => STN[b][3] - STN[a][3]);
-    byH.forEach((id) => { const [, la, lo, ft] = STN[id]; o.push(`<circle cx="${f(X(lo))}" cy="${f(Y(la))}" r="4.6" fill="${outIds.has(id) ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1.3"><title>${esc(STN[id][0])} · ${ft.toLocaleString()} ft</title></circle>`); placed.push([X(lo) - 5, Y(la) + 5, 10, 10]); });
+    byH.forEach((id) => { const [, la, lo, ft] = STN[id]; o.push(`<circle cx="${f(X(lo))}" cy="${f(Y(la))}" r="4.6" fill="${outIds.has(id) ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1.3"><title>${esc(STN[id][0])} · ${ft.toLocaleString()} ft</title></circle>`); placed.push([X(lo) - 5, Y(la) - 5, 10, 10]); });
     /* launches */
     (prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).forEach((l) => {
       const x = X(l[2]), y = Y(l[1]);
       o.push(`<path d="M${f(x)} ${f(y - 8)} l7 12 h-14z" fill="#7c3aed" stroke="#fff" stroke-width="1.6"/>`);
       const t = l[4] ? `${l[0]} ${l[4].map((x) => x[0].replace(/^\D+/, "")).join(" · ")}` : `${l[0]} ${l[3].toLocaleString()}`, w = t.length * 6.4;
       o.push(`<text x="${f(x + 9)}" y="${f(y + 2)}" font-size="11" font-weight="700" fill="#5b21b6" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(t)}</text>`);
-      placed.push([x - 8, y + 5, w + 18, 16]);
+      placed.push([x - 8, y - 10, w + 18, 16]);
     });
-    byH.forEach((id) => {
-      const [nm, la, lo, ft] = STN[id], t = `${CODES[id] ? CODES[id] + " · " : ""}${nm} ${ft.toLocaleString()}`, w = t.length * 5.3, x = X(lo), y = Y(la);
-      for (const [dx, dy, anc] of [[7, 3.5, "start"], [-7, 3.5, "end"], [7, -6, "start"], [7, 12, "start"]]) {
-        const bx = anc === "end" ? x + dx - w : x + dx;
-        if (fits(bx, y + dy + 2, w, 11)) { placed.push([bx, y + dy + 2, w, 11]); o.push(`<text x="${f(x + dx)}" y="${f(y + dy)}" text-anchor="${anc}" font-size="9.5" fill="#2b2622" paint-order="stroke" stroke="#fff" stroke-width="2.6">${esc(t)}</text>`); break; }
+    /* every station gets its label: tried close first, then further out in 16 directions with a thin leader line;
+       the hardest (most crowded) stations are placed first */
+    /* boxes are [left, top, width, height] */
+    const hits = (b) => b[0] < 2 || b[0] + b[2] > W - 2 || b[1] < 2 || b[1] + b[3] > H - 14 || placed.some((q) => b[0] < q[0] + q[2] && b[0] + b[2] > q[0] && b[1] < q[1] + q[3] && b[1] + b[3] > q[1]);
+    const box = (x, y, w, anc) => [(anc === "end" ? x - w : x) - 1, y - 9, w + 2, 12];   // a label with its baseline at x,y
+    const isFree = (b) => !hits(b);
+    const crowd = (id) => byH.filter((k) => Math.hypot(X(STN[k][2]) - X(STN[id][2]), Y(STN[k][1]) - Y(STN[id][1])) < 45).length;
+    const lines = [], texts = [];
+    const dirs = Array.from({ length: 24 }, (_, k) => k * Math.PI / 12);
+    byH.slice().sort((a, b) => crowd(b) - crowd(a)).forEach((id) => {
+      const [nm, la, lo, ft] = STN[id], x = X(lo), y = Y(la);
+      /* the area maps: code, name and height; the county map (111 stations): the code, with the key under the map */
+      const full = prof.keepAll ? (CODES[id] || nm.slice(0, 2)) : `${CODES[id] ? CODES[id] + " " : ""}${nm} ${ft.toLocaleString()}`;
+      let done = false;
+      for (const t of prof.keepAll ? [full] : [full, CODES[id] || nm.slice(0, 2)]) {
+        const w = t.length * 5.5;
+        for (const r of prof.keepAll ? [6, 11, 17, 24, 32, 42] : [7, 14, 24, 36, 50, 66, 84, 104, 128]) {
+          for (const a of dirs) {
+            const dx = Math.cos(a) * r, dy = Math.sin(a) * r, anc = dx < -1 ? "end" : "start", tx = x + dx, ty = y + dy + 3.5;
+            const b = box(tx, ty, w, anc);
+            if (!isFree(b)) continue;
+            placed.push(b);
+            if (r > 8) lines.push(`<path d="M${f(x)} ${f(y)}L${f(tx)} ${f(ty - 3.5)}" stroke="#57534e" stroke-width=".7" opacity=".55"/>`);
+            texts.push(`<text x="${f(tx)}" y="${f(ty)}" text-anchor="${anc}" font-size="9.5" fill="#2b2622" paint-order="stroke" stroke="#fff" stroke-width="2.6">${esc(t)}</text>`);
+            done = true; break;
+          }
+          if (done) break;
+        }
+        if (done) break;
       }
+      if (!done) texts.push(`<text x="${f(x + 6)}" y="${f(y + 3.5)}" font-size="9.5" fill="#2b2622" paint-order="stroke" stroke="#fff" stroke-width="2.6">${esc(CODES[id] || nm.slice(0, 2))}</text>`);
     });
+    o.push(lines.join(""), texts.join(""));
     const mi5 = 8047 / (111200 * cl) / (2 * hw) * W;
     o.push(`<path d="M${f(W - 18 - mi5)} ${H - 16}h${f(mi5)}" stroke="#6b7280" stroke-width="1.6"/><text x="${f(W - 18 - mi5 / 2)}" y="${H - 22}" text-anchor="middle" font-size="10" fill="#6b7280">5 mi</text>`);
     o.push(`<text x="${W - 16}" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#6b7280">N</text><path d="M${W - 16} 24l-5 12 5-3 5 3z" fill="#8a929d"/>`);
@@ -359,7 +389,7 @@ details.more[open] summary::after{content:" ⌄"}
 
   /* ---- render ---- */
   const $ = (id) => document.getElementById(id);
-  $("tabs").innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}">${esc(p.name)}</button>`).join("");
+  $("tabs").innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" title="${esc(p.name)}">${esc(p.short || p.name)}</button>`).join("");
   $("mleg").innerHTML = HB.map(([h, c], i) => `<span><span class="hs" style="background:${c}"></span>${i === HB.length - 1 ? `${h.toLocaleString()}+` : `${h.toLocaleString()}–${HB[i + 1][0].toLocaleString()}`}</span>`).join("") + `<span>ft · contours every 500 ft · <b style="color:#7c3aed">▲</b> launch</span>`;
   $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.k; try { localStorage.setItem("lapseTab", cur); } catch (x) {} draw(); });
   $("reload").addEventListener("click", () => { Object.keys(OBS).forEach((k) => delete OBS[k]); draw(); });
@@ -367,6 +397,7 @@ details.more[open] summary::after{content:" ⌄"}
   async function draw() {
     const me = ++busy, prof = P[cur];
     [...$("tabs").children].forEach((b) => b.classList.toggle("on", b.dataset.k === cur));
+    $("pname").textContent = prof.name;
     const ids = [...new Set(prof.bands.flat())];
     CODES = codesOf(ids);
     const obs = await pool(ids, 6, getObs);
@@ -382,6 +413,8 @@ details.more[open] summary::after{content:" ⌄"}
     $("leg").innerHTML = LR.map((r) => `<span><i style="background:${r[3]}"></i>${r[4]} ${r[0] < -50 ? "(warmer up)" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</span>`).join("")
     + `<span><span class="ln"></span>dry adiabat</span>${BAL ? `<span><span class="bl"></span>balloon ${BAL.when}</span>` : ""}<span><b style="color:#7c3aed">▶</b> launch</span>${(P[cur].lz || []).length ? `<span><span class="ln" style="border-color:#2f855a"></span>LZ</span>` : ""}`;
     $("map").innerHTML = mapSVG(prof, B);
+    $("mkey").innerHTML = prof.keepAll ? Object.entries(CODES).filter(([id]) => STN[id]).sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, c]) => `<div><b>${c}</b>${esc(STN[id][0])} ${STN[id][3].toLocaleString()}</div>`).join("") : "";
     const v = verdict(B, S, prof);
     $("verdict").innerHTML = `<b>${v.b}</b><span>${v.s}</span>`;
     const ch = $("chip"); if (v.chip) { ch.hidden = false; ch.textContent = v.chip[4]; ch.style.background = v.chip[3]; } else ch.hidden = true;
