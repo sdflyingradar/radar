@@ -65,7 +65,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot on the line is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot is its stations' median, and the ribbon's width how sure that is (narrow when the stations agree); its colour runs from the best lapse rate the stations allow (left) to the worst (right); in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -161,11 +161,19 @@ details.more[open] summary::after{content:" ⌄"}
       const m0 = med(st.map((x) => x.o.t));
       st.forEach((x) => { x.out = !prof.keepAll && st.length >= 3 && Math.abs(x.o.t - m0) > OUT_C; });
       const used = st.filter((x) => !x.out);
-      return { st, t: med(used.map((x) => x.o.t)), h: med(used.map((x) => x.o.e * FT)), lo: Math.min(...used.map((x) => x.o.t)), hi: Math.max(...used.map((x) => x.o.t)),
-        n: used.length, thin: used.length < 3 };
+      /* how sure the band's median is: the box-plot notch, 1.58 x the middle half's spread / sqrt(n) (half the range
+         with fewer than three stations), at least 0.15 °C */
+      const ts = used.map((x) => x.o.t).sort((a, b) => a - b), n = ts.length, t = med(ts);
+      const q = (p) => { const i = (n - 1) * p, k = Math.floor(i); return ts[k] + (ts[Math.min(n - 1, k + 1)] - ts[k]) * (i - k); };
+      const w = Math.max(0.15, n >= 3 ? 1.58 * (q(0.75) - q(0.25)) / Math.sqrt(n) : (ts[n - 1] - ts[0]) / 2);
+      return { st, t, h: med(used.map((x) => x.o.e * FT)), lo: ts[0], hi: ts[n - 1], ci0: t - w, ci1: t + w, n, thin: n < 3 };
     }).filter(Boolean).sort((a, b) => a.h - b.h);
   }
-  const segs = (B) => B.slice(1).map((b, i) => { const a = B[i]; const lr = (a.t - b.t) / ((b.h - a.h) / 1000); return { a, b, lr, c: lrc(lr), thin: a.thin || b.thin }; });
+  /* each layer's lapse rate, and the best and worst the two bands' intervals allow (warm below and cold above = best) */
+  const segs = (B) => B.slice(1).map((b, i) => {
+    const a = B[i], dh = (b.h - a.h) / 1000, lr = (a.t - b.t) / dh, best = (a.ci1 - b.ci0) / dh, worst = (a.ci0 - b.ci1) / dh;
+    return { a, b, lr, best, worst, c: lrc(lr), thin: a.thin || b.thin };
+  });
 
   /* the headline reads from here up: the lowest launch, or the chart's own base where it has no launch (Palomar) */
   const baseFt = (prof) => { if (prof.base != null) return prof.base; const h = (prof.launches || []).map((k) => LAUNCH[k] && LAUNCH[k][3]).filter((x) => x != null); return h.length ? Math.min(...h) : null; };
@@ -234,22 +242,28 @@ details.more[open] summary::after{content:" ⌄"}
     (prof.lz || []).filter(([, ft]) => ft >= bot && ft <= top).forEach(([n, ft]) => {
       o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(ft)}" y2="${Y(ft)}" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="6 4" opacity=".7"/><text x="${W - R - 6}" y="${Y(ft) - 4}" text-anchor="end" font-size="10" font-weight="600" fill="#276749" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">${esc(n)} ${ft.toLocaleString()}</text>`);
     });
-    /* coloured lapse segments */
-    /* a smooth curve through the band medians (Catmull-Rom), each piece shaded into its neighbours' colours at the
-       joints, on a white halo so it stands out */
-    const pts = B.map((b) => [X(b.t), Y(b.h)]);
+    /* the lapse ribbon: as wide as each band's interval, smooth between bands; across it, the colour runs from the best
+       lapse rate the intervals allow (left) through the median's (middle) to the worst (right) */
     const hex = (c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
     const mix = (a, b) => "#" + hex(a).map((v, k) => Math.round((v + hex(b)[k]) / 2).toString(16).padStart(2, "0")).join("");
-    const piece = (i) => {
-      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)], k = 1 / 9;   // gentle: little overshoot past the data
-      return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}C${(p1[0] + (p2[0] - p0[0]) * k).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) * k).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) * k).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) * k).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    const kcr = 1 / 9;   // gentle smoothing: little overshoot past the data
+    const bez = (P, i) => {   // the Catmull-Rom piece i -> i+1 of the points P, as [p1, c1, c2, p2]
+      const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+      return [p1, [p1[0] + (p2[0] - p0[0]) * kcr, p1[1] + (p2[1] - p0[1]) * kcr], [p2[0] - (p3[0] - p1[0]) * kcr, p2[1] - (p3[1] - p1[1]) * kcr], p2];
     };
-    S.forEach((s, i) => o.push(`<path d="${piece(i)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>`));
+    const q = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+    const mid = B.map((b) => [X(b.t), Y(b.h)]), lft = B.map((b) => [X(b.ci0), Y(b.h)]), rgt = B.map((b) => [X(b.ci1), Y(b.h)]);
+    const ribbon = (i) => { const l = bez(lft, i), r = bez(rgt, i);
+      return `M${q(l[0])}C${q(l[1])} ${q(l[2])} ${q(l[3])}L${q(r[3])}C${q(r[2])} ${q(r[1])} ${q(r[0])}Z`; };
+    o.push(`<filter id="soft" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation=".9"/></filter>`);
+    S.forEach((s, i) => o.push(`<path d="${ribbon(i)}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity=".9"/>`));
     S.forEach((s, i) => {
-      const c = s.c[3], c0 = i > 0 ? mix(S[i - 1].c[3], c) : c, c1 = i < S.length - 1 ? mix(c, S[i + 1].c[3]) : c;
-      o.push(`<linearGradient id="lg${i}" gradientUnits="userSpaceOnUse" x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i + 1][0]}" y2="${pts[i + 1][1]}"><stop offset="0" stop-color="${c0}"/><stop offset=".3" stop-color="${c}"/><stop offset=".7" stop-color="${c}"/><stop offset="1" stop-color="${c1}"/></linearGradient>`);
-      o.push(`<path d="${piece(i)}" fill="none" stroke="url(#lg${i})" stroke-width="6" stroke-linecap="round"/>`);
+      const xa = Math.min(lft[i][0], lft[i + 1][0]) - 1, xb = Math.max(rgt[i][0], rgt[i + 1][0]) + 1;
+      o.push(`<linearGradient id="rg${i}" gradientUnits="userSpaceOnUse" x1="${xa}" y1="0" x2="${xb}" y2="0"><stop offset="0" stop-color="${lrc(s.best)[3]}"/><stop offset=".5" stop-color="${s.c[3]}"/><stop offset="1" stop-color="${lrc(s.worst)[3]}"/></linearGradient>`);
+      o.push(`<path d="${ribbon(i)}" fill="url(#rg${i})" opacity=".92" filter="url(#soft)"/>`);
     });
+    /* the median as a thin line through it */
+    S.forEach((s, i) => { const m = bez(mid, i); o.push(`<path d="M${q(m[0])}C${q(m[1])} ${q(m[2])} ${q(m[3])}" fill="none" stroke="#1f2937" stroke-width="1.3" opacity=".65"/>`); });
     /* stations (dot in its height colour, as on the map, and its two-letter code) and band medians */
     const lbl = [];
     B.forEach((b) => {
@@ -258,7 +272,6 @@ details.more[open] summary::after{content:" ⌄"}
         o.push(`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${x.out ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1"><title>${esc(NAMES[x.id] || x.id)} ${Math.round(ft)} ft ${x.o.t.toFixed(1)} °C${x.out ? " (left out)" : ""}</title></circle>`);
         if (CODES[x.id]) lbl.push([cx, cy, CODES[x.id]]);
       });
-      if (b.n > 1) o.push(`<line x1="${X(b.lo)}" x2="${X(b.hi)}" y1="${Y(b.h)}" y2="${Y(b.h)}" stroke="#344054" stroke-width="1.4" opacity=".45"/>`);
 
     });
     /* the codes where they fit (dense bands keep only some; the map and the table have them all) */
@@ -278,7 +291,9 @@ details.more[open] summary::after{content:" ⌄"}
     S.forEach((s) => {
       const y0 = Y(s.b.h), y1 = Y(s.a.h);
       o.push(`<rect x="${sx}" y="${y0 + 1}" width="10" height="${Math.max(2, y1 - y0 - 2)}" rx="3" fill="${s.c[3]}"/>`);
-      if (y1 - y0 > 15) o.push(`<text x="${sx + 15}" y="${(y0 + y1) / 2 + 3.5}" font-size="10.5" font-weight="700" fill="${ink(s.c[3])}">${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}°</text>`);
+      const r1 = (v) => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);
+      if (y1 - y0 > 15) o.push(`<text x="${sx + 15}" y="${(y0 + y1) / 2 + (y1 - y0 > 30 ? -1 : 3.5)}" font-size="10.5" font-weight="700" fill="${ink(s.c[3])}">${r1(s.lr)}°</text>`);
+      if (y1 - y0 > 30) o.push(`<text x="${sx + 15}" y="${(y0 + y1) / 2 + 10}" font-size="8.5" fill="#98a2b3">${r1(s.best)} to ${r1(s.worst)}</text>`);
     });
     o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text>`);
     o.push(`</svg>`);
@@ -435,7 +450,7 @@ details.more[open] summary::after{content:" ⌄"}
     $("asof").textContent = `${got} of ${ids.length} stations · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
     const rows = [...B].reverse().map((b, i, a) => {
       const s = S.find((x) => x.b === b);
-      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
+      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]} <span style="color:#98a2b3">(${s.best.toFixed(1)} to ${s.worst.toFixed(1)})</span>` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
     }).join("");
     $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Layer below</th><th>Stations</th></tr>${rows}`;
   }
