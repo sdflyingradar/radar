@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-LA0, LA1, LO0, LO1, STEP, ZM = 32.50, 33.30, -117.40, -116.05, 0.01, 10
+LA0, LA1, LO0, LO1, STEP, ZM = 32.50, 33.50, -117.40, -116.05, 0.01, 10
 lats = np.round(np.arange(LA0, LA1 + 1e-9, STEP), 4)
 lons = np.round(np.arange(LO0, LO1 + 1e-9, STEP), 4)
 n = 2 ** ZM
