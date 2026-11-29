@@ -1,0 +1,43 @@
+name: Lapse stations record
+
+# Once an hour: the lapse page's stations' latest readings (NWS), appended to the 'lapse-data' branch (kept off
+# main so the radar isn't rebuilt every hour). For finding the useful and the flawed stations later.
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lapse-record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: src
+      - name: The data branch (created on the first run)
+        run: |
+          git clone -q --depth 1 --branch lapse-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rec 2>/dev/null || {
+            mkdir rec && cd rec && git init -q -b lapse-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -u src/scripts/live/record.py rec
+      - name: Commit
+        run: |
+          cd rec
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add -A obs
+          git diff --cached --quiet && exit 0
+          git commit -qm "Lapse stations $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git push -q origin HEAD:lapse-data && exit 0; git pull -q --rebase origin lapse-data || true; sleep 5; done
+          exit 1

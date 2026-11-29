@@ -1,0 +1,668 @@
+{
+"46254": {
+"name": "SCRIPPS Nearshore",
+"lat": 32.9,
+"lon": -117.3,
+"ft": 0
+},
+"ANESD": {
+"name": "Alpine",
+"lat": 32.827,
+"lon": -116.773,
+"ft": 1801
+},
+"ARHSD": {
+"name": "Archie Moore",
+"lat": 33.04,
+"lon": -116.959,
+"ft": 1506
+},
+"AVYSD": {
+"name": "Anderson Valley",
+"lat": 32.865,
+"lon": -116.748,
+"ft": 2684
+},
+"BLUSD": {
+"name": "Blue Sky",
+"lat": 33.015,
+"lon": -117.005,
+"ft": 797
+},
+"BMRSD": {
+"name": "Black Mountain Ranch",
+"lat": 32.995,
+"lon": -117.133,
+"ft": 659
+},
+"BNASD": {
+"name": "Barona",
+"lat": 32.934,
+"lon": -116.876,
+"ft": 1316
+},
+"BVDC1": {
+"name": "Mission Valley",
+"lat": 32.783,
+"lon": -117.136,
+"ft": 299
+},
+"BVYSD": {
+"name": "Blossom Valley",
+"lat": 32.868,
+"lon": -116.843,
+"ft": 1168
+},
+"CCRSD": {
+"name": "Cuca Ranch",
+"lat": 33.301,
+"lon": -116.913,
+"ft": 2539
+},
+"CGDSD": {
+"name": "Cole Grade",
+"lat": 33.285,
+"lon": -117.016,
+"ft": 1690
+},
+"CLNSD": {
+"name": "Crestline",
+"lat": 33.308,
+"lon": -116.855,
+"ft": 5551
+},
+"COCSD": {
+"name": "Los Coches",
+"lat": 32.851,
+"lon": -116.896,
+"ft": 751
+},
+"CSTSD": {
+"name": "Crest",
+"lat": 32.812,
+"lon": -116.854,
+"ft": 1483
+},
+"CTMSD": {
+"name": "Corte Madera",
+"lat": 32.783,
+"lon": -116.55,
+"ft": 4009
+},
+"CVYSD": {
+"name": "Cool Valley",
+"lat": 33.265,
+"lon": -116.994,
+"ft": 1801
+},
+"DCOSD": {
+"name": "Descanso",
+"lat": 32.855,
+"lon": -116.601,
+"ft": 3498
+},
+"DDHSD": {
+"name": "Del Dios Highway",
+"lat": 33.037,
+"lon": -117.165,
+"ft": 308
+},
+"DDSSD": {
+"name": "Del Dios South",
+"lat": 33.059,
+"lon": -117.122,
+"ft": 495
+},
+"DEHSD": {
+"name": "Dehesa",
+"lat": 32.787,
+"lon": -116.835,
+"ft": 761
+},
+"DHVSD": {
+"name": "Deerhorn Valley",
+"lat": 32.687,
+"lon": -116.762,
+"ft": 2392
+},
+"DIASD": {
+"name": "Diamond Hill",
+"lat": 33.286,
+"lon": -116.871,
+"ft": 2690
+},
+"DZRSD": {
+"name": "Dulzura",
+"lat": 32.615,
+"lon": -116.758,
+"ft": 1450
+},
+"ECJSD": {
+"name": "El Cajon",
+"lat": 32.795,
+"lon": -116.973,
+"ft": 436
+},
+"ELMSD": {
+"name": "El Monte Road",
+"lat": 32.867,
+"lon": -116.896,
+"ft": 436
+},
+"EUCSD": {
+"name": "Eucalyptus Hills",
+"lat": 32.875,
+"lon": -116.932,
+"ft": 758
+},
+"FTVSD": {
+"name": "Fruitvale",
+"lat": 33.256,
+"lon": -116.982,
+"ft": 1828
+},
+"GTYSD": {
+"name": "Guatay",
+"lat": 32.855,
+"lon": -116.574,
+"ft": 3904
+},
+"GURSD": {
+"name": "Guejito Ranch",
+"lat": 33.167,
+"lon": -116.955,
+"ft": 1923
+},
+"GVYSD": {
+"name": "Green Valley",
+"lat": 32.909,
+"lon": -116.575,
+"ft": 3983
+},
+"HARSD": {
+"name": "Harbison Canyon",
+"lat": 32.822,
+"lon": -116.829,
+"ft": 991
+},
+"HDMSD": {
+"name": "Hodges Dam",
+"lat": 33.043,
+"lon": -117.135,
+"ft": 417
+},
+"HF004": {
+"name": "Little Black launch",
+"lat": 32.982,
+"lon": -117.117,
+"ft": 1558
+},
+"HHCSD": {
+"name": "Hellhole Canyon",
+"lat": 33.224,
+"lon": -116.924,
+"ft": 2001
+},
+"HP004": {
+"name": "Mesa Grande",
+"lat": 33.188,
+"lon": -116.761,
+"ft": 4282
+},
+"HP014": {
+"name": "Boucher Hill",
+"lat": 33.335,
+"lon": -116.92,
+"ft": 5414
+},
+"HP016": {
+"name": "Big Black Mountain",
+"lat": 33.16,
+"lon": -116.808,
+"ft": 3993
+},
+"HP030": {
+"name": "Los Pinos",
+"lat": 32.735,
+"lon": -116.578,
+"ft": 4807
+},
+"HVLSD": {
+"name": "High Valley",
+"lat": 32.997,
+"lon": -116.992,
+"ft": 1447
+},
+"HVWSD": {
+"name": "Highland Valley West",
+"lat": 33.067,
+"lon": -116.99,
+"ft": 1142
+},
+"HVYSD": {
+"name": "Highland Valley",
+"lat": 33.029,
+"lon": -116.936,
+"ft": 1365
+},
+"IMTSD": {
+"name": "Iron Mountain Trail",
+"lat": 32.976,
+"lon": -116.973,
+"ft": 1611
+},
+"JAMSD": {
+"name": "Jamul",
+"lat": 32.714,
+"lon": -116.87,
+"ft": 1040
+},
+"KCKSD": {
+"name": "Keyes Creek",
+"lat": 33.313,
+"lon": -117.086,
+"ft": 1024
+},
+"KMYF": {
+"name": "Montgomery Field",
+"lat": 32.814,
+"lon": -117.136,
+"ft": 420
+},
+"KNKX": {
+"name": "Miramar MCAS/Mitscher Field A",
+"lat": 32.868,
+"lon": -117.142,
+"ft": 479
+},
+"KRNM": {
+"name": "Ramona, Ramona Airport",
+"lat": 33.038,
+"lon": -116.916,
+"ft": 1391
+},
+"KSDM": {
+"name": "Brown Field Fieldrt",
+"lat": 32.575,
+"lon": -116.993,
+"ft": 538
+},
+"KSEE": {
+"name": "Gillespie Field Airport",
+"lat": 32.827,
+"lon": -116.974,
+"ft": 364
+},
+"LAGSD": {
+"name": "Laguna",
+"lat": 32.845,
+"lon": -116.472,
+"ft": 5036
+},
+"LCMSD": {
+"name": "Lake Cuyamaca",
+"lat": 32.997,
+"lon": -116.595,
+"ft": 4800
+},
+"LFRSD": {
+"name": "Lucky Five Ranch",
+"lat": 32.933,
+"lon": -116.528,
+"ft": 4751
+},
+"LHCSD": {
+"name": "Lower Hellhole Canyon",
+"lat": 33.22,
+"lon": -116.959,
+"ft": 1847
+},
+"LJAC1": {
+"name": "La Jolla",
+"lat": 32.867,
+"lon": -117.258,
+"ft": 0
+},
+"LJHSD": {
+"name": "La Jolla Heights",
+"lat": 32.844,
+"lon": -117.24,
+"ft": 427
+},
+"LLDSD": {
+"name": "Loveland",
+"lat": 32.808,
+"lon": -116.789,
+"ft": 1818
+},
+"LOGSD": {
+"name": "Longs Gulch",
+"lat": 32.96,
+"lon": -116.875,
+"ft": 1673
+},
+"MADSD": {
+"name": "Maderas",
+"lat": 33.041,
+"lon": -117.03,
+"ft": 623
+},
+"MCNSD": {
+"name": "Marion Canyon",
+"lat": 33.369,
+"lon": -117.04,
+"ft": 699
+},
+"MGDSD": {
+"name": "Mesa Grande",
+"lat": 33.168,
+"lon": -116.759,
+"ft": 3343
+},
+"MIGSD": {
+"name": "San Miguel",
+"lat": 32.685,
+"lon": -116.981,
+"ft": 489
+},
+"MLGC1": {
+"name": "Mt. Laguna",
+"lat": 32.881,
+"lon": -116.429,
+"ft": 5738
+},
+"MLGSD": {
+"name": "Mt. Laguna",
+"lat": 32.878,
+"lon": -116.424,
+"ft": 5775
+},
+"MPEC1": {
+"name": "Camp Elliott",
+"lat": 32.859,
+"lon": -117.106,
+"ft": 538
+},
+"MPESD": {
+"name": "Camp Elliott",
+"lat": 32.852,
+"lon": -117.119,
+"ft": 443
+},
+"MSDSD": {
+"name": "Mt. Soledad",
+"lat": 32.814,
+"lon": -117.241,
+"ft": 335
+},
+"MVNSD": {
+"name": "Mission Valley North",
+"lat": 32.781,
+"lon": -117.138,
+"ft": 262
+},
+"MWGSD": {
+"name": "Mt. Woodson Golf Club",
+"lat": 33.017,
+"lon": -116.972,
+"ft": 1706
+},
+"NDCSD": {
+"name": "North Descanso",
+"lat": 32.883,
+"lon": -116.647,
+"ft": 3379
+},
+"NHGSD": {
+"name": "Nate Harrison Grade",
+"lat": 33.322,
+"lon": -116.962,
+"ft": 1814
+},
+"OLVSD": {
+"name": "Olivenhain",
+"lat": 33.08,
+"lon": -117.13,
+"ft": 1168
+},
+"OMBSD": {
+"name": "Otay Mesa Border",
+"lat": 32.558,
+"lon": -116.9,
+"ft": 568
+},
+"OTMSD": {
+"name": "Otay Mountain",
+"lat": 32.599,
+"lon": -116.843,
+"ft": 3360
+},
+"OTYC1": {
+"name": "Otay Mountain",
+"lat": 32.601,
+"lon": -116.841,
+"ft": 3284
+},
+"OTYSD": {
+"name": "Otay",
+"lat": 32.72,
+"lon": -116.928,
+"ft": 866
+},
+"PAMC1": {
+"name": "Palomar",
+"lat": 33.352,
+"lon": -116.863,
+"ft": 5486
+},
+"PAMSD": {
+"name": "Mt. Palomar",
+"lat": 33.352,
+"lon": -116.863,
+"ft": 5486
+},
+"PAUSD": {
+"name": "Pauma Valley",
+"lat": 33.371,
+"lon": -117.079,
+"ft": 413
+},
+"PCKSD": {
+"name": "Pauma Creek",
+"lat": 33.329,
+"lon": -116.981,
+"ft": 1030
+},
+"PIVSD": {
+"name": "Pine Valley",
+"lat": 32.817,
+"lon": -116.521,
+"ft": 3957
+},
+"PMASD": {
+"name": "Pauma",
+"lat": 33.312,
+"lon": -117.004,
+"ft": 745
+},
+"PMTSD": {
+"name": "Paradise Mountain",
+"lat": 33.203,
+"lon": -116.93,
+"ft": 2215
+},
+"POMSD": {
+"name": "Poomacha",
+"lat": 33.276,
+"lon": -116.873,
+"ft": 2471
+},
+"POWSD": {
+"name": "Poway",
+"lat": 32.982,
+"lon": -117.04,
+"ft": 751
+},
+"PSQC1": {
+"name": "San Pasqual",
+"lat": 33.091,
+"lon": -117.012,
+"ft": 256
+},
+"PTZSD": {
+"name": "Peutz Valley",
+"lat": 32.859,
+"lon": -116.768,
+"ft": 1591
+},
+"PVDSD": {
+"name": "Palo Verde",
+"lat": 32.813,
+"lon": -116.734,
+"ft": 1834
+},
+"PWRSD": {
+"name": "Power Ranch",
+"lat": 32.9,
+"lon": -116.867,
+"ft": 1601
+},
+"PZAC1": {
+"name": "Pala",
+"lat": 33.361,
+"lon": -117.106,
+"ft": 456
+},
+"RCESD": {
+"name": "Rincon Central",
+"lat": 33.271,
+"lon": -116.946,
+"ft": 892
+},
+"RCRSD": {
+"name": "Rincon Reservation",
+"lat": 33.251,
+"lon": -116.957,
+"ft": 925
+},
+"RINSD": {
+"name": "Rincon",
+"lat": 33.288,
+"lon": -116.956,
+"ft": 1060
+},
+"RIOSD": {
+"name": "Rios Canyon",
+"lat": 32.843,
+"lon": -116.881,
+"ft": 659
+},
+"RODB1": {
+"name": "Presa  Abelardo L Rodriguez",
+"lat": 32.614,
+"lon": -116.908,
+"ft": 732
+},
+"ROVSD": {
+"name": "Rim of the Valley",
+"lat": 33.286,
+"lon": -116.987,
+"ft": 1663
+},
+"RPQSD": {
+"name": "Rancho Penasquitos",
+"lat": 32.972,
+"lon": -117.117,
+"ft": 830
+},
+"SDRSD": {
+"name": "San Dieguito River",
+"lat": 33.023,
+"lon": -117.169,
+"ft": 249
+},
+"SQTSD": {
+"name": "Sequan Truck Trail",
+"lat": 32.798,
+"lon": -116.779,
+"ft": 1828
+},
+"SRHSD": {
+"name": "Sunrise Highway",
+"lat": 32.808,
+"lon": -116.508,
+"ft": 4019
+},
+"SVCSD": {
+"name": "San Vicente",
+"lat": 32.912,
+"lon": -116.952,
+"ft": 532
+},
+"SWRSD": {
+"name": "Sweetwater River",
+"lat": 32.832,
+"lon": -116.628,
+"ft": 3412
+},
+"SYCSD": {
+"name": "Sycamore Canyon",
+"lat": 32.915,
+"lon": -117.03,
+"ft": 1020
+},
+"TAVSD": {
+"name": "Tavern",
+"lat": 32.846,
+"lon": -116.786,
+"ft": 1824
+},
+"TCNSD": {
+"name": "Tecolote Canyon",
+"lat": 32.791,
+"lon": -117.184,
+"ft": 282
+},
+"VGDSD": {
+"name": "Viejas Grade",
+"lat": 32.864,
+"lon": -116.662,
+"ft": 3238
+},
+"VICSD": {
+"name": "Victoria",
+"lat": 32.846,
+"lon": -116.752,
+"ft": 2320
+},
+"VJSSD": {
+"name": "Viejas",
+"lat": 32.845,
+"lon": -116.706,
+"ft": 2336
+},
+"VMTSD": {
+"name": "Viejas Mtn Trail",
+"lat": 32.854,
+"lon": -116.742,
+"ft": 2644
+},
+"WALSD": {
+"name": "West Alpine",
+"lat": 32.83,
+"lon": -116.8,
+"ft": 1578
+},
+"WCVSD": {
+"name": "Wisecarver",
+"lat": 32.733,
+"lon": -116.762,
+"ft": 2530
+},
+"WRBSD": {
+"name": "West Rancho Bernardo",
+"lat": 33.031,
+"lon": -117.122,
+"ft": 745
+}
+}
