@@ -1653,7 +1653,11 @@ def note_for(site, a, xc):
         why[0] = f"{compass(a['a_dir'])} wind aloft"
     if a["codes"] and a["codes"][0] == "lid" and a.get("top"):
         why[0] = f"low lid, {ft100(a['top'])}"
-    return why[0] if why else "not flyable"
+    if why:
+        return why[0]
+    if a["label"] == "Marginal":                    # marginal with no single reason: say what there is
+        return f"weak thermals to {ft100(a['top'])}" if a.get("top") else "weak thermals"
+    return "not flyable"
 
 
 def fmt_h(h):
