@@ -19,6 +19,13 @@ def latest(sid):
                 p = json.loads(r.read())["properties"]
             v = lambda key: (p.get(key) or {}).get("value")
             t = v("temperature")
+            if t is None:      # a special report without temperature: the newest of the last few with one
+                req = urllib.request.Request(f"https://api.weather.gov/stations/{sid}/observations?limit=6", headers=UA)
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    for f in json.loads(r.read()).get("features", []):
+                        if (f["properties"].get("temperature") or {}).get("value") is not None:
+                            p = f["properties"]; break
+                t = v("temperature")
             if t is None or not p.get("timestamp"):
                 return None
             kmh = lambda x: None if x is None else round(x / 1.609, 1)

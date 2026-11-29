@@ -132,7 +132,12 @@ details.more[open] summary::after{content:" ⌄"}
         const r = await fetch(`https://api.weather.gov/stations/${id}/observations/latest`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
         clearTimeout(to);
         if (r.ok) {
-          const p = (await r.json()).properties || {};
+          let p = (await r.json()).properties || {};
+          /* airports often post a short special report without temperature: then the newest of the last few with one */
+          if (p.temperature == null || p.temperature.value == null) {
+            const r2 = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=6`, { headers: { Accept: "application/geo+json" } });
+            if (r2.ok) { const f = ((await r2.json()).features || []).map((x) => x.properties).find((q) => q.temperature && q.temperature.value != null); if (f) p = f; }
+          }
           const t = p.temperature && p.temperature.value, e = p.elevation && p.elevation.value;
           if (t != null && e != null) v = { t, e, time: Date.parse(p.timestamp) };
         }
@@ -253,10 +258,10 @@ details.more[open] summary::after{content:" ⌄"}
     /* the codes where they fit (dense bands keep only some; the map and the table have them all) */
     const taken = B.map((b) => [X(b.t) - 4, Y(b.h) - 4, 8, 8]).concat(lbox);
     lbl.sort((a, b) => a[1] - b[1]).forEach(([cx, cy, c]) => {
-      for (const [dx, anc] of [[5, "start"], [-5, "end"]]) {
-        const x0 = anc === "start" ? cx + dx : cx + dx - 10, box = [x0, cy - 4, 10, 8];
+      for (const [dx, dy, anc] of [[5, 0, "start"], [-5, 0, "end"], [5, -7, "start"], [-5, -7, "end"], [5, 7, "start"], [-5, 7, "end"], [12, 0, "start"], [-12, 0, "end"]]) {
+        const x0 = anc === "start" ? cx + dx : cx + dx - 10, box = [x0, cy + dy - 4, 10, 8];
         if (!taken.some((t) => box[0] < t[0] + t[2] && box[0] + box[2] > t[0] && box[1] < t[1] + t[3] && box[1] + box[3] > t[1])) {
-          taken.push(box); o.push(`<text x="${cx + dx}" y="${cy + 2.6}" text-anchor="${anc}" font-size="7.5" font-weight="600" fill="#57534e" paint-order="stroke" stroke="#fbfcfd" stroke-width="2">${c}</text>`); break;
+          taken.push(box); o.push(`<text x="${cx + dx}" y="${cy + dy + 2.6}" text-anchor="${anc}" font-size="7.5" font-weight="600" fill="#57534e" paint-order="stroke" stroke="#fbfcfd" stroke-width="2">${c}</text>`); break;
         }
       }
     });
