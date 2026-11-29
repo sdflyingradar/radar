@@ -65,7 +65,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot on the line is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -248,10 +248,10 @@ details.more[open] summary::after{content:" ⌄"}
         if (CODES[x.id]) lbl.push([cx, cy, CODES[x.id]]);
       });
       if (b.n > 1) o.push(`<line x1="${X(b.lo)}" x2="${X(b.hi)}" y1="${Y(b.h)}" y2="${Y(b.h)}" stroke="#344054" stroke-width="1.4" opacity=".45"/>`);
-      o.push(`<circle cx="${X(b.t)}" cy="${Y(b.h)}" r="5.5" fill="#fff" stroke="#111827" stroke-width="2"/>`);
+
     });
     /* the codes where they fit (dense bands keep only some; the map and the table have them all) */
-    const taken = B.map((b) => [X(b.t) - 7, Y(b.h) - 7, 14, 14]).concat(lbox);
+    const taken = B.map((b) => [X(b.t) - 4, Y(b.h) - 4, 8, 8]).concat(lbox);
     lbl.sort((a, b) => a[1] - b[1]).forEach(([cx, cy, c]) => {
       for (const [dx, anc] of [[5, "start"], [-5, "end"]]) {
         const x0 = anc === "start" ? cx + dx : cx + dx - 10, box = [x0, cy - 4, 10, 8];
@@ -260,6 +260,7 @@ details.more[open] summary::after{content:" ⌄"}
         }
       }
     });
+    B.forEach((b) => o.push(`<circle cx="${X(b.t)}" cy="${Y(b.h)}" r="2.6" fill="#1f2937" stroke="#fff" stroke-width="1.2"/>`));   // the band medians, small on the line
     o.push(ltxt.join(""), `</g>`);
     /* the side strip: one block per segment with its rate */
     const sx = W - R + 10;
