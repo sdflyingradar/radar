@@ -134,9 +134,7 @@ details.more[open] summary::after{content:" ⌄"}
         if (r.ok) {
           const p = (await r.json()).properties || {};
           const t = p.temperature && p.temperature.value, e = p.elevation && p.elevation.value;
-          const ws = p.windSpeed && p.windSpeed.value, wd = p.windDirection && p.windDirection.value, wg = p.windGust && p.windGust.value;
-          if (t != null && e != null) v = { t, e, time: Date.parse(p.timestamp), ws: ws != null ? ws / 1.609 : null, wd, wg: wg != null ? wg / 1.609 : null,
-            name: (p.station || "").split("/").pop() };
+          if (t != null && e != null) v = { t, e, time: Date.parse(p.timestamp) };
         }
       }
     } catch (e) { v = null; }
@@ -158,14 +156,8 @@ details.more[open] summary::after{content:" ⌄"}
       const m0 = med(st.map((x) => x.o.t));
       st.forEach((x) => { x.out = !prof.keepAll && st.length >= 3 && Math.abs(x.o.t - m0) > OUT_C; });
       const used = st.filter((x) => !x.out);
-      const ws = used.filter((x) => x.o.ws != null);
-      let wind = null;
-      if (ws.length) {       // vector-mean direction, median speed and gust
-        const u = ws.reduce((s, x) => s + Math.sin((x.o.wd || 0) * Math.PI / 180), 0), v = ws.reduce((s, x) => s + Math.cos((x.o.wd || 0) * Math.PI / 180), 0);
-        wind = { d: (Math.atan2(u, v) * 180 / Math.PI + 360) % 360, s: med(ws.map((x) => x.o.ws)), g: med(ws.filter((x) => x.o.wg != null).map((x) => x.o.wg)) };
-      }
       return { st, t: med(used.map((x) => x.o.t)), h: med(used.map((x) => x.o.e * FT)), lo: Math.min(...used.map((x) => x.o.t)), hi: Math.max(...used.map((x) => x.o.t)),
-        n: used.length, thin: used.length < 3, wind };
+        n: used.length, thin: used.length < 3 };
     }).filter(Boolean).sort((a, b) => a.h - b.h);
   }
   const segs = (B) => B.slice(1).map((b, i) => { const a = B[i]; const lr = (a.t - b.t) / ((b.h - a.h) / 1000); return { a, b, lr, c: lrc(lr), thin: a.thin || b.thin }; });
@@ -253,19 +245,14 @@ details.more[open] summary::after{content:" ⌄"}
       }
     });
     o.push(`</g>`);
-    /* the side strip: one block per segment with its rate, then the band's wind */
+    /* the side strip: one block per segment with its rate */
     const sx = W - R + 10;
     S.forEach((s) => {
       const y0 = Y(s.b.h), y1 = Y(s.a.h);
       o.push(`<rect x="${sx}" y="${y0 + 1}" width="10" height="${Math.max(2, y1 - y0 - 2)}" rx="3" fill="${s.c[3]}"${s.thin ? ' opacity=".55"' : ""}/>`);
       if (y1 - y0 > 15) o.push(`<text x="${sx + 15}" y="${(y0 + y1) / 2 + 3.5}" font-size="10.5" font-weight="700" fill="${ink(s.c[3])}">${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}°</text>`);
     });
-    B.forEach((b) => {
-      if (!b.wind || b.wind.s == null) return;
-      const y = Y(b.h), x = W - 30, a = b.wind.d + 180;     // arrow points where the wind blows to
-      o.push(`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -7 L0 6 M-3.5 2.5 L0 6 L3.5 2.5" stroke="#475467" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="${x + 10}" y="${y + 3.5}" font-size="9.5" fill="#475467">${Math.round(b.wind.s)}${b.wind.g && b.wind.g > b.wind.s + 3 ? "g" + Math.round(b.wind.g) : ""}</text>`);
-    });
-    o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text>${B.some((b) => b.wind && b.wind.s != null) ? `<text x="${W - 34}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">mph</text>` : ""}`);
+    o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text>`);
     o.push(`</svg>`);
     return o.join("");
   }
@@ -382,8 +369,6 @@ details.more[open] summary::after{content:" ⌄"}
     const lid = up.slice(k).find((s) => s.lr < 0);
     if (lid) bits.push(`lid ${r100(lid.a.h)}–${r100(lid.b.h)} ft`);
     if (f && f.top) bits.push(`radar top today ${r100(f.top)} ft (${f.r.toFixed(1)} ${f.label})`);
-    const tw = B[B.length - 1].wind;
-    if (tw && tw.s != null) bits.push(`wind at ${r100(B[B.length - 1].h)} ft ${["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(tw.d / 45) % 8]} ${Math.round(tw.s)} mph`);
     return { b, s: bits.join(" · ") || "&nbsp;", chip };
   }
 
