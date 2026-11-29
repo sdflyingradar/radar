@@ -24,7 +24,7 @@
     "lon": -115.18,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-11-29T21:14Z",
+    "fetched": "2026-11-29T21:23Z",
     "thermal_tops": {
       "median_ft": 2600,
       "low_ft": 2500,
