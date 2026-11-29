@@ -59,7 +59,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest Miramar balloon (twice a day), the free air near the coast. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's big dot is its stations' median; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped, and a band with fewer than three stations is drawn dashed. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (greyed below; Palomar, with no launch, from 1,000&nbsp;ft). The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -342,7 +342,7 @@ details.more[open] summary::after{content:" ⌄"}
     }
     $("chart").innerHTML = chartSVG(B, S, prof);
     $("leg").innerHTML = LR.map((r) => `<span><i style="background:${r[3]}"></i>${r[4]} ${r[0] < -50 ? "(warmer up)" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</span>`).join("")
-    + `<span><span class="ln"></span>dry adiabat</span><span><span class="bl"></span>balloon${BAL && BAL.when ? " " + BAL.when : ""}</span><span><b style="color:#7c3aed">▶</b> launch</span>`;
+    + `<span><span class="ln"></span>dry adiabat</span>${BAL ? `<span><span class="bl"></span>balloon ${BAL.when}</span>` : ""}<span><b style="color:#7c3aed">▶</b> launch</span>`;
     $("map").innerHTML = mapSVG(prof, B);
     const v = verdict(B, S, prof);
     $("verdict").innerHTML = `<b>${v.b}</b><span>${v.s}</span>`;
@@ -361,6 +361,7 @@ details.more[open] summary::after{content:" ⌄"}
     fetch(`data/sounding/nkx_latest.txt?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.text()).then((t) => {
       const p = parseSounding(t), m = /_(\d{2})00Z_(\d{1,2})_(\w{3})_(\d{4})/.exec(p.title || "");
       const at = m ? Date.UTC(+m[4], "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[3]) / 3, +m[2], +m[1]) : NaN;
+      if (!m || +m[1] !== 0) return;          // only the afternoon balloon (00Z, 4 pm): the night one shows cold morning air
       BAL = { rows: p.levels.map((r) => ({ hf: r.z * 1000, t: (r.t - 32) * 5 / 9 })),
         when: isFinite(at) ? new Date(at).toLocaleString("en-US", { weekday: "short", hour: "numeric", timeZone: "America/Los_Angeles" }) : "" };
     }).catch(() => {}),
