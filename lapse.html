@@ -48,6 +48,8 @@ details.more[open] summary::after{content:" ⌄"}
 .leg .bl{display:inline-block;width:16px;height:0;border-top:2px solid #9aa4b2;margin-right:5px;vertical-align:3px}
 .leg .hs{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid rgba(0,0,0,.08)}
 </style>
+<script>if (/[?&]embed\b/.test(location.search)) { document.documentElement.classList.add("embed"); document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a && !a.target && !/^#/.test(a.getAttribute("href"))) a.target = "_top"; }); }</script>
+<style>html.embed header { display: none; } html.embed body { padding: 0 !important; margin: 0 !important; background: #fff !important; } html.embed .wrap { padding: 0 !important; } html.embed .box { border: 0; padding: 0; }</style>
 <script src="scripts/ui/stats.js?v=202611191636" defer></script>
 </head><body><div class="wrap">
 <header><h1>Live lapse rate<small>LAB</small></h1><a class="back" href="lab.html">← Lab</a></header>
@@ -338,7 +340,8 @@ details.more[open] summary::after{content:" ⌄"}
     const got = ids.filter((id) => obs[id]).length;
     if (B.length < 2) {
       $("chart").innerHTML = `<div class="err">Only ${got} of ${ids.length} stations answered. The station service may be busy; try Refresh in a minute.</div>`;
-      $("verdict").innerHTML = `<b>Not enough stations reporting</b><span>&nbsp;</span>`; $("chip").hidden = true; return;
+      $("verdict").innerHTML = `<b>Not enough stations reporting</b><span>&nbsp;</span>`; $("chip").hidden = true;
+      $("map").innerHTML = mapSVG(prof, []); return;
     }
     $("chart").innerHTML = chartSVG(B, S, prof);
     $("leg").innerHTML = LR.map((r) => `<span><i style="background:${r[3]}"></i>${r[4]} ${r[0] < -50 ? "(warmer up)" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</span>`).join("")

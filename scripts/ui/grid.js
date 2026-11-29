@@ -254,7 +254,7 @@
   build();
 })();
 
-/* Sounding and LAX–DAG open as a popup over the radar in the same style as the weather popup: a white card
+/* Sounding, LAX–DAG (and Lapse in the lab) open as a popup over the radar in the same style as the weather popup: a white card
    hanging from its button with a notch, the page inside (loaded with ?embed, no header) at its full height, the
    overlay scrolls. Back, the X, Escape or a tap outside close it. Miramar / Edwards switch inside the popup. */
 (function () {
@@ -268,7 +268,7 @@
   window.addEventListener("popstate", () => { if (ov) close(true); });
   document.addEventListener("keydown", (e) => { if (ov && e.key === "Escape") close(); });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest('#assets a.asset[href="sounding.html"], #assets a.asset[href="lax-dag.html"]');
+    const a = e.target.closest && e.target.closest('#assets a.asset[href="sounding.html"], #assets a.asset[href="lax-dag.html"], #assets a.asset[href="lapse.html"]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     const href = a.getAttribute("href"), title = (a.querySelector("b") || {}).textContent || "", ic = a.querySelector("svg");
