@@ -9,11 +9,11 @@
   "trigger_temp_f": 111,
   "forecast_high": {
     "day": "2026-11-28",
-    "label": "today",
+    "label": "Nov 28",
     "median_f": 74.2,
     "p10_f": 72,
-    "p90_f": 76.3,
-    "hrrr_f": 71.3,
+    "p90_f": 75.7,
+    "hrrr_f": 74.6,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,11 +24,11 @@
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-11-28T20:49Z",
+    "fetched": "2026-11-29T08:41Z",
     "thermal_tops": {
       "median_ft": 700,
       "low_ft": 600,
-      "high_ft": 800
+      "high_ft": 700
     }
   },
   "thermal_tops_ft": [
