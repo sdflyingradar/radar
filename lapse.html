@@ -194,7 +194,7 @@ details.more[open] summary::after{content:" ⌄"}
     o.push(`<text x="10" y="${T + (H - T - Bm) / 2}" transform="rotate(-90 10 ${T + (H - T - Bm) / 2})" text-anchor="middle" font-size="10" fill="#98a2b3">feet</text>`);
     o.push(`<g clip-path="url(#pl)">`);
     /* dry adiabats: 2.98 °C per 1,000 ft, orange as on the balloon chart, thin and dashed */
-    for (let t = t0 - 40; t <= t1 + 10; t += 4) o.push(`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t - 2.98 * 20)}" y2="${Y(20000)}" stroke="#ffa500" stroke-width=".9" stroke-opacity=".6" stroke-dasharray="4 4"/>`);
+    for (let t = t0 - 40; t <= t1 + 10; t += 4) o.push(`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t - 2.98 * 20)}" y2="${Y(20000)}" stroke="#ffa500" stroke-width="1.15" stroke-opacity=".85" stroke-dasharray="5 4"/>`);
     /* below the lowest launch: greyed (the headline reads from launch up) */
     const base = baseFt(prof);
     if (base != null && base > bot) o.push(`<rect x="${L}" y="${Y(base)}" width="${W - L - R}" height="${Y(bot) - Y(base)}" fill="#eef0f3" opacity=".7"/><text x="${W - R - 6}" y="${Y(bot) - 6}" text-anchor="end" font-size="9.5" fill="#98a2b3">${(prof.launches || []).length ? "below launch" : `below ${base.toLocaleString()} ft`}</text>`);
@@ -210,19 +210,35 @@ details.more[open] summary::after{content:" ⌄"}
     /* (launches close in height share one label row: "Otay 1,550 · Blossom 1,500 · Whale's V 1,600") */
     const ls = (prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).flatMap((l) => (l[4] ? l[4].map(([n, ft]) => [n, l[1], l[2], ft]) : [l]))
       .filter((l) => l[3] >= bot && l[3] <= top).sort((a, b) => a[3] - b[3]);
-    const rows = [];
+    const rows = [], lbox = [], ltxt = [];      // launch labels: kept clear of the station codes, drawn on top
     ls.forEach((l) => { const r = rows[rows.length - 1]; if (r && Math.abs(Y(r[0][3]) - Y(l[3])) < 13) r.push(l); else rows.push([l]); });
     rows.forEach((r) => {
       r.forEach((l) => o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(l[3])}" y2="${Y(l[3])}" stroke="#7c3aed" stroke-opacity=".18"/><path d="M${L} ${Y(l[3])} l8 -5 v10z" fill="#7c3aed"/>`));
       const ym = r.reduce((s, l) => s + Y(l[3]), 0) / r.length;
-      o.push(`<text x="${L + 11}" y="${ym + 3.5}" font-size="10" font-weight="600" fill="#6d28d9" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">${r.map((l) => `${esc(l[0])} ${l[3].toLocaleString()}`).join(" · ")}</text>`);
+      const lt = r.map((l) => `${esc(l[0])} ${l[3].toLocaleString()}`).join(" · ");
+      ltxt.push(`<text x="${L + 11}" y="${ym + 3.5}" font-size="10" font-weight="600" fill="#6d28d9" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">${lt}</text>`);
+      lbox.push([L + 9, ym - 6, lt.length * 5.6 + 4, 12]);
     });
     /* the landing zones (valley floor) in the area charts: a green dashed line and its height */
     (prof.lz || []).filter(([, ft]) => ft >= bot && ft <= top).forEach(([n, ft]) => {
       o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(ft)}" y2="${Y(ft)}" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="6 4" opacity=".7"/><text x="${W - R - 6}" y="${Y(ft) - 4}" text-anchor="end" font-size="10" font-weight="600" fill="#276749" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">${esc(n)} ${ft.toLocaleString()}</text>`);
     });
     /* coloured lapse segments */
-    S.forEach((s) => o.push(`<line x1="${X(s.a.t)}" y1="${Y(s.a.h)}" x2="${X(s.b.t)}" y2="${Y(s.b.h)}" stroke="${s.c[3]}" stroke-width="5" stroke-linecap="round"${s.thin ? ' stroke-dasharray="7 6"' : ""}/>`));
+    /* a smooth curve through the band medians (Catmull-Rom), each piece shaded into its neighbours' colours at the
+       joints, on a white halo so it stands out */
+    const pts = B.map((b) => [X(b.t), Y(b.h)]);
+    const hex = (c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
+    const mix = (a, b) => "#" + hex(a).map((v, k) => Math.round((v + hex(b)[k]) / 2).toString(16).padStart(2, "0")).join("");
+    const piece = (i) => {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)], k = 1 / 6;
+      return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}C${(p1[0] + (p2[0] - p0[0]) * k).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) * k).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) * k).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) * k).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    };
+    S.forEach((s, i) => o.push(`<path d="${piece(i)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>`));
+    S.forEach((s, i) => {
+      const c = s.c[3], c0 = i > 0 ? mix(S[i - 1].c[3], c) : c, c1 = i < S.length - 1 ? mix(c, S[i + 1].c[3]) : c;
+      o.push(`<linearGradient id="lg${i}" gradientUnits="userSpaceOnUse" x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i + 1][0]}" y2="${pts[i + 1][1]}"><stop offset="0" stop-color="${c0}"/><stop offset=".3" stop-color="${c}"/><stop offset=".7" stop-color="${c}"/><stop offset="1" stop-color="${c1}"/></linearGradient>`);
+      o.push(`<path d="${piece(i)}" fill="none" stroke="url(#lg${i})" stroke-width="6" stroke-linecap="round"${s.thin ? ' stroke-dasharray="8 7"' : ""}/>`);
+    });
     /* stations (dot in its height colour, as on the map, and its two-letter code) and band medians */
     const lbl = [];
     B.forEach((b) => {
@@ -235,7 +251,7 @@ details.more[open] summary::after{content:" ⌄"}
       o.push(`<circle cx="${X(b.t)}" cy="${Y(b.h)}" r="5.5" fill="#fff" stroke="#111827" stroke-width="2"/>`);
     });
     /* the codes where they fit (dense bands keep only some; the map and the table have them all) */
-    const taken = B.map((b) => [X(b.t) - 7, Y(b.h) - 7, 14, 14]);
+    const taken = B.map((b) => [X(b.t) - 7, Y(b.h) - 7, 14, 14]).concat(lbox);
     lbl.sort((a, b) => a[1] - b[1]).forEach(([cx, cy, c]) => {
       for (const [dx, anc] of [[5, "start"], [-5, "end"]]) {
         const x0 = anc === "start" ? cx + dx : cx + dx - 10, box = [x0, cy - 4, 10, 8];
@@ -244,7 +260,7 @@ details.more[open] summary::after{content:" ⌄"}
         }
       }
     });
-    o.push(`</g>`);
+    o.push(ltxt.join(""), `</g>`);
     /* the side strip: one block per segment with its rate */
     const sx = W - R + 10;
     S.forEach((s) => {
