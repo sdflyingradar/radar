@@ -96,5 +96,48 @@ def sdge():
 
 # 5. CWOP / citizen stations via MADIS public surface dump is large; just record that it exists
 try_("NWS", nws); try_("WIFIRE", wifire); try_("HPWREN", hpwren); try_("SDGE", sdge)
+
+
+def dump():
+    """Print what was found into the run log (artifacts can't always be fetched)."""
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc)
+    try:
+        rows = json.load(open(os.path.join(OUT, "nws.json")))
+        fresh = 0
+        print("=== NWS rows: id | elev_m | lat | lon | age_h | t_c | name")
+        for r in sorted(rows, key=lambda r: -(r.get("elev_m") or 0)):
+            age = None
+            try:
+                age = (now - datetime.fromisoformat(r["latest"].replace("Z", "+00:00"))).total_seconds() / 3600
+            except Exception:  # noqa: BLE001
+                pass
+            if age is not None and age < 3:
+                fresh += 1
+            print(f"NWSROW|{r['id']}|{r.get('elev_m')}|{r['lat']:.3f}|{r['lon']:.3f}|{'' if age is None else round(age,1)}|{r.get('t_c')}|{r['name'][:40]}")
+        print(f"NWS fresh (<3 h): {fresh} of {len(rows)}")
+    except Exception as e:  # noqa: BLE001
+        print("NWS dump failed", e)
+    try:
+        j = json.load(open(os.path.join(OUT, "wifire_stations.json")))
+        f0 = j["features"][0]
+        print("=== WIFIRE sample:", json.dumps(f0)[:800])
+        for f in j["features"]:
+            p = f.get("properties", {}); c = f.get("geometry", {}).get("coordinates", [None, None])
+            print("WFROW|" + "|".join(str(x) for x in (p.get("wifireUid") or p.get("stid") or p.get("id"), p.get("elevation"),
+                  c[1], c[0], p.get("description") or p.get("name"), p.get("source") or p.get("network") or p.get("provider"))))
+    except Exception as e:  # noqa: BLE001
+        print("WIFIRE dump failed", e)
+    for fn in os.listdir(OUT):
+        if fn.endswith(".html"):
+            b = open(os.path.join(OUT, fn), "rb").read().decode("utf-8", "replace")
+            txt = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<script.*?</script>|<style.*?</style>", " ", b))
+            txt = re.sub(r"\s+", " ", txt)
+            links = sorted(set(re.findall(r'(?:src|href)=["\']([^"\']+)', b)))
+            print(f"=== {fn}: TEXT {txt[:1500]}")
+            print(f"=== {fn}: LINKS {links[:80]}")
+
+
+dump()
 save("log.txt", "\n".join(log) + "\n")
 print("\n".join(log))
