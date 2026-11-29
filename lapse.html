@@ -26,7 +26,7 @@ h1 small{font-size:11px;font-weight:700;color:#fff;background:#111827;border-rad
 #chart svg{width:100%;height:auto;display:block}
 .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#475467;margin:8px 2px 0}
 .leg i{display:inline-block;width:16px;height:5px;border-radius:3px;margin-right:5px;vertical-align:2px}
-.leg .ln{display:inline-block;width:16px;height:0;border-top:2px dashed #b8c0cc;margin-right:5px;vertical-align:3px}
+.leg .ln{display:inline-block;width:16px;height:0;border-top:1.5px dashed #ffa500;margin-right:5px;vertical-align:3px}
 .foot{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:11px;color:var(--muted)}
 .foot button{margin-left:auto;font:600 .74rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:6px 11px;cursor:pointer}
 .note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
@@ -201,8 +201,8 @@ details.more[open] summary::after{content:" ⌄"}
       o.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - Bm}" stroke="#eef0f3"/><text x="${X(t)}" y="${H - Bm + 14}" text-anchor="middle" font-size="10.5" fill="#98a2b3">${t}°C</text><text x="${X(t)}" y="${H - Bm + 26}" text-anchor="middle" font-size="9" fill="#c0c6cf">${Math.round(t * 9 / 5 + 32)}°F</text>`);
     o.push(`<text x="10" y="${T + (H - T - Bm) / 2}" transform="rotate(-90 10 ${T + (H - T - Bm) / 2})" text-anchor="middle" font-size="10" fill="#98a2b3">feet</text>`);
     o.push(`<g clip-path="url(#pl)">`);
-    /* dry adiabats: 2.98 °C per 1,000 ft */
-    for (let t = t0 - 40; t <= t1 + 10; t += 4) o.push(`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t - 2.98 * 20)}" y2="${Y(20000)}" stroke="#d7dce3" stroke-dasharray="4 4"/>`);
+    /* dry adiabats: 2.98 °C per 1,000 ft, orange as on the balloon chart, thin and dashed */
+    for (let t = t0 - 40; t <= t1 + 10; t += 4) o.push(`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t - 2.98 * 20)}" y2="${Y(20000)}" stroke="#ffa500" stroke-width=".9" stroke-opacity=".6" stroke-dasharray="4 4"/>`);
     /* below the lowest launch: greyed (the headline reads from launch up) */
     const base = baseFt(prof);
     if (base != null && base > bot) o.push(`<rect x="${L}" y="${Y(base)}" width="${W - L - R}" height="${Y(bot) - Y(base)}" fill="#eef0f3" opacity=".7"/><text x="${W - R - 6}" y="${Y(bot) - 6}" text-anchor="end" font-size="9.5" fill="#98a2b3">${(prof.launches || []).length ? "below launch" : `below ${base.toLocaleString()} ft`}</text>`);
