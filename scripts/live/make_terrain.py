@@ -1,31 +1,34 @@
-"""One-off: San Diego County terrain for the live lapse-rate map. Ground heights on a ~1 km grid (Open-Meteo
-elevation API, Copernicus 90 m DEM; ~75 requests, once), turned into height-band polygons and contour lines.
-Writes data/terrain/sd_contours.json."""
-import json, time, urllib.request
+"""One-off: San Diego County terrain for the live lapse-rate map. Ground heights from the public AWS terrain tiles
+(Terrarium PNG, zoom 10, about 150 m; a dozen files, no key), sampled on a ~1 km grid and turned into height-band
+polygons and contour lines. Writes data/terrain/sd_contours.json."""
+import io, json, math, urllib.request
 import numpy as np
+from PIL import Image
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-LA0, LA1, LO0, LO1, STEP = 32.52, 33.26, -117.36, -116.30, 0.01
+LA0, LA1, LO0, LO1, STEP, ZM = 32.52, 33.26, -117.36, -116.30, 0.01, 10
 lats = np.round(np.arange(LA0, LA1 + 1e-9, STEP), 4)
 lons = np.round(np.arange(LO0, LO1 + 1e-9, STEP), 4)
-pts = [(la, lo) for la in lats for lo in lons]
+n = 2 ** ZM
+fx = lambda lo: (lo + 180) / 360 * n
+fy = lambda la: (1 - math.log(math.tan(math.pi / 4 + math.radians(la) / 2)) / math.pi) / 2 * n
+tiles = {}
+def tile(x, y):
+    if (x, y) not in tiles:
+        url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{ZM}/{x}/{y}.png"
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "sdflyingradar terrain"}), timeout=60) as r:
+            a = np.asarray(Image.open(io.BytesIO(r.read())).convert("RGB"), dtype=float)
+        tiles[(x, y)] = a[:, :, 0] * 256 + a[:, :, 1] + a[:, :, 2] / 256 - 32768     # metres
+    return tiles[(x, y)]
 el = []
-for k in range(0, len(pts), 100):
-    chunk = pts[k:k + 100]
-    url = ("https://api.open-meteo.com/v1/elevation?latitude=" + ",".join(str(p[0]) for p in chunk)
-           + "&longitude=" + ",".join(str(p[1]) for p in chunk))
-    for tries in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "sdflyingradar terrain"}), timeout=60) as r:
-                el += json.loads(r.read())["elevation"]
-            break
-        except Exception as e:  # noqa: BLE001
-            print("retry", k, e); time.sleep(20)
-    else:
-        raise SystemExit("elevation fetch failed")
-    time.sleep(0.4)
+for la in lats:
+    for lo in lons:
+        X, Y = fx(lo), fy(la)
+        t = tile(int(X), int(Y))
+        el.append(t[min(255, int((Y % 1) * 256)), min(255, int((X % 1) * 256))])
+print("tiles", len(tiles))
 Z = np.array(el, dtype=float).reshape(len(lats), len(lons)) * 3.28084
 Z[Z < 0] = 0
 print("grid", Z.shape, "max ft", Z.max())
