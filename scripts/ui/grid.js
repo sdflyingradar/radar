@@ -219,7 +219,7 @@
     const row = document.getElementById("assets");
     if (!row || !story.querySelector("summary")) return;
     if (!tile || !row.contains(tile)) {
-      tile = document.createElement("button"); tile.type = "button"; tile.className = "asset wx"; tile.onclick = open;
+      tile = document.createElement("button"); tile.type = "button"; tile.className = "asset wx"; tile.title = "Weather overview"; tile.setAttribute("aria-label", "Weather overview"); tile.onclick = open;
       row.prepend(tile);
     }
     const m = "Overview";
