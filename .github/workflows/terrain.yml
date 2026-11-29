@@ -1,0 +1,29 @@
+name: Terrain contours
+
+# One-off (by hand): ground heights for San Diego County -> height bands and contour lines for the lapse map.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy matplotlib
+      - run: python -u scripts/live/make_terrain.py
+      - name: Commit
+        run: |
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/terrain
+          git diff --cached --quiet && exit 0
+          git commit -m "Terrain contours for the lapse map"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
