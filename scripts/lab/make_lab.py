@@ -17,6 +17,16 @@ sub("</head>", "<style>\n" + lab_css + "\n</style>\n</head>")
 # the lab's own scores (lab.yml writes data/lab/forecast.json when the 'lab' branch's rules differ); ?live shows live
 sub("return fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })",
     "return fetch(`data/lab/forecast.json?t=${Date.now()}`, { cache: \"no-store\" }).then((r) => (r.ok && !/[?&]live/.test(location.search) ? r : fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })))")
+# the live lapse-rate page (lapse.html), a third button next to Sounding and LAX-DAG
+LAPSE_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#eef2f6"/>'
+              '<path d="M9 22 L12 17" stroke="#d8402f" stroke-width="2.6" stroke-linecap="round"/>'
+              '<path d="M12 17 L13.5 12" stroke="#e6cb2e" stroke-width="2.6" stroke-linecap="round"/>'
+              '<path d="M13.5 12 L18.5 6" stroke="#2f7fcf" stroke-width="2.6" stroke-linecap="round"/>'
+              '<g fill="#fff" stroke="#111827" stroke-width="1.2"><circle cx="9" cy="22" r="1.8"/><circle cx="12" cy="17" r="1.8"/>'
+              '<circle cx="13.5" cy="12" r="1.8"/><circle cx="18.5" cy="6" r="1.8"/></g></svg>')
+sub('''g != null ? `${g > 0 ? "+" : ""}${g.toFixed(1).replace("-", "−")} mb` : "gradient"}</small></span></a>`;''',
+    '''g != null ? `${g > 0 ? "+" : ""}${g.toFixed(1).replace("-", "−")} mb` : "gradient"}</small></span></a>`
+      + `<a class="asset" href="lapse.html" title="Live lapse rate from weather stations at different heights (lab)">''' + LAPSE_ICON + '''<span><b>Lapse</b><small>live</small></span></a>`;''')
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)
 print("lab.html written")

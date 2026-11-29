@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live lapse rate – SD Flying Radar · lab</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;
+  --inv:#d8402f;--stab:#f0991e;--weak:#e6cb2e;--good:#3aa457;--strong:#2f7fcf}
+*{box-sizing:border-box}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:16px 12px 32px}
+header{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+h1 small{font-size:11px;font-weight:700;color:#fff;background:#111827;border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:3px;letter-spacing:.06em}
+.back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 .78rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:7px 12px;cursor:pointer}
+.tabs button.on{background:#111827;border-color:#111827;color:#fff}
+.head{display:flex;align-items:flex-start;gap:10px;margin:2px 2px 8px}
+.verdict{flex:1}
+.verdict b{display:block;font-size:17px;letter-spacing:-.01em}
+.verdict span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.chip{flex:none;font:700 .7rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:6px 9px;border-radius:6px;color:#fff;white-space:nowrap}
+#chart svg{width:100%;height:auto;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#475467;margin:8px 2px 0}
+.leg i{display:inline-block;width:16px;height:5px;border-radius:3px;margin-right:5px;vertical-align:2px}
+.leg .ln{display:inline-block;width:16px;height:0;border-top:2px dashed #b8c0cc;margin-right:5px;vertical-align:3px}
+.leg .bl{display:inline-block;width:16px;height:0;border-top:2px solid #c9ced6;margin-right:5px;vertical-align:3px}
+.foot{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:11px;color:var(--muted)}
+.foot button{margin-left:auto;font:600 .74rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:6px 11px;cursor:pointer}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+.bands{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:12px}
+.bands th{font-weight:600;color:#667085;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.bands td{padding:5px 6px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+.bands td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bands .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.bands .st{color:#98a2b3}
+.bands .st s{color:#d0d5dd}
+details.more summary{cursor:pointer;font-size:12px;font-weight:600;color:#344054;margin-top:12px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ›";color:#98a2b3}
+details.more[open] summary::after{content:" ⌄"}
+.err{font-size:13px;color:#b42318;padding:20px 4px}
+</style>
+<script src="scripts/ui/stats.js?v=202611191636" defer></script>
+</head><body><div class="wrap">
+<header><h1>Live lapse rate<small>LAB</small></h1><a class="back" href="lab.html">← Lab</a></header>
+<div class="box">
+  <div class="tabs" id="tabs"></div>
+  <div class="head"><div class="verdict" id="verdict"><b>Loading stations…</b><span>&nbsp;</span></div><div class="chip" id="chip" hidden></div></div>
+  <div id="chart"></div>
+  <div class="leg" id="leg"></div>
+  <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
+  <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
+  <p class="note">Live temperatures from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), grouped into height bands of three or more stations. Each band's line point is the stations' median; a station more than 2&nbsp;°C off its band is left out (hollow), and readings older than 90 minutes are dropped. The colour between two bands is how fast it cools with height: 3&nbsp;°C per 1,000&nbsp;ft is the dry adiabat (the dashed guides), where thermals rise freely. By day the stations sit in air the slopes have heated, so the live lapse rate reads a little better than the free air; the grey line is the latest Miramar balloon, for comparison.</p>
+</div>
+<script src="scripts/sounding/core.js?v=202611162033"></script>
+<script>
+(() => {
+  /* ---- profiles: height bands of three or more stations (NWS ids), low to high ---- */
+  const P = {
+    inland: { name: "Inland: LB → Lagunas", site: "lb", bands: [
+      ["POWSD", "BLUSD", "RPQSD", "WRBSD"], ["SYCSD", "HVWSD", "OLVSD"], ["HVYSD", "HVLSD", "ARHSD", "HF004", "IMTSD"],
+      ["ANESD", "TAVSD", "LLDSD", "SQTSD", "PVDSD"], ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"],
+      ["VGDSD", "NDCSD", "SWRSD", "DCOSD"], ["GTYSD", "PIVSD", "GVYSD", "CTMSD", "SRHSD"],
+      ["LFRSD", "LCMSD", "HP030", "LAGSD"], ["MLGC1", "MLGSD"]] },
+    lb: { name: "Little Black", site: "lb", bands: [
+      ["PSQC1", "SDRSD", "DDHSD"], ["HDMSD", "DDSSD", "SVCSD", "MADSD"], ["BMRSD", "WRBSD", "POWSD", "BLUSD", "RPQSD"],
+      ["SYCSD", "HVWSD", "OLVSD"], ["HVYSD", "KRNM", "HVLSD", "ARHSD", "HF004", "IMTSD"], ["MWGSD", "LOGSD"]] },
+    blossom: { name: "Blossom / Alpine", site: "blossom", bands: [
+      ["KSEE", "ECJSD", "ELMSD"], ["RIOSD", "COCSD", "EUCSD", "DEHSD"], ["HARSD", "JAMSD", "BVYSD"],
+      ["BNASD", "CSTSD", "WALSD", "PTZSD", "PWRSD"], ["ANESD", "LLDSD", "TAVSD", "SQTSD", "PVDSD"],
+      ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"]] },
+    coast: { name: "Coast", site: "torrey", bands: [
+      ["LJAC1", "46254"], ["MVNSD", "TCNSD", "BVDC1", "MSDSD"], ["KMYF", "LJHSD", "MPESD", "KNKX", "MPEC1"]] },
+    otay: { name: "Otay", site: "otay", bands: [
+      ["MIGSD", "KSDM", "OMBSD"], ["RODB1", "OTYSD", "JAMSD"], ["DZRSD"], ["DHVSD", "WCVSD"], ["OTYC1", "OTMSD"]] },
+  };
+  const NAMES = { HF004: "Little Black launch" };     // shown instead of the station's own listing name
+  const FT = 3.28084, MAXAGE = 90 * 60e3, OUT_C = 2.0;
+  /* lapse rate (°C lost per 1,000 ft) -> class, colour, words; the radar's score colours, red = bad to blue = great */
+  const LR = [
+    [-99, 0, "inv", "#d8402f", "inversion"], [0, 1.5, "stab", "#f0991e", "stable"], [1.5, 2.3, "weak", "#e6cb2e", "weak"],
+    [2.3, 2.9, "good", "#3aa457", "good"], [2.9, 99, "strong", "#2f7fcf", "strong"]];
+  const lrc = (x) => LR.find((r) => x >= r[0] && x < r[1]) || LR[0];
+  const ink = (c) => `color-mix(in srgb, ${c} 80%, #4a2a00)`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const med = (a) => { const b = [...a].sort((x, y) => x - y), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : null; };
+  const mock = /[?&]mock\b/.test(location.search);
+  let cur = "inland";
+  try { cur = localStorage.getItem("lapseTab") || cur; } catch (e) {}
+  if (!P[cur]) cur = "inland";
+
+  /* ---- data: the latest observation of each station, straight from the NWS (cached for 5 minutes) ---- */
+  const OBS = {}; let MOCK = null;
+  async function getObs(id) {
+    const c = OBS[id];
+    if (c && Date.now() - c.at < 5 * 60e3) return c.v;
+    let v = null;
+    try {
+      if (mock) {
+        MOCK = MOCK || await (await fetch("scripts/lab/lapse_mock.json")).json();
+        const m = MOCK[id];
+        v = m && m.t != null ? { t: m.t, e: m.e, time: Date.now() - 20 * 60e3, name: id } : null;
+      } else {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+        const r = await fetch(`https://api.weather.gov/stations/${id}/observations/latest`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
+        clearTimeout(to);
+        if (r.ok) {
+          const p = (await r.json()).properties || {};
+          const t = p.temperature && p.temperature.value, e = p.elevation && p.elevation.value;
+          const ws = p.windSpeed && p.windSpeed.value, wd = p.windDirection && p.windDirection.value, wg = p.windGust && p.windGust.value;
+          if (t != null && e != null) v = { t, e, time: Date.parse(p.timestamp), ws: ws != null ? ws / 1.609 : null, wd, wg: wg != null ? wg / 1.609 : null,
+            name: (p.station || "").split("/").pop() };
+        }
+      }
+    } catch (e) { v = null; }
+    OBS[id] = { at: Date.now(), v };
+    return v;
+  }
+  async function pool(ids, n, fn) {
+    const out = {}; let k = 0;
+    await Promise.all(Array.from({ length: n }, async () => { while (k < ids.length) { const id = ids[k++]; out[id] = await fn(id); } }));
+    return out;
+  }
+
+  /* ---- bands: median of the fresh stations, outliers out ---- */
+  function bandsOf(prof, obs) {
+    const now = Date.now();
+    return prof.bands.map((ids) => {
+      const st = ids.map((id) => ({ id, o: obs[id] })).filter((x) => x.o && now - x.o.time <= MAXAGE);
+      if (!st.length) return null;
+      const m0 = med(st.map((x) => x.o.t));
+      st.forEach((x) => { x.out = st.length >= 3 && Math.abs(x.o.t - m0) > OUT_C; });
+      const used = st.filter((x) => !x.out);
+      const ws = used.filter((x) => x.o.ws != null);
+      let wind = null;
+      if (ws.length) {       // vector-mean direction, median speed and gust
+        const u = ws.reduce((s, x) => s + Math.sin((x.o.wd || 0) * Math.PI / 180), 0), v = ws.reduce((s, x) => s + Math.cos((x.o.wd || 0) * Math.PI / 180), 0);
+        wind = { d: (Math.atan2(u, v) * 180 / Math.PI + 360) % 360, s: med(ws.map((x) => x.o.ws)), g: med(ws.filter((x) => x.o.wg != null).map((x) => x.o.wg)) };
+      }
+      return { st, t: med(used.map((x) => x.o.t)), h: med(used.map((x) => x.o.e * FT)), lo: Math.min(...used.map((x) => x.o.t)), hi: Math.max(...used.map((x) => x.o.t)),
+        n: used.length, thin: used.length < 3, wind };
+    }).filter(Boolean).sort((a, b) => a.h - b.h);
+  }
+  const segs = (B) => B.slice(1).map((b, i) => { const a = B[i]; const lr = (a.t - b.t) / ((b.h - a.h) / 1000); return { a, b, lr, c: lrc(lr), thin: a.thin || b.thin }; });
+
+  /* ---- the radar's forecast top (today, this profile's site) and the balloon ---- */
+  let FC = null, BAL = null;
+  const fcTop = (site) => {
+    try {
+      const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+      const d = FC.days.find((x) => x.date === day); const s = d && d.sites[site];
+      return s ? { top: s.top_ft, r: s.rating, label: s.label } : null;
+    } catch (e) { return null; }
+  };
+
+  /* ---- chart ---- */
+  function chartSVG(B, S, prof) {
+    const W = 640, H = 470, L = 46, R = 112, T = 14, Bm = 34;
+    const hMax = Math.max(...B.map((b) => b.h)), hMin = Math.min(...B.map((b) => b.h));
+    const top = Math.ceil((hMax + 600) / 500) * 500, bot = Math.max(0, Math.floor((hMin - 400) / 500) * 500);
+    const temps = B.flatMap((b) => b.st.map((x) => x.o.t));
+    let t0 = Math.floor(Math.min(...temps) - 3), t1 = Math.ceil(Math.max(...temps) + 3);
+    if (t1 - t0 < 12) { const c = (t0 + t1) / 2; t0 = Math.floor(c - 6); t1 = Math.ceil(c + 6); }
+    const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (h) => T + (top - h) / (top - bot) * (H - T - Bm);
+    const o = [`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperature against height">`,
+      `<defs><clipPath id="pl"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - Bm}"/></clipPath></defs>`,
+      `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - Bm}" fill="#fbfcfd" stroke="#eef0f3"/>`];
+    const step = top - bot > 4000 ? 1000 : 500;
+    for (let h = Math.ceil(bot / step) * step; h <= top; h += step)
+      o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(h)}" y2="${Y(h)}" stroke="#eef0f3"/><text x="${L - 6}" y="${Y(h) + 3.5}" text-anchor="end" font-size="10.5" fill="#98a2b3">${h.toLocaleString()}</text>`);
+    for (let t = Math.ceil(t0 / 5) * 5; t <= t1; t += 5)
+      o.push(`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - Bm}" stroke="#eef0f3"/><text x="${X(t)}" y="${H - Bm + 14}" text-anchor="middle" font-size="10.5" fill="#98a2b3">${t}°C</text><text x="${X(t)}" y="${H - Bm + 26}" text-anchor="middle" font-size="9" fill="#c0c6cf">${Math.round(t * 9 / 5 + 32)}°F</text>`);
+    o.push(`<text x="10" y="${T + (H - T - Bm) / 2}" transform="rotate(-90 10 ${T + (H - T - Bm) / 2})" text-anchor="middle" font-size="10" fill="#98a2b3">feet</text>`);
+    o.push(`<g clip-path="url(#pl)">`);
+    /* dry adiabats: 2.98 °C per 1,000 ft */
+    for (let t = t0 - 40; t <= t1 + 10; t += 4) o.push(`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t - 2.98 * 20)}" y2="${Y(20000)}" stroke="#d7dce3" stroke-dasharray="4 4"/>`);
+    /* the balloon */
+    if (BAL && BAL.rows) {
+      const pts = BAL.rows.filter((r) => isFinite(r.t) && r.hf <= top + 500).map((r) => `${X(r.t).toFixed(1)},${Y(r.hf).toFixed(1)}`);
+      if (pts.length > 1) o.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="#c9ced6" stroke-width="2" stroke-linejoin="round"/>`);
+    }
+    /* the forecast top for today */
+    const f = fcTop(prof.site);
+    if (f && f.top && f.top < top) o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(f.top)}" y2="${Y(f.top)}" stroke="#667085" stroke-dasharray="2 3"/><text x="${L + 5}" y="${Y(f.top) - 4}" font-size="10" fill="#667085">radar top today ${Math.round(f.top).toLocaleString()} ft</text>`);
+    /* coloured lapse segments */
+    S.forEach((s) => o.push(`<line x1="${X(s.a.t)}" y1="${Y(s.a.h)}" x2="${X(s.b.t)}" y2="${Y(s.b.h)}" stroke="${s.c[3]}" stroke-width="5" stroke-linecap="round"${s.thin ? ' stroke-dasharray="7 6"' : ""}/>`));
+    /* stations and band medians */
+    B.forEach((b) => {
+      b.st.forEach((x) => o.push(`<circle cx="${X(x.o.t)}" cy="${Y(x.o.e * FT)}" r="3" fill="${x.out ? "#fff" : "#98a2b3"}" stroke="#98a2b3" stroke-width="1.2" opacity=".8"><title>${esc(NAMES[x.id] || x.id)} ${Math.round(x.o.e * FT)} ft ${x.o.t.toFixed(1)} °C${x.out ? " (left out)" : ""}</title></circle>`));
+      if (b.n > 1) o.push(`<line x1="${X(b.lo)}" x2="${X(b.hi)}" y1="${Y(b.h)}" y2="${Y(b.h)}" stroke="#344054" stroke-width="1.4" opacity=".45"/>`);
+      o.push(`<circle cx="${X(b.t)}" cy="${Y(b.h)}" r="5.5" fill="#fff" stroke="#111827" stroke-width="2"/>`);
+    });
+    o.push(`</g>`);
+    /* the side strip: one block per segment with its rate, then the band's wind */
+    const sx = W - R + 10;
+    S.forEach((s) => {
+      const y0 = Y(s.b.h), y1 = Y(s.a.h);
+      o.push(`<rect x="${sx}" y="${y0 + 1}" width="10" height="${Math.max(2, y1 - y0 - 2)}" rx="3" fill="${s.c[3]}"${s.thin ? ' opacity=".55"' : ""}/>`);
+      if (y1 - y0 > 15) o.push(`<text x="${sx + 15}" y="${(y0 + y1) / 2 + 3.5}" font-size="10.5" font-weight="700" fill="${ink(s.c[3])}">${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}°</text>`);
+    });
+    B.forEach((b) => {
+      if (!b.wind || b.wind.s == null) return;
+      const y = Y(b.h), x = W - 30, a = b.wind.d + 180;     // arrow points where the wind blows to
+      o.push(`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -7 L0 6 M-3.5 2.5 L0 6 L3.5 2.5" stroke="#475467" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="${x + 10}" y="${y + 3.5}" font-size="9.5" fill="#475467">${Math.round(b.wind.s)}${b.wind.g && b.wind.g > b.wind.s + 3 ? "g" + Math.round(b.wind.g) : ""}</text>`);
+    });
+    o.push(`<text x="${sx - 2}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">°C/1000ft</text><text x="${W - 34}" y="${H - Bm + 14}" font-size="9" fill="#98a2b3">mph</text>`);
+    o.push(`</svg>`);
+    return o.join("");
+  }
+
+  /* ---- headline: how high it thermals now ---- */
+  function verdict(B, S, prof) {
+    const f = fcTop(prof.site);
+    if (S.length < 1) return { b: "Not enough stations reporting", s: "Try again in a few minutes.", chip: null };
+    let k = 0; while (k < S.length && S[k].lr >= 2.3) k++;
+    const lid = S.find((s) => s.lr < 0);
+    let b, chip;
+    if (k === 0) { b = S[0].lr < 0 ? "Inversion from the ground" : S[0].lr < 1.5 ? "Stable from the ground" : "Weak from the ground"; chip = S[0].c; }
+    else if (k === S.length) { b = `Thermal air to at least ${Math.round(B[B.length - 1].h / 100) * 100 > 0 ? (Math.round(B[B.length - 1].h / 100) * 100).toLocaleString() : ""} ft`; chip = LR[4]; }
+    else { b = `Thermals now to about ${(Math.round(S[k].a.h / 100) * 100).toLocaleString()} ft`; chip = S[k - 1].c; }
+    const bits = [];
+    if (lid) bits.push(`inversion ${Math.round(lid.a.h / 100) * 100}–${Math.round(lid.b.h / 100) * 100} ft`);
+    if (f && f.top) bits.push(`radar top today ${Math.round(f.top).toLocaleString()} ft (${f.r.toFixed(1)} ${f.label})`);
+    const tw = B[B.length - 1].wind;
+    if (tw && tw.s != null) bits.push(`top band wind ${["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(tw.d / 45) % 8]} ${Math.round(tw.s)} mph`);
+    return { b, s: bits.join(" · ") || "&nbsp;", chip };
+  }
+
+  /* ---- render ---- */
+  const $ = (id) => document.getElementById(id);
+  $("tabs").innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}">${esc(p.name)}</button>`).join("");
+  $("leg").innerHTML = LR.map((r) => `<span><i style="background:${r[3]}"></i>${r[4]} ${r[0] < -50 ? "(warmer up)" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</span>`).join("")
+    + `<span><span class="ln"></span>dry adiabat</span><span><span class="bl"></span>balloon</span>`;
+  $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.k; try { localStorage.setItem("lapseTab", cur); } catch (x) {} draw(); });
+  $("reload").addEventListener("click", () => { Object.keys(OBS).forEach((k) => delete OBS[k]); draw(); });
+  let busy = 0;
+  async function draw() {
+    const me = ++busy, prof = P[cur];
+    [...$("tabs").children].forEach((b) => b.classList.toggle("on", b.dataset.k === cur));
+    const ids = [...new Set(prof.bands.flat())];
+    const obs = await pool(ids, 6, getObs);
+    if (me !== busy) return;
+    const B = bandsOf(prof, obs), S = segs(B);
+    const got = ids.filter((id) => obs[id]).length;
+    if (B.length < 2) {
+      $("chart").innerHTML = `<div class="err">Only ${got} of ${ids.length} stations answered. The station service may be busy; try Refresh in a minute.</div>`;
+      $("verdict").innerHTML = `<b>Not enough stations reporting</b><span>&nbsp;</span>`; $("chip").hidden = true; return;
+    }
+    $("chart").innerHTML = chartSVG(B, S, prof);
+    const v = verdict(B, S, prof);
+    $("verdict").innerHTML = `<b>${v.b}</b><span>${v.s}</span>`;
+    const ch = $("chip"); if (v.chip) { ch.hidden = false; ch.textContent = v.chip[4]; ch.style.background = v.chip[3]; } else ch.hidden = true;
+    const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
+    $("asof").textContent = `${got} of ${ids.length} stations · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${BAL && BAL.when ? ` · balloon ${BAL.when}` : ""}${mock ? " · test data" : ""}`;
+    const rows = [...B].reverse().map((b, i, a) => {
+      const s = S.find((x) => x.b === b);
+      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${s.thin ? " (thin)" : ""}` : ""}</td><td class="st">${b.st.map((x) => x.out ? `<s>${esc(NAMES[x.id] || x.id)}</s>` : esc(NAMES[x.id] || x.id)).join(", ")}</td></tr>`;
+    }).join("");
+    $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Below this band</th><th>Stations</th></tr>${rows}`;
+  }
+  Promise.all([
+    fetch(`data/forecast.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { FC = j; }).catch(() => {}),
+    fetch(`data/sounding/nkx_latest.txt?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.text()).then((t) => {
+      try {
+        const p = parseSounding(t), m = /_(\d{2})00Z_(\d{1,2})_(\w{3})_(\d{4})/.exec(p.title || "");
+        const at = m ? Date.UTC(+m[4], "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[3]) / 3, +m[2], +m[1]) : NaN;
+        BAL = { rows: p.levels.map((r) => ({ hf: r.z * 1000, t: (r.t - 32) * 5 / 9 })),
+          when: isFinite(at) ? new Date(at).toLocaleString("en-US", { weekday: "short", hour: "numeric", timeZone: "America/Los_Angeles" }) : "" };
+      } catch (e) {}
+    }).catch(() => {}),
+  ]).then(draw);
+  setInterval(() => { if (!document.hidden) { Object.keys(OBS).forEach((k) => delete OBS[k]); draw(); } }, 10 * 60e3);
+})();
+</script>
+</div></body></html>
