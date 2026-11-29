@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T21:31+00:00",
+ "generated": "2026-11-29T21:32+00:00",
  "sample": false,
  "calib": {
   "2026-11-29": {
@@ -33862,18 +33862,15 @@
  },
  "log": [
   "HRRR: ok (ncep_hrrr_conus), surface heat flux (6812 values)",
-  "HRRR: ok (ncep_hrrr_conus), surface heat flux (2620 values)",
+  "HRRR trips: using the last good run, fetched 0.2 h ago",
   "RRFS: ok (ncep_rrfs_conus), surface heat flux (8372 values)",
-  "RRFS: ok (ncep_rrfs_conus), surface heat flux (3220 values)",
-  "GFS: ok (gfs_global), surface heat flux (13728 values)",
-  "GFS: ok (gfs_global), surface heat flux (5280 values)",
-  "ECMWF: ok (ecmwf_ifs025), surface heat flux (0 values)",
-  "ECMWF: ok (ecmwf_ifs025), surface heat flux (0 values)",
-  "ICON: ok (icon_global), surface heat flux (13364 values)",
-  "ICON: ok (icon_global), surface heat flux (5140 values)",
-  "GFS ens: ok (gfs025)",
-  "ECMWF ens: ok (ecmwf_ifs025)",
-  "ICON ens: ok (icon_global)",
+  "RRFS trips: using the last good run, fetched 0.2 h ago",
+  "GFS: using the last good run, fetched 0.1 h ago",
+  "ECMWF: using the last good run, fetched 0.1 h ago",
+  "ICON: using the last good run, fetched 0.1 h ago",
+  "ens GFS ens: using the last good run, fetched 0.1 h ago",
+  "ens ECMWF ens: using the last good run, fetched 0.1 h ago",
+  "ens ICON ens: using the last good run, fetched 0.0 h ago",
   "NWS AFD: ok",
   "gradient HRRR: bias +3.0 mb over 72 h",
   "gradient RRFS: bias +0.5 mb over 72 h",
@@ -33882,8 +33879,8 @@
   "gradient ICON: bias -0.1 mb over 72 h",
   "clouds HRRR: ok (ncep_hrrr_conus)",
   "clouds RRFS: ok (ncep_rrfs_conus)",
-  "clouds ECMWF: ok (ecmwf_ifs025)",
-  "clouds ICON: ok (icon_global)",
+  "clouds ECMWF: using the last good run, fetched 0.0 h ago",
+  "clouds ICON: using the last good run, fetched 0.0 h ago",
   "wind: GFS and ICON use ECMWF's winds where RRFS and ECMWF overlap"
  ],
  "sources": [
@@ -33894,7 +33891,7 @@
    "id": "ncep_hrrr_conus",
    "status": "ok",
    "run": "2026-11-29T19:00+00:00",
-   "fetched": "2026-11-29T21:22+00:00",
+   "fetched": "2026-11-29T21:32+00:00",
    "url": "https://open-meteo.com/en/docs"
   },
   {
@@ -33904,7 +33901,7 @@
    "id": "ncep_rrfs_conus",
    "status": "ok",
    "run": "2026-11-29T12:00+00:00",
-   "fetched": "2026-11-29T21:22+00:00",
+   "fetched": "2026-11-29T21:32+00:00",
    "url": "https://open-meteo.com/en/docs"
   },
   {
@@ -33915,7 +33912,82 @@
    "status": "ok",
    "run": null,
    "fetched": "2026-11-29T21:24+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "ECMWF",
@@ -33925,7 +33997,82 @@
    "status": "ok",
    "run": "2026-11-29T12:00+00:00",
    "fetched": "2026-11-29T21:24+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "ICON",
@@ -33935,7 +34082,82 @@
    "status": "ok",
    "run": null,
    "fetched": "2026-11-29T21:25+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "GFS ens",
@@ -33945,7 +34167,82 @@
    "status": "ok",
    "run": null,
    "fetched": "2026-11-29T21:26+00:00",
-   "url": "https://open-meteo.com/en/docs/ensemble-api"
+   "url": "https://open-meteo.com/en/docs/ensemble-api",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "ECMWF ens",
@@ -33955,7 +34252,82 @@
    "status": "ok",
    "run": "2026-11-29T12:00+00:00",
    "fetched": "2026-11-29T21:28+00:00",
-   "url": "https://open-meteo.com/en/docs/ensemble-api"
+   "url": "https://open-meteo.com/en/docs/ensemble-api",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "ICON ens",
@@ -33965,7 +34337,82 @@
    "status": "ok",
    "run": null,
    "fetched": "2026-11-29T21:31+00:00",
-   "url": "https://open-meteo.com/en/docs/ensemble-api"
+   "url": "https://open-meteo.com/en/docs/ensemble-api",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "NWS San Diego forecast discussion",
@@ -33974,7 +34421,7 @@
    "id": "AFD SGX",
    "status": "ok",
    "run": "2026-11-29T18:21:00+00:00",
-   "fetched": "2026-11-29T21:31+00:00",
+   "fetched": "2026-11-29T21:32+00:00",
    "url": "https://forecast.weather.gov/product.php?site=SGX&issuedby=SGX&product=AFD"
   },
   {
@@ -33984,7 +34431,7 @@
    "id": "LAX-DAG",
    "status": "ok",
    "run": "2026-11-29T20:00Z",
-   "fetched": "2026-11-29T21:31+00:00",
+   "fetched": "2026-11-29T21:32+00:00",
    "url": "https://www.weather.gov/lox/LAXGRDNEW"
   },
   {
@@ -33994,7 +34441,7 @@
    "id": "cloud_cover_mid/high",
    "status": "ok",
    "run": null,
-   "fetched": "2026-11-29T21:31+00:00",
+   "fetched": "2026-11-29T21:32+00:00",
    "url": "https://open-meteo.com/en/docs"
   }
  ],
@@ -34962,13 +35409,13 @@
      "trend": -0.4
     },
     "blossom": {
-     "rating": 2.4,
-     "label": "Marginal",
+     "rating": 2.56,
+     "label": "Thermal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.49,
+     "base": 2.65,
      "adj": [
       [
        "gusts 9 mph",
@@ -34980,7 +35427,7 @@
       "steps": [
        [
         "climb",
-        -0.64
+        -0.48
        ]
       ]
      },
@@ -34989,7 +35436,7 @@
       "10": 1.7,
       "11": 2.1,
       "12": 2.5,
-      "13": 2.7,
+      "13": 3.0,
       "14": 2.7,
       "15": 2.2,
       "16": 1.8
@@ -35100,7 +35547,7 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "HRRR 2.4 \u00b7 RRFS 2.6",
+       "sub": "HRRR 2.6 \u00b7 RRFS 2.8",
        "q": 0.92
       }
      ],
@@ -35188,7 +35635,7 @@
        "used": false
       },
       "ICON": {
-       "r": 2.3,
+       "r": 2.4,
        "top": 2400.0,
        "w": 1.4,
        "wind": [
@@ -35225,10 +35672,10 @@
       }
      },
      "was": 2.8,
-     "trend": -0.4
+     "trend": -0.2
     },
     "elsinore": {
-     "rating": 1.85,
+     "rating": 1.7,
      "label": "Marginal",
      "tags": [
       "switch ~1pm"
@@ -35236,13 +35683,13 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 1.85,
+     "base": 1.7,
      "adj": [],
      "base_parts": null,
      "hours": {
       "9": 1.7,
       "10": 1.7,
-      "11": 2.0,
+      "11": 1.7,
       "12": 1.3,
       "13": 1.0,
       "14": 1.0,
@@ -35308,11 +35755,11 @@
      "gwin": null,
      "glass_ft": null,
      "note": "not flyable",
-     "p_fly": 0.12,
+     "p_fly": 0.11,
      "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "HRRR": 1.8,
+      "HRRR": 1.5,
       "RRFS": 2.0
      },
      "n_members": 122,
@@ -35355,8 +35802,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "HRRR 1.8 \u00b7 RRFS 2.0",
-       "q": 0.92
+       "sub": "HRRR 1.5 \u00b7 RRFS 2.0",
+       "q": 0.82
       }
      ],
      "alt_source": "RRFS",
@@ -35367,7 +35814,7 @@
      "when": {},
      "diag": {
       "HRRR": {
-       "r": 1.8,
+       "r": 1.5,
        "top": 3800.0,
        "w": 0.6,
        "wind": [
@@ -35487,7 +35934,7 @@
       }
      },
      "was": 1.8,
-     "trend": 0.1
+     "trend": -0.1
     },
     "soboba": {
      "rating": 1.67,
@@ -35775,7 +36222,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 1.67,
+     "base": 1.71,
      "adj": [
       [
        "gusts over 10 mph",
@@ -35783,7 +36230,7 @@
       ],
       [
        "wind at the edge of the launch window",
-       -0.2
+       -0.3
       ]
      ],
      "base_parts": {
@@ -35795,7 +36242,7 @@
        ],
        [
         "climb",
-        -0.22
+        -0.18
        ]
       ]
      },
@@ -35803,10 +36250,10 @@
       "9": 1.0,
       "10": 1.0,
       "11": 1.0,
-      "12": 1.5,
-      "13": 1.9,
+      "12": 1.4,
+      "13": 2.1,
       "14": 1.5,
-      "15": 1.3,
+      "15": 1.4,
       "16": 1.1
      },
      "win": [
@@ -35855,11 +36302,11 @@
       "15": [
        232,
        10,
-       11,
+       12,
        2
       ],
       "16": [
-       239,
+       238,
        8,
        10,
        2
@@ -35872,8 +36319,8 @@
      "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "HRRR": 1.7,
-      "RRFS": 1.5
+      "HRRR": 1.8,
+      "RRFS": 1.6
      },
      "n_members": 122,
      "lead": "HRRR",
@@ -35915,8 +36362,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "HRRR 1.7 \u00b7 RRFS 1.5",
-       "q": 0.92
+       "sub": "HRRR 1.8 \u00b7 RRFS 1.6",
+       "q": 0.93
       }
      ],
      "alt_source": "RRFS",
@@ -35930,7 +36377,7 @@
      "when": {},
      "diag": {
       "HRRR": {
-       "r": 1.7,
+       "r": 1.8,
        "top": 2000.0,
        "w": 1.4,
        "wind": [
@@ -35951,7 +36398,7 @@
        "used": true
       },
       "RRFS": {
-       "r": 1.5,
+       "r": 1.6,
        "top": 2000.0,
        "w": 1.6,
        "wind": [
@@ -36015,7 +36462,7 @@
        "used": false
       },
       "ICON": {
-       "r": 1.9,
+       "r": 1.7,
        "top": 2300.0,
        "w": 1.3,
        "wind": [
@@ -36095,10 +36542,10 @@
       "9": 1.0,
       "10": 1.1,
       "11": 1.5,
-      "12": 2.6,
-      "13": 2.7,
+      "12": 2.3,
+      "13": 3.0,
       "14": 2.7,
-      "15": 2.1,
+      "15": 2.4,
       "16": 1.3
      },
      "win": [
@@ -36283,7 +36730,7 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.8,
+       "r": 2.6,
        "top": 2300.0,
        "w": 1.5,
        "wind": [
@@ -36304,7 +36751,7 @@
        "used": false
       },
       "ICON": {
-       "r": 3.0,
+       "r": 2.8,
        "top": 2600.0,
        "w": 1.3,
        "wind": [
@@ -36970,8 +37417,8 @@
       ]
      },
      "hours": {
-      "9": 2.1,
-      "10": 2.6,
+      "9": 1.8,
+      "10": 2.2,
       "11": 2.7,
       "12": 3.0,
       "13": 3.1,
@@ -37250,7 +37697,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.98,
+     "base": 2.92,
      "adj": [
       [
        "gusts over 10 mph",
@@ -37258,7 +37705,7 @@
       ],
       [
        "wind at top of lift over 15 mph: no-go",
-       -1.7
+       -1.6
       ]
      ],
      "base_parts": {
@@ -37266,16 +37713,7 @@
       "steps": [
        [
         "climb",
-        -0.43,
-        [
-         [
-          "HRRR",
-          [
-           253,
-           29
-          ]
-         ]
-        ]
+        -0.48
        ]
       ]
      },
@@ -37283,11 +37721,11 @@
       "9": 2.4,
       "10": 2.9,
       "11": 3.4,
-      "12": 1.9,
+      "12": 1.7,
       "13": 1.9,
       "14": 1.0,
       "15": 1.0,
-      "16": 1.2
+      "16": 1.3
      },
      "win": [
       10,
@@ -37353,7 +37791,7 @@
      "agree": "agree",
      "models": {
       "HRRR": 2.9,
-      "RRFS": 3.1
+      "RRFS": 3.0
      },
      "n_members": 0,
      "lead": "HRRR",
@@ -37395,8 +37833,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "HRRR 2.9 \u00b7 RRFS 3.1",
-       "q": 0.91
+       "sub": "HRRR 2.9 \u00b7 RRFS 3.0",
+       "q": 0.98
       }
      ],
      "alt_source": "RRFS",
@@ -37433,9 +37871,9 @@
        "used": true
       },
       "RRFS": {
-       "r": 3.1,
+       "r": 3.0,
        "top": 10900.0,
-       "w": 0.5,
+       "w": 0.4,
        "wind": [
         88,
         6,
@@ -38897,7 +39335,7 @@
      "xc": false,
      "rain_p": 0.38,
      "good_glass": false,
-     "base": 1.72,
+     "base": 1.74,
      "adj": [
       [
        "chance of rain + NWS",
@@ -38913,7 +39351,7 @@
       "steps": [
        [
         "climb",
-        -0.76,
+        -0.74,
         [
          [
           "HRRR",
@@ -38948,7 +39386,7 @@
       "10": 1.0,
       "11": 1.0,
       "12": 1.7,
-      "13": 1.7,
+      "13": 1.8,
       "14": 1.5,
       "15": 1.1,
       "16": 1.1
@@ -39041,7 +39479,7 @@
       {
        "k": "Wind 1 pm",
        "v": "S 8g12",
-       "sub": "later SE 4g10 \u00b7 gusty",
+       "sub": "later SE 4g10 \u00b7 over the back",
        "q": 0.55
       },
       {
@@ -39060,7 +39498,7 @@
        "k": "Model agreement",
        "v": "mixed",
        "sub": "HRRR 2.1 \u00b7 RRFS 1.0",
-       "q": 0.59
+       "q": 0.58
       }
      ],
      "alt_source": "RRFS",
@@ -39138,9 +39576,9 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.0,
+       "r": 2.1,
        "top": 3400.0,
-       "w": 0.8,
+       "w": 0.9,
        "wind": [
         203,
         5,
@@ -39160,7 +39598,7 @@
        "used": false
       },
       "ICON": {
-       "r": 1.5,
+       "r": 1.7,
        "top": 2800.0,
        "w": 0.7,
        "wind": [
@@ -40662,7 +41100,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 1.66,
+     "base": 1.72,
      "adj": [
       [
        "crosswind, up to 20\u00b0 outside the launch window",
@@ -40700,25 +41138,16 @@
        ],
        [
         "climb",
-        -0.12,
-        [
-         [
-          "RRFS",
-          [
-           255,
-           36
-          ]
-         ]
-        ]
+        -0.06
        ]
       ]
      },
      "hours": {
       "9": 1.0,
       "10": 1.0,
-      "11": 1.7,
+      "11": 1.8,
       "12": 1.7,
-      "13": 1.6,
+      "13": 1.7,
       "14": 1.6,
       "15": 1.3,
       "16": 1.0
@@ -40787,7 +41216,7 @@
      "agree": "split",
      "models": {
       "HRRR": 1.0,
-      "RRFS": 3.0
+      "RRFS": 3.2
      },
      "n_members": 0,
      "lead": "HRRR",
@@ -40829,8 +41258,8 @@
       {
        "k": "Model agreement",
        "v": "split",
-       "sub": "HRRR 1.0 \u00b7 RRFS 3.0",
-       "q": 0.21
+       "sub": "HRRR 1.0 \u00b7 RRFS 3.2",
+       "q": 0.13
       }
      ],
      "alt_source": "RRFS",
@@ -40866,7 +41295,7 @@
        "used": true
       },
       "RRFS": {
-       "r": 3.0,
+       "r": 3.2,
        "top": 11000.0,
        "w": 0.5,
        "wind": [
@@ -40888,7 +41317,7 @@
        "used": true
       },
       "GFS": {
-       "r": 1.1,
+       "r": 1.2,
        "top": 9100.0,
        "w": 0.8,
        "wind": [
@@ -40910,9 +41339,9 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.9,
+       "r": 3.1,
        "top": 10700.0,
-       "w": 1.9,
+       "w": 1.8,
        "wind": [
         103,
         7,
@@ -40932,9 +41361,9 @@
        "used": false
       },
       "ICON": {
-       "r": 3.0,
+       "r": 3.2,
        "top": 11000.0,
-       "w": 1.4,
+       "w": 1.1,
        "wind": [
         103,
         7,
@@ -41275,7 +41704,7 @@
       {
        "k": "Wind 1 pm",
        "v": "SSE 25g40",
-       "sub": "over the back",
+       "sub": "cross-SW",
        "q": 0.0
       },
       {
@@ -42323,7 +42752,7 @@
       {
        "k": "Wind 1 pm",
        "v": "S 19g34",
-       "sub": "later ESE 4g5 \u00b7 over the back",
+       "sub": "later ESE 4g5",
        "q": 0.0
       },
       {
@@ -43882,7 +44311,7 @@
       ]
      },
      "hours": {
-      "9": 1.3,
+      "9": 1.2,
       "10": 1.0,
       "11": 1.0,
       "12": 1.0,
@@ -44530,13 +44959,13 @@
      "trend": -2.4
     },
     "lb": {
-     "rating": 1.47,
+     "rating": 1.22,
      "label": "No go",
      "tags": [],
      "xc": false,
      "rain_p": 0.11,
      "good_glass": false,
-     "base": 2.52,
+     "base": 2.11,
      "adj": [
       [
        "gusts over 12 mph",
@@ -44548,11 +44977,11 @@
       ]
      ],
      "base_parts": {
-      "lv": 3.71,
+      "lv": 3.49,
       "steps": [
        [
         "climb",
-        -0.81
+        -0.74
        ],
        [
         "lowlift",
@@ -44566,18 +44995,31 @@
           ]
          ]
         ]
+       ],
+       [
+        "weakclimb",
+        -0.27,
+        [
+         [
+          "ICON",
+          [
+           326,
+           6
+          ]
+         ]
+        ]
        ]
       ]
      },
      "hours": {
       "9": 1.0,
-      "10": 2.1,
-      "11": 2.0,
-      "12": 2.2,
-      "13": 2.1,
+      "10": 1.9,
+      "11": 1.9,
+      "12": 1.9,
+      "13": 1.8,
       "14": 2.0,
-      "15": 1.9,
-      "16": 1.3
+      "15": 2.0,
+      "16": 1.4
      },
      "win": [
       10,
@@ -44587,70 +45029,71 @@
      "hwind_m": null,
      "hwind_avg": {
       "9": [
-       288,
-       3,
-       11,
-       3
-      ],
-      "10": [
-       282,
-       6,
-       13,
-       3
-      ],
-      "11": [
-       254,
-       3,
-       9,
-       3
-      ],
-      "12": [
-       276,
-       5,
-       13,
-       3
-      ],
-      "13": [
-       284,
-       5,
-       17,
-       3
-      ],
-      "14": [
-       281,
-       3,
-       11,
-       3
-      ],
-      "15": [
-       263,
+       287,
        3,
        10,
-       3
+       4
+      ],
+      "10": [
+       279,
+       5,
+       12,
+       4
+      ],
+      "11": [
+       264,
+       4,
+       10,
+       4
+      ],
+      "12": [
+       279,
+       5,
+       13,
+       4
+      ],
+      "13": [
+       287,
+       5,
+       16,
+       4
+      ],
+      "14": [
+       282,
+       3,
+       11,
+       4
+      ],
+      "15": [
+       261,
+       3,
+       10,
+       4
       ],
       "16": [
-       235,
+       229,
        2,
        8,
-       3
+       4
       ]
      },
      "gwin": null,
      "glass_ft": null,
      "note": "rain or storms",
-     "p_fly": 0.39,
-     "p_xc": 0.16,
-     "agree": "split",
+     "p_fly": 0.34,
+     "p_xc": 0.1,
+     "agree": "mixed",
      "models": {
       "RRFS": 1.6,
+      "GFS": 2.2,
       "ECMWF": 3.0,
-      "ICON": 3.8
+      "ICON": 2.6
      },
      "n_members": 122,
      "lead": "RRFS",
      "top_ft": 1900.0,
      "base_ft": 2300.0,
-     "wstar": 1.1,
+     "wstar": 1.0,
      "sink": 1.1,
      "core": 1.4,
      "sunset": "4:42pm",
@@ -44684,9 +45127,9 @@
       },
       {
        "k": "Model agreement",
-       "v": "split",
-       "sub": "RRFS 1.6 \u00b7 ECMWF 3.0 \u00b7 ICON 3.8",
-       "q": 0.13
+       "v": "mixed",
+       "sub": "RRFS 1.6 \u00b7 GFS 2.2 \u00b7 ECMWF 3.0 \u00b7 ICON 2.6",
+       "q": 0.44
       }
      ],
      "alt_source": "RRFS",
@@ -44723,7 +45166,7 @@
        "used": true
       },
       "GFS": {
-       "r": 2.3,
+       "r": 2.2,
        "top": 1900.0,
        "w": 1.2,
        "wind": [
@@ -44740,7 +45183,7 @@
        "why": [
         "gusty"
        ],
-       "used": false
+       "used": true
       },
       "ECMWF": {
        "r": 3.0,
@@ -44764,7 +45207,7 @@
        "used": true
       },
       "ICON": {
-       "r": 3.8,
+       "r": 2.6,
        "top": 3300.0,
        "w": 1.4,
        "wind": [
@@ -44805,7 +45248,7 @@
       }
      },
      "was": 4.3,
-     "trend": -2.8
+     "trend": -3.1
     },
     "blossom": {
      "rating": 1.0,
@@ -44814,7 +45257,7 @@
      "xc": false,
      "rain_p": 0.16,
      "good_glass": false,
-     "base": 2.32,
+     "base": 2.25,
      "adj": [
       [
        "little sun (mid/high cloud)",
@@ -44830,7 +45273,7 @@
       "steps": [
        [
         "climb",
-        -1.05
+        -1.11
        ]
       ]
      },
@@ -44839,7 +45282,7 @@
       "10": 1.9,
       "11": 2.0,
       "12": 2.1,
-      "13": 2.4,
+      "13": 2.1,
       "14": 2.2,
       "15": 2.0,
       "16": 1.6
@@ -44908,15 +45351,15 @@
      "agree": "mixed",
      "models": {
       "RRFS": 2.0,
-      "GFS": 2.3,
+      "GFS": 2.1,
       "ECMWF": 3.1,
-      "ICON": 2.6
+      "ICON": 2.5
      },
      "n_members": 122,
      "lead": "RRFS",
      "top_ft": 2300.0,
      "base_ft": 2400.0,
-     "wstar": 0.9,
+     "wstar": 0.7,
      "sink": 1.1,
      "core": 1.4,
      "sunset": "4:41pm",
@@ -44951,7 +45394,7 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 2.0 \u00b7 GFS 2.3 \u00b7 ECMWF 3.1 \u00b7 ICON 2.6",
+       "sub": "RRFS 2.0 \u00b7 GFS 2.1 \u00b7 ECMWF 3.1 \u00b7 ICON 2.5",
        "q": 0.56
       }
      ],
@@ -44989,9 +45432,9 @@
        "used": true
       },
       "GFS": {
-       "r": 2.3,
+       "r": 2.1,
        "top": 2600.0,
-       "w": 1.2,
+       "w": 0.9,
        "wind": [
         266,
         6,
@@ -45030,7 +45473,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.6,
+       "r": 2.5,
        "top": 3400.0,
        "w": 1.2,
        "wind": [
@@ -46811,13 +47254,13 @@
      "trend": 0.0
     },
     "santabarbara": {
-     "rating": 3.06,
+     "rating": 3.16,
      "label": "Thermal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.36,
+     "base": 3.47,
      "adj": [
       [
        "gusts over 10 mph",
@@ -46829,19 +47272,19 @@
       "steps": [
        [
         "climb",
-        -0.54
+        -0.44
        ]
       ]
      },
      "hours": {
       "9": 1.0,
       "10": 1.6,
-      "11": 2.7,
+      "11": 3.1,
       "12": 3.4,
       "13": 3.2,
       "14": 2.2,
-      "15": 1.9,
-      "16": 1.3
+      "15": 1.8,
+      "16": 1.2
      },
      "win": [
       10,
@@ -46906,7 +47349,7 @@
      "p_xc": 0.5,
      "agree": "mixed",
      "models": {
-      "RRFS": 3.1,
+      "RRFS": 3.4,
       "GFS": 3.7,
       "ECMWF": 3.1,
       "ICON": 3.9
@@ -46950,7 +47393,7 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 3.1 \u00b7 GFS 3.7 \u00b7 ECMWF 3.1 \u00b7 ICON 3.9",
+       "sub": "RRFS 3.4 \u00b7 GFS 3.7 \u00b7 ECMWF 3.1 \u00b7 ICON 3.9",
        "q": 0.68
       }
      ],
@@ -46965,7 +47408,7 @@
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 3.1,
+       "r": 3.4,
        "top": 4400.0,
        "w": 1.2,
        "wind": [
@@ -47050,11 +47493,11 @@
      "launches": [
       {
        "name": "Skyport",
-       "r": 3.06
+       "r": 3.16
       },
       {
        "name": "EJ Bowl",
-       "r": 3.04
+       "r": 3.15
       },
       {
        "name": "Ojai (Chief's Peak)",
@@ -47086,7 +47529,7 @@
       }
      },
      "was": 4.2,
-     "trend": -1.1
+     "trend": -1.0
     },
     "owens": {
      "rating": 1.0,
@@ -47744,13 +48187,13 @@
      "trend": 0.0
     },
     "lb": {
-     "rating": 3.76,
+     "rating": 3.99,
      "label": "XC",
      "tags": [],
      "xc": true,
      "rain_p": 0.07,
      "good_glass": false,
-     "base": 4.17,
+     "base": 4.4,
      "adj": [
       [
        "gusts 9 mph",
@@ -47766,7 +48209,7 @@
       "steps": [
        [
         "climb",
-        -0.83
+        -0.6
        ]
       ]
      },
@@ -47774,9 +48217,9 @@
       "9": 1.1,
       "10": 2.0,
       "11": 3.3,
-      "12": 3.9,
+      "12": 4.4,
       "13": 4.4,
-      "14": 3.4,
+      "14": 3.7,
       "15": 2.7,
       "16": 1.8
      },
@@ -47843,8 +48286,8 @@
      "p_xc": 1.0,
      "agree": "agree",
      "models": {
-      "GFS": 4.2,
-      "ICON": 4.1
+      "GFS": 4.4,
+      "ICON": 4.4
      },
      "n_members": 122,
      "lead": "GFS",
@@ -47882,8 +48325,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 4.2 \u00b7 ICON 4.1",
-       "q": 0.96
+       "sub": "GFS 4.4 \u00b7 ICON 4.4",
+       "q": 1.0
       }
      ],
      "alt_source": "models",
@@ -47896,7 +48339,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 4.2,
+       "r": 4.4,
        "top": 3400.0,
        "w": 1.6,
        "wind": [
@@ -47936,9 +48379,9 @@
        "used": false
       },
       "ICON": {
-       "r": 4.1,
+       "r": 4.4,
        "top": 3300.0,
-       "w": 1.6,
+       "w": 1.5,
        "wind": [
         192,
         3,
@@ -47974,16 +48417,16 @@
       }
      },
      "was": 3.5,
-     "trend": 0.3
+     "trend": 0.5
     },
     "blossom": {
-     "rating": 3.24,
+     "rating": 3.32,
      "label": "Thermal",
      "tags": [],
      "xc": false,
      "rain_p": 0.05,
      "good_glass": false,
-     "base": 3.4,
+     "base": 3.51,
      "adj": [
       [
        "gusts 10 mph",
@@ -47991,23 +48434,23 @@
       ]
      ],
      "base_parts": {
-      "lv": 3.97,
+      "lv": 3.96,
       "steps": [
        [
         "climb",
-        -0.57
+        -0.44
        ]
       ]
      },
      "hours": {
-      "9": 1.4,
-      "10": 2.5,
-      "11": 3.1,
-      "12": 3.2,
-      "13": 3.5,
-      "14": 3.3,
-      "15": 1.7,
-      "16": 1.4
+      "9": 1.1,
+      "10": 2.0,
+      "11": 2.8,
+      "12": 3.5,
+      "13": 3.6,
+      "14": 3.1,
+      "15": 2.0,
+      "16": 1.7
      },
      "win": [
       11,
@@ -48017,89 +48460,89 @@
      "hwind_m": null,
      "hwind_avg": {
       "9": [
-       174,
+       176,
        2,
-       2,
+       6,
        2
       ],
       "10": [
-       214,
-       2,
+       220,
+       3,
        6,
        2
       ],
       "11": [
-       231,
+       237,
        4,
-       8,
+       7,
        2
       ],
       "12": [
-       238,
+       244,
        6,
-       9,
+       10,
        2
       ],
       "13": [
-       238,
+       244,
        6,
        10,
        2
       ],
       "14": [
-       234,
+       236,
        6,
        10,
        2
       ],
       "15": [
-       226,
+       225,
        6,
-       11,
+       10,
        2
       ],
       "16": [
-       228,
+       226,
        5,
-       10,
+       8,
        2
       ]
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "thermals to 4,000 ft",
+     "note": "thermals to 3,900 ft",
      "p_fly": 1.0,
      "p_xc": 0.42,
      "agree": "agree",
      "models": {
-      "GFS": 3.4,
-      "ECMWF": 3.4
+      "GFS": 3.6,
+      "ICON": 3.5
      },
      "n_members": 122,
-     "lead": "ECMWF",
-     "top_ft": 4000.0,
-     "base_ft": 4600.0,
-     "wstar": 1.7,
+     "lead": "GFS",
+     "top_ft": 3900.0,
+     "base_ft": 5700.0,
+     "wstar": 1.6,
      "sink": 1.1,
      "core": 1.4,
      "sunset": "4:41pm",
      "factors": [
       {
        "k": "Height",
-       "v": "~4,000 ft",
+       "v": "~3,900 ft",
        "sub": "global models",
        "q": 0.74
       },
       {
        "k": "Wind 1 pm",
-       "v": "WSW 5g12",
-       "sub": "later SW 4g15 \u00b7 gusty",
-       "q": 0.93
+       "v": "WSW 6g6",
+       "sub": "later SW 6g6",
+       "q": 1.0
       },
       {
        "k": "Wind aloft",
-       "v": "S 5 mph",
-       "sub": "at 3,800 ft",
+       "v": "WSW 5 mph",
+       "sub": "at 3,800 ft \u00b7 ECMWF S 5 mph",
        "q": 1.0
       },
       {
@@ -48111,21 +48554,19 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 3.4 \u00b7 ECMWF 3.4",
-       "q": 0.98
+       "sub": "GFS 3.6 \u00b7 ICON 3.5",
+       "q": 0.95
       }
      ],
      "alt_source": "models",
      "ground_ft": 1499,
      "launch_ft": 1500,
      "style": "window",
-     "why": [
-      "gusty"
-     ],
+     "why": [],
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.4,
+       "r": 3.6,
        "top": 4000.0,
        "w": 1.6,
        "wind": [
@@ -48160,10 +48601,10 @@
        "why": [
         "gusty"
        ],
-       "used": true
+       "used": false
       },
       "ICON": {
-       "r": 3.2,
+       "r": 3.5,
        "top": 3800.0,
        "w": 1.6,
        "wind": [
@@ -48180,7 +48621,7 @@
        "why": [
         "gusty"
        ],
-       "used": false
+       "used": true
       }
      },
      "cloud": {
@@ -48200,7 +48641,7 @@
       }
      },
      "was": 3.1,
-     "trend": 0.1
+     "trend": 0.2
     },
     "elsinore": {
      "rating": 2.55,
@@ -48437,7 +48878,7 @@
      "hours": {
       "9": 1.8,
       "10": 2.6,
-      "11": 3.2,
+      "11": 3.0,
       "12": 3.4,
       "13": 3.4,
       "14": 3.2,
@@ -48632,13 +49073,13 @@
      "trend": 0.1
     },
     "otay": {
-     "rating": 2.73,
+     "rating": 2.95,
      "label": "Thermal",
      "tags": [],
      "xc": false,
      "rain_p": 0.14,
      "good_glass": false,
-     "base": 3.7,
+     "base": 3.92,
      "adj": [
       [
        "gusts over 12 mph",
@@ -48654,7 +49095,7 @@
       "steps": [
        [
         "climb",
-        -0.74
+        -0.52
        ]
       ]
      },
@@ -48662,7 +49103,7 @@
       "9": 1.0,
       "10": 1.0,
       "11": 2.2,
-      "12": 3.6,
+      "12": 4.0,
       "13": 4.1,
       "14": 3.5,
       "15": 1.1,
@@ -48728,11 +49169,11 @@
      "glass_ft": null,
      "note": "thermals to 3,500 ft",
      "p_fly": 1.0,
-     "p_xc": 0.15,
+     "p_xc": 0.16,
      "agree": "agree",
      "models": {
-      "ICON": 3.8,
-      "GFS": 3.6
+      "ICON": 4.1,
+      "GFS": 3.8
      },
      "n_members": 122,
      "lead": "GFS",
@@ -48770,8 +49211,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ICON 3.8 \u00b7 GFS 3.6",
-       "q": 0.93
+       "sub": "ICON 4.1 \u00b7 GFS 3.8",
+       "q": 0.89
       }
      ],
      "alt_source": "models",
@@ -48784,7 +49225,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.6,
+       "r": 3.8,
        "top": 3400.0,
        "w": 1.5,
        "wind": [
@@ -48826,7 +49267,7 @@
        "used": false
       },
       "ICON": {
-       "r": 3.8,
+       "r": 4.1,
        "top": 3700.0,
        "w": 1.6,
        "wind": [
@@ -48863,16 +49304,16 @@
       }
      },
      "was": 2.9,
-     "trend": -0.2
+     "trend": 0.1
     },
     "whalesv": {
-     "rating": 3.4,
-     "label": "Thermal",
+     "rating": 3.64,
+     "label": "XC",
      "tags": [],
-     "xc": false,
+     "xc": true,
      "rain_p": 0.05,
      "good_glass": false,
-     "base": 3.89,
+     "base": 4.14,
      "adj": [
       [
        "gusts over 10 mph",
@@ -48884,7 +49325,7 @@
       "steps": [
        [
         "climb",
-        -0.8
+        -0.55
        ]
       ]
      },
@@ -48892,7 +49333,7 @@
       "9": 1.2,
       "10": 1.8,
       "11": 3.3,
-      "12": 3.7,
+      "12": 4.2,
       "13": 4.2,
       "14": 3.7,
       "15": 1.1,
@@ -48956,13 +49397,13 @@
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "thermals to 3,700 ft",
+     "note": "",
      "p_fly": 1.0,
-     "p_xc": 0.42,
+     "p_xc": 1.0,
      "agree": "agree",
      "models": {
-      "ICON": 4.0,
-      "GFS": 3.8
+      "ICON": 4.3,
+      "GFS": 4.0
      },
      "n_members": 122,
      "lead": "GFS",
@@ -49000,8 +49441,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ICON 4.0 \u00b7 GFS 3.8",
-       "q": 0.9
+       "sub": "ICON 4.3 \u00b7 GFS 4.0",
+       "q": 0.86
       }
      ],
      "alt_source": "models",
@@ -49015,7 +49456,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.8,
+       "r": 4.0,
        "top": 3500.0,
        "w": 1.6,
        "wind": [
@@ -49056,7 +49497,7 @@
        "used": false
       },
       "ICON": {
-       "r": 4.0,
+       "r": 4.3,
        "top": 3900.0,
        "w": 1.6,
        "wind": [
@@ -49093,7 +49534,7 @@
       }
      },
      "was": 3.1,
-     "trend": 0.3
+     "trend": 0.5
     },
     "lagunahorse": {
      "rating": 2.12,
@@ -49349,8 +49790,8 @@
      },
      "hours": {
       "9": 1.4,
-      "10": 2.3,
-      "11": 3.3,
+      "10": 2.9,
+      "11": 3.7,
       "12": 3.9,
       "13": 3.9,
       "14": 2.4,
@@ -49552,7 +49993,7 @@
      "trend": -0.3
     },
     "santabarbara": {
-     "rating": 2.92,
+     "rating": 2.8,
      "label": "Thermal",
      "tags": [
       "windy"
@@ -49560,7 +50001,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.62,
+     "base": 3.5,
      "adj": [
       [
        "little sun (mid/high cloud)",
@@ -49572,7 +50013,7 @@
       "steps": [
        [
         "climb",
-        -0.46
+        -0.58
        ]
       ]
      },
@@ -49580,8 +50021,8 @@
       "9": 1.2,
       "10": 3.0,
       "11": 3.6,
-      "12": 3.8,
-      "13": 3.6,
+      "12": 3.5,
+      "13": 3.2,
       "14": 3.0,
       "15": 2.6,
       "16": 1.0
@@ -49646,10 +50087,10 @@
      "glass_ft": null,
      "note": "EJ Bowl: thermals to 4,600 ft",
      "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "GFS": 3.6
+      "GFS": 3.5
      },
      "n_members": 0,
      "lead": "GFS",
@@ -49687,7 +50128,7 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 3.6",
+       "sub": "GFS 3.5",
        "q": 1.0
       }
      ],
@@ -49699,7 +50140,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.6,
+       "r": 3.5,
        "top": 4600.0,
        "w": 1.5,
        "wind": [
@@ -49765,11 +50206,11 @@
      "launches": [
       {
        "name": "Skyport",
-       "r": 2.3
+       "r": 2.14
       },
       {
        "name": "EJ Bowl",
-       "r": 2.92
+       "r": 2.8
       },
       {
        "name": "Ojai (Chief's Peak)",
@@ -49777,7 +50218,7 @@
       },
       {
        "name": "Nuthouse",
-       "r": 2.49
+       "r": 2.43
       }
      ],
      "cloud": {
@@ -49797,7 +50238,7 @@
       }
      },
      "was": 3.3,
-     "trend": -0.4
+     "trend": -0.5
     },
     "owens": {
      "rating": 2.0,
@@ -50094,7 +50535,7 @@
    "nws_rain": false,
    "best": "lb",
    "best_main": "lb",
-   "headline": "XC at Little Black",
+   "headline": "XC at Little Black \u00b7 also Whale's V",
    "why": null,
    "rain_p": 0.15,
    "cloud": {
@@ -50384,7 +50825,7 @@
      "xc": false,
      "rain_p": 0.6,
      "good_glass": false,
-     "base": 2.05,
+     "base": 1.99,
      "adj": [
       [
        "rain much of the window",
@@ -50396,7 +50837,7 @@
       "steps": [
        [
         "climb",
-        -0.9
+        -0.96
        ],
        [
         "lowlift",
@@ -50407,7 +50848,7 @@
      "hours": {
       "9": 1.4,
       "10": 1.5,
-      "11": 1.8,
+      "11": 1.7,
       "12": 2.1,
       "13": 2.1,
       "14": 1.9,
@@ -50478,7 +50919,7 @@
      "agree": "agree",
      "models": {
       "ICON": 2.3,
-      "ECMWF": 1.8
+      "ECMWF": 1.7
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -50516,8 +50957,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ICON 2.3 \u00b7 ECMWF 1.8",
-       "q": 0.8
+       "sub": "ICON 2.3 \u00b7 ECMWF 1.7",
+       "q": 0.75
       }
      ],
      "alt_source": "models",
@@ -50554,7 +50995,7 @@
        "used": false
       },
       "ECMWF": {
-       "r": 1.8,
+       "r": 1.7,
        "top": 1700.0,
        "w": 0.9,
        "wind": [
@@ -50623,15 +51064,15 @@
      "xc": false,
      "rain_p": 0.51,
      "good_glass": false,
-     "base": 2.12,
+     "base": 2.01,
      "adj": [
       [
        "chance of rain",
-       -0.6
+       -0.5
       ],
       [
        "little sun (mid/high cloud)",
-       -0.6
+       -0.5
       ]
      ],
      "base_parts": {
@@ -50639,17 +51080,17 @@
       "steps": [
        [
         "climb",
-        -1.09
+        -1.2
        ]
       ]
      },
      "hours": {
       "9": 1.7,
       "10": 1.8,
-      "11": 2.1,
+      "11": 1.9,
       "12": 2.1,
-      "13": 1.7,
-      "14": 1.5,
+      "13": 1.5,
+      "14": 1.4,
       "15": 1.8,
       "16": 1.6
      },
@@ -50717,7 +51158,7 @@
      "agree": "agree",
      "models": {
       "ICON": 2.1,
-      "ECMWF": 2.1
+      "ECMWF": 2.0
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -50755,8 +51196,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ICON 2.1 \u00b7 ECMWF 2.1",
-       "q": 1.0
+       "sub": "ICON 2.1 \u00b7 ECMWF 2.0",
+       "q": 0.97
       }
      ],
      "alt_source": "models",
@@ -50771,7 +51212,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 1.7,
+       "r": 1.6,
        "top": 2000.0,
        "w": 1.0,
        "wind": [
@@ -50791,7 +51232,7 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.1,
+       "r": 2.0,
        "top": 2900.0,
        "w": 0.8,
        "wind": [
@@ -51090,7 +51531,7 @@
      "xc": false,
      "rain_p": 0.56,
      "good_glass": false,
-     "base": 2.88,
+     "base": 2.48,
      "adj": [
       [
        "rain much of the window",
@@ -51098,11 +51539,11 @@
       ],
       [
        "chance of rain",
-       -0.5
+       -0.2
       ],
       [
        "little sun (mid/high cloud)",
-       -0.4
+       -0.3
       ]
      ],
      "base_parts": {
@@ -51110,7 +51551,20 @@
       "steps": [
        [
         "climb",
-        -0.78
+        -0.97
+       ],
+       [
+        "weakclimb",
+        -0.22,
+        [
+         [
+          "GFS",
+          [
+           141,
+           6
+          ]
+         ]
+        ]
        ]
       ]
      },
@@ -51118,8 +51572,8 @@
       "9": 1.0,
       "10": 1.0,
       "11": 2.3,
-      "12": 3.0,
-      "13": 3.1,
+      "12": 2.7,
+      "13": 2.9,
       "14": 2.7,
       "15": 2.1,
       "16": 1.4
@@ -51183,12 +51637,12 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.04,
+     "p_fly": 0.03,
      "p_xc": 0.0,
      "agree": "mixed",
      "models": {
-      "GFS": 3.3,
-      "ICON": 2.4
+      "GFS": 2.9,
+      "ICON": 2.0
      },
      "n_members": 122,
      "lead": "ICON",
@@ -51226,8 +51680,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "GFS 3.3 \u00b7 ICON 2.4",
-       "q": 0.65
+       "sub": "GFS 2.9 \u00b7 ICON 2.0",
+       "q": 0.64
       }
      ],
      "alt_source": "models",
@@ -51241,7 +51695,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.3,
+       "r": 2.9,
        "top": 4700.0,
        "w": 1.4,
        "wind": [
@@ -51261,7 +51715,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 1.9,
+       "r": 1.6,
        "top": 2700.0,
        "w": 0.6,
        "wind": [
@@ -51282,7 +51736,7 @@
        "used": false
       },
       "ICON": {
-       "r": 2.4,
+       "r": 2.0,
        "top": 3200.0,
        "w": 1.1,
        "wind": [
@@ -51329,7 +51783,7 @@
      "xc": false,
      "rain_p": 0.61,
      "good_glass": false,
-     "base": 1.44,
+     "base": 1.43,
      "adj": [
       [
        "chance of rain",
@@ -51371,7 +51825,7 @@
        ],
        [
         "climb",
-        -0.41,
+        -0.43,
         [
          [
           "ICON",
@@ -51497,7 +51951,7 @@
        "k": "Model agreement",
        "v": "agree",
        "sub": "ICON 1.7 \u00b7 GFS 1.2",
-       "q": 0.79
+       "q": 0.78
       }
      ],
      "alt_source": "models",
@@ -51514,7 +51968,7 @@
       "GFS": {
        "r": 1.2,
        "top": 1900.0,
-       "w": 1.0,
+       "w": 0.9,
        "wind": [
         229,
         9,
@@ -51602,7 +52056,7 @@
      "xc": false,
      "rain_p": 0.52,
      "good_glass": false,
-     "base": 1.66,
+     "base": 1.64,
      "adj": [
       [
        "chance of rain",
@@ -51618,7 +52072,7 @@
       "steps": [
        [
         "climb",
-        -0.75,
+        -0.77,
         [
          [
           "ICON",
@@ -51652,7 +52106,7 @@
       "9": 1.7,
       "10": 2.0,
       "11": 2.3,
-      "12": 1.6,
+      "12": 1.4,
       "13": 1.0,
       "14": 1.0,
       "15": 1.0,
@@ -51722,7 +52176,7 @@
      "agree": "mixed",
      "models": {
       "ICON": 2.1,
-      "ECMWF": 1.3
+      "ECMWF": 1.2
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -51760,8 +52214,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "ICON 2.1 \u00b7 ECMWF 1.3",
-       "q": 0.67
+       "sub": "ICON 2.1 \u00b7 ECMWF 1.2",
+       "q": 0.66
       }
      ],
      "alt_source": "models",
@@ -51778,7 +52232,7 @@
       "GFS": {
        "r": 1.2,
        "top": 1900.0,
-       "w": 1.0,
+       "w": 0.8,
        "wind": [
         218,
         8,
@@ -51798,7 +52252,7 @@
        "used": false
       },
       "ECMWF": {
-       "r": 1.3,
+       "r": 1.2,
        "top": 1600.0,
        "w": 0.6,
        "wind": [
@@ -51860,13 +52314,13 @@
      "trend": -0.7
     },
     "lagunahorse": {
-     "rating": 1.85,
+     "rating": 1.74,
      "label": "Marginal",
      "tags": [],
      "xc": false,
      "rain_p": 0.4,
      "good_glass": false,
-     "base": 2.35,
+     "base": 2.24,
      "adj": [
       [
        "chance of rain",
@@ -51877,7 +52331,7 @@
      "hours": {
       "9": 1.1,
       "10": 1.0,
-      "11": 2.3,
+      "11": 2.0,
       "12": 2.4,
       "13": 2.3,
       "14": 2.0,
@@ -51947,7 +52401,7 @@
      "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "GFS": 2.3
+      "GFS": 2.2
      },
      "n_members": 122,
      "lead": "GFS",
@@ -51985,7 +52439,7 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 2.3",
+       "sub": "GFS 2.2",
        "q": 1.0
       }
      ],
@@ -51997,7 +52451,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.3,
+       "r": 2.2,
        "top": 5700.0,
        "w": 1.4,
        "wind": [
@@ -52062,7 +52516,7 @@
      "launches": [
       {
        "name": "Horse",
-       "r": 1.85
+       "r": 1.74
       },
       {
        "name": "Laguna",
@@ -52086,7 +52540,7 @@
       }
      },
      "was": 2.5,
-     "trend": -0.6
+     "trend": -0.8
     },
     "marshall": {
      "rating": 2.16,
@@ -52118,12 +52572,12 @@
      "hours": {
       "9": 2.0,
       "10": 2.8,
-      "11": 3.3,
+      "11": 3.8,
       "12": 3.9,
       "13": 4.0,
       "14": 3.8,
-      "15": 2.8,
-      "16": 2.1
+      "15": 3.3,
+      "16": 2.4
      },
      "win": [
       11,
@@ -52332,11 +52786,11 @@
      "xc": false,
      "rain_p": 1.0,
      "good_glass": false,
-     "base": 2.85,
+     "base": 3.01,
      "adj": [
       [
        "rain through the window: no-go",
-       -1.9
+       -2.0
       ]
      ],
      "base_parts": {
@@ -52344,16 +52798,16 @@
       "steps": [
        [
         "climb",
-        -0.51
+        -0.36
        ]
       ]
      },
      "hours": {
-      "9": 1.2,
-      "10": 2.0,
-      "11": 2.6,
+      "9": 1.4,
+      "10": 2.6,
+      "11": 3.0,
       "12": 3.2,
-      "13": 2.8,
+      "13": 3.2,
       "14": 2.3,
       "15": 1.2,
       "16": 1.1
@@ -52416,16 +52870,16 @@
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "Skyport: showers around",
+     "note": "Skyport: strong wind aloft",
      "p_fly": 1.0,
      "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "GFS": 2.9,
-      "ECMWF": 2.8
+      "ECMWF": 3.0,
+      "GFS": 3.0
      },
      "n_members": 0,
-     "lead": "ECMWF",
+     "lead": "GFS",
      "top_ft": 4200.0,
      "base_ft": 4100.0,
      "wstar": 1.5,
@@ -52441,14 +52895,14 @@
       },
       {
        "k": "Wind 1 pm",
-       "v": "S 1g2",
-       "sub": "later NE 1g1 \u00b7 venturi on the ridge",
-       "q": 0.67
+       "v": "S 6g8",
+       "sub": "later SSW 4g5 \u00b7 venturi on the ridge",
+       "q": 1.0
       },
       {
        "k": "Wind aloft",
-       "v": "SW 6 mph",
-       "sub": "at 4,200 ft",
+       "v": "SE 15 mph",
+       "sub": "at 4,400 ft",
        "q": 1.0
       },
       {
@@ -52460,8 +52914,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 2.9 \u00b7 ECMWF 2.8",
-       "q": 0.99
+       "sub": "ECMWF 3.0 \u00b7 GFS 3.0",
+       "q": 1.0
       }
      ],
      "alt_source": "models",
@@ -52469,14 +52923,14 @@
      "launch_ft": 3100,
      "style": "thermal",
      "why": [
+      "aloft",
       "showers",
-      "venturi",
-      "gusty"
+      "venturi"
      ],
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.9,
+       "r": 3.0,
        "top": 4200.0,
        "w": 1.5,
        "wind": [
@@ -52498,7 +52952,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 2.8,
+       "r": 3.0,
        "top": 4200.0,
        "w": 1.5,
        "wind": [
@@ -52520,7 +52974,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.5,
+       "r": 2.7,
        "top": 6200.0,
        "w": 1.6,
        "wind": [
@@ -52587,11 +53041,11 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.36,
+     "base": 2.22,
      "adj": [
       [
        "off season: 2 at most",
-       -0.4
+       -0.2
       ]
      ],
      "base_parts": {
@@ -52599,14 +53053,14 @@
       "steps": [
        [
         "climb",
-        -0.58
+        -0.72
        ]
       ]
      },
      "hours": {
       "9": 2.0,
-      "10": 2.5,
-      "11": 2.5,
+      "10": 2.0,
+      "11": 2.2,
       "12": 2.5,
       "13": 1.0,
       "14": 2.2,
@@ -52676,8 +53130,8 @@
      "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "ICON": 2.7,
-      "GFS": 2.0
+      "ICON": 2.6,
+      "GFS": 1.9
      },
      "n_members": 0,
      "lead": "GFS",
@@ -52715,8 +53169,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ICON 2.7 \u00b7 GFS 2.0",
-       "q": 0.74
+       "sub": "ICON 2.6 \u00b7 GFS 1.9",
+       "q": 0.73
       }
      ],
      "alt_source": "models",
@@ -52727,9 +53181,9 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.0,
+       "r": 1.9,
        "top": 8500.0,
-       "w": 0.4,
+       "w": 0.5,
        "wind": [
         213,
         4,
@@ -52767,7 +53221,7 @@
        "used": false
       },
       "ICON": {
-       "r": 2.7,
+       "r": 2.6,
        "top": 11200.0,
        "w": 1.4,
        "wind": [
@@ -53190,7 +53644,7 @@
       "13": 3.7,
       "14": 3.3,
       "15": 2.7,
-      "16": 2.1
+      "16": 2.2
      },
      "win": [
       11,
@@ -53423,7 +53877,7 @@
       "12": 2.9,
       "13": 3.2,
       "14": 2.8,
-      "15": 2.4,
+      "15": 2.6,
       "16": 1.9
      },
      "win": [
@@ -53636,7 +54090,7 @@
      "base_parts": null,
      "hours": {
       "9": 1.0,
-      "10": 1.1,
+      "10": 1.2,
       "11": 1.4,
       "12": 1.0,
       "13": 1.0,
@@ -53853,7 +54307,7 @@
      },
      "hours": {
       "9": 1.6,
-      "10": 2.2,
+      "10": 2.3,
       "11": 2.6,
       "12": 3.1,
       "13": 3.2,
@@ -54053,7 +54507,7 @@
      }
     },
     "otay": {
-     "rating": 1.86,
+     "rating": 1.66,
      "label": "Marginal",
      "tags": [
       "rain later"
@@ -54061,7 +54515,7 @@
      "xc": false,
      "rain_p": 0.29,
      "good_glass": false,
-     "base": 3.8,
+     "base": 3.6,
      "adj": [
       [
        "rain much of the window",
@@ -54077,7 +54531,7 @@
       "steps": [
        [
         "climb",
-        -0.49
+        -0.69
        ]
       ]
      },
@@ -54085,9 +54539,9 @@
       "9": 1.0,
       "10": 1.0,
       "11": 3.2,
-      "12": 3.9,
+      "12": 3.5,
       "13": 3.9,
-      "14": 3.7,
+      "14": 3.3,
       "15": 3.0,
       "16": 2.0
      },
@@ -54151,11 +54605,11 @@
      "glass_ft": null,
      "note": "showers around",
      "p_fly": 0.19,
-     "p_xc": 0.12,
-     "agree": "agree",
+     "p_xc": 0.07,
+     "agree": "mixed",
      "models": {
-      "ICON": 4.2,
-      "GFS": 3.4
+      "ICON": 4.0,
+      "GFS": 3.2
      },
      "n_members": 122,
      "lead": "GFS",
@@ -54192,9 +54646,9 @@
       },
       {
        "k": "Model agreement",
-       "v": "agree",
-       "sub": "ICON 4.2 \u00b7 GFS 3.4",
-       "q": 0.71
+       "v": "mixed",
+       "sub": "ICON 4.0 \u00b7 GFS 3.2",
+       "q": 0.69
       }
      ],
      "alt_source": "models",
@@ -54207,7 +54661,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.4,
+       "r": 3.2,
        "top": 3000.0,
        "w": 1.5,
        "wind": [
@@ -54249,7 +54703,7 @@
        "used": false
       },
       "ICON": {
-       "r": 4.2,
+       "r": 4.0,
        "top": 3800.0,
        "w": 1.6,
        "wind": [
@@ -54287,7 +54741,7 @@
      }
     },
     "whalesv": {
-     "rating": 1.05,
+     "rating": 1.0,
      "label": "No go",
      "tags": [
       "rain later"
@@ -54295,7 +54749,7 @@
      "xc": false,
      "rain_p": 0.29,
      "good_glass": false,
-     "base": 3.95,
+     "base": 3.74,
      "adj": [
       [
        "rain much of the window",
@@ -54307,7 +54761,7 @@
       ],
       [
        "crosswind, up to 20\u00b0 outside the launch window",
-       -1.0
+       -0.8
       ]
      ],
      "base_parts": {
@@ -54315,7 +54769,7 @@
       "steps": [
        [
         "climb",
-        -0.52
+        -0.73
        ]
       ]
      },
@@ -54323,9 +54777,9 @@
       "9": 1.4,
       "10": 2.5,
       "11": 3.3,
-      "12": 4.0,
+      "12": 3.5,
       "13": 4.0,
-      "14": 3.8,
+      "14": 3.4,
       "15": 3.1,
       "16": 2.3
      },
@@ -54392,8 +54846,8 @@
      "p_xc": 0.02,
      "agree": "mixed",
      "models": {
-      "ICON": 4.4,
-      "GFS": 3.5
+      "ICON": 4.2,
+      "GFS": 3.3
      },
      "n_members": 122,
      "lead": "GFS",
@@ -54431,8 +54885,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "ICON 4.4 \u00b7 GFS 3.5",
-       "q": 0.66
+       "sub": "ICON 4.2 \u00b7 GFS 3.3",
+       "q": 0.65
       }
      ],
      "alt_source": "models",
@@ -54445,7 +54899,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.5,
+       "r": 3.3,
        "top": 3000.0,
        "w": 1.5,
        "wind": [
@@ -54487,7 +54941,7 @@
        "used": false
       },
       "ICON": {
-       "r": 4.4,
+       "r": 4.2,
        "top": 4000.0,
        "w": 1.6,
        "wind": [
@@ -54788,7 +55242,7 @@
       "11": 2.2,
       "12": 4.3,
       "13": 4.3,
-      "14": 4.0,
+      "14": 3.6,
       "15": 3.2,
       "16": 2.3
      },
@@ -54982,28 +55436,23 @@
      }
     },
     "santabarbara": {
-     "rating": 3.8,
+     "rating": 4.03,
      "label": "XC",
      "tags": [],
      "xc": true,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.8,
+     "base": 4.03,
      "adj": [],
      "base_parts": {
       "lv": 4.03,
-      "steps": [
-       [
-        "climb",
-        -0.23
-       ]
-      ]
+      "steps": []
      },
      "hours": {
       "9": 2.3,
       "10": 3.1,
-      "11": 3.5,
-      "12": 3.7,
+      "11": 4.0,
+      "12": 4.1,
       "13": 4.0,
       "14": 2.9,
       "15": 2.5,
@@ -55072,7 +55521,7 @@
      "p_xc": 1.0,
      "agree": "agree",
      "models": {
-      "GFS": 3.8
+      "GFS": 4.0
      },
      "n_members": 0,
      "lead": "GFS",
@@ -55110,7 +55559,7 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 3.8",
+       "sub": "GFS 4.0",
        "q": 1.0
       }
      ],
@@ -55124,7 +55573,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.8,
+       "r": 4.0,
        "top": 4500.0,
        "w": 1.4,
        "wind": [
@@ -55165,7 +55614,7 @@
        "used": false
       },
       "ICON": {
-       "r": 2.6,
+       "r": 2.9,
        "top": 5200.0,
        "w": 1.3,
        "wind": [
@@ -55203,7 +55652,7 @@
       },
       {
        "name": "Nuthouse",
-       "r": 3.8
+       "r": 4.03
       }
      ],
      "cloud": {
@@ -55230,11 +55679,11 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.72,
+     "base": 2.87,
      "adj": [
       [
        "off season: 2 at most",
-       -0.7
+       -0.9
       ]
      ],
      "base_parts": {
@@ -55242,7 +55691,7 @@
       "steps": [
        [
         "climb",
-        -0.3
+        -0.15
        ]
       ]
      },
@@ -55250,10 +55699,10 @@
       "9": 1.7,
       "10": 2.8,
       "11": 2.9,
-      "12": 2.9,
-      "13": 2.8,
+      "12": 3.2,
+      "13": 3.2,
       "14": 2.8,
-      "15": 1.7,
+      "15": 1.9,
       "16": 1.4
      },
      "win": [
@@ -55319,8 +55768,8 @@
      "p_xc": 0.0,
      "agree": "agree",
      "models": {
-      "ICON": 2.7,
-      "ECMWF": 2.7
+      "ICON": 2.9,
+      "ECMWF": 2.9
      },
      "n_members": 0,
      "lead": "ECMWF",
@@ -55358,7 +55807,7 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ICON 2.7 \u00b7 ECMWF 2.7",
+       "sub": "ICON 2.9 \u00b7 ECMWF 2.9",
        "q": 0.99
       }
      ],
@@ -55394,9 +55843,9 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.7,
+       "r": 2.9,
        "top": 10000.0,
-       "w": 1.0,
+       "w": 0.9,
        "wind": [
         333,
         1,
@@ -55414,9 +55863,9 @@
        "used": true
       },
       "ICON": {
-       "r": 2.7,
+       "r": 2.9,
        "top": 10100.0,
-       "w": 1.0,
+       "w": 1.1,
        "wind": [
         68,
         2,
@@ -55510,9 +55959,9 @@
     }
    },
    "nws_rain": false,
-   "best": "marshall",
+   "best": "santabarbara",
    "best_main": "lb",
-   "headline": "XC at Marshall \u00b7 also Santa Barbara",
+   "headline": "XC at Santa Barbara \u00b7 also Marshall",
    "why": "Rain",
    "rain_p": 0.33,
    "cloud": {
