@@ -8,12 +8,12 @@
   "cloudbase_ft_msl": 18900,
   "trigger_temp_f": 98,
   "forecast_high": {
-    "day": "2026-11-28",
-    "label": "Nov 28",
-    "median_f": 68.5,
-    "p10_f": 66.3,
-    "p90_f": 71,
-    "hrrr_f": 64.9,
+    "day": "2026-11-29",
+    "label": "today",
+    "median_f": 63.8,
+    "p10_f": 62.1,
+    "p90_f": 66.3,
+    "hrrr_f": 67.7,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,14 +24,18 @@
     "lon": -115.18,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-11-29T14:07Z",
+    "fetched": "2026-11-29T15:07Z",
     "thermal_tops": {
-      "median_ft": 4800,
-      "low_ft": 4000,
-      "high_ft": 5100
+      "median_ft": 2600,
+      "low_ft": 2500,
+      "high_ft": 4000
     }
   },
   "thermal_tops_ft": [
+    {
+      "surface_f": 55,
+      "top_ft": 2400
+    },
     {
       "surface_f": 60,
       "top_ft": 2400
@@ -47,10 +51,6 @@
     {
       "surface_f": 75,
       "top_ft": 7000
-    },
-    {
-      "surface_f": 80,
-      "top_ft": 7500
     }
   ]
 }

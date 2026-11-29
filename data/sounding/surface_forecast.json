@@ -3,8 +3,8 @@
   "label": "today",
   "median_f": 71.7,
   "p10_f": 70.0,
-  "p90_f": 73.6,
-  "hrrr_f": null,
+  "p90_f": 73.3,
+  "hrrr_f": 69.5,
   "members": 122,
   "models": [
     "GFS ens (31)",
@@ -15,5 +15,5 @@
   "lon": -117.12,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-11-29T14:04Z"
+  "fetched": "2026-11-29T15:07Z"
 }
