@@ -1,6 +1,6 @@
 """One-time terrain sampling for the region panels (area-elevation weighting: every bit of ground lifts its own thermals).
 
-For every region polygon: sample ground height on a ~2.5 km grid (Open-Meteo elevation API, 100 points per call),
+For every region polygon: sample ground height on a ~2.5 km grid (AWS terrain tiles, no Open-Meteo calls),
 give each cell to its nearest probe point, and store per probe a histogram of ground heights in 500 ft buckets.
 build_region.py then lets each probe's thermals rise from all the ground it stands for, weighted by area.
 Re-runs only when the polygons or probe points change.
@@ -26,6 +26,27 @@ def inside(la, lo, poly):
         if (a[0] > la) != (b[0] > la) and lo < (b[1] - a[1]) * (la - a[0]) / (b[0] - a[0]) + a[1]:
             c = not c
     return c
+
+
+def tile_elev(pts, zm=10):
+    """Ground heights (m) from the public AWS terrain tiles (Terrarium PNG, zoom 10, about 150 m; a few files, no key),
+    so a re-sample costs no Open-Meteo calls."""
+    import io
+    import urllib.request
+    from PIL import Image
+    n, tiles, out = 2 ** zm, {}, []
+    for la, lo in pts:
+        X = (lo + 180) / 360 * n
+        Y = (1 - math.log(math.tan(math.pi / 4 + math.radians(la) / 2)) / math.pi) / 2 * n
+        xy = (int(X), int(Y))
+        if xy not in tiles:
+            url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{zm}/{xy[0]}/{xy[1]}.png"
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "sdflyingradar terrain"}), timeout=60) as r:
+                tiles[xy] = Image.open(io.BytesIO(r.read())).convert("RGB")
+        r_, g_, b_ = tiles[xy].getpixel((min(255, int((X % 1) * 256)), min(255, int((Y % 1) * 256))))
+        out.append(r_ * 256 + g_ + b_ / 256 - 32768)
+    print(f"terrain: {len(tiles)} tiles")
+    return out
 
 
 def key():
@@ -54,16 +75,11 @@ def main():
                 lo += STEP
             la += STEP
     print(f"terrain: {len(cells)} cells")
-    elev = []
-    for s in range(0, len(cells), 100):
-        chunk = cells[s:s + 100]
-        q = {"latitude": ",".join(str(c[1]) for c in chunk), "longitude": ",".join(str(c[2]) for c in chunk)}
-        try:
-            d = http_json("https://api.open-meteo.com/v1/elevation?" + urllib.parse.urlencode(q))
-        except Exception as e:  # noqa: BLE001
-            print(f"terrain: elevation fetch failed ({str(e)[:120]}); keeping the old file")
-            return 0
-        elev += d["elevation"]
+    try:
+        elev = tile_elev([(c[1], c[2]) for c in cells])
+    except Exception as e:  # noqa: BLE001
+        print(f"terrain: elevation tiles failed ({str(e)[:120]}); keeping the old file")
+        return 0
     out = {"key": k, "step_deg": STEP, "regions": {}}
     for ri, r in enumerate(REGIONS):
         pts = r["points"]

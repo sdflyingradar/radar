@@ -60,7 +60,9 @@ jobs:
           key: region-${{ github.run_id }}
           restore-keys: region-
       - name: Sample region terrain (only when polygons change)
-        run: python -u scripts/region/terrain.py
+        run: |
+          pip install -q pillow
+          python -u scripts/region/terrain.py
       - name: Build SD region panel data
         run: |
           if [ "${{ github.event.schedule }}" = "34 10 * * *" ] || [ "${{ inputs.light }}" = "true" ]; then export REUSE_H=99; fi
