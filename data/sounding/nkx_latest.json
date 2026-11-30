@@ -1,7 +1,7 @@
 {
   "title": "nkx_0000Z_30_Nov_2026",
   "source": "https://www.spc.noaa.gov/exper/soundings/26113000_OBS/NKX.txt",
-  "fetched": "2026-11-30T08:01Z",
+  "fetched": "2026-11-30T09:30Z",
   "surface_ft": 449,
   "surface_temp_f": 67,
   "surface_dewpoint_f": 56,
@@ -13,7 +13,7 @@
     "median_f": 68.5,
     "p10_f": 66.1,
     "p90_f": 70.6,
-    "hrrr_f": 66.7,
+    "hrrr_f": 68.3,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,7 +24,7 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-11-30T08:01Z",
+    "fetched": "2026-11-30T09:30Z",
     "thermal_tops": {
       "median_ft": 500,
       "low_ft": 500,
