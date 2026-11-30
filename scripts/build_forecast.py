@@ -196,14 +196,38 @@ def keep_models(det_r):
 
 
 def site_blend(det_r):
-    """A site's day from its models: HRRR / RRFS days as blend(); on global-only days the mean of the best two."""
+    """A site's day from its models: HRRR / RRFS days as blend(); on global-only days the mean of the best two
+    (optimistic: the coarse global models tend to run low on height). Every model kept (an outlier more than
+    OUTLIER_LOW below the best is left out) is returned, so the wind rules and the card's winds see them all,
+    as the SkyGram does."""
     keep = keep_models(det_r)
     if not keep:
         return None, keep
     if "HRRR" in keep or rrfs_led(keep) or len(keep) < 2:
         return blend(keep), keep
-    best = dict(sorted(keep.items(), key=lambda t: -t[1])[:2])
-    return sum(best.values()) / len(best), best
+    best = sorted(keep.values(), reverse=True)[:2]
+    return sum(best) / len(best), keep
+
+
+def wind_blend(D, key):
+    """The models' wind (dir, mph, gust mph) under key, blended like the SkyGram: a weighted vector mean of the
+    direction and speed, the weighted mean gust. None when no model has it."""
+    ws = [(a[key], model_weight(k, D)) for k, a in D.items() if a.get(key)]
+    if not ws:
+        return None
+    tw = sum(w for _, w in ws) or 1.0
+    u = sum(w * x[1] * math.sin(math.radians(x[0])) for x, w in ws) / tw
+    v = sum(w * x[1] * math.cos(math.radians(x[0])) for x, w in ws) / tw
+    spd = sum(w * x[1] for x, w in ws) / tw            # the mean speed (a vector mean would shrink it when they differ)
+    gs = [(x[2], w) for x, w in ws if len(x) > 2 and x[2] is not None]
+    g = sum(x * w for x, w in gs) / (sum(w for _, w in gs) or 1.0) if gs else None
+    return ((math.degrees(math.atan2(u, v)) + 360) % 360, spd, g)
+
+
+def tw_blend(D):
+    """The models' wind at the top of lift around 1 pm (dir, knots), blended like wind_blend()."""
+    w = wind_blend({k: dict(a, _tw=(a["tw13"][0], a["tw13"][1], None)) for k, a in D.items() if a.get("tw13")}, "_tw")
+    return (w[0], w[1]) if w else None
 
 
 def blend(ratings):
@@ -2657,24 +2681,30 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             MPH = 1.15078                                   # wind aloft is shown in mph, like the launch wind
             ecmwf_wind = (f"ECMWF {compass(ec['tw13'][0])} {round(ec['tw13'][1] * MPH)} mph" if ec and ec.get("tw13")
                           else f"ECMWF {compass(ec['a_dir'])} {round(ec['a_spd'] * MPH)} mph" if ec and ec.get("a_spd") is not None else "")
+            # the winds on the card: every model of the day blended (as the SkyGram does), not the lead model alone
+            w1b = wind_blend({k: dict(a, _w=a.get("wind_1pm") or a.get("wind_now")) for k, a in D.items()}, "_w") if D else None
+            wlb = wind_blend(D, "wind_later") if D else None
+            twb = tw_blend(D) if D else None
+            if not D and lead:
+                w1b, wlb, twb = lead.get("wind_1pm") or lead.get("wind_now"), lead.get("wind_later"), lead.get("tw13")
             factors = [
                 {"k": "Thermal height", "v": f"{round(top * FT, -2):,.0f} ft" if top else "–",
                  "sub": f"{round(agl_ft, -2):,.0f} ft over launch" if agl_ft is not None else "",
                  "q": round(ceil_q(top * FT if top else None), 2)},
-                {"k": "Wind 1 pm", "v": wind_txt(lead.get("wind_1pm") or lead.get("wind_now")) if lead else "–",
+                {"k": "Wind 1 pm", "v": wind_txt(w1b) if w1b else "–",
                  "sub": " · ".join(x for x in (
-                     f"later {wind_txt(lead['wind_later'])}" if lead and lead.get("wind_later") else "",
+                     f"later {wind_txt(wlb)}" if wlb else "",
                      "venturi on the ridge" if lead and lead.get("venturi") else "",
                      lead.get("launch") if lead and (lead.get("launch") in ("over the back", "too cross", "blown out", "strong", "gusty") or str(lead.get("launch")).startswith("cross")) else "") if x),
                  "q": round(lead["launch_q"] if lead else 0, 2)},
-                {"k": "Wind aloft", "v": (f"{compass(lead['tw13'][0])} {round(lead['tw13'][1] * MPH)} mph" if lead and lead.get("tw13")
+                {"k": "Wind aloft", "v": (f"{compass(twb[0])} {round(twb[1] * MPH)} mph" if twb
                        else f"{compass(lead['a_dir'])} {round(lead['a_spd'] * MPH)} mph" if lead and lead.get("a_spd") is not None else "–"),
                  "sub": " · ".join(x for x in (
                      f"at {round(lead['top13'] * FT, -2):,.0f} ft" if lead and lead.get("top13") else "",
                      "blows over the back" if aloftdir else "",
                      ecmwf_wind) if x),
                  # the bar follows the wind that is shown: full up to about 12 mph, half at 20, empty at 30
-                 "q": round(1 - clamp((((lead["tw13"][1] * MPH) if lead and lead.get("tw13") else
+                 "q": round(1 - clamp((((twb[1] * MPH) if twb else
                                         (tw_mph if tw_mph is not None else (a_max or 0) * MPH)) - 12) / 18), 2)},
                 {"k": "Rain & storms", "v": f"{round(shower_p * 100)}% of runs" if shower_p >= 0.05 else "dry",
                  "sub": "storm risk" if (cape or 0) >= 1000 else "",
