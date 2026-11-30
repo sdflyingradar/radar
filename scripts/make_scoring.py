@@ -84,7 +84,7 @@ def cells(s):
             bad.append(f"{e(l['name'])} {short_rng(l['aloft_bad'])}")
     c["Bad from"] = br(bad)
     o = s.get("offshore_nogo")
-    c["Offshore"] = f"{short_rng(o['from'])} below {o['top_ft']:,}<br>3+ −1 · 4+ max 2 · {o['mph']}+ no-go" if o else ""
+    c["Offshore"] = f"{short_rng(o['from'])} below {o['top_ft']:,}<br>4+ graded to −4 at 13 · 13+ no-go" if o else ""
     extra = []
     if s.get("nw_nick"):
         extra.append(f"NW–N −{s['nw_nick']}")
@@ -121,6 +121,8 @@ def cells(s):
         sp.append("showers don't count")
     if s.get("kind") == "ridge":
         sp.append("under 10 mph most of the day: max 3")
+    if s.get("otb_from"):
+        sp.append(f"over the back only {short_rng(s['otb_from'])}; else too cross")
     c["Special"] = br(sp)
     c["XC blocked"] = br(f"{short_rng([b['from'], b['to']])} {e(b['why'])}" for b in s.get("blocked") or [])
     return c
@@ -133,17 +135,18 @@ GROUPS = [("Site", ["Type", "Launch", "Faces", "LZ", "Hours"]),
           ("Wind aloft", ["Too strong over", "Bad from", "Offshore", "Other aloft"]),
           ("Height of usable lift (MSL)", ["3 Site fly", "4 XC", "5 Great XC", "Height points"]),
           ("Special", ["Glass-off", "Special", "XC blocked"])]
-RULES = [("Start", "height of usable lift on the site's scale × how good launch wind and climb are (ridge: ridge wind)"),
+RULES = [("Start", "height of usable lift on the site's scale × climb (ridge: ridge wind); wind is judged once per day below"),
          ("Hours", "best 3 hours between 10 am and glass-off (height and climbs pick them)"),
-         ("Rain", "30% of runs wet −0.5 · 45% −1 · 60% −1.5 · showers −1 at most · real rain −2 at most · all window: no-go"),
+         ("Rain", "30% of runs wet −0.5 · 45% −1 · 60% −1.5 · showers −1 at most · real rain −2 at most · all window: no-go · only in the site's window; later rain: a warning"),
          ("Cloud", "mid/high cloud over half the sky: sun lost 20% −0.3 · 30% −0.5 · 45% −0.7 · 60%+ −1"),
-         ("Gusts", "through most of the window: over 10 −0.5 · 12 −1 · 15 −1.5 · 18 too windy · 10+ gusting 15+: max 2.5"),
-         ("Launch direction", "outer 20° of the window −0.3 · up to 20° outside (cross) −1 · further (behind): max 2"),
+         ("Soaring", "steady 9–14 mph onto the slope, dry, best 2 h 10–4: 2.8 at least (graded 6–9 and 14–18; less with gusts 4+ over)"),
+         ("Gusts", "typical gust: to 8 free · 10 −0.2 · 12 −0.5 · 14 −1 · 16+ −1.5 · within 4 of the wind: half · 18 too windy · 10+ gusting 15+: max 2.5"),
+         ("Launch direction", "outer 20° of the window −0.3 · up to 20° outside (cross) −1 · further (behind): max 2 · over the back / blown out in part of the best hours: that share of the score, most: no-go · strong: half"),
          ("Top of lift wind", "over 15 mph −0.5 · 20 −1 · 25 too windy · over the back aloft: max 2"),
-         ("Offshore", "3+ mph or LAX–DAG −3 mb −1 · 4+ or −4 mb max 2 · 6+ no-go"),
+         ("Offshore", "east in the flying layer: under 4 free, graded to −4 at 13, 13+ no-go · LAX–DAG −3 mb −1, −4 mb −1.5 only with 4+ mph east (larger counts) · −4 mb + 6 mph east: no-go"),
          ("Climb", "weak climbs scale the score down (0 m/s ×0.35 · 1 ×0.7 · 2+ ×1); XC needs 1 m/s"),
          ("A 5", "needs the site's great height, a breeze into launch and a clean day (else max 4)"),
-         ("Models", "HRRR + RRFS the next 2 days, then ECMWF, GFS, ICON; weighted blend"),
+         ("Models", "HRRR ×2 + RRFS, then RRFS + globals (RRFS 2:1, 1:1 at 2+ days), then globals; height/climb from the best two globals, wind from all blended; a global 1+ below the best is left out"),
          ("Day colour", "average of the two best San Diego mountain sites and Elsinore")]
 
 
