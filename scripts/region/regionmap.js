@@ -104,13 +104,16 @@ function radarVerdict(radar, regionId, date) {
 const REGION_SITES = { coast: ['torrey'], north: ['lb'], east: ['blossom'], south: ['otay', 'whalesv'], mountains: ['lagunahorse'],
   inland_empire: ['elsinore', 'soboba'], marshall: ['marshall'], santabarbara: ['santabarbara'], owens: ['owens'] };
 
+// the trip areas sit in their own band above the map (TOP high), toward where they are: Santa Barbara top left
+// (west-northwest), Owens top right (north, inland)
+const TOP = 170;
 // trip-area insets: map box [x, y, w, h] in map pixels, geographic bounds [lat0, lat1, lon0, lon1], a coast line
 // where there is one, and the launches
 const INSETS = [
-  { id: 'santabarbara', label: 'SANTA BARBARA ↖', box: [10, 318, 176, 92], bounds: [34.36, 34.62, -119.95, -119.08],
+  { id: 'santabarbara', label: 'SANTA BARBARA ↖', box: [0, -TOP + 6, 470, TOP - 18], bounds: [34.36, 34.62, -119.95, -119.08],
     coast: [[34.41, -119.98], [34.42, -119.85], [34.405, -119.70], [34.42, -119.60], [34.40, -119.52], [34.37, -119.43], [34.34, -119.30], [34.28, -119.20], [34.25, -119.05]],
-    sites: [['EJ Bowl · Skyport', 34.49, -119.70], ['Ojai', 34.5023, -119.169]] },
-  { id: 'owens', label: 'OWENS ↑', box: [10, 10, 118, 290], bounds: [36.35, 37.65, -118.55, -117.85],
+    sites: [['EJ Bowl · Skyport', 34.49, -119.70], ['Ojai', 34.5023, -119.169, 'end']] },
+  { id: 'owens', label: 'OWENS ↗', box: [FM.W - 120, -TOP + 6, 120, TOP - 18], bounds: [36.35, 37.65, -118.55, -117.85],
     sites: [["Walt's Pt", 36.4727, -118.1149], ["Flynn's", 37.3884, -118.295], ['Paiute', 37.5215, -118.295]] },
 ];
 
@@ -125,6 +128,8 @@ function box(kind, x, y, w, h, rot = 0, anchor = 'start') {
   const cx = anchor === 'middle' ? x : anchor === 'end' ? x - w / 2 : x + w / 2;
   BOXES.push({ kind, cx, cy: y - h * 0.35, w, h, rot });
 }
+const rect = (kind, cx, cy, w, h) => BOXES.push({ kind, cx, cy, w, h, rot: 0 });
+const hitRect = (cx, cy, w, h, kinds) => BOXES.some(b => kinds.includes(b.kind) && Math.abs(b.cx - cx) < (b.w + w) / 2 + 1 && Math.abs(b.cy - cy) < (b.h + h) / 2 + 1);
 const tw = (t, fs, k = 0.56, ls = 0) => t.length * (fs * k + ls);
 function clashes(x, y, w, h, anchor, kinds) {
   const cx = anchor === 'middle' ? x : anchor === 'end' ? x - w / 2 : x + w / 2, cy = y - h * 0.35;
@@ -176,7 +181,8 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
   const LAND = '#f5f4f0', WATER = '#cfe2ee', SHORE = '#9dbdd2', INK = '#1f2937', MUTED = '#6b7280', ROAD = '#e2b36a';
   const rate = (rg, dd) => regionRate(rg, dd, radar);
   const o = [];
-  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${SANS}" fill="${INK}">`);
+  const io = [];   // the insets, drawn outside the map's frame
+  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-TOP} ${W} ${H + TOP}" font-family="${SANS}" fill="${INK}">`);
   o.push(`<defs>
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
     <filter id="relief" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -245,6 +251,30 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
       });
     }
   }
+  // where the numbers come from (drawn further down): the SkyGram's points and the radar's launches and height points
+  const RADAR_COL = '#d23a2a', SG_COL = '#2563eb';
+  const mpts = measurePoints(D, opts.sites);
+  for (const m of mpts) if (!m.inset) rect('pt', fx(m.lon), fy(m.lat), 9, 9);
+  // label placement first, so no text sits on a point or on other text: the launch pills on their usual side (the
+  // other side when that one is taken), then the towns' names right, left, above or below their dot
+  const sitePl = SITES.map(([n, la, lo, side]) => {
+    const x = fx(lo), y = fy(la), lw = tw(n, 11.5, 0.6) + 12;
+    rect('site', x, y - 6, 18, 22);
+    const sides = side === 'left' ? ['left', 'right'] : ['right', 'left'];
+    const pick = sides.find(sd => !hitRect(sd === 'left' ? x - 12 - lw / 2 : x + 12 + lw / 2, y + 2.5, lw, 17, ['pt', 'site'])) || sides[0];
+    const px = pick === 'left' ? x - 12 - lw : x + 12;
+    rect('site', px + lw / 2, y + 2.5, lw, 17);
+    return [n, x, y, px, lw];
+  });
+  const townPl = TOWNS.map(([n, la, lo, sz]) => {
+    const x = fx(lo), y = fy(la), fs = 10 + sz, w = tw(n, fs, 0.56), h = fs + 2;
+    rect('town', x, y, 8, 8);
+    const pref = x > W - 130 ? ['l', 'r', 'u', 'd'] : ['r', 'l', 'u', 'd'];
+    const at = { r: [x + 7 + w / 2, y], l: [x - 7 - w / 2, y], u: [x, y - 11], d: [x, y + 12] };
+    const k = pref.find(q => !hitRect(at[q][0], at[q][1], w, h, ['pt', 'site', 'town'])) || pref[0];
+    rect('town', at[k][0], at[k][1], w, h);
+    return [n, x, y, sz, k, at[k]];
+  });
   // roads: white casing + warm line, small grey route labels
   for (const [num, pts, at] of ROADS) {
     const d = pts.map(P).join(' ');
@@ -252,14 +282,11 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     o.push(`<polyline points="${d}" fill="none" stroke="${ROAD}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`);
     const k = Math.min(pts.length - 2, Math.floor(at * (pts.length - 1))), a = pts[k], b = pts[k + 1];
     const sx = (fx(a[1]) + fx(b[1])) / 2, sy = (fy(a[0]) + fy(b[0])) / 2, iw = num.length > 2 ? 24 : 18;
-    if (clashes(sx, sy + 5, iw, 14, 'middle', ['site', 'town', 'shield'])) continue;
-    box('shield', sx, sy + 5, iw, 14, 0, 'middle');
+    if (hitRect(sx, sy - 0.5, iw, 13, ['site', 'town', 'shield', 'pt'])) continue;
+    rect('shield', sx, sy - 0.5, iw, 13);
     o.push(`<g transform="translate(${f(sx)} ${f(sy)})"><rect x="${-iw / 2}" y="-7" width="${iw}" height="13" rx="3" fill="#fff" stroke="#9ca3af" stroke-width=".8"/><text y="3.2" font-size="9" font-weight="700" text-anchor="middle" fill="#4b5563">${num}</text></g>`);
   }
-  // where the numbers come from: the SkyGram's points (open blue rings) and the radar's launches and height points
-  // (red dots); hover / long-press shows the name
-  const RADAR_COL = '#d23a2a', SG_COL = '#2563eb';
-  const mpts = measurePoints(D, opts.sites);
+  // the points: SkyGram's open blue rings, the radar's red dots; hover / long-press shows the name
   for (const m of mpts) {
     const x = fx(m.lon), y = fy(m.lat);
     if (x < 4 || x > W - 4 || y < 4 || y > H - 4 || m.inset) continue;
@@ -271,21 +298,19 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     const x = fx(lo), y = fy(la);
     if (x < 8 || x > W - 8 || y < 8 || y > H - 8) continue;
     const sw = tw(n + ' ' + ft.toLocaleString('en-US') + "'", 9);
-    if (clashes(x + 6, y + 3, sw, 9, 'start', ['site', 'town', 'shield']) || clashes(x, y + 2, 9, 9, 'middle', ['site', 'town', 'shield'])) continue;
-    box('summit', x + 6, y + 3, sw, 9); box('summit', x, y + 2, 9, 9, 0, 'middle');
+    if (hitRect(x + 6 + sw / 2, y, sw, 10, ['site', 'town', 'shield', 'pt', 'summit']) || hitRect(x, y - 1, 9, 9, ['site', 'town', 'shield', 'pt', 'summit'])) continue;
+    rect('summit', x + 6 + sw / 2, y, sw, 10); rect('summit', x, y - 1, 9, 9);
     o.push(`<path d="M${f(x)} ${f(y - 4.5)} l4.2 7 h-8.4 z" fill="#5b5141"/>`);
     o.push(`<text x="${f(x + 6)}" y="${f(y + 3)}" font-size="9" fill="#6b6457" stroke="${LAND}" stroke-width="2.5" paint-order="stroke">${n} ${ft.toLocaleString('en-US')}′</text>`);
   }
   // towns
-  for (const [n, la, lo, sz] of TOWNS) {
-    const x = fx(lo), y = fy(la), left = x > W - 130, fs = 10 + sz;
+  for (const [n, x, y, sz, k, [lx, ly]] of townPl) {
+    const fs = 10 + sz;
     o.push(`<circle cx="${f(x)}" cy="${f(y)}" r="${sz >= 3 ? 3.6 : 2.6}" fill="#4b5563" stroke="#fff" stroke-width="1.4"/>`);
-    o.push(`<text x="${f(left ? x - 7 : x + 7)}" y="${f(y + 4)}" text-anchor="${left ? 'end' : 'start'}" font-size="${fs}" font-weight="${sz >= 3 ? 600 : 500}" fill="#374151" stroke="${LAND}" stroke-width="3" stroke-opacity=".9" paint-order="stroke">${n}</text>`);
+    o.push(`<text x="${f(lx)}" y="${f(ly + fs * 0.36)}" text-anchor="middle" font-size="${fs}" font-weight="${sz >= 3 ? 600 : 500}" fill="#374151" stroke="${LAND}" stroke-width="3" stroke-opacity=".9" paint-order="stroke">${n}</text>`);
   }
   // launch sites: orange pin with a white glider, label in a white pill
-  for (const [n, la, lo, side] of SITES) {
-    const x = fx(lo), y = fy(la), lw = tw(n, 11.5, 0.6) + 12, left = side === 'left';
-    const px = left ? x - 12 - lw : x + 12;
+  for (const [n, x, y, px, lw] of sitePl) {
     o.push(`<g filter="url(#shadow)"><path d="M${f(x)} ${f(y + 9)} c-2 -4 -9 -8 -9 -15 a9 9 0 0 1 18 0 c0 7 -7 11 -9 15z" fill="#ea580c" stroke="#fff" stroke-width="1.6"/>
       <path d="M${f(x - 5)} ${f(y - 6)} q5 -5 10 0 M${f(x - 4.5)} ${f(y - 6)} L${f(x)} ${f(y - 1)} L${f(x + 4.5)} ${f(y - 6)}" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>`);
     o.push(`<g filter="url(#shadow)"><rect x="${f(px)}" y="${f(y - 6)}" width="${f(lw)}" height="17" rx="8.5" fill="#fff"/></g>`);
@@ -301,7 +326,7 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     const bw = w * Math.cos(a) + h * Math.sin(a), bh = w * Math.sin(a) + h * Math.cos(a);
     const spot = OFFS.map(([dla, dlo]) => [fx(lo0 + dlo), fy(la0 + dla)]).find(([x, y]) =>
       x - bw / 2 > 6 && x + bw / 2 < W - 6 && y - bh / 2 > 6 && y + bh / 2 < H - 6 &&
-      !clashes(x, y + bh * 0.35, bw, bh, 'middle', ['site', 'town', 'shield', 'summit', 'title', 'compass', 'range']));
+      !clashes(x, y + bh * 0.35, bw, bh, 'middle', ['site', 'town', 'shield', 'summit', 'title', 'compass', 'range', 'pt']));
     if (!spot) continue;
     const [x, y] = spot;
     box('range', x, y + bh * 0.35, bw, bh, 0, 'middle');
@@ -315,25 +340,34 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     const ix = lo => bx + pad + (lo - lo0) / (lo1 - lo0) * (bw - 2 * pad), iy = la => by + 22 + (la1 - la) / (la1 - la0) * (bh - 22 - pad);
     const IP = ([la, lo]) => `${f(ix(lo))},${f(iy(la))}`;
     const v = rate(rg, rg.days[Math.min(day, rg.days.length - 1)]);
-    box('title', bx + bw / 2, by + bh * 0.65, bw, bh, 0, 'middle');
-    o.push(`<g filter="url(#shadow)"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="${LAND}"/></g>`);
-    o.push(`<clipPath id="ic_${ins.id}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"/></clipPath><g clip-path="url(#ic_${ins.id})">`);
-    if (ins.coast) o.push(`<polygon points="${ins.coast.map(IP).join(' ')} ${bx - 20},${by + bh + 20}" fill="${WATER}" stroke="${SHORE}" stroke-width="1.1"/>`);
+    io.push(`<g filter="url(#shadow)"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="${LAND}"/></g>`);
+    io.push(`<clipPath id="ic_${ins.id}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"/></clipPath><g clip-path="url(#ic_${ins.id})">`);
+    if (ins.coast) io.push(`<polygon points="${ins.coast.map(IP).join(' ')} ${bx - 20},${by + bh + 20}" fill="${WATER}" stroke="${SHORE}" stroke-width="1.1"/>`);
     const idd = roundD(rg.poly.map(([la, lo]) => [ix(lo), iy(la)]), 9);
-    o.push(`<clipPath id="ri_${ins.id}"><path d="${idd}"/></clipPath><path d="${idd}" clip-path="url(#ri_${ins.id})" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".14" stroke="${v != null ? scoreCol(v) : '#cbd5e1'}" stroke-width="10" stroke-opacity=".85" stroke-linejoin="round"/><path d="${idd}" fill="none" stroke="#fff" stroke-width="1.4"/>`);
+    io.push(`<clipPath id="ri_${ins.id}"><path d="${idd}"/></clipPath><path d="${idd}" clip-path="url(#ri_${ins.id})" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".14" stroke="${v != null ? scoreCol(v) : '#cbd5e1'}" stroke-width="10" stroke-opacity=".85" stroke-linejoin="round"/><path d="${idd}" fill="none" stroke="#fff" stroke-width="1.4"/>`);
     for (const m of mpts.filter((q) => q.inset === ins.id)) {
       const x = ix(m.lon), y = iy(m.lat);
-      o.push(m.sg ? `<circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="#fff" fill-opacity=".7" stroke="${SG_COL}" stroke-width="1.3"><title>${m.name}</title></circle>`
+      io.push(m.sg ? `<circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="#fff" fill-opacity=".7" stroke="${SG_COL}" stroke-width="1.3"><title>${m.name}</title></circle>`
                   : `<circle cx="${f(x)}" cy="${f(y)}" r="2.4" fill="${RADAR_COL}" stroke="#fff" stroke-width=".8"><title>${m.name}</title></circle>`);
     }
-    for (const [n, la, lo] of ins.sites) {
-      const x = ix(lo), y = iy(la);
-      o.push(`<circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="#ea580c" stroke="#fff" stroke-width="1.3"/>`);
-      o.push(`<text x="${f(x + 6)}" y="${f(y + 3.5)}" font-size="9.5" font-weight="700" fill="#9a3412" stroke="${LAND}" stroke-width="2.5" paint-order="stroke">${n}</text>`);
+    // inset labels: right, left, above or below their launch, wherever no point or other label sits
+    const taken = mpts.filter((q) => q.inset === ins.id).map((q) => [ix(q.lon), iy(q.lat), 8, 8]).concat(ins.sites.map(([, la, lo]) => [ix(lo), iy(la), 9, 9]));
+    const free = (cx, cy, w, h, self) => cx - w / 2 > bx + 2 && cx + w / 2 < bx + bw - 2 && cy - h / 2 > by + 18 && cy + h / 2 < by + bh - 2 &&
+      !taken.some(([tx, ty, tw_, th], i) => i !== self && Math.abs(tx - cx) < (tw_ + w) / 2 && Math.abs(ty - cy) < (th + h) / 2);
+    for (const [si, [n, la, lo, anc]] of ins.sites.entries()) {
+      const x = ix(lo), y = iy(la), lw = tw(n, 9.5, 0.6), self = taken.length - ins.sites.length + si;
+      const opts_ = { r: [x + 6 + lw / 2, y], l: [x - 6 - lw / 2, y], u: [x, y - 10], d: [x, y + 11], u2: [x, y - 16], d2: [x, y + 17], u3: [x, y - 23], d3: [x, y + 24] };
+      const order = anc === 'end' ? ['l', 'u', 'd', 'u2', 'd2', 'u3', 'd3', 'r'] : ['r', 'l', 'u', 'd', 'u2', 'd2', 'u3', 'd3'];
+      const k = order.find((q) => free(opts_[q][0], opts_[q][1], lw, 11, self)) || order[0];
+      taken.push([opts_[k][0], opts_[k][1], lw, 11]);
+      ins._lab = ins._lab || {}; ins._lab[n] = opts_[k];
+      io.push(`<circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="#ea580c" stroke="#fff" stroke-width="1.3"/>`);
+      const [lx, ly] = ins._lab[n];
+      io.push(`<text x="${f(lx)}" y="${f(ly + 3.4)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412" stroke="${LAND}" stroke-width="2.5" paint-order="stroke">${n}</text>`);
     }
-    o.push(`</g><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="#d1d5db"/>`);
-    o.push(`<text x="${bx + 10}" y="${by + 15}" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="${MUTED}">${ins.label}</text>`);
-    o.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#000" fill-opacity="0"/></g>`);
+    io.push(`</g><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="#d1d5db"/>`);
+    io.push(`<text x="${bx + 10}" y="${by + 15}" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="${MUTED}">${ins.label}</text>`);
+    io.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#000" fill-opacity="0"/></g>`);
   }
   // tap targets: the whole region (names live in the panel that opens; the map shows colour only)
   for (const rg of regs.filter(x => !x.inset)) o.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><path d="${regionD(rg)}" fill="#000" fill-opacity="0"/></g>`);
@@ -355,6 +389,7 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
   const mi = 10 / 69 / Math.cos(33.2 * Math.PI / 180) / (FM.lon1 - FM.lon0) * W;
   o.push(`<g transform="translate(${f(W - 22 - mi)} ${H - 22})"><rect width="${f(mi)}" height="4" rx="2" fill="#9ca3af"/><rect width="${f(mi / 2)}" height="4" rx="2" fill="#4b5563"/><text y="-5" font-size="9.5" fill="${MUTED}">0</text><text x="${f(mi)}" y="-5" font-size="9.5" text-anchor="end" fill="${MUTED}">10 mi</text></g>`);
   o.push(`</g><rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="none" stroke="#d1d5db"/>`);
+  o.push(...io);
   o.push('</svg>');
   return o.join('\n');
 }
