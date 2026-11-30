@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-30T07:28Z",
+ "generated": "2026-11-30T08:02Z",
  "week": {
-  "visits": 930,
-  "events": 735
+  "visits": 934,
+  "events": 739
  },
  "month": {
-  "visits": 1985,
-  "events": 1497
+  "visits": 1989,
+  "events": 1501
  },
  "daily": [
   {
@@ -51,11 +51,15 @@
   },
   {
    "day": "2026-11-29",
-   "n": 101
+   "n": 104
+  },
+  {
+   "day": "2026-11-30",
+   "n": 1
   }
  ],
  "today": {
-  "visits": 101
+  "visits": 1
  },
  "pages": [
   {
@@ -99,7 +103,7 @@
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 288,
+   "count": 289,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -112,13 +116,13 @@
     "2026-11-26": 13,
     "2026-11-27": 22,
     "2026-11-28": 21,
-    "2026-11-29": 16
+    "2026-11-29": 17
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 235,
+   "count": 236,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -131,13 +135,13 @@
     "2026-11-26": 11,
     "2026-11-27": 13,
     "2026-11-28": 20,
-    "2026-11-29": 13
+    "2026-11-29": 14
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 166,
+   "count": 167,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -150,7 +154,7 @@
     "2026-11-26": 7,
     "2026-11-27": 7,
     "2026-11-28": 13,
-    "2026-11-29": 11
+    "2026-11-29": 12
    }
   },
   {
@@ -175,7 +179,7 @@
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 122,
+   "count": 123,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -188,7 +192,8 @@
     "2026-11-26": 6,
     "2026-11-27": 10,
     "2026-11-28": 12,
-    "2026-11-29": 6
+    "2026-11-29": 6,
+    "2026-11-30": 1
    }
   },
   {
@@ -333,7 +338,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 1793
+   "count": 1797
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -347,7 +352,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 1576
+   "count": 1588
   },
   {
    "name": "Tablet",
@@ -355,7 +360,7 @@
   },
   {
    "name": "Computer",
-   "count": 347
+   "count": 355
   },
   {
    "name": "Large computer screen",
@@ -365,15 +370,15 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 883
+   "count": 888
   },
   {
    "name": "Android",
-   "count": 709
+   "count": 716
   },
   {
    "name": "macOS",
-   "count": 311
+   "count": 319
   },
   {
    "name": "Windows",
@@ -387,11 +392,11 @@
  "locations": [
   {
    "name": "United States",
-   "count": 1733
+   "count": 1746
   },
   {
    "name": "Germany",
-   "count": 212
+   "count": 219
   },
   {
    "name": "United Kingdom",
