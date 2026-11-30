@@ -1,19 +1,19 @@
 {
   "title": "nkx_0000Z_30_Nov_2026",
-  "source": "https://www.spc.noaa.gov/exper/soundings/26113000_OBS/NKX.txt",
-  "fetched": "2026-11-30T04:20Z",
-  "surface_ft": 449,
+  "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-11-30%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
+  "fetched": "2026-11-30T07:28Z",
+  "surface_ft": 440,
   "surface_temp_f": 67,
   "surface_dewpoint_f": 56,
-  "cloudbase_ft_msl": 7800,
-  "trigger_temp_f": 89,
+  "cloudbase_ft_msl": 7700,
+  "trigger_temp_f": 88,
   "forecast_high": {
-    "day": "2026-11-29",
-    "label": "today",
-    "median_f": 71.7,
-    "p10_f": 69.6,
-    "p90_f": 72.7,
-    "hrrr_f": null,
+    "day": "2026-11-30",
+    "label": "tomorrow",
+    "median_f": 68.5,
+    "p10_f": 66.1,
+    "p90_f": 70.6,
+    "hrrr_f": 67,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,11 +24,11 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-11-30T04:21Z",
+    "fetched": "2026-11-30T07:28Z",
     "thermal_tops": {
-      "median_ft": 2700,
-      "low_ft": 2600,
-      "high_ft": 2800
+      "median_ft": 800,
+      "low_ft": 500,
+      "high_ft": 2700
     }
   },
   "thermal_tops_ft": [
@@ -50,7 +50,7 @@
     },
     {
       "surface_f": 80,
-      "top_ft": 3500
+      "top_ft": 3400
     }
   ]
 }
