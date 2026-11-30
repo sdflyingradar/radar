@@ -163,13 +163,16 @@ def base_breakdown(D, base_r):
     cats = sorted({c for v in bp.values() for c in v["loss"]})
     loss = {c: mean(lambda v, c=c: v["loss"].get(c, 0.0)) for c in cats}
     glass = mean(lambda v: v.get("glass", 0.0))
-    rest = base_r - (lv - sum(loss.values()) + glass)
+    soar = mean(lambda v: v.get("soar", 0.0))
+    rest = base_r - (lv - sum(loss.values()) + glass + soar)
     steps = [[c, -round(x, 2)] for c, x in sorted(loss.items(), key=lambda t: -t[1]) if x >= 0.05]
     # which models a step comes from, when not all of them (e.g. offshore in ICON only), with their wind aloft
     for st in steps:
         who = [k for k, v in bp.items() if v["loss"].get(st[0], 0.0) >= 0.3]
         if who and len(who) < len(bp):
             st.append([[k, [round(D[k]["tw13"][0]), round(D[k]["tw13"][1] * 1.15078)] if D[k].get("tw13") else None] for k in who])
+    if soar >= 0.05:
+        steps.append(["soar", round(soar, 2)])
     if glass >= 0.05:
         steps.append(["glass", round(glass, 2)])
     if abs(rest) >= 0.05:
@@ -824,6 +827,12 @@ REASON_TEXT = {
 }
 GUST_WARN_MPH, GUST_NOGO_MPH = 12, 18          # thermal sites: gusty from 12 mph, too windy from 18 mph
 SINK = 1.1   # paraglider sink rate in a thermal turn, m/s (about 1.0-1.2)
+# soaring (dynamic lift) at the thermal sites: a fairly steady wind straight onto the slope holds pilots up without
+# thermals, so the hour is worth at least a decent site-flying day. Graded on the launch wind: nothing at 6 mph,
+# full from 9 to 14 mph, nothing again at 18; less when the gusts run above the mean (4 mph over it), none at 8 over
+SOAR_R = 2.8
+SOAR_MPH = (6.0, 9.0, 14.0, 18.0)
+SOAR_SPREAD = 4.0
 XC_MIN_CLIMB = 1.0   # XC needs at least this climb rate (m/s) in the core
 CORE = 1.4   # a pilot climbs in the core: about 1.4 x W* (the area-average updraft), so climb = CORE*W* - SINK
 LIGHT_MPH, LIGHT_GUST_MPH = 4, 8   # at the thermal sites a launch wind this light (4g8 or less) does not
@@ -1111,6 +1120,20 @@ def score_hour(site, hr, i, levels, elev_m):
         if over >= 0:
             wind_f = 1.0 if a_max is None or a_max <= site["aloft_max_kt"] - 3 else 0.8
             xc_s = (0.35 + 0.65 * clamp(over / site.get("xc_span_ft", 1500))) * wind_f * clamp(wstar / 2.0, 0.6, 1.0)
+    # soaring: the wind straight onto the slope (inside the launch window, not light thermal air), graded on its
+    # speed and steadiness; q's other causes (gusts, offshore, storms...) still count, the height over launch and
+    # the climb don't (it is dynamic lift, not thermals)
+    soar_s, soar_r = 0.0, 1.0
+    if (site["kind"] not in ("ridge", "convergence") and site.get("soar", True) and lw_mph is not None and ld is not None
+            and on and not light and (site_face(site) is None or off_window(site, ld) <= 0)
+            and not ({"rain", "showers", "aloft"} & set(codes))):          # dry, and no strong wind aloft
+        a0, a1, b1, b0 = SOAR_MPH
+        soar_s = clamp((lw_mph - a0) / (a1 - a0)) if lw_mph < a1 else 1.0 if lw_mph <= b1 else clamp((b0 - lw_mph) / (b0 - b1))
+        spread = (lg_mph - lw_mph) if lg_mph is not None else 0.0
+        if spread > SOAR_SPREAD:
+            soar_s *= clamp(1 - (spread - SOAR_SPREAD) / 4.0)
+        q_dyn = q / qp.get("lowlift", 1.0) if qp.get("lowlift", 1.0) > 1e-6 else q
+        soar_r = 1.0 + (SOAR_R - 1.0) * soar_s * clamp(q_dyn / 0.6)
     glass = (on is True and lw_mph is not None and 5 <= lw_mph <= 13 and cape < 500
              and not bad_dir and (a_max is None or a_max <= site["aloft_max_kt"]))
     dbg = {"z0": round(z0 * FT), "t2": round(t2, 1), "td": round(td, 1) if td is not None else None,
@@ -1126,7 +1149,10 @@ def score_hour(site, hr, i, levels, elev_m):
             "launch_pts": launch_pts if launch_pts is not None else (1.0 if good_launch else 0.0),
             "dbg": [top_parcel, blh, base, z0],              # height ingredients, for calibration only
             "usable": usable, "usable_show": usable_show, "peak_top": peak_top, "base": base, "agl": agl, "wstar": wstar, "climb": max(0.0, climb_ms if climb_ms is not None else CORE * wstar - SINK),
-            "gcat": gcat, "qp": qp, "cf": cf,
+            "gcat": gcat, "qp": qp, "cf": cf, "soar_s": soar_s, "soar_r": soar_r,
+            # the rating's q leaves out the height over launch: the height level (ceil_level) already counts it,
+            # so it isn't taken off twice. The full q (with it) still picks the window
+            "q_rate": q / qp.get("lowlift", 1.0) if qp.get("lowlift", 1.0) > 1e-6 else q,
             "into": bool(on and lw_mph is not None and lw_mph >= max(3.0, lo)),   # blowing into the launch, not just light
             "off": (off_window(site, ld) if site_face(site) is not None and ld is not None
                     and lw_mph is not None and not light and (site["kind"] != "ridge" or lw_mph > 4) else None),
@@ -1373,7 +1399,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
             # drift aloft stays out of the score, so XC itself is a verdict read off the finished score.)
             if sc["climb"] < XC_MIN_CLIMB and sc["peak_top"] * FT >= (site.get("xc_top_ft") or 1e9):
                 lv = min(lv, 3.4)
-            return 1.0 + (lv - 1.0) * clamp(sc["q"] / 0.6) * sc.get("cf", 1.0)
+            return max(1.0 + (lv - 1.0) * clamp(sc.get("q_rate", sc["q"]) / 0.6) * sc.get("cf", 1.0), sc.get("soar_r", 1.0))
         if style == "convergence":
             conv = [(h, sc) for h, sc in win if sc["xc_s"] > 0]
             if conv:
@@ -1418,7 +1444,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
                 best_h, sc = max(launchable + during, key=lambda x: x[1]["peak_top"])
                 h4 = best4_height(launchable + during, site.get("_bias_m", 0.0))
                 peak = h4 if h4 is not None else sc["peak_top"]
-                lv = 1.0 + (ceil_level(site, peak * FT) - 1.0) * max(clamp(x["q"] / 0.6) * x.get("cf", 1.0) for _, x in launchable)
+                lv = 1.0 + (ceil_level(site, peak * FT) - 1.0) * max(clamp(x.get("q_rate", x["q"]) / 0.6) * x.get("cf", 1.0) for _, x in launchable)
                 if switch_h is None or switch_h > 16:
                     rating = min(lv, 3.2)
                     switch_tag = "late switch" if switch_h else "no switch"
@@ -1448,12 +1474,25 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
                 top_ft_ = (h4 if h4 is not None else _sc["peak_top"]) * FT
                 lv_raw = ceil_level(site, top_ft_)
                 lv = lv_raw if (_sc["climb"] >= XC_MIN_CLIMB or top_ft_ < (site.get("xc_top_ft") or 1e9)) else min(lv_raw, 3.4)
-                parts.append(score_parts(lv_raw, lv, _sc["q"], _sc.get("qp") or {}, _sc.get("cf", 1.0)))
+                qr = _sc.get("q_rate", _sc["q"])
+                sp = score_parts(lv_raw, lv, qr, {c_: m_ for c_, m_ in (_sc.get("qp") or {}).items() if c_ != "lowlift"}, _sc.get("cf", 1.0))
+                therm = 1.0 + (lv - 1.0) * clamp(qr / 0.6) * _sc.get("cf", 1.0)
+                sp["soar"] = max(0.0, _sc.get("soar_r", 1.0) - therm)      # what soaring adds over the thermal score
+                parts.append(sp)
             base_parts = {"lv": sum(x["lv"] for x in parts) / len(parts),
-                          "loss": {c_: sum(x["loss"].get(c_, 0.0) for x in parts) / len(parts) for c_ in {c for x in parts for c in x["loss"]}}}
+                          "loss": {c_: sum(x["loss"].get(c_, 0.0) for x in parts) / len(parts) for c_ in {c for x in parts for c in x["loss"]}},
+                          "soar": sum(x["soar"] for x in parts) / len(parts)}
+            # soaring doesn't wait for the thermal window: the two best soaring hours of the day (10 am to 4 pm)
+            soar_hrs = sorted((x["soar_r"] for h_, x in hours if 10 <= h_ <= 16 and x.get("soar_r")), reverse=True)[:2]
+            if len(soar_hrs) == 2 and sum(soar_hrs) / 2 > rating:
+                base_parts["soar"] += sum(soar_hrs) / 2 - rating
+                rating = sum(soar_hrs) / 2
             best_h, _r, sc = ranked[0]
             peak = h4 if h4 is not None else sum(x[2]["peak_top"] for x in ranked) / len(ranked)
             xc_now = bool(site.get("xc_top_ft")) and rating >= 3.5
+    sw_h = max(((h_, x) for h_, x in hours if 10 <= h_ <= 16 and x.get("lw") is not None and x.get("ld") is not None),
+               key=lambda t: t[1].get("soar_r", 1.0), default=None)
+    soar_wind = (sw_h[1]["ld"], sw_h[1]["lw"]) if sw_h and sw_h[1].get("soar_r", 1.0) > 1.0 else None
     glass_led = False   # glass-off no longer names the day (a pill only)
     if style == "ridge":
         label = "Thermal day" if xc_now else ("Ridge soaring" if local >= 0.5 else ("Marginal" if rating >= 1.6 else "No go"))
@@ -1536,7 +1575,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
         "hrs": [(h, x["usable_show"]) for h, x in hours],
         "tw13": h13["tw"] if h13 else None,
         "wind_1pm": wind_1pm, "win": [w0, w1],
-        "wind_now": wind_now, "wind_later": wind_later,
+        "wind_now": wind_now, "wind_later": wind_later, "soar_wind": soar_wind,
         "rating": rating, "local": local, "windy_share": windy_share, "ridge10": ridge10,
         # share of the window with wind at the top of lift from behind the launch (outside its directions and its
         # cross sectors) at 10 mph or more: "over the back aloft"
@@ -1569,6 +1608,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
         "gust10": sum(1 for s in blk if (s.get("lg") or 0) > 10) / len(blk),
         # the window's typical gust at launch (median), for the graded gust deduction
         "gust_med": median([s.get("lg") or 0 for s in blk]),
+        "lw_med": median([s.get("lw") or 0 for s in blk]),
         "gust15": sum(1 for s in blk if (s.get("lg") or 0) > 15) / len(blk),
         "strong": sum(1 for s in blk if (s.get("lw") or 0) >= 10 and (s.get("lg") or 0) >= 15) / len(blk),
         "top_wind": (lambda v: sorted(v)[len(v) // 2] if v else None)([s["tw"][1] * 1.15078 for s in blk if s.get("tw")]),
@@ -1584,7 +1624,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
         "dbg": [[h, x["dbg"]] for h, x in hours if 9 <= h <= 16],
         # how good each hour is on the 1-5 scale (height level x conditions), for the hour strip on the site card
         "hr": {h: round(min(1.0 + 3.0 * clamp(x["q"] / 0.7), 4.0 if (x["lw"] or 0) >= RIDGE_GOOD_MPH else 3.4) if style == "ridge"   # ridge: up to 4, a 3 under 10 mph
-                        else (1.0 + (ceil_level(site, x["peak_top"] * FT) - 1.0) * clamp(x["q"] / 0.6) * x.get("cf", 1.0)), 2)
+                        else max(1.0 + (ceil_level(site, x["peak_top"] * FT) - 1.0) * clamp(x.get("q_rate", x["q"]) / 0.6) * x.get("cf", 1.0), x.get("soar_r", 1.0)), 2)
                for h, x in hours if 9 <= h <= 18},
         # launch wind each hour (direction, mph, gust mph), for the ridge site's hour strip
         "hw": {h: [round(x["ld"]) if x["ld"] is not None else None, round(x["lw"]) if x["lw"] is not None else None,
@@ -1639,6 +1679,9 @@ def note_for(site, a, xc):
         return ""                                   # routes are planned by hand with the usual soaring tools
     if a["label"] == "Glass-off":
         return ""                                   # the label says it all
+    if a["label"] in ("Thermal", "Marginal") and site["kind"] != "ridge" and (a.get("base_parts") or {}).get("soar", 0) >= 0.15:
+        w = a.get("soar_wind") or a.get("wind_1pm")      # the wind onto the slope in the best soaring hour
+        return f"soaring, {compass(w[0])} {round(w[1])} mph" if w else "soaring"
     if a["label"] in ("Thermal", "Ridge soaring", "XC"):
         if site["kind"] == "ridge":
             w = a.get("wind_1pm") or a.get("wind_now")
@@ -2427,9 +2470,13 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                     pts_ = ((8, 0.0), (10, 0.2), (12, 0.5), (14, 1.0), (16, 1.5))
                     cut = 1.5 if g >= 16 else next((c0 + (c1 - c0) * (g - g0) / (g1 - g0) for (g0, c0), (g1, c1)
                                                     in zip(pts_, pts_[1:]) if g0 <= g < g1), 0.0)
+                    # a steady wind is not gusty: gusts under 4 mph over the mean wind cost half
+                    steady = g - gf("lw_med") < 4
+                    if steady:
+                        cut *= 0.5
                     if cut >= 0.05:
                         lab = ("gusts over 15 mph" if g > 15 else "gusts over 12 mph" if g > 12 else
-                               "gusts over 10 mph" if g > 10 else f"gusts {g:.0f} mph")
+                               "gusts over 10 mph" if g > 10 else f"gusts {g:.0f} mph") + (", steady" if steady else "")
                         r0 = rating; rating = max(1.0, rating - cut); note_adj(lab, r0)
                     if gf("strong") >= 0.5:
                         caps.append((2.5, "strong wind: 2.5 at most"))
@@ -2560,6 +2607,11 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                              and shower_p < 0.5)          # not on a showery day
             if glass_day:
                 tags.append("glass-off")
+            # soaring: the wind onto the slope carries the day (it adds 0.15+ over the thermals, models blended)
+            if not ridge and D and label != "No go":
+                _tw = sum(model_weight(k, D) for k in D) or 1
+                if sum(model_weight(k, D) * ((a.get("base_parts") or {}).get("soar", 0.0)) for k, a in D.items()) / _tw >= 0.15:
+                    tags.append("soaring")
             # a warning only (no points): windy through most of the window, whatever the direction (not Torrey,
             # which needs the wind)
             if not ridge and D and blend({k: a.get("breezy_share", 0.0) for k, a in D.items()}) >= 0.6:
