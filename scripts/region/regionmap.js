@@ -6,6 +6,32 @@ FM.H = Math.round(FM.W * (FM.lat1 - FM.lat0) / ((FM.lon1 - FM.lon0) * Math.cos(3
 const fx = lo => (lo - FM.lon0) / (FM.lon1 - FM.lon0) * FM.W;
 const fy = la => (FM.lat1 - la) / (FM.lat1 - FM.lat0) * FM.H;
 const P = ([la, lo]) => `${fx(lo).toFixed(1)},${fy(la).toFixed(1)}`;
+
+/* how the areas are drawn (the map only: what each area measures is its own polygon in build_region.py): a bit
+   more generous, so they fill the map between them, and with rounded corners */
+const SHAPES = {
+  coast: [[33.46, -117.62], [33.46, -117.42], [33.20, -117.28], [33.10, -117.25], [32.95, -117.18], [32.80, -117.13], [32.65, -117.03],
+          [32.54, -117.00], [32.53, -117.20], [32.70, -117.32], [32.95, -117.34], [33.15, -117.45]],
+  palomar: [[33.45, -116.98], [33.45, -116.66], [33.22, -116.66], [33.22, -116.95], [33.09, -116.95], [33.12, -117.08], [33.33, -117.05]],
+  inland_empire: [[33.95, -117.70], [33.95, -116.80], [33.45, -116.80], [33.45, -116.98], [33.33, -117.05], [33.12, -117.08], [33.14, -117.17],
+                  [33.19, -117.24], [33.20, -117.28], [33.46, -117.42], [33.62, -117.70]],
+  palmsj: [[34.44, -116.65], [34.44, -116.0], [33.45, -116.0], [33.45, -116.80], [33.95, -116.80], [34.05, -116.65]],
+  marshall: [[34.44, -117.72], [34.44, -116.65], [34.05, -116.65], [34.05, -116.80], [33.95, -116.80], [33.95, -117.70], [34.05, -117.72]],
+};
+const shapeOf = (rg) => SHAPES[rg.id] || rg.poly;
+/* a closed path through pixel points with rounded corners (radius r, less on short edges) */
+function roundD(pts, r) {
+  const n = pts.length, out = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[(i - 1 + n) % n], b = pts[i], c = pts[(i + 1) % n];
+    const la = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1;
+    const ra = Math.min(r, la / 2.2), rc = Math.min(r, lc / 2.2);
+    const p0 = [b[0] + (a[0] - b[0]) * ra / la, b[1] + (a[1] - b[1]) * ra / la], p1 = [b[0] + (c[0] - b[0]) * rc / lc, b[1] + (c[1] - b[1]) * rc / lc];
+    out.push(`${i ? 'L' : 'M'}${p0[0].toFixed(1)} ${p0[1].toFixed(1)}Q${b[0].toFixed(1)} ${b[1].toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`);
+  }
+  return out.join('') + 'Z';
+}
+const regionD = (rg, r = 30) => roundD(shapeOf(rg).map(([la, lo]) => [fx(lo), fy(la)]), r);
 const SCORE_COL = { 1: '#d8402f', 2: '#f0991e', 3: '#e6cb2e', 4: '#3aa457', 5: '#2f7fcf' };
 function scoreCol(r) {
   const x = Math.max(1, Math.min(5, r)), lo = Math.floor(x), hi = Math.min(5, lo + 1), t = x - lo;
@@ -81,10 +107,10 @@ const REGION_SITES = { coast: ['torrey'], north: ['lb'], east: ['blossom'], sout
 // trip-area insets: map box [x, y, w, h] in map pixels, geographic bounds [lat0, lat1, lon0, lon1], a coast line
 // where there is one, and the launches
 const INSETS = [
-  { id: 'santabarbara', label: 'SANTA BARBARA', box: [10, 800, 190, 96], bounds: [34.36, 34.62, -119.95, -119.08],
+  { id: 'santabarbara', label: 'SANTA BARBARA ↖', box: [10, 318, 176, 92], bounds: [34.36, 34.62, -119.95, -119.08],
     coast: [[34.41, -119.98], [34.42, -119.85], [34.405, -119.70], [34.42, -119.60], [34.40, -119.52], [34.37, -119.43], [34.34, -119.30], [34.28, -119.20], [34.25, -119.05]],
     sites: [['EJ Bowl · Skyport', 34.49, -119.70], ['Ojai', 34.5023, -119.169]] },
-  { id: 'owens', label: 'OWENS VALLEY', box: [14, 916, 130, 280], bounds: [36.35, 37.65, -118.55, -117.85],
+  { id: 'owens', label: 'OWENS ↑', box: [10, 10, 118, 290], bounds: [36.35, 37.65, -118.55, -117.85],
     sites: [["Walt's Pt", 36.4727, -118.1149], ["Flynn's", 37.3884, -118.295], ['Paiute', 37.5215, -118.295]] },
 ];
 
@@ -123,7 +149,7 @@ function miniMapSVG(D, day, radar) {
   for (const rg of D.regions.filter(x => !x.inset)) {
     const dd = rg.days.find(x => x.date === (D.regions[0].days[day] || {}).date) || rg.days[Math.min(day, rg.days.length - 1)];
     const v = regionRate(rg, dd, radar);
-    o.push(`<polygon points="${rg.poly.map(P).join(' ')}" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".6" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>`);
+    o.push(`<path d="${regionD(rg, 22)}" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".6" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>`);
   }
   o.push('</svg>');
   return o.join('');
@@ -180,10 +206,10 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
   // regions: a rim in the score colour just inside each border (the map stays readable) + thin white borders
   const regs = D.regions;
   for (const rg of regs.filter(x => !x.inset)) {
-    const v = rate(rg, rg.days[Math.min(day, rg.days.length - 1)]), pts = rg.poly.map(P).join(' ');
-    o.push(`<clipPath id="rc_${rg.id}"><polygon points="${pts}"/></clipPath><polygon points="${pts}" clip-path="url(#rc_${rg.id})" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".14" stroke="${v != null ? scoreCol(v) : '#cbd5e1'}" stroke-width="14" stroke-opacity=".85" stroke-linejoin="round"/>`);
+    const v = rate(rg, rg.days[Math.min(day, rg.days.length - 1)]), d = regionD(rg);
+    o.push(`<clipPath id="rc_${rg.id}"><path d="${d}"/></clipPath><path d="${d}" clip-path="url(#rc_${rg.id})" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".14" stroke="${v != null ? scoreCol(v) : '#cbd5e1'}" stroke-width="14" stroke-opacity=".85" stroke-linejoin="round"/>`);
   }
-  for (const rg of regs.filter(x => !x.inset)) o.push(`<polygon points="${rg.poly.map(P).join(' ')}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity=".9"/>`);
+  for (const rg of regs.filter(x => !x.inset)) o.push(`<path d="${regionD(rg)}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity=".9"/>`);
   // mountains over the colours, in the chosen style
   const along = (spine, n, cb) => { for (let i = 0; i <= n; i++) {
     const t = i / n, seg = t * (spine.length - 1), k = Math.min(spine.length - 2, Math.floor(seg)), u = seg - k;
@@ -281,7 +307,7 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     box('range', x, y + bh * 0.35, bw, bh, 0, 'middle');
     o.push(`<text x="${f(x)}" y="${f(y + 3.5)}" transform="rotate(${rot} ${f(x)} ${f(y)})" text-anchor="middle" font-size="10" font-style="italic" font-weight="600" letter-spacing="2.2" fill="#5b5141" stroke="#fff" stroke-width="2.5" stroke-opacity=".6" paint-order="stroke">${n}</text>`);
   }
-  // trip areas as insets over the ocean, bottom left (like Alaska and Hawaii on a US map)
+  // trip areas as insets, placed toward where they really are: Owens to the north, Santa Barbara to the west-northwest
   for (const ins of INSETS) {
     const rg = regs.find(x => x.id === ins.id);
     if (!rg) continue;
@@ -293,8 +319,8 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     o.push(`<g filter="url(#shadow)"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="${LAND}"/></g>`);
     o.push(`<clipPath id="ic_${ins.id}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"/></clipPath><g clip-path="url(#ic_${ins.id})">`);
     if (ins.coast) o.push(`<polygon points="${ins.coast.map(IP).join(' ')} ${bx - 20},${by + bh + 20}" fill="${WATER}" stroke="${SHORE}" stroke-width="1.1"/>`);
-    const ipts = rg.poly.map(IP).join(' ');
-    o.push(`<clipPath id="ri_${ins.id}"><polygon points="${ipts}"/></clipPath><polygon points="${ipts}" clip-path="url(#ri_${ins.id})" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".14" stroke="${v != null ? scoreCol(v) : '#cbd5e1'}" stroke-width="10" stroke-opacity=".85" stroke-linejoin="round"/><polygon points="${ipts}" fill="none" stroke="#fff" stroke-width="1.4"/>`);
+    const idd = roundD(rg.poly.map(([la, lo]) => [ix(lo), iy(la)]), 9);
+    o.push(`<clipPath id="ri_${ins.id}"><path d="${idd}"/></clipPath><path d="${idd}" clip-path="url(#ri_${ins.id})" fill="${v != null ? scoreCol(v) : '#cbd5e1'}" fill-opacity=".14" stroke="${v != null ? scoreCol(v) : '#cbd5e1'}" stroke-width="10" stroke-opacity=".85" stroke-linejoin="round"/><path d="${idd}" fill="none" stroke="#fff" stroke-width="1.4"/>`);
     for (const m of mpts.filter((q) => q.inset === ins.id)) {
       const x = ix(m.lon), y = iy(m.lat);
       o.push(m.sg ? `<circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="#fff" fill-opacity=".7" stroke="${SG_COL}" stroke-width="1.3"><title>${m.name}</title></circle>`
@@ -310,7 +336,7 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
     o.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#000" fill-opacity="0"/></g>`);
   }
   // tap targets: the whole region (names live in the panel that opens; the map shows colour only)
-  for (const rg of regs.filter(x => !x.inset)) o.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><polygon points="${rg.poly.map(P).join(' ')}" fill="#000" fill-opacity="0"/></g>`);
+  for (const rg of regs.filter(x => !x.inset)) o.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><path d="${regionD(rg)}" fill="#000" fill-opacity="0"/></g>`);
   // title card + north arrow (top right), scale bar
   const tx = W - 214;
   box('title', tx + 98, 74 - 52 * 0.15, 196, 56, 0, 'middle');
