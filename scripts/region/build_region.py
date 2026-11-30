@@ -43,13 +43,15 @@ REGIONS = [
                 ("Palomar S", 33.28, -116.86), ("Palomar W", 33.33, -116.92)],
      # no launch: own score - OK once tops reach ~5k ft, good above 7k, lighter wind better
      "score": {"top_lo": 3000, "top_span": 5000, "climb_full": 2.0, "wind_key": "w5k", "wind_ok": 10}},
-    {"id": "mountains", "name": "Laguna · Horse", "poly": [[33.45, -116.66], [33.45, -116.50], [33.25, -116.45], [33.00, -116.40], [32.75, -116.33], [32.53, -116.35],
-        [32.53, -116.72], [32.78, -116.72], [32.78, -116.62], [32.95, -116.62], [33.10, -116.70], [33.22, -116.66]],
-     "points": [("Hot Springs Mtn", 33.31, -116.58), ("Julian", 33.08, -116.60), ("Cuyamaca", 32.95, -116.57), ("Laguna", 32.93, -116.48), ("Horse / Fuzz", 32.77, -116.48)]},
-    {"id": "desert", "name": "Villager Peak", "poly": [[33.45, -116.50], [33.45, -116.08], [32.53, -116.08], [32.53, -116.35], [32.75, -116.33], [33.00, -116.40], [33.25, -116.45]],
-     "points": [("Borrego Springs", 33.26, -116.37), ("Ocotillo Wells", 33.15, -116.13), ("Agua Caliente", 32.95, -116.30)]},
-    {"id": "palmsj", "name": "San Jacinto", "poly": [[34.05, -116.80], [34.05, -116.00], [33.45, -116.00], [33.45, -116.80]],
-     "points": [("San Jacinto", 33.81, -116.68), ("Anza", 33.555, -116.67), ("Palm Springs", 33.83, -116.55)],
+    # Laguna / Horse: from Julian south (Hot Springs Mtn and Borrego belong to the Palm Springs side, palmsj)
+    {"id": "mountains", "name": "Laguna · Horse", "poly": [[33.18, -116.68], [33.18, -116.40], [33.00, -116.40], [32.75, -116.33], [32.53, -116.35],
+        [32.53, -116.72], [32.78, -116.72], [32.78, -116.62], [32.95, -116.62], [33.10, -116.70]],
+     "points": [("Julian", 33.08, -116.60), ("Cuyamaca", 32.95, -116.57), ("Laguna", 32.93, -116.48), ("Horse / Fuzz", 32.77, -116.48)]},
+    # San Jacinto / Palm Springs side, south over the Santa Rosas to Hot Springs Mtn and Borrego
+    {"id": "palmsj", "name": "San Jacinto", "poly": [[34.05, -116.80], [34.05, -116.00], [33.18, -116.00], [33.18, -116.68], [33.22, -116.66],
+        [33.45, -116.66], [33.45, -116.80]],
+     "points": [("San Jacinto", 33.81, -116.68), ("Anza", 33.555, -116.67), ("Palm Springs", 33.83, -116.55), ("Toro Pk", 33.524, -116.425),
+                ("Hot Springs Mtn", 33.31, -116.58), ("Borrego Springs", 33.26, -116.37)],
      # no launch: scored on its own terms (high desert-mountain lift: good days top out 8-14k ft, light wind aloft)
      "score": {"top_lo": 6000, "top_span": 7000, "climb_full": 2.5, "wind_key": "w10k", "wind_ok": 12}},
     {"id": "marshall", "name": "Marshall", "poly": [[34.36, -117.62], [34.36, -116.65], [34.05, -116.65], [34.05, -116.80], [33.95, -116.80], [33.95, -117.55], [34.05, -117.62]],
@@ -81,7 +83,7 @@ MODELS = [("HRRR", ["ncep_hrrr_conus", "gfs_hrrr"], 3), ("RRFS", ["ncep_rrfs_con
 HIRES, GLOBAL = ("HRRR", "RRFS"), ("ECMWF", "GFS", "ICON")
 HIRES_W = {"HRRR": 2, "RRFS": 1}
 REUSE_H = float(os.environ.get("REUSE_H", 5.5))   # like the radar: global models fetched again only when older than this
-SLOW = {"palomar", "desert", "palmsj", "santabarbara", "owens"}   # no launch: every model only every REUSE_H (like the radar's trip areas)
+SLOW = {"palomar", "palmsj", "santabarbara", "owens"}   # no launch: every model only every REUSE_H (like the radar's trip areas)
 MODEL_WEIGHT = {"HRRR": 3, "RRFS": 3, "ECMWF": 1, "GFS": 1, "ICON": 1}
 
 
@@ -637,7 +639,7 @@ def finish(by_day, today):
 # quiet reference lines in the panel: the region's launches (from the radar's sites.json), or a peak where it has none
 REGION_SITES = {"coast": ["torrey"], "north": ["lb"], "east": ["blossom"], "south": ["otay", "whalesv"], "mountains": ["lagunahorse"],
                 "inland_empire": ["elsinore", "soboba"], "marshall": ["marshall"], "santabarbara": ["santabarbara"], "owens": ["owens"]}
-REGION_PEAK = {"palomar": ("Palomar Mtn", 6140), "desert": ("Villager Pk", 5756), "palmsj": ("San Jacinto Pk", 10834)}
+REGION_PEAK = {"palomar": ("Palomar Mtn", 6140), "palmsj": ("San Jacinto Pk", 10834)}
 
 
 RSND, TERR, SND_USED = {}, {}, {}
