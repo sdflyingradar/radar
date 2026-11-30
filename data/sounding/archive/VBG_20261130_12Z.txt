@@ -1,0 +1,346 @@
+# source: https://weather.uwyo.edu/wsgi/sounding?datetime=2026-11-30%2012:00:00&id=72393&type=TEXT:LIST&src=UNKNOWN
+# fetched: 2026-11-30T15:52Z
+72393 VBG Vandenberg Observations at 12Z 30 Nov 2026
+
+
+
+Wyoming Weather Web
+
+
+
+
+
+
+
+
+
+ 
+  
+   
+  
+   
+    
+     
+      Wyoming Weather Web
+    
+    
+     
+     
+      Atmospheric Science |
+      Engineering and Applied Science |
+      UWyo Home
+     
+     
+    
+   
+  
+ 
+
+
+
+
+
+
+
+Other data for Station 72393
+
+00Z Nov 30 
+
+              Thermodyamic Indices
+
+              Aviation Units
+
+              Comma Separated Values
+
+              Skew-T PNG image
+
+              Skew-T PDF file
+
+              Stuve PNG image
+
+              Stuve PDF file
+
+              Stuve PNG image to 10 hPa
+
+              Stuve PDF file to 10 hPa
+
+              Inventory for year
+
+
+
+Observations for Station 72393 at 12 UTC 30 Nov 2026
+VANDENBERG AFB, CA., USA
+
+
+.collapsible {
+  background-color: #777;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.active, .collapsible:hover {
+  background-color: #555;
+}
+
+.collapsible:before {
+  content: "\2212 ";
+  color: white;
+  font-weight: bold;
+  float: left;
+  margin-left: 5px;
+}
+
+.active:before {
+  content: '\002B ';
+}
+
+.content {
+  padding: 0 18px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+  background-color: #f1f1f1;
+}
+
+Latitude: 34.750 Longitude: -120.560
+
+Profile
+
+-----------------------------------------------------------------------------
+   PRES   HGHT   TEMP   DWPT   RELH   MIXR   DRCT   SPED   THTA   THTE   THTV
+    hPa      m      C      C      %   g/kg    deg    m/s      K      K      K 
+-----------------------------------------------------------------------------
+ 1000.0    121   16.0   15.8     99  11.35    210    2.1  289.1  321.1  291.1
+  994.0    171   16.8   16.2     96  11.72    233    4.1  290.4  323.6  292.5
+  991.0    196   16.6   16.1     97  11.69    245    5.2  290.5  323.5  292.5
+  981.0    280   15.8   15.8    100  11.58    230    6.2  290.5  323.3  292.6
+  968.0    390   15.2   15.1    100  11.24    240    5.7  291.0  322.9  293.0
+  951.0    536   14.3   14.3    100  10.81    215    7.7  291.6  322.4  293.5
+  925.0    765   13.0   12.9     99  10.16    225    8.8  292.6  321.7  294.4
+  906.0    939   12.0   11.9     99   9.68    220   10.3  293.3  321.2  295.0
+  850.0   1472    9.0    8.7     98   8.33    225    5.2  295.6  319.9  297.0
+  848.0   1492    8.8    8.6     99   8.30    224    5.4  295.5  319.8  297.0
+  831.0   1659    8.3    5.2     81   6.69    215    7.2  296.7  316.5  297.9
+  829.0   1679    8.2    4.8     79   6.52    217    7.2  296.8  316.1  298.0
+  825.0   1719    7.9    4.7     80   6.49    220    7.2  297.0  316.2  298.1
+  818.0   1789    7.4    4.5     81   6.45    250    6.7  297.2  316.3  298.3
+  774.0   2241    4.2    3.1     92   6.18    240    9.8  298.4  316.9  299.6
+  750.0   2499    2.4    2.3     99   6.03    253   13.0  299.2  317.2  300.2
+  747.0   2531    2.0    0.2     88   5.20    255   13.4  299.1  314.7  300.0
+  744.0   2564    6.2  -41.8      2   0.13    255   13.5  304.0  304.5  304.0
+  736.0   2653    7.0  -42.0      2   0.13    256   13.7  305.8  306.3  305.8
+  700.0   3062    4.4  -44.6      1   0.10    260   14.9  307.3  307.7  307.3
+  645.0   3721   -1.1  -28.1     11   0.59    264   16.1  308.4  310.4  308.5
+  626.0   3959   -2.3  -35.0      6   0.31    265   16.5  309.7  310.8  309.8
+  606.0   4217   -3.5  -42.5      3   0.15    268   18.6  311.1  311.7  311.2
+  600.0   4295   -3.3  -45.3      2   0.11    269   19.3  312.3  312.7  312.3
+  548.0   5009   -5.9  -31.9     11   0.48    277   25.3  317.4  319.1  317.5
+  509.0   5583  -10.7  -20.7     44   1.45    283   30.2  318.3  323.3  318.6
+  500.0   5720  -11.5  -22.5     40   1.26    285   31.4  319.0  323.4  319.2
+  499.0   5735  -11.6  -22.6     40   1.25    285   31.4  319.0  323.4  319.2
+  468.0   6215  -15.3  -26.9     36   0.91    275   33.0  320.4  323.6  320.5
+  425.0   6937  -20.7  -33.2     32   0.55    280   41.7  322.3  324.4  322.4
+  402.0   7354  -23.9  -36.9     29   0.40    280   41.2  323.4  324.9  323.5
+  400.0   7390  -24.1  -38.1     26   0.36    280   41.2  323.6  324.9  323.7
+  383.0   7706  -25.7  -46.7     12   0.15    280   42.8  325.5  326.1  325.5
+  373.0   7898  -26.7  -44.7     17   0.19    280   43.8  326.7  327.4  326.7
+  326.0   8845  -34.6  -47.0     27   0.17    280   48.9  328.6  329.3  328.6
+  300.0   9430  -39.5  -48.5     38   0.16    285   46.3  329.6  330.2  329.6
+  296.0   9521  -40.4  -48.6     41   0.16    285   44.8  329.6  330.3  329.6
+  290.0   9660  -41.7  -48.7     47   0.16    286   46.5  329.7  330.3  329.7
+  258.0  10441  -46.7  -55.7     35   0.08    289   56.5  333.5  333.8  333.5
+  250.0  10650  -45.3  -63.3     12   0.03    290   59.2  338.6  338.7  338.6
+  232.0  11139  -48.0  -65.7     12   0.02    285   67.4  341.7  341.8  341.7
+  200.0  12110  -53.5  -70.5     11   0.01    285   73.6  347.9  348.0  347.9
+  190.0  12435  -54.9  -72.3     10   0.01    290   75.7  350.7  350.8  350.7
+  165.0  13327  -58.8  -77.2      8   0.01    285   61.3  358.6  358.6  358.6
+  150.0  13930  -61.5  -80.5      7   0.00    285   63.3  363.9  364.0  363.9
+  145.0  14138  -62.8  -81.4      7   0.00    285   61.8  365.2  365.2  365.2
+  139.0  14398  -64.5  -82.5      7   0.00    282   57.5  366.7  366.7  366.7
+  124.0  15090  -66.3  -84.8      6   0.00    275   45.8  375.6  375.6  375.6
+  115.0  15546  -67.4  -86.3      6   0.00    275   51.5  381.6  381.7  381.6
+  113.0  15652  -67.7  -86.7      6   0.00    275   49.4  383.0  383.1  383.1
+  103.0  16212  -66.3  -87.6      4   0.00    280   44.3  395.9  396.0  395.9
+  100.0  16390  -65.9  -87.9      4   0.00    285   35.5  400.1  400.1  400.1
+   95.6  16665  -63.3  -87.3      3   0.00    281   33.6  410.4  410.4  410.4
+   76.0  18041  -73.7  -88.7      9   0.00    260   23.7  416.5  416.5  416.5
+   71.3  18420  -67.9  -89.9      3   0.00    276   17.3  436.5  436.5  436.5
+   70.0  18530  -68.7  -90.7      3   0.00    280   15.4  437.1  437.1  437.1
+   57.1  19738  -70.7  -90.7      4   0.00    289    8.3  458.7  458.8  458.7
+   53.6  20117  -64.9  -90.9      2   0.00    292    6.0  480.5  480.5  480.5
+   50.0  20540  -63.7  -90.7      2   0.00    295    3.6  493.0  493.0  493.0
+   49.7  20577  -63.5  -90.5      2   0.00    297    3.6  494.3  494.3  494.3
+   46.9  20930  -66.1  -91.1      2   0.00    312    4.1  496.3  496.3  496.3
+   45.1  21169  -63.5  -90.5      2   0.00    322    4.4  508.2  508.2  508.2
+   30.0  23680  -61.5  -90.5      1   0.00     70    7.7  576.4  576.4  576.4
+   25.7  24641  -61.5  -90.5      1   0.00     28    6.7  602.5  602.5  602.5
+   20.0  26210  -58.3  -89.3      1   0.01    320    5.2  657.0  657.1  657.0
+   18.7  26633  -57.5  -89.5      1   0.01    312    7.3  672.2  672.3  672.2
+   16.5  27432  -52.9  -87.9      1   0.01    298   11.4  711.6  711.7  711.6
+   14.7  28173  -54.9  -87.9      1   0.01    284   15.2  728.7  728.9  728.8
+   10.1  30595  -50.5  -86.5      1   0.03    241   27.5  827.6  827.9  827.6
+   10.0  30660  -50.7  -86.7      1   0.02    240   27.8  829.2  829.5  829.2
+    9.9  30725  -50.9  -86.9      1   0.02                830.8  831.1  830.9
+    8.7  31580  -43.7  -84.7      0   0.04                890.0  890.5  890.0
+    7.0  33055  -38.9  -83.9      0   0.06                966.9  967.7  966.9
+
+Indicies
+Sounding Indices
+
+
+  SLAT
+  Station Latitude
+  34.75
+  degrees_north
+
+
+  SLON
+  Station Longitude
+  -120.56
+  degrees_east
+
+
+  SELV
+  Station Elevation
+  121
+  meter
+
+
+  SHOW
+  Showalter Index
+  5.1
+  delta_degree_Celsius
+
+
+  LFVT
+  Virtual Lifted Index
+  2.4
+  delta_degree_Celsius
+
+
+  SWET
+  SWEAT Index
+  146.1
+  dimensionless
+
+
+  KINX
+  K Index
+  -19.8
+  degree_Celsius
+
+
+  CTOT
+  Cross Totals
+  20.2
+  delta_degree_Celsius
+
+
+  VTOT
+  Vertical Totals
+  20.5
+  delta_degree_Celsius
+
+
+  TOTL
+  Total Totals
+  40.7
+  delta_degree_Celsius
+
+
+  DCAPE
+  Downward CAPE
+  597.8
+  joule / kilogram
+
+
+  MUCAPE
+  Most Unstable CAPE
+  80.5
+  joule / kilogram
+
+
+  MUCIN
+  Most Unstable CIN
+  -4.7
+  joule / kilogram
+
+
+  LCLP
+  Lifted Condensation Level
+  968.0
+  hectopascal
+
+
+  LCLT
+  Temperature of the Lifted Condensation Level
+  15.1
+  degree_Celsius
+
+
+  LCLZ
+  Height of the Lifted Condensation Level
+  386.0
+  meter
+
+
+  CCLP
+  Convective Condensation Level
+  954.2
+  hectopascal
+
+
+  CCLT
+  Temperature of the Convective Condensation Level
+  14.9
+  degree_Celsius
+
+
+  CCLC
+  Convective Temperature
+  18.8
+  degree_Celsius
+
+
+  PWAT
+  Precipitable Water
+  24.6
+  millimeter
+
+
+
+Description of the columns
+
+
+var coll = document.getElementsByClassName("collapsible");
+var i;
+
+for (i = 0; i 
+
+
+
+
+Interested in graduate studies in atmospheric science?
+Check out our program at the
+University of Wyoming
+
+
+Contributions to support this server may be made to the 
+
+University of Wyoming Foundation
+
+Questions about the weather data provided by this site can be
+addressed to 
+Larry Oolman (ldoolman@uwyo.edu)
+
+
+
+
+
+
