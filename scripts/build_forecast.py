@@ -209,6 +209,15 @@ def site_blend(det_r):
     return sum(best) / len(best), keep
 
 
+def breakdown_models(D):
+    """The models the day's rating is made from (site_blend): on global-only days the best two, else all of D.
+    The score breakdown is told from these, so it adds up to the rating."""
+    if len(D) < 2 or "HRRR" in D or rrfs_led({k: a["rating"] for k, a in D.items()}):
+        return D
+    best = sorted(D, key=lambda k: -D[k]["rating"])[:2]
+    return {k: D[k] for k in best}
+
+
 def wind_blend(D, key):
     """The models' wind (dir, mph, gust mph) under key, blended like the SkyGram: a weighted vector mean of the
     direction and speed, the weighted mean gust. None when no model has it."""
@@ -2770,7 +2779,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             drow["sites"][s["id"]] = {
                 "rating": round(rating, 2), "label": label, "tags": tags, "xc": xc, "rain_p": round(shower_p, 2),
                 "good_glass": bool(lead and lead.get("good_glass")),
-                "base": round(base_r, 2), "adj": adj, "base_parts": base_breakdown(D, base_r),
+                "base": round(base_r, 2), "adj": adj, "base_parts": base_breakdown(breakdown_models(D), base_r),
                 "hours": {str(h): round(blend({m: a["hr"][h] for m, a in D.items() if h in (a.get("hr") or {})}), 1)
                           for h in range(9, 19) if any(h in (a.get("hr") or {}) for a in D.values())},
                 "win": (lead.get("win") if lead else None) or s.get("window"),
