@@ -214,7 +214,7 @@ def breakdown_models(D):
     The score breakdown is told from these, so it adds up to the rating."""
     if len(D) < 2 or "HRRR" in D or rrfs_led({k: a["rating"] for k, a in D.items()}):
         return D
-    best = sorted(D, key=lambda k: -D[k]["rating"])[:2]
+    best = sorted(D, key=lambda k: -D[k].get("rating_full", D[k]["rating"]))[:2]
     return {k: D[k] for k in best}
 
 
@@ -1193,6 +1193,9 @@ def score_hour(site, hr, i, levels, elev_m):
             # the rating's q leaves out the height over launch: the height level (ceil_level) already counts it,
             # so it isn't taken off twice. The full q (with it) still picks the window
             "q_rate": q / qp.get("lowlift", 1.0) if qp.get("lowlift", 1.0) > 1e-6 else q,
+            # the thermal sites' hour rating: height and climb (and storms) only. Launch wind, gusts and offshore are
+            # judged once for the day from the models' blended winds (build()), not again in every model's hours
+            "q_core": qp.get("storm", 1.0),
             "into": bool(on and lw_mph is not None and lw_mph >= max(3.0, lo)),   # blowing into the launch, not just light
             "off": (off_window(site, ld) if site_face(site) is not None and ld is not None
                     and lw_mph is not None and not light and (site["kind"] != "ridge" or lw_mph > 4) else None),
@@ -1349,7 +1352,7 @@ def region_pm_climb(site_id, date_s):
     return max(v) if v else None
 
 
-def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
+def assess_day(site, hr, idxs, levels, elev_m, sunset_h, core_ok=True):
     """Rate one day for one model run on the 1-5 scale (see 'style' in sites.json)."""
     late = [(h, i) for h, i in idxs if h + 0.5 > sunset_h and h <= 18]   # after sunset: only the wind, for the ridge table
     idxs = [(h, i) for h, i in idxs if h + 0.5 <= sunset_h]          # nothing after sunset
@@ -1399,6 +1402,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
     rating, best_h, peak = 1.0, None, None
     xc_now = False
     windy_share = 0.0
+    rating_full, rk_wind = None, {}
     switch_h, switch_tag = None, None
     ridge_great = False
     ridge10 = None
@@ -1432,14 +1436,18 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
             rating = 4.75 + 0.25 * clamp((top_ft - 1200) / 1300)
             xc_now = True
     else:
-        def hour_r(sc, allow_xc):
+        # (the ensembles keep the wind in every member's hours: their flyable / XC chances have no day rules)
+        core = core_ok and site["kind"] == "thermal" and style in ("thermal", "window")
+        qk = lambda sc: sc.get("q_core", sc["q"]) if core else sc.get("q_rate", sc["q"])
+        def hour_r(sc, allow_xc, full=False):
             lv = ceil_level(site, sc["peak_top"] * FT)
             # weak climb: lift above the XC height only counts when it climbs at least XC_MIN_CLIMB (1 m/s);
             # otherwise the height counts as 3.4 at most. (Wind, launch and offshore are already in q, and the
             # drift aloft stays out of the score, so XC itself is a verdict read off the finished score.)
             if sc["climb"] < XC_MIN_CLIMB and sc["peak_top"] * FT >= (site.get("xc_top_ft") or 1e9):
                 lv = min(lv, 3.4)
-            return max(1.0 + (lv - 1.0) * clamp(sc.get("q_rate", sc["q"]) / 0.6) * sc.get("cf", 1.0), sc.get("soar_r", 1.0))
+            qv = sc.get("q_rate", sc["q"]) if full else qk(sc)
+            return max(1.0 + (lv - 1.0) * clamp(qv / 0.6) * sc.get("cf", 1.0), sc.get("soar_r", 1.0))
         if style == "convergence":
             conv = [(h, sc) for h, sc in win if sc["xc_s"] > 0]
             if conv:
@@ -1499,7 +1507,9 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
                     best_h, sc = max(win, key=lambda x: x[1]["q"])
                     peak = sc["peak_top"]
         elif win:
-            scored = [(h, hour_r(sc, True), sc) for h, sc in win]
+            # the hours are picked with the wind in (a launchable hour beats a blown-out one), then rated on height
+            # and climb only at the thermal sites (core): their launch wind is judged once for the day, in build()
+            scored = [(h, hour_r(sc, True, full=True), sc) for h, sc in win]
             # the two best hours of the window, averaged (rating and height): a peak hour counts, but one
             # spiky model hour (HRRR's PBL jumps around) only gets half the say
             ranked = sorted(scored, key=lambda x: x[1], reverse=True)[:2]
@@ -1507,15 +1517,22 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
             # in the window (at most two per point), and the two best hours are rated at that height
             h4 = best4_height(win, site.get("_bias_m", 0.0))
             if h4 is not None:
+                rating_full = sum(hour_r(dict(sc, peak_top=h4), True, full=True) for h, _r, sc in ranked) / len(ranked)
                 ranked = [(h, hour_r(dict(sc, peak_top=h4), True), sc) for h, _r, sc in ranked]
+            else:
+                rating_full = sum(x[1] for x in ranked) / len(ranked)
+                ranked = [(h, hour_r(sc, True), sc) for h, _r, sc in ranked]
             rating = sum(x[1] for x in ranked) / len(ranked)
+            # the launch wind in the hours that rate the day (the day's no-go rules read these)
+            rk_wind = {c_: sum(1 for x in ranked if c_ in x[2]["codes"]) / len(ranked) for c_ in ("otb", "windy", "strong")}
             parts = []
             for _h, _r, _sc in ranked:
                 top_ft_ = (h4 if h4 is not None else _sc["peak_top"]) * FT
                 lv_raw = ceil_level(site, top_ft_)
                 lv = lv_raw if (_sc["climb"] >= XC_MIN_CLIMB or top_ft_ < (site.get("xc_top_ft") or 1e9)) else min(lv_raw, 3.4)
-                qr = _sc.get("q_rate", _sc["q"])
-                sp = score_parts(lv_raw, lv, qr, {c_: m_ for c_, m_ in (_sc.get("qp") or {}).items() if c_ != "lowlift"}, _sc.get("cf", 1.0))
+                qr = qk(_sc)
+                sp = score_parts(lv_raw, lv, qr, {c_: m_ for c_, m_ in (_sc.get("qp") or {}).items()
+                                                  if c_ != "lowlift" and (not core or c_ == "storm")}, _sc.get("cf", 1.0))
                 therm = 1.0 + (lv - 1.0) * clamp(qr / 0.6) * _sc.get("cf", 1.0)
                 sp["soar"] = max(0.0, _sc.get("soar_r", 1.0) - therm)      # what soaring adds over the thermal score
                 parts.append(sp)
@@ -1527,6 +1544,8 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
             if len(soar_hrs) == 2 and sum(soar_hrs) / 2 > rating:
                 base_parts["soar"] += sum(soar_hrs) / 2 - rating
                 rating = sum(soar_hrs) / 2
+                rating_full = max(rating_full, rating)
+                rk_wind = {}                           # soaring hours blow straight in
             best_h, _r, sc = ranked[0]
             peak = h4 if h4 is not None else sum(x[2]["peak_top"] for x in ranked) / len(ranked)
             xc_now = bool(site.get("xc_top_ft")) and rating >= 3.5
@@ -1653,6 +1672,9 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
         "strong": sum(1 for s in blk if (s.get("lw") or 0) >= 10 and (s.get("lg") or 0) >= 15) / len(blk),
         "top_wind": (lambda v: sorted(v)[len(v) // 2] if v else None)([s["tw"][1] * 1.15078 for s in blk if s.get("tw")]),
         "gust18": sum(1 for s in blk if s.get("gcat", 0) >= 2) / len(blk),
+        # shares of the window over the back, blown out, strong on launch (the day's launch-wind rules)
+        "otb_share": rk_wind.get("otb", 0.0), "blown_share": rk_wind.get("windy", 0.0), "strong_share": rk_wind.get("strong", 0.0),
+        "rating_full": rating_full if rating_full is not None else rating,   # with the wind in: picks the models
         "offcat": (lambda offs: sum(0 if o <= 0 else 1 if o <= 20 else 2 for o in offs) / len(offs) if offs else 0.0)(   # off = outside the window
             [s["off"] for s in blk if s.get("off") is not None]),
         "rim": (lambda offs: sum(1 for o in offs if -RIM_DEG < o <= 0) / len(offs) if offs else 0.0)(
@@ -2358,7 +2380,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
         for mem in series:
             for dstr, idxs in day_index(mem).items():
                 ss = sunset_hour(date.fromisoformat(dstr), s["lat"], s["lon"], off_h)
-                a = assess_day(s, mem, idxs, levels, elev, ss)
+                a = assess_day(s, mem, idxs, levels, elev, ss, core_ok=(sink != "ens"))
                 if a:
                     a["ground_ft"] = ground_ft
                     yield dstr, a
@@ -2409,7 +2431,10 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 inland_check(s, D, days[dstr].get(s["inland"], {}).get("det", {}))
             det_r = {k: v["rating"] for k, v in D.items()}
             # optimistic: an outlier global model is left out of this site's day (its rules too)
-            _r, _keep = site_blend(det_r)
+            # which models rate the day (the outlier rule, the best two global models) is decided on their ratings
+            # with the wind in, as before; the day's number then comes from their height-and-climb ratings
+            full_r = {k: v.get("rating_full", v["rating"]) for k, v in D.items()}
+            _r, _keep = site_blend(full_r)
             if _keep and len(_keep) < len(det_r):
                 D = {k: D[k] for k in _keep}
                 det_r = {k: det_r[k] for k in _keep}
@@ -2417,7 +2442,8 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             # spread of outcomes, recentred on the regular models so their bias doesn't leak in
             ens_r = [a["rating"] for a in cell["ens"]]
             if det_r:
-                rating = site_blend(det_r)[0]
+                rm = breakdown_models(D)
+                rating = site_blend(det_r)[0] if len(rm) == len(D) else sum(D[k]["rating"] for k in rm) / len(rm)
             else:
                 rating = median(ens_r)
             base_r = rating
@@ -2546,9 +2572,10 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 # lighter offshore wind is scored hour by hour (from OFF_FREE mph, above); the LAX-DAG gradient
                 # still caps or cuts the day
                 o4 = o3 = False
-                # graded: nothing under OFF_FREE mph averaged over the window, then up to 3 points off at OFF_FULL
+                # graded: nothing under OFF_FREE mph averaged over the window, then up to 4 points off at OFF_FULL
+                # (the whole offshore cost: the models' hours no longer take their own share at the thermal sites)
                 om = blend({k: a.get("off_mean", 0.0) for k, a in D.items()}) or 0.0
-                wcut = 3.0 * clamp((om - OFF_FREE) / (OFF_FULL - OFF_FREE)) if om >= OFF_FREE else 0.0
+                wcut = (4.0 if s.get("kind") == "thermal" and s.get("style") in ("thermal", "window") else 3.0) * clamp((om - OFF_FREE) / (OFF_FULL - OFF_FREE)) if om >= OFF_FREE else 0.0
                 grs = [((GRAD.get("models", {}).get(k) or {}).get("daily") or {}).get(dstr) for k in D]
                 grs = [x for x in grs if x is not None]
                 gday = median(grs) if grs else None
@@ -2587,9 +2614,27 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             # same as the launch dial on the tile: more than 20 degrees inside the launch window is fine (green); the outer
             # 20 degrees of it a small nick (yellow); up to 20 degrees outside costs a point (orange, crosswind); further
             # out sinks the day (red); each when it holds for most of the window
+            core_site = s.get("kind") == "thermal" and s.get("style") in ("thermal", "window")
+            if core_site and D:
+                bw = lambda key: sum(model_weight(k, D) * a.get(key, 0.0) for k, a in D.items()) / (sum(model_weight(k, D) for k in D) or 1)
+                # the hours that rate the day, models blended: blown out or over the back most of them is a no-go;
+                # less than that costs their share of the score above 1 (a strong-on-launch hour half of it),
+                # as when each model's hour was zeroed before
+                bad = bw("blown_share") + bw("otb_share")
+                if bw("blown_share") >= 0.5:
+                    caps.append((1.4, "blown out on launch: too windy"))
+                elif bw("otb_share") < 0.5 and (bad + 0.5 * bw("strong_share")) >= 0.05:
+                    part = min(1.0, bad + 0.5 * bw("strong_share"))
+                    lab_ = ("over the back" if bw("otb_share") >= bw("blown_share") and bw("otb_share") >= 0.5 * bw("strong_share")
+                            else "blown out" if bw("blown_share") >= 0.5 * bw("strong_share") else "strong on launch")
+                    r0 = rating; rating = max(1.0, rating - (rating - 1.0) * part)
+                    note_adj(f"{lab_} part of the time", r0)
             if s.get("style") in ("thermal", "window") and D and site_face(s) is not None:
                 oc = sum(model_weight(k, D) * a.get("offcat", 0.0) for k, a in D.items()) / (sum(model_weight(k, D) for k in D) or 1)
-                if oc >= 1.5:
+                ob = sum(model_weight(k, D) * a.get("otb_share", 0.0) for k, a in D.items()) / (sum(model_weight(k, D) for k in D) or 1)
+                if core_site and ob >= 0.5:
+                    caps.append((1.4, "over the back most of the window: no-go"))
+                elif oc >= 1.5:
                     caps.append((2.0, "wind from behind, 20°+ outside the launch window: 2 at most"))
                 elif oc >= 0.5:
                     r0 = rating; rating = max(1.0, rating - 1.0); note_adj("crosswind, up to 20° outside the launch window", r0)
