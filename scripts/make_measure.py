@@ -164,7 +164,7 @@ def main():
     small += "".join(chart(x, False) for x in EXP if x in S and x != "santabarbara")
     if "santabarbara" in S:
         small += chart("santabarbara", False, wide=True)
-    page = re.sub(r'<div class="grid big">.*?</div>\n<h2>', lambda m: f'<div class="grid big">{big}</div>\n<h2>', page, flags=re.S)
+    page = re.sub(r'<div class="grid big">.*?</div>\n(?=<h2>|<div class="grid small">)', lambda m: f'<div class="grid big">{big}</div>\n', page, flags=re.S)
     page = re.sub(r'<h2 class="exp">.*?<div class="grid big exp">.*?</div>\n', '', page, flags=re.S)   # no separate section
     page = re.sub(r'<div class="grid small">.*?</div>\n\s*(<h2>|</main>)',
                   lambda m: f'<div class="grid small">{small}</div>\n{m.group(1)}', page, flags=re.S)
