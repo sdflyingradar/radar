@@ -115,6 +115,7 @@
       aloft: ["Wind aloft", a && a.v !== "–" ? a.v : "", "strong"],
       gust: ["Gusts", "", "18+ mph"], storm: ["Storms", "", "overdevelopment"],
       weakclimb: ["Climb", "", "under 1 m/s · height max 3.4"], glass: ["Glass-off", "", "holds it up"],
+      soar: ["Soaring", w && w.v !== "–" ? w.v : "", "wind onto the slope"],
       models: ["Model blend", "", ""], other: ["Other", "", ""],
     };
     /* what's fine: the inputs no step or rule touched, in one line */
