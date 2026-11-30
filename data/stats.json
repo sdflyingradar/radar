@@ -1,12 +1,12 @@
 {
- "generated": "2026-11-30T08:02Z",
+ "generated": "2026-11-30T09:39Z",
  "week": {
-  "visits": 934,
-  "events": 739
+  "visits": 952,
+  "events": 753
  },
  "month": {
-  "visits": 1989,
-  "events": 1501
+  "visits": 2007,
+  "events": 1515
  },
  "daily": [
   {
@@ -55,17 +55,17 @@
   },
   {
    "day": "2026-11-30",
-   "n": 1
+   "n": 19
   }
  ],
  "today": {
-  "visits": 1
+  "visits": 19
  },
  "pages": [
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 388,
+   "count": 389,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -78,13 +78,14 @@
     "2026-11-26": 16,
     "2026-11-27": 20,
     "2026-11-28": 19,
-    "2026-11-29": 14
+    "2026-11-29": 14,
+    "2026-11-30": 1
    }
   },
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 336,
+   "count": 338,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -97,13 +98,14 @@
     "2026-11-26": 19,
     "2026-11-27": 28,
     "2026-11-28": 25,
-    "2026-11-29": 16
+    "2026-11-29": 16,
+    "2026-11-30": 2
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 289,
+   "count": 291,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -116,13 +118,14 @@
     "2026-11-26": 13,
     "2026-11-27": 22,
     "2026-11-28": 21,
-    "2026-11-29": 17
+    "2026-11-29": 17,
+    "2026-11-30": 2
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 236,
+   "count": 238,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -135,13 +138,14 @@
     "2026-11-26": 11,
     "2026-11-27": 13,
     "2026-11-28": 20,
-    "2026-11-29": 14
+    "2026-11-29": 14,
+    "2026-11-30": 2
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 167,
+   "count": 169,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -154,13 +158,14 @@
     "2026-11-26": 7,
     "2026-11-27": 7,
     "2026-11-28": 13,
-    "2026-11-29": 12
+    "2026-11-29": 12,
+    "2026-11-30": 2
    }
   },
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 160,
+   "count": 163,
    "event": true,
    "days": {
     "2026-11-19": 18,
@@ -173,13 +178,14 @@
     "2026-11-26": 6,
     "2026-11-27": 8,
     "2026-11-28": 10,
-    "2026-11-29": 11
+    "2026-11-29": 11,
+    "2026-11-30": 3
    }
   },
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 123,
+   "count": 125,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -193,13 +199,13 @@
     "2026-11-27": 10,
     "2026-11-28": 12,
     "2026-11-29": 6,
-    "2026-11-30": 1
+    "2026-11-30": 3
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 90,
+   "count": 91,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -212,13 +218,14 @@
     "2026-11-26": 8,
     "2026-11-27": 8,
     "2026-11-28": 10,
-    "2026-11-29": 5
+    "2026-11-29": 5,
+    "2026-11-30": 1
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 58,
+   "count": 59,
    "event": false,
    "days": {
     "2026-11-19": 10,
@@ -231,7 +238,8 @@
     "2026-11-26": 3,
     "2026-11-27": 7,
     "2026-11-28": 8,
-    "2026-11-29": 2
+    "2026-11-29": 2,
+    "2026-11-30": 1
    }
   },
   {
@@ -275,7 +283,7 @@
   {
    "path": "/radar/how.html",
    "title": "How SD Flying Radar Works",
-   "count": 37,
+   "count": 38,
    "event": false,
    "days": {
     "2026-11-19": 16,
@@ -286,7 +294,8 @@
     "2026-11-24": 4,
     "2026-11-25": 2,
     "2026-11-26": 2,
-    "2026-11-28": 1
+    "2026-11-28": 1,
+    "2026-11-30": 1
    }
   },
   {
@@ -304,6 +313,18 @@
    }
   },
   {
+   "path": "/radar/regions.html",
+   "title": "Regions \u2013 SoCal Flying Radar",
+   "count": 5,
+   "event": false,
+   "days": {
+    "2026-11-22": 2,
+    "2026-11-24": 1,
+    "2026-11-25": 1,
+    "2026-11-30": 1
+   }
+  },
+  {
    "path": "install",
    "title": "Added to home screen",
    "count": 5,
@@ -312,17 +333,6 @@
     "2026-11-19": 2,
     "2026-11-20": 2,
     "2026-11-23": 1
-   }
-  },
-  {
-   "path": "/radar/regions.html",
-   "title": "Regions \u2013 SoCal Flying Radar",
-   "count": 4,
-   "event": false,
-   "days": {
-    "2026-11-22": 2,
-    "2026-11-24": 1,
-    "2026-11-25": 1
    }
   },
   {
@@ -338,21 +348,21 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 1797
+   "count": 1813
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
-   "count": 157
+   "count": 158
   },
   {
    "name": "sdflyingradar.github.io/radar",
-   "count": 35
+   "count": 36
   }
  ],
  "sizes": [
   {
    "name": "Phone",
-   "count": 1588
+   "count": 1606
   },
   {
    "name": "Tablet",
@@ -370,11 +380,11 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 888
+   "count": 896
   },
   {
    "name": "Android",
-   "count": 716
+   "count": 726
   },
   {
    "name": "macOS",
@@ -392,11 +402,11 @@
  "locations": [
   {
    "name": "United States",
-   "count": 1746
+   "count": 1761
   },
   {
    "name": "Germany",
-   "count": 219
+   "count": 222
   },
   {
    "name": "United Kingdom",
