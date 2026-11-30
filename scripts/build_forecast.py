@@ -821,7 +821,7 @@ def sector_max(pts, z_lo, z_hi, d_lo, d_hi, n=8):
 # ---------------------------------------------------------------- scoring
 REASON_TEXT = {
     "rain": "rain or storms", "showers": "showers around", "cape": "overdevelopment risk",
-    "otb": "over the back", "windy": "blown out", "strong": "strong on launch",
+    "otb": "over the back", "toocross": "too cross", "windy": "blown out", "strong": "strong on launch",
     "light": "too light to soar", "aloft": "strong wind aloft", "aloftdir": "wrong wind aloft",
     "offshore": "offshore (Santa Ana) aloft", "lid": "low lid", "weak": "weak thermals", "cross": "cross wind", "gusty": "gusty",
 }
@@ -1016,7 +1016,14 @@ def score_hour(site, hr, i, levels, elev_m):
                 qx("launch", 1 - 0.5 * clamp((lw_mph - CROSS_FREE_MPH) / (CROSS_FULL_MPH - CROSS_FREE_MPH)))
             codes.append("cross"); launch = cross[2]
         elif not on and not light and (site["kind"] != "ridge" or lw_mph > site.get("otb_mph", 5)):
-            qx("launch", 0.0); codes.append("otb"); launch = "over the back"
+            qx("launch", 0.0)
+            # a site can say where "over the back" really is (Torrey: only from the east, NNE to SSE); any other
+            # wind outside its window and cross sectors is too cross to soar
+            ob = site.get("otb_from")
+            if ob and not wrap_in(ld, *ob):
+                codes.append("toocross"); launch = "too cross"
+            else:
+                codes.append("otb"); launch = "over the back"
         elif site["kind"] == "ridge" and (lw_mph > hi or (lg_mph is not None and lg_mph > site.get("gust_mph", 25))):
             # Torrey: over 20 mph, or gusts over 25, is simply too windy
             qx("launch", 0.0); codes.append("windy"); launch = "too windy"
@@ -1537,7 +1544,7 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h):
             if any(12 <= h < 15 for h in hs): parts.append("midday")
             if any(h >= 15 for h in hs): parts.append("pm")
             when[c] = "all day" if len(parts) == 3 and len(hs) >= 0.6 * len(hours) else " & ".join(parts)
-    prio = ["rain", "otb", "windy", "aloftdir", "aloft", "gusty", "cross", "lid", "weak", "strong", "light", "showers", "cape"]
+    prio = ["rain", "otb", "toocross", "windy", "aloftdir", "aloft", "gusty", "cross", "lid", "weak", "strong", "light", "showers", "cape"]
     codes = sorted(counts, key=lambda c: (-(counts[c] >= 2), prio.index(c) if c in prio else 99))
     if style == "ridge":
         codes = [c for c in codes if counts[c] >= 2]
@@ -2658,7 +2665,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                  "sub": " · ".join(x for x in (
                      f"later {wind_txt(lead['wind_later'])}" if lead and lead.get("wind_later") else "",
                      "venturi on the ridge" if lead and lead.get("venturi") else "",
-                     lead.get("launch") if lead and (lead.get("launch") in ("over the back", "blown out", "strong", "gusty") or str(lead.get("launch")).startswith("cross")) else "") if x),
+                     lead.get("launch") if lead and (lead.get("launch") in ("over the back", "too cross", "blown out", "strong", "gusty") or str(lead.get("launch")).startswith("cross")) else "") if x),
                  "q": round(lead["launch_q"] if lead else 0, 2)},
                 {"k": "Wind aloft", "v": (f"{compass(lead['tw13'][0])} {round(lead['tw13'][1] * MPH)} mph" if lead and lead.get("tw13")
                        else f"{compass(lead['a_dir'])} {round(lead['a_spd'] * MPH)} mph" if lead and lead.get("a_spd") is not None else "–"),

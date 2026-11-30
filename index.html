@@ -1449,7 +1449,7 @@ document.addEventListener("toggle", (e) => {
   try { sessionStorage.setItem("radar-open", JSON.stringify([...openDays])); } catch (err) {}
 }, true);
 /* second level: what made the site's number, in one line, plus the weather pills that hold for this site */
-const WHY_TXT = { offshore: "offshore flow aloft", otb: "over the back", cross: "cross wind", windy: "blown out", strong: "strong on launch", gusty: "gusty",
+const WHY_TXT = { offshore: "offshore flow aloft", otb: "over the back", toocross: "too cross", cross: "cross wind", windy: "blown out", strong: "strong on launch", gusty: "gusty",
   lid: "low lid", weak: "weak thermals", aloft: "strong wind aloft", light: "too light", aloftdir: "wrong flow aloft" };
 const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 /* "SSW 4g12" -> an arrow pointing where the wind blows (like a wind map) and the speed */
@@ -1520,7 +1520,7 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
     if (/no launch window/.test(t)) return 4;
     if (/glass-off|switch|soaring/.test(t) && !/no switch/.test(t)) return 0;
     if (/ strong|rx strong/.test(x.slice(0, 30)) || /too windy|blown out|wrong direction|no switch|offshore/.test(t)) return 3;
-    if (/cross wind|nw|gusty|aloft|not calm|off season|over the back/.test(t)) return 2;
+    if (/cross wind|too cross|nw|gusty|aloft|not calm|off season|over the back/.test(t)) return 2;
     return 1;
   };
   out.sort((a, b) => rank(a) - rank(b));
@@ -1541,6 +1541,7 @@ const CHIP_TIPS = [
   [/cloud/, "Mid/high cloud cover: it takes sun and thermals away"],
   [/over the back aloft/, "Wind at the top of lift from behind the launch, 10 mph+, through most of the window: 2 at most"],
   [/over the back/, "Wind from behind the launch in part of the window"],
+  [/too cross/, "Wind too far across the cliffs to soar in part of the window"],
   [/^cross wind/, "Launch wind 20-45° off the launch direction"],
   [/wrong direction/, "Launch wind more than 45° off: 2 at most"],
   [/^gusty/, "Gusts over 12 mph on launch"],
@@ -1940,7 +1941,7 @@ document.addEventListener("click", (e) => {
 </script>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
 <script src="scripts/ui/sched.js?v=202611152000"></script>
-<script src="scripts/ui/grid.js?v=202611292336"></script>
+<script src="scripts/ui/grid.js?v=202611300051"></script>
 <script src="scripts/ui/first.js?v=202611082340"></script>
 </body>
 </html>

@@ -105,7 +105,7 @@
     const bp = c.base_parts, adj = c.adj || [];
     const base = c.base != null ? c.base : c.rating;
     const row = (cls, ic, name, val, why, p) => `<div class="lg-row ${cls}"><span class="lg-ic">${ic}</span><span class="lg-t"><b>${name}</b>${val ? ` <span class="lg-v">${val}</span>` : ""}${why ? ` <span class="lg-w">${why}</span>` : ""}</span><span class="lg-p">${p}</span></div>`;
-    const W = { otb: "over the back", windy: "blown out", strong: "strong", light: "light", cross: "cross", gusty: "gusty" };
+    const W = { otb: "over the back", toocross: "too cross", windy: "blown out", strong: "strong", light: "light", cross: "cross", gusty: "gusty" };
     const lwhy = (c.why || []).filter((x) => W[x]).map((x) => W[x]).join(", ");
     const STEP = {
       launch: ["Launch wind", w && w.v !== "–" ? w.v : "", lwhy],
