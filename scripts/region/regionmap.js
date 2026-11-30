@@ -1,7 +1,7 @@
 // SD Radar Regions map: clean, modern, flat (pure SVG, no tiles).
 // Light land, pale water, soft relief, roads, towns, clear launch pins, regions as a soft heat glow in score colours,
 // region names lettered across each region (placed by a collision search). mapSVG(D, day, radar) -> SVG
-const FM = { lon0: -117.74, lon1: -116.17, lat0: 32.47, lat1: 34.46, W: 800 };
+const FM = { lon0: -117.74, lon1: -116.20, lat0: 32.47, lat1: 34.46, W: 800 };   // east edge: just past the Santa Rosas
 FM.H = Math.round(FM.W * (FM.lat1 - FM.lat0) / ((FM.lon1 - FM.lon0) * Math.cos(33.2 * Math.PI / 180)));
 const fx = lo => (lo - FM.lon0) / (FM.lon1 - FM.lon0) * FM.W;
 const fy = la => (FM.lat1 - la) / (FM.lat1 - FM.lat0) * FM.H;
@@ -15,9 +15,8 @@ const SHAPES = {
   palomar: [[33.45, -116.98], [33.45, -116.66], [33.22, -116.66], [33.22, -117.06], [33.33, -117.05]],
   inland_empire: [[33.95, -117.70], [33.95, -116.80], [33.45, -116.80], [33.45, -116.98], [33.33, -117.05], [33.22, -117.06],
                   [33.22, -117.30], [33.46, -117.42], [33.62, -117.70]],
-  palmsj: [[34.44, -116.65], [34.44, -116.0], [33.18, -116.0], [33.18, -116.68], [33.22, -116.66], [33.45, -116.66], [33.45, -116.80],
-           [33.95, -116.80], [34.05, -116.65]],
-  mountains: [[33.18, -116.68], [33.18, -116.0], [32.53, -116.0], [32.53, -116.72], [32.78, -116.72], [32.78, -116.62], [32.95, -116.62], [33.10, -116.70]],
+  palmsj: [[34.05, -116.80], [34.05, -116.27], [33.18, -116.27], [33.18, -116.68], [33.22, -116.66], [33.45, -116.66], [33.45, -116.80]],
+  mountains: [[33.18, -116.68], [33.18, -116.27], [32.53, -116.27], [32.53, -116.72], [32.78, -116.72], [32.78, -116.62], [32.95, -116.62], [33.10, -116.70]],
   marshall: [[34.44, -117.72], [34.44, -116.65], [34.05, -116.65], [34.05, -116.80], [33.95, -116.80], [33.95, -117.70], [34.05, -117.72]],
 };
 const shapeOf = (rg) => SHAPES[rg.id] || rg.poly;
@@ -106,16 +105,16 @@ function radarVerdict(radar, regionId, date) {
 const REGION_SITES = { coast: ['torrey'], north: ['lb'], east: ['blossom'], south: ['otay', 'whalesv'], mountains: ['lagunahorse'],
   inland_empire: ['elsinore', 'soboba'], marshall: ['marshall'], santabarbara: ['santabarbara'], owens: ['owens'] };
 
-// the trip areas sit in their own band above the map (TOP high), toward where they are: Santa Barbara top left
-// (west-northwest), Owens top right (north, inland)
-const TOP = 170;
+// the trip areas, toward where they are: Santa Barbara in a band above the map, top left (west-northwest); Owens top
+// right (north, inland), from the band down into the map's empty high-desert corner
+const TOP = 150;
 // trip-area insets: map box [x, y, w, h] in map pixels, geographic bounds [lat0, lat1, lon0, lon1], a coast line
 // where there is one, and the launches
 const INSETS = [
-  { id: 'santabarbara', label: 'SANTA BARBARA ↖', box: [0, -TOP + 6, 470, TOP - 18], bounds: [34.36, 34.62, -119.95, -119.08],
+  { id: 'santabarbara', label: 'SANTA BARBARA ↖', box: [0, -TOP + 6, 440, TOP - 18], bounds: [34.36, 34.62, -119.95, -119.08],
     coast: [[34.41, -119.98], [34.42, -119.85], [34.405, -119.70], [34.42, -119.60], [34.40, -119.52], [34.37, -119.43], [34.34, -119.30], [34.28, -119.20], [34.25, -119.05]],
     sites: [['EJ Bowl · Skyport', 34.49, -119.70], ['Ojai', 34.5023, -119.169, 'end']] },
-  { id: 'owens', label: 'OWENS ↗', box: [FM.W - 120, -TOP + 6, 120, TOP - 18], bounds: [36.35, 37.65, -118.55, -117.85],
+  { id: 'owens', label: 'OWENS ↗', box: [FM.W - 140, -TOP + 6, 140, TOP + 270], bounds: [36.35, 37.65, -118.55, -117.85],
     sites: [["Walt's Pt", 36.4727, -118.1149], ["Flynn's", 37.3884, -118.295], ['Paiute', 37.5215, -118.295]] },
 ];
 
@@ -374,12 +373,11 @@ function mapSVG(D, day = 0, radar = null, opts = {}) {
   // tap targets: the whole region (names live in the panel that opens; the map shows colour only)
   for (const rg of regs.filter(x => !x.inset)) o.push(`<g class="rg" data-id="${rg.id}" style="cursor:pointer"><path d="${regionD(rg)}" fill="#000" fill-opacity="0"/></g>`);
   // title card + north arrow (top right), scale bar
-  const tx = W - 214;
-  box('title', tx + 98, 74 - 52 * 0.15, 196, 56, 0, 'middle');
-  o.push(`<g filter="url(#shadow)"><rect x="${tx}" y="18" width="196" height="52" rx="10" fill="#fff"/></g>`);
-  o.push(`<text x="${tx + 14}" y="41" font-size="16" font-weight="800" letter-spacing="-.01em">SD Radar Regions</text>`);
-  o.push(`<text x="${tx + 14}" y="58" font-size="10.5" fill="${MUTED}">${D.regions[0].days[Math.min(day, D.regions[0].days.length - 1)]?.label || ''} · colour = score</text>`);
-  const cx = W - 34, cy = 98;
+  const tx = 452, ty = -TOP + 6;   // title card in the band, between the two trip areas
+  io.push(`<g filter="url(#shadow)"><rect x="${tx}" y="${ty}" width="196" height="52" rx="10" fill="#fff"/></g>`);
+  io.push(`<text x="${tx + 14}" y="${ty + 23}" font-size="16" font-weight="800" letter-spacing="-.01em">SD Radar Regions</text>`);
+  io.push(`<text x="${tx + 14}" y="${ty + 40}" font-size="10.5" fill="${MUTED}">${D.regions[0].days[Math.min(day, D.regions[0].days.length - 1)]?.label || ''} · colour = score</text>`);
+  const cx = W - 176, cy = 34;
   box('compass', cx, cy + 12, 30, 40, 0, 'middle');
   o.push(`<g transform="translate(${cx} ${cy})" filter="url(#shadow)"><circle r="13" fill="#fff"/><path d="M0 -9 L4.5 5 L0 2.4 L-4.5 5 Z" fill="${INK}"/></g><text x="${cx}" y="${cy - 17}" text-anchor="middle" font-size="10" font-weight="700" fill="${MUTED}">N</text>`);
   if (mpts.length) {
