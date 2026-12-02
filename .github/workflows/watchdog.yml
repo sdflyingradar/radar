@@ -36,8 +36,9 @@ jobs:
           # (workflow, data file, UTC slots as (hour, minute), the light slot)
           jobs = [("forecast.yml", "data/forecast.json",
                    [(h, 30) for h in (13, 15, 16, 18, 20, 22, 0, 2, 6, 10)], (10, 30)),
+                  # the SkyGram is built by the forecast update; region.yml (on its own) only when that step failed
                   ("region.yml", "data/region/regions.json",
-                   [(h, 34) for h in (13, 15, 16, 20, 23, 2, 6, 10)], (10, 34)),
+                   [(h, 30) for h in (13, 15, 16, 18, 20, 22, 0, 2, 6, 10)], (10, 30)),
                   ("sounding.yml", "data/sounding/nkx_latest.json", [(13, 5), (1, 5)], None)]
           def gen(path):
               try:
@@ -61,9 +62,13 @@ jobs:
                   continue
               # a run that has sat queued or running for over 90 min is stuck (GitHub sometimes never starts one): ignore it
               cutoff = (now - d.timedelta(minutes=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
-              busy = subprocess.run(["gh", "run", "list", "-w", wf, "-L", "5", "--json", "status,createdAt", "-q",
-                                     f'[.[] | select(.status != "completed" and .createdAt > "{cutoff}")] | length'],
-                                    capture_output=True, text=True).stdout.strip()
+              busy = "0"
+              for w_ in ([wf, "forecast.yml"] if wf == "region.yml" else [wf]):   # a running forecast brings the SkyGram too
+                  b_ = subprocess.run(["gh", "run", "list", "-w", w_, "-L", "5", "--json", "status,createdAt", "-q",
+                                       f'[.[] | select(.status != "completed" and .createdAt > "{cutoff}")] | length'],
+                                      capture_output=True, text=True).stdout.strip()
+                  if b_ not in ("", "0"):
+                      busy = b_
               if busy not in ("", "0"):
                   print(f"  missing, but a run is already going ({busy})")
                   continue

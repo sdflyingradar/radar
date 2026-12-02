@@ -11,10 +11,10 @@ on:
         default: "Everything"
         options:
           - "Everything"
-          - "Radar: all models"
-          - "Radar: hi-res models only (HRRR / RRFS)"
+          - "Radar + SkyGram: all models"
+          - "Radar + SkyGram: hi-res models only (HRRR / RRFS)"
           - "Radar: rescore only (no new data)"
-          - "Therm charts (SkyGram)"
+          - "SkyGram on its own (fetches all its points)"
           - "Balloons"
 
 permissions:
@@ -33,13 +33,12 @@ jobs:
       - run: |
           case "$WHAT" in
             "Everything")
-              gh workflow run forecast.yml -f light=false
-              gh workflow run region.yml -f light=false
+              gh workflow run forecast.yml -f light=false   # radar and SkyGram from one fetch
               gh workflow run sounding.yml ;;
-            "Radar: all models")      gh workflow run forecast.yml -f light=false ;;
-            "Radar: hi-res models only"*) gh workflow run forecast.yml -f light=true ;;
+            "Radar + SkyGram: all models") gh workflow run forecast.yml -f light=false ;;
+            "Radar + SkyGram: hi-res models only"*) gh workflow run forecast.yml -f light=true ;;
             "Radar: rescore"*)       gh workflow run forecast.yml -f light=true -f rescore=true ;;
-            "Therm charts"*)        gh workflow run region.yml -f light=false ;;
+            "SkyGram on its own"*)        gh workflow run region.yml -f light=false ;;
             "Balloons")               gh workflow run sounding.yml ;;
           esac
           echo "started: $WHAT" >> "$GITHUB_STEP_SUMMARY"

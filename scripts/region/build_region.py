@@ -214,6 +214,55 @@ def fetch(model, days, points=None):
     return None
 
 
+# the radar's model runs (scripts/build_forecast.py keeps each in cache/<model>.json.gz, and its trip areas in
+# cache/<model> trips.json.gz): every SkyGram point at a radar point is read from there, not fetched again. Same
+# model run, same numbers on both; only the SkyGram's own points are fetched here.
+SHARED_DIR = os.environ.get("SHARED_CACHE")        # set by the forecast workflow, which runs the radar first
+SHARED_MAX_H = {"HRRR": 1.5, "RRFS": 1.5}          # high-res: only this run's; globals: as fresh as the reuse rule
+KN_MPH = 1.15078
+
+
+def shared_runs(name):
+    """{(lat, lon): (reply, model id)} from the radar's last runs of a model (empty when none is fresh enough)."""
+    out = {}
+    if not SHARED_DIR:
+        return out
+    import gzip
+    for f in (f"{name}.json.gz", f"{name} trips.json.gz"):
+        try:
+            with gzip.open(os.path.join(SHARED_DIR, f), "rt") as fh:
+                c = json.load(fh)
+            info = c.get("info") or {}
+            age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(info["fetched"])).total_seconds() / 3600
+            if age_h > SHARED_MAX_H.get(name, REUSE_H) or not info.get("coords"):
+                continue
+            for (la, lo), d in zip(info["coords"], c["data"]):
+                if d and (d.get("hourly") or {}).get("temperature_2m"):
+                    out.setdefault((round(la, 4), round(lo, 4)), (d, c["mid"]))
+        except Exception:  # noqa: BLE001 - no shared run: the point is fetched here as before
+            continue
+    return out
+
+
+def as_skygram(d, t0, n):
+    """A radar reply in the SkyGram's form: its hours from t0 (local, 'YYYY-MM-DDT00:00') for n hours, winds in mph."""
+    h = d["hourly"]
+    times = h.get("time") or []
+    k = times.index(t0) if t0 in times else None
+    out = {}
+    for key, v in h.items():
+        if key == "time":
+            continue
+        seg = (v[k:k + n] if k is not None else []) + [None] * n
+        seg = seg[:n]
+        if key.startswith("wind_speed") or key.startswith("wind_gusts"):
+            seg = [x * KN_MPH if x is not None else None for x in seg]
+        out[key] = seg
+    t = dt.datetime.fromisoformat(t0)
+    out["time"] = [(t + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(n)]
+    return {"latitude": d.get("latitude"), "longitude": d.get("longitude"), "elevation": d.get("elevation"), "hourly": out}
+
+
 def at(h, k, i):
     v = (h.get(k) or [None] * (i + 1))
     return v[i] if i < len(v) else None
@@ -741,14 +790,24 @@ def main():
                 return d, mid
         return None, None
 
+    t0 = f"{today.isoformat()}T00:00"
     for name, ids, days in MODELS:
-        # global models: reused everywhere; HRRR/RRFS: every run for the main regions, every REUSE_H for the slow ones
-        df, mid1 = get(name, ids, days, fast, "fast", name in GLOBAL)
-        ds, mid2 = get(name, ids, days, slow, "slow", True)
+        # points the radar fetched this run come from its data; only the rest is fetched (or reused) here.
+        # Global models: reused everywhere; HRRR/RRFS: every run for the main regions, every REUSE_H for the slow ones
+        sh = shared_runs(name)
+        key = lambda p: (round(p[1], 4), round(p[2], 4))
+        own_f = [p for p in fast if key(p) not in sh]
+        own_s = [p for p in slow if key(p) not in sh]
+        df, mid1 = get(name, ids, days, own_f, "fast", name in GLOBAL)
+        ds, mid2 = get(name, ids, days, own_s, "slow", True)
         if df is None or ds is None:
             print(f"{name}: no data")
             continue
-        data = df + ds
+        n_h = days * 24
+        mine = dict(zip(map(key, own_f + own_s), df + ds))
+        data = [mine[key(p)] if key(p) in mine else as_skygram(sh[key(p)][0], t0, n_h) for p in fast + slow]
+        print(f"{name}: {len(fast) + len(slow) - len(mine)} points from the radar's run, {len(mine)} fetched or reused here")
+        mid1 = mid1 or next((m for _, m in sh.values()), None)
         for (_, la, lo), d in zip(fast + slow, data):
             if d.get("elevation") is not None and (la, lo) not in ELEV:
                 ELEV[(la, lo)] = round(d["elevation"] * FT)

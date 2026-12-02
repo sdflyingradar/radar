@@ -249,6 +249,10 @@ def blend(ratings):
         return sum(v * w[k] for k, v in ratings.items()) / sum(w.values())
     return wmedian((v, w[k]) for k, v in ratings.items())
 DET_LEVELS = [1000, 975, 950, 925, 900, 850, 800, 700, 600, 500]
+# what is fetched: the radar's levels plus what the SkyGram (scripts/region/build_region.py) needs, so the SkyGram
+# reads the radar's fetch for every point the two share; 58 variables stay one Open-Meteo weight step (6 x 10)
+DET_FETCH_LEVELS = sorted(set(DET_LEVELS) | {875}, reverse=True)
+SKYGRAM_VARS = ["cloud_cover_low", "cloud_cover_mid", "cloud_cover_high"]
 ENS_LEVELS = [925, 850, 700]
 # the ensembles only feed the flyable/XC chances, so they get a slim set of fields
 ENS_VARS = ["temperature_2m", "dew_point_2m", "precipitation", "cape", "shortwave_radiation",
@@ -425,7 +429,8 @@ def fetch_model(kind, name, ids, sites, log):
     else:
         res = _fetch_model(kind, name, ids, sites, log)
     if res[0]:
-        cache_save(key, res[0], res[1], dict(res[2] or {}, ids=[s.get("id") for s in sites]))
+        cache_save(key, res[0], res[1], dict(res[2] or {}, ids=[s.get("id") for s in sites],
+                                             coords=[[s["lat"], s["lon"]] for s in sites]))   # the SkyGram matches by these
     else:
         res = _for_sites(cache_load(key, log), sites, log, key) or res
     return res
@@ -445,7 +450,8 @@ def _fetch_split(kind, name, ids, sites, slow, log):
     else:
         m2, slow_data, i2 = _fetch_model(kind, name, ids, slow_sites, log)
         if m2:
-            cache_save(f"{name} trips", m2, slow_data, dict(i2 or {}, ids=[s.get("id") for s in slow_sites]))
+            cache_save(f"{name} trips", m2, slow_data, dict(i2 or {}, ids=[s.get("id") for s in slow_sites],
+                                                            coords=[[s["lat"], s["lon"]] for s in slow_sites]))
         else:
             slow_data = [None] * len(slow_sites)
     it_f, it_s, data = iter(fast), iter(slow_data), []
@@ -457,7 +463,7 @@ def _fetch_split(kind, name, ids, sites, slow, log):
 def _fetch_model(kind, name, ids, sites, log):
     """Return (model_id, [per-site hourly dict], source-info) — model_id None on failure."""
     if kind == "det":
-        base, hourly = "https://api.open-meteo.com/v1/forecast", SURFACE_VARS + ["boundary_layer_height"] + level_vars(DET_LEVELS)
+        base, hourly = "https://api.open-meteo.com/v1/forecast", SURFACE_VARS + SKYGRAM_VARS + ["boundary_layer_height"] + level_vars(DET_FETCH_LEVELS)
     else:
         base, hourly = "https://ensemble-api.open-meteo.com/v1/ensemble", ENS_VARS + level_vars(ENS_LEVELS, heights=False)
     t0 = time.time()
