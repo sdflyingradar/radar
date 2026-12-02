@@ -191,7 +191,8 @@ def http_json(url, tries=3):
                 return json.loads(r.read().decode())
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(4 * (i + 1))
+            # Open-Meteo's per-minute limit (this runs right after the radar's fetch): wait it out once
+            time.sleep(61 if "429" in str(e) and i == 0 else 4 * (i + 1))
     raise last
 
 
