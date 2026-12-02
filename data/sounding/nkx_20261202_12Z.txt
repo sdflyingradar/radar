@@ -1,5 +1,5 @@
 # source: https://www.spc.noaa.gov/exper/soundings/26120212_OBS/NKX.txt
-# fetched: 2026-12-02T14:16Z
+# fetched: 2026-12-02T22:40Z
 %TITLE%
  NKX   261202/1200 
 
