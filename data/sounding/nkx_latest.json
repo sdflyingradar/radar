@@ -1,18 +1,18 @@
 {
   "title": "nkx_0000Z_02_Dec_2026",
   "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-02%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2026-12-02T03:37Z",
+  "fetched": "2026-12-02T04:58Z",
   "surface_ft": 440,
   "surface_temp_f": 59,
   "surface_dewpoint_f": 58,
   "cloudbase_ft_msl": 1100,
   "trigger_temp_f": 61,
   "forecast_high": {
-    "day": "2026-12-01",
-    "label": "today",
-    "median_f": 64.2,
-    "p10_f": 62.4,
-    "p90_f": 66.6,
+    "day": "2026-12-02",
+    "label": "tomorrow",
+    "median_f": 65.9,
+    "p10_f": 64.5,
+    "p90_f": 66.9,
     "hrrr_f": 64.3,
     "members": 122,
     "models": [
@@ -24,11 +24,11 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-02T03:38Z",
+    "fetched": "2026-12-02T04:58Z",
     "thermal_tops": {
-      "median_ft": 2500,
-      "low_ft": 900,
-      "high_ft": 3300
+      "median_ft": 3200,
+      "low_ft": 2500,
+      "high_ft": 3500
     }
   },
   "thermal_tops_ft": [
