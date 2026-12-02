@@ -28,16 +28,16 @@ POINTS = [  # inland San Diego, where the thermal flying happens
 REGIONS = [
     {"id": "coast", "name": "Torrey", "poly": [[33.30, -117.52], [33.30, -117.30], [33.10, -117.25], [32.95, -117.18], [32.80, -117.13],
         [32.65, -117.03], [32.54, -117.00], [32.53, -117.20], [32.70, -117.32], [32.95, -117.34], [33.15, -117.45]],
-     "points": [("Torrey Pines", 32.89, -117.25), ("Del Mar", 32.96, -117.25), ("Carlsbad", 33.13, -117.31), ("Point Loma", 32.72, -117.23)]},
+     "points": [("Torrey Pines", 32.89032, -117.25186), ("Del Mar", 32.96, -117.25), ("Carlsbad", 33.13, -117.31), ("Point Loma", 32.72, -117.23)]},
     # Little Black's area reaches just past Highway 78, so the hills around San Marcos and Escondido count in full
     {"id": "north", "name": "Little Black", "poly": [[33.22, -117.30], [33.22, -116.95],
         [33.05, -116.95], [32.88, -116.98], [32.88, -117.15], [32.95, -117.18], [33.10, -117.25]],
-     "points": [("Little Black", 32.99, -117.12), ("Poway", 32.98, -117.03), ("Escondido", 33.12, -117.08), ("San Marcos", 33.14, -117.17)]},
+     "points": [("Little Black", 32.98796, -117.12232), ("Poway", 32.98796, -117.01491), ("Escondido", 33.12, -117.08), ("San Marcos", 33.14, -117.17)]},
     {"id": "east", "name": "Blossom", "poly": [[33.22, -116.95], [33.22, -116.66], [33.10, -116.70], [32.95, -116.62], [32.78, -116.62], [32.78, -117.12],
         [32.80, -117.13], [32.88, -117.15], [32.88, -116.98], [33.05, -116.95]],
-     "points": [("Blossom", 32.88, -116.85), ("Ramona", 33.04, -116.87), ("Alpine", 32.84, -116.77), ("Lakeside", 32.86, -116.92), ("El Cajon Mtn", 32.90, -116.82)]},
+     "points": [("Blossom", 32.87661, -116.84838), ("Ramona", 33.04, -116.87), ("Alpine", 32.84, -116.77), ("Lakeside", 32.86, -116.92), ("El Cajon Mtn", 32.90, -116.82)]},
     {"id": "south", "name": "Otay · Whale's V", "poly": [[32.78, -117.12], [32.78, -116.72], [32.53, -116.72], [32.54, -117.00], [32.65, -117.03], [32.80, -117.13]],
-     "points": [("Otay", 32.58, -116.90), ("Whale's V", 32.65, -116.89), ("Jamul", 32.72, -116.88), ("Dulzura", 32.64, -116.78)]},
+     "points": [("Otay", 32.57401, -116.89399), ("Whale's V", 32.6454, -116.8867), ("Jamul", 32.72, -116.88), ("Dulzura", 32.6454, -116.77971)]},
     {"id": "palomar", "name": "Palomar Mtn", "poly": [[33.45, -116.95], [33.45, -116.66], [33.22, -116.66], [33.22, -116.95]],
      "points": [("Palomar summit", 33.36, -116.84), ("Palomar N", 33.42, -116.82), ("Palomar E", 33.33, -116.75),
                 ("Palomar S", 33.28, -116.86), ("Palomar W", 33.33, -116.92)],
@@ -46,7 +46,7 @@ REGIONS = [
     # Laguna / Horse: from Julian south (Hot Springs Mtn and Borrego belong to the Palm Springs side, palmsj)
     {"id": "mountains", "name": "Laguna · Horse", "poly": [[33.18, -116.68], [33.18, -116.40], [33.00, -116.40], [32.75, -116.33], [32.53, -116.35],
         [32.53, -116.72], [32.78, -116.72], [32.78, -116.62], [32.95, -116.62], [33.10, -116.70]],
-     "points": [("Julian", 33.08, -116.60), ("Cuyamaca", 32.95, -116.57), ("Laguna", 32.93, -116.48), ("Horse / Fuzz", 32.77, -116.48)]},
+     "points": [("Julian", 33.08, -116.60), ("Stonewall Pk", 32.96088, -116.571959), ("Laguna", 32.93396, -116.48186), ("Horse", 32.7747, -116.477)]},
     # San Jacinto / Palm Springs side, south over the Santa Rosas to Hot Springs Mtn and Borrego
     {"id": "palmsj", "name": "San Jacinto", "poly": [[34.05, -116.80], [34.05, -116.00], [33.18, -116.00], [33.18, -116.68], [33.22, -116.66],
         [33.45, -116.66], [33.45, -116.80]],
@@ -55,13 +55,13 @@ REGIONS = [
      # no launch: scored on its own terms (high desert-mountain lift: good days top out 8-14k ft, light wind aloft)
      "score": {"top_lo": 6000, "top_span": 7000, "climb_full": 2.5, "wind_key": "w10k", "wind_ok": 12}},
     {"id": "marshall", "name": "Marshall", "poly": [[34.36, -117.62], [34.36, -116.65], [34.05, -116.65], [34.05, -116.80], [33.95, -116.80], [33.95, -117.55], [34.05, -117.62]],
-     "points": [("Marshall", 34.21, -117.30), ("Crestline", 34.24, -117.29), ("Cajon / Devore", 34.22, -117.40), ("Lytle Creek", 34.22, -117.48), ("Highland foothills", 34.15, -117.17), ("San Gorgonio slopes", 34.08, -116.90)]},
+     "points": [("Marshall", 34.20999, -117.30286), ("Crestline", 34.24, -117.29), ("Cajon / Devore", 34.20999, -117.4118), ("Lytle Creek", 34.22, -117.48), ("Highland foothills", 34.15, -117.17), ("San Gorgonio slopes", 34.08, -116.90)]},
     {"id": "inland_empire", "name": "Soboba · Elsinore", "poly": [[33.95, -117.55], [33.95, -116.80], [33.45, -116.80], [33.45, -117.38], [33.55, -117.55]],
-     "points": [("Elsinore", 33.63, -117.37), ("Perris", 33.78, -117.23), ("Soboba", 33.80, -116.96), ("Temecula", 33.49, -117.15), ("Menifee", 33.70, -117.18)]},
+     "points": [("Elsinore", 33.62981, -117.37144), ("Perris", 33.78, -117.23), ("Soboba", 33.80, -116.96), ("Temecula", 33.49, -117.15), ("Menifee", 33.7, -117.17)]},
     # trip areas, drawn as insets on the map (like Alaska and Hawaii on a US map)
     {"id": "santabarbara", "name": "Skyport · EJ Bowl · Ojai", "inset": True,
      "poly": [[34.58, -119.90], [34.58, -119.10], [34.43, -119.10], [34.41, -119.55], [34.43, -119.90]],
-     "points": [("EJ Bowl", 34.494, -119.703), ("Skyport", 34.481, -119.685), ("La Cumbre Peak", 34.494, -119.713),
+     "points": [("EJ Bowl", 34.494, -119.703), ("Skyport", 34.481, -119.685),
                 ("Montecito crest", 34.481, -119.576), ("Peak 4864", 34.480, -119.432), ("Ojai (Chief's Peak)", 34.502, -119.169)]},
     {"id": "owens", "name": "Flynn's · Paiute · Walt's", "inset": True,
      "poly": [[37.60, -118.50], [37.60, -118.10], [37.20, -118.00], [36.80, -117.95], [36.40, -117.98], [36.40, -118.30], [36.90, -118.40], [37.30, -118.50]],
