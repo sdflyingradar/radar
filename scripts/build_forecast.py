@@ -2468,6 +2468,10 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             wet_f = blend(wet_by) if wet_by else (median([a.get("wet_f", 0.0) for a in cell["ens"]]) if cell["ens"] else 0.0)
             wet = wet_f >= WET_FRAC[0]                   # a wet day: rock bottom
             cstep, cl = 0.0, None
+            # ridge soaring shrugs off showers and cloud (land when a cell comes), but a thermal day at a ridge site
+            # needs sun and dry air like anywhere else (set before the rain check: the ridge rules below read it)
+            ridge_site = s.get("kind") == "ridge" or s.get("style") == "ridge"
+            thermal_day = ridge_site and rating >= 4.5
             if wet:
                 r0 = rating; rating = 1.0; note_adj("rain through the window: no-go", r0)
             else:
@@ -2478,10 +2482,6 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 # late afternoon doesn't)
                 wins = [tuple(a["win"]) for a in D.values() if a.get("win")]
                 cl = cloud_mix(psite, cdata, dstr, max(set(wins), key=wins.count) if wins else s.get("window"))
-                # ridge soaring shrugs off showers and cloud (land when a cell comes), but a thermal day at a
-                # ridge site needs sun and dry air like anywhere else, so then the full weather steps apply
-                ridge_site = s.get("kind") == "ridge" or s.get("style") == "ridge"
-                thermal_day = ridge_site and rating >= 4.5
                 r0 = rating
                 rating, cstep = weather_steps(rating, shower_p, dstr in nws_days, cl,
                                               rain_ok=s.get("rain") == "true" and not thermal_day,
