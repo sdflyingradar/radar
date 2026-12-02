@@ -537,6 +537,13 @@ details.day:not([open]) > .mods-b { display: none; }
 .sc-bar i { display: block; height: 100%; border-radius: 2px; background: color-mix(in srgb, var(--rc) 80%, #000); }
 :root[data-skin="glossy"] .sc-bar i { background-image: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 70%); }
 
+#wdog { gap: 4px; padding: 3px 8px; }
+#wdog i { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+#wdog[data-s="ok"] i { background: #16a34a; }
+#wdog[data-s="run"] i { background: #16a34a; animation: wdp 1s ease-in-out infinite alternate; }
+#wdog[data-s="late"] i { background: #f0991e; }
+#wdog[data-s="off"] i { background: #dc2626; }
+@keyframes wdp { to { opacity: .25; } }
 footer .btnlink { font-size: .8rem; min-height: 30px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; }
 :root[data-skin="glossy"] footer .btnlink { border: 0; background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--ink) 7%, var(--surface))); box-shadow: inset 0 1px 0 var(--gl-hl), 0 1px 2px var(--gl-sh2), 0 3px 8px -3px var(--gl-sh); }
 
@@ -1061,6 +1068,7 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
     <a id="runNow" class="btnlink" href="#" target="_blank" rel="noopener" hidden title="Opens GitHub: press Run workflow and pick radar, therm charts, balloons or everything">Run an update</a>
     <a id="statsLink" class="btnlink" href="https://sdflyingradar.goatcounter.com" target="_blank" rel="noopener" hidden>Visitor stats</a>
     <a id="scoreLink" class="btnlink" href="scoring.html" hidden>Scoring sheet</a>
+    <a id="wdog" class="btnlink" href="#" target="_blank" rel="noopener" hidden aria-label="Watchdog">🐶<i></i></a>
   </footer>
 </div>
 
@@ -1912,6 +1920,22 @@ if (ADMIN && location.hostname.endsWith(".github.io")) {
   const user = location.hostname.split(".")[0], repo = location.pathname.split("/").filter(Boolean)[0];
   if (user && repo) { const a = $("#runNow"); a.href = `https://github.com/${user}/${repo}/actions/workflows/run.yml`; a.hidden = false;
     const st = $("#statsLink"); if (st) st.hidden = false; }
+}
+/* admin: is the watchdog awake? (it starts any late or skipped update; an outside timer starts it every 20 min)
+   green = checked in the last 30 min (blinking: checking now), orange = 30-70 min, red = longer or it failed */
+if (ADMIN) {
+  const w = $("#wdog"), api = "https://api.github.com/repos/sdflyingradar/radar/actions/workflows/watchdog.yml/runs?per_page=1";
+  w.href = "https://github.com/sdflyingradar/radar/actions/workflows/watchdog.yml"; w.hidden = false;
+  const hm = (t) => t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const check = () => fetch(api, { cache: "no-store" }).then((r) => r.json()).then((d) => {
+    const r = (d.workflow_runs || [])[0];
+    if (!r) { w.dataset.s = "off"; w.title = "Watchdog: no runs yet"; return; }
+    const t = new Date(r.created_at), age = (Date.now() - t) / 60000, by = r.event === "schedule" ? "GitHub's clock" : "outside timer";
+    const s = r.status !== "completed" ? "run" : r.conclusion !== "success" ? "off" : age <= 30 ? "ok" : age <= 70 ? "late" : "off";
+    w.dataset.s = s;
+    w.title = `Watchdog ${s === "run" ? "checking now" : s === "ok" ? "awake" : s === "late" ? "late" : r.conclusion !== "success" ? "failed" : "asleep"} · last ${hm(t)} (${by})`;
+  }).catch(() => { w.dataset.s = ""; w.title = "Watchdog: GitHub not reachable"; });
+  check(); setInterval(check, 5 * 60000);
 }
 let lastGen = null;
 function load() {
