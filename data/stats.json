@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T06:04Z",
+ "generated": "2026-12-02T08:09Z",
  "week": {
   "visits": 676,
   "events": 542
@@ -60,10 +60,14 @@
   {
    "day": "2026-12-01",
    "n": 72
+  },
+  {
+   "day": "2026-12-02",
+   "n": 0
   }
  ],
  "today": {
-  "visits": 72
+  "visits": 0
  },
  "pages": [
   {
@@ -378,7 +382,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 1685
+   "count": 1717
   },
   {
    "name": "Tablet",
@@ -396,11 +400,11 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 929
+   "count": 936
   },
   {
    "name": "Android",
-   "count": 772
+   "count": 797
   },
   {
    "name": "macOS",
@@ -418,7 +422,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 1868
+   "count": 1900
   },
   {
    "name": "Germany",
