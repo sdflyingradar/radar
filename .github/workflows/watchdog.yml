@@ -1,8 +1,8 @@
 name: Watchdog
 
-# GitHub's scheduler can run a job an hour or more late, or drop it. Every 20 minutes this checks whether the
-# forecast, the thermal charts and the balloons got their last scheduled update; if one is missing (20+ min after its time)
-# and nothing is running, it starts that run itself. The late scheduled run then does nothing (its gate sees
+# GitHub's scheduler can run a job an hour or more late, or drop it. An outside timer (a Cloudflare Worker, cron
+# "6,31,35 * * * *") starts this just after each slot; it checks whether the forecast, the thermal charts and the
+# balloons got their last scheduled update; if one is missing and nothing is running, it starts that run itself. The late scheduled run then does nothing (its gate sees
 # fresh data).
 on:
   schedule:
@@ -52,7 +52,7 @@ jobs:
                   day = (now - d.timedelta(days=back)).date()
                   for h, m in slots:
                       t = d.datetime(day.year, day.month, day.day, h, m, tzinfo=d.timezone.utc)
-                      if t <= now - d.timedelta(minutes=20):
+                      if t <= now - d.timedelta(minutes=1):    # an outside timer starts this just after each slot
                           cands.append((t, (h, m)))
               last, hm = max(cands)
               have = gen(path)
