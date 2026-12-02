@@ -1922,7 +1922,7 @@ if (ADMIN && location.hostname.endsWith(".github.io")) {
     const st = $("#statsLink"); if (st) st.hidden = false; }
 }
 /* admin: is the watchdog awake? (it starts any late or skipped update; an outside timer starts it every 20 min)
-   green = checked in the last 30 min (blinking: checking now), orange = 30-70 min, red = longer or it failed */
+   green = checked in the last 40 min (blinking: checking now), orange = 30-70 min, red = longer or it failed */
 if (ADMIN) {
   const w = $("#wdog"), api = "https://api.github.com/repos/sdflyingradar/radar/actions/workflows/watchdog.yml/runs?per_page=1";
   w.href = "https://github.com/sdflyingradar/radar/actions/workflows/watchdog.yml"; w.hidden = false;
@@ -1931,7 +1931,7 @@ if (ADMIN) {
     const r = (d.workflow_runs || [])[0];
     if (!r) { w.dataset.s = "off"; w.title = "Watchdog: no runs yet"; return; }
     const t = new Date(r.created_at), age = (Date.now() - t) / 60000, by = r.event === "schedule" ? "GitHub's clock" : "outside timer";
-    const s = r.status !== "completed" ? "run" : r.conclusion !== "success" ? "off" : age <= 30 ? "ok" : age <= 70 ? "late" : "off";
+    const s = r.status !== "completed" ? "run" : r.conclusion !== "success" ? "off" : age <= 40 ? "ok" : age <= 70 ? "late" : "off";
     w.dataset.s = s;
     w.title = `Watchdog ${s === "run" ? "checking now" : s === "ok" ? "awake" : s === "late" ? "late" : r.conclusion !== "success" ? "failed" : "asleep"} · last ${hm(t)} (${by})`;
   }).catch(() => { w.dataset.s = ""; w.title = "Watchdog: GitHub not reachable"; });
