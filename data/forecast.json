@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T21:47+00:00",
+ "generated": "2026-12-02T22:30+00:00",
  "sample": false,
  "calib": {
   "2026-12-02": {
@@ -33836,8 +33836,8 @@
  },
  "overview": "Upper low Thu \u00b7 showers tonight \u00b7 pre/post-frontal now \u00b7 front Thu",
  "gradient": {
-  "now": 0.2,
-  "at": "2026-12-02T20:00Z",
+  "now": 0.3,
+  "at": "2026-12-02T21:00Z",
   "n": 71
  },
  "models": {
@@ -33862,25 +33862,25 @@
  },
  "log": [
   "HRRR: ok (ncep_hrrr_conus), surface heat flux (6812 values)",
-  "HRRR trips: using the last good run, fetched 3.0 h ago",
+  "HRRR trips: using the last good run, fetched 3.7 h ago",
   "RRFS: ok (ncep_rrfs_conus), surface heat flux (8372 values)",
-  "RRFS trips: using the last good run, fetched 3.0 h ago",
-  "GFS: using the last good run, fetched 3.0 h ago",
-  "ECMWF: using the last good run, fetched 3.0 h ago",
-  "ICON: using the last good run, fetched 3.0 h ago",
-  "ens GFS ens: using the last good run, fetched 5.0 h ago",
-  "ens ECMWF ens: using the last good run, fetched 5.0 h ago",
-  "ens ICON ens: using the last good run, fetched 4.9 h ago",
+  "RRFS trips: using the last good run, fetched 3.7 h ago",
+  "GFS: using the last good run, fetched 3.7 h ago",
+  "ECMWF: using the last good run, fetched 3.7 h ago",
+  "ICON: using the last good run, fetched 3.7 h ago",
+  "ens GFS ens: using the last good run, fetched 5.7 h ago",
+  "ens ECMWF ens: using the last good run, fetched 5.7 h ago",
+  "ens ICON ens: using the last good run, fetched 5.6 h ago",
   "NWS AFD: ok",
-  "gradient HRRR: bias +0.3 mb over 71 h",
+  "gradient HRRR: bias +0.2 mb over 71 h",
   "gradient RRFS: bias -0.3 mb over 71 h",
   "gradient GFS: bias +0.2 mb over 71 h",
   "gradient ECMWF: bias +0.1 mb over 71 h",
   "gradient ICON: bias -0.3 mb over 71 h",
   "clouds HRRR: ok (ncep_hrrr_conus)",
   "clouds RRFS: ok (ncep_rrfs_conus)",
-  "clouds ECMWF: using the last good run, fetched 3.0 h ago",
-  "clouds ICON: using the last good run, fetched 2.9 h ago",
+  "clouds ECMWF: using the last good run, fetched 3.7 h ago",
+  "clouds ICON: using the last good run, fetched 3.7 h ago",
   "wind: GFS and ICON use ECMWF's winds where RRFS and ECMWF overlap"
  ],
  "sources": [
@@ -33891,7 +33891,7 @@
    "id": "ncep_hrrr_conus",
    "status": "ok",
    "run": "2026-12-02T20:00+00:00",
-   "fetched": "2026-12-02T21:47+00:00",
+   "fetched": "2026-12-02T22:29+00:00",
    "url": "https://open-meteo.com/en/docs"
   },
   {
@@ -33901,7 +33901,7 @@
    "id": "ncep_rrfs_conus",
    "status": "ok",
    "run": "2026-12-02T12:00+00:00",
-   "fetched": "2026-12-02T21:47+00:00",
+   "fetched": "2026-12-02T22:29+00:00",
    "url": "https://open-meteo.com/en/docs"
   },
   {
@@ -33987,7 +33987,7 @@
     "owens#h4",
     "owens#h5"
    ],
-   "note": "cached, fetched 3 h ago"
+   "note": "cached, fetched 4 h ago"
   },
   {
    "name": "ECMWF",
@@ -34072,7 +34072,7 @@
     "owens#h4",
     "owens#h5"
    ],
-   "note": "cached, fetched 3 h ago"
+   "note": "cached, fetched 4 h ago"
   },
   {
    "name": "ICON",
@@ -34157,7 +34157,7 @@
     "owens#h4",
     "owens#h5"
    ],
-   "note": "cached, fetched 3 h ago"
+   "note": "cached, fetched 4 h ago"
   },
   {
    "name": "GFS ens",
@@ -34242,7 +34242,7 @@
     "owens#h4",
     "owens#h5"
    ],
-   "note": "cached, fetched 5 h ago"
+   "note": "cached, fetched 6 h ago"
   },
   {
    "name": "ECMWF ens",
@@ -34327,7 +34327,7 @@
     "owens#h4",
     "owens#h5"
    ],
-   "note": "cached, fetched 5 h ago"
+   "note": "cached, fetched 6 h ago"
   },
   {
    "name": "ICON ens",
@@ -34412,7 +34412,7 @@
     "owens#h4",
     "owens#h5"
    ],
-   "note": "cached, fetched 5 h ago"
+   "note": "cached, fetched 6 h ago"
   },
   {
    "name": "NWS San Diego forecast discussion",
@@ -34421,7 +34421,7 @@
    "id": "AFD SGX",
    "status": "ok",
    "run": "2026-12-02T20:57:00+00:00",
-   "fetched": "2026-12-02T21:47+00:00",
+   "fetched": "2026-12-02T22:30+00:00",
    "url": "https://forecast.weather.gov/product.php?site=SGX&issuedby=SGX&product=AFD"
   },
   {
@@ -34430,8 +34430,8 @@
    "provider": "NOAA / Open-Meteo",
    "id": "LAX-DAG",
    "status": "ok",
-   "run": "2026-12-02T20:00Z",
-   "fetched": "2026-12-02T21:47+00:00",
+   "run": "2026-12-02T21:00Z",
+   "fetched": "2026-12-02T22:30+00:00",
    "url": "https://www.weather.gov/lox/LAXGRDNEW"
   },
   {
@@ -34441,7 +34441,7 @@
    "id": "cloud_cover_mid/high",
    "status": "ok",
    "run": null,
-   "fetched": "2026-12-02T21:47+00:00",
+   "fetched": "2026-12-02T22:30+00:00",
    "url": "https://open-meteo.com/en/docs"
   }
  ],
@@ -37985,7 +37985,7 @@
       "w850": "WNW 19",
       "w700": "NW 24",
       "rh": 80,
-      "grad": -0.1
+      "grad": 0.0
      },
      "RRFS": {
       "rain_mm": 2.2,
@@ -41381,7 +41381,7 @@
       "w850": "SSW 9",
       "w700": "WSW 17",
       "rh": 92,
-      "grad": 1.1
+      "grad": 1.2
      },
      "RRFS": {
       "rain_mm": 4.9,
@@ -42668,7 +42668,7 @@
       {
        "k": "Wind 1 pm",
        "v": "W 5g10",
-       "sub": "later SW 6g13 \u00b7 over the back",
+       "sub": "later SW 6g13",
        "q": 0.56
       },
       {
@@ -43710,7 +43710,7 @@
       {
        "k": "Wind 1 pm",
        "v": "WNW 6g15",
-       "sub": "later NW 14g33 \u00b7 over the back",
+       "sub": "later NW 14g33",
        "q": 0.0
       },
       {
