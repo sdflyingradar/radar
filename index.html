@@ -966,8 +966,8 @@ html body .allw .rx { display: inline-flex; align-items: center; gap: 4px; margi
 html body .allw .rx.ok { color: #2f7d3a !important; box-shadow: 0 0 0 1px #bfe0c4 !important; }
 html body .allw .rx .ic-svg, html body .allw .rx .ic { color: inherit; width: 13px; height: 13px; }
 </style>
-<link rel="stylesheet" href="scripts/ui/grid.css?v=202611291334">
-<link rel="stylesheet" href="scripts/ui/first.css?v=202611260316">
+<link rel="stylesheet" href="scripts/ui/grid.css?v=202612021729">
+<link rel="stylesheet" href="scripts/ui/first.css?v=202612021729">
 <script src="scripts/ui/stats.js?v=202611191636" defer></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
 <script src="scripts/ui/statsview.js?v=202611221455" defer></script>
@@ -1026,7 +1026,6 @@ html body .allw .rx .ic-svg, html body .allw .rx .ic { color: inherit; width: 13
   <div id="sched" aria-live="off"></div>
   <footer>
     <span id="foot"></span>
-    <label class="dtsw" title="SkyGram: thermals, wind at every height, inversions and cumulus in one picture (off: the climb grid); stays on this device"><input type="checkbox" id="dtherm"><i></i>SkyGram</label>
     <button type="button" id="archBtn" hidden title="Every past day as the radar forecast it that day">Archive</button>
     <a id="runNow" class="btnlink" href="#" target="_blank" rel="noopener" hidden title="Opens GitHub: press Run workflow and pick radar + SkyGram, balloons or everything">Run an update</a>
     <a id="statsLink" class="btnlink" href="https://sdflyingradar.goatcounter.com" target="_blank" rel="noopener" hidden>Visitor stats</a>
@@ -1673,18 +1672,14 @@ let REGIONS_D = null;
 if (THERM) fetch(`data/region/regions.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { REGIONS_D = j; }).catch(() => {});
 /* which thermal chart this device shows: classic or detailed (a per-device choice, under the chart) */
 const chartStyle = () => { try { return localStorage.getItem("chartStyle") === "classic" ? "classic" : "detailed"; } catch (e) { return "detailed"; } };   // detailed by default
-/* the footer switch: detailed therm mode on this device (same choice as the buttons under the chart) */
+/* the SkyGram is the standard chart; the small switch under each chart turns this device to the classic climb grid
+   (and back) */
 (() => {
-  const sw = document.getElementById("dtherm"); if (!sw) return;
-  sw.checked = chartStyle() === "detailed";
   const set = (on) => {
     try { localStorage.setItem("chartStyle", on ? "detailed" : "classic"); } catch (err) {}
-    sw.checked = on;
     const open = document.querySelector('.srow[aria-expanded="true"]');
     if (open) { open.click(); open.click(); }
   };
-  sw.addEventListener("change", () => set(sw.checked));
-  /* the small switch next to the day buttons under each chart: the same choice */
   document.addEventListener("change", (e) => { if (e.target.classList && e.target.classList.contains("dtx")) set(e.target.checked); });
 })();
 
@@ -1967,7 +1962,7 @@ document.addEventListener("click", (e) => {
 })();
 </script>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
-<script src="scripts/ui/sched.js?v=202612021445"></script>
+<script src="scripts/ui/sched.js?v=202612021725"></script>
 <script src="scripts/ui/grid.js?v=202611300051"></script>
 <script src="scripts/ui/first.js?v=202611082340"></script>
 </body>

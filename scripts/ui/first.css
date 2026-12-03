@@ -153,7 +153,9 @@ html body details.day[data-date]:not(#story) > summary.hd .notes .rx { order: 1 
   html[data-lay] body details.day[data-date]:not(#story) > summary.hd { width: 240px !important; grid-template-columns: 86px minmax(0, 1fr) !important; }
   html[data-lay] body details.day[data-date]:not(#story) > .list { margin-left: 240px !important; }
   html[data-lay] body details.day:not(#story) .list .srow.srow .nmw { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; flex-wrap: nowrap !important; white-space: nowrap; min-width: 0; overflow: hidden; }
-  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .nm { flex: 0 1 auto !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  /* the site's name stays whole; the launch ("at Nuthouse") gives way first */
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .nm { flex: 0 0 auto !important; overflow: visible !important; text-overflow: clip !important; }
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .lnch { flex: 0 1 auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   html[data-lay] body details.day:not(#story) .list .srow .tx .facts { flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 9px !important; white-space: nowrap; }
   html[data-lay] body details.day:not(#story) .list .srow .facts .sep { display: none !important; }
   html[data-lay] body details.day:not(#story) .list .srow .facts .wa { order: 0; } html[data-lay] body details.day:not(#story) .list .srow .facts .fl { order: 1; } html[data-lay] body details.day:not(#story) .list .srow .facts .fa { order: 2; }

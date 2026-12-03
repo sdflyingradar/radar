@@ -1,11 +1,11 @@
-/* A tiny timeline of the day's update runs at the bottom of the radar: forecast, SkyGram charts and the balloon, each
-   in its own thin lane (the forecast update builds the SkyGram too, from the same model run, so they share the times). Filled dots: when an update actually landed today (data/runs/*.json, written by
+/* A tiny timeline of the day's update runs at the bottom of the radar, in two thin lanes: the radar (whose update builds
+   the SkyGram too, from the same model run) and the balloon. Filled dots: when an update actually landed today (data/runs/*.json, written by
    each run). Open dots: the runs still to come. A faint dot: a scheduled time that brought nothing (late or skipped;
    the watchdog starts it a few minutes after its time). Underneath, per lane: the last update and the next one. */
 (function () {
   const RUNS = {
-    forecast: { label: "Forecast", col: "#26303a", log: "forecast", utc: ["13:30", "15:30", "16:30", "18:30", "20:30", "22:30", "00:30", "02:30", "06:30", "10:30"] },
-    maps: { label: "SkyGram", col: "#2b7fd8", log: "region", utc: ["13:30", "15:30", "16:30", "18:30", "20:30", "22:30", "00:30", "02:30", "06:30", "10:30"] },
+    // one update builds the radar and the SkyGram from the same model run
+    forecast: { label: "Radar", col: "#26303a", log: "forecast", utc: ["13:30", "15:30", "16:30", "18:30", "20:30", "22:30", "00:30", "02:30", "06:30", "10:30"] },
     balloon: { label: "Balloon", col: "#e07a0c", log: "balloon", utc: ["13:05", "13:45", "01:05", "01:45"] },
   };
   const TZ = "America/Los_Angeles";
@@ -32,10 +32,10 @@
     if (!el) return;
     const nowD = new Date(), now = localMin(nowD), today = dayKey(nowD);
     const W = Math.max(300, Math.min(640, el.clientWidth || 600)), L = 52, R = 10, X = (m) => L + (m / 1440) * (W - L - R);
-    const o = [`<svg viewBox="0 0 ${W} 58" role="img" aria-label="Update runs through the day">`];
+    const o = [`<svg viewBox="0 0 ${W} 46" role="img" aria-label="Update runs through the day">`];
     for (let h = 0; h <= 24; h += 3) {
-      o.push(`<line x1="${X(h * 60)}" x2="${X(h * 60)}" y1="4" y2="40" stroke="#e4e7ec" stroke-width="1"/>`);
-      if (h % 6 === 0) o.push(`<text x="${X(h * 60)}" y="52" text-anchor="middle" font-size="9.5" fill="#98a2b3">${h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? h + "a" : h - 12 + "p"}</text>`);
+      o.push(`<line x1="${X(h * 60)}" x2="${X(h * 60)}" y1="4" y2="28" stroke="#e4e7ec" stroke-width="1"/>`);
+      if (h % 6 === 0) o.push(`<text x="${X(h * 60)}" y="40" text-anchor="middle" font-size="9.5" fill="#98a2b3">${h === 0 || h === 24 ? "12a" : h === 12 ? "12p" : h < 12 ? h + "a" : h - 12 + "p"}</text>`);
     }
     const rows = [];
     Object.values(RUNS).forEach((r, i) => {
@@ -58,7 +58,7 @@
         : lastTxt;
       rows.push(`<span><b style="color:${r.col}">${r.label}</b> ${txt} <i>· next ${fmt(n)}</i></span>`);
     });
-    o.push(`<line x1="${X(now).toFixed(1)}" x2="${X(now).toFixed(1)}" y1="1" y2="42" stroke="#d64545" stroke-width="1.5"/><circle cx="${X(now).toFixed(1)}" cy="2" r="2.2" fill="#d64545"/>`);
+    o.push(`<line x1="${X(now).toFixed(1)}" x2="${X(now).toFixed(1)}" y1="1" y2="30" stroke="#d64545" stroke-width="1.5"/><circle cx="${X(now).toFixed(1)}" cy="2" r="2.2" fill="#d64545"/>`);
     o.push("</svg>");
     el.innerHTML = `<div class="sch-h">Updates today</div>` + o.join("") + `<div class="sch-rows">${rows.join("")}</div>`;
   }
