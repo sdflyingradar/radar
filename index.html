@@ -593,6 +593,12 @@ details.day > summary.hd .sum .sc.sc.trip { font-size: .76rem; min-height: 26px;
 .srow .nmw { column-gap: 6px; }
 .srow .nmw .lab { margin-right: 2px; }
 .srow .nmw .lnch { flex: 0 0 auto; font-size: .74rem; color: var(--muted, #8a94a3); font-weight: 500; }
+/* the launch: next to the name on the phone; on a computer the name row is short, so it leads the pill row instead */
+.srow .rx.lnchip { display: none; }
+@media (min-width: 900px) {
+  html[data-lay] body details.day:not(#story) .list .srow.srow .nmw .lnch { display: none !important; }
+  html[data-lay] body details.day:not(#story) .list .srow .rx.lnchip { display: inline-flex; background: transparent; border-color: transparent; color: var(--muted, #667085); font-weight: 600; text-transform: none; letter-spacing: 0; padding-left: 0; }
+}
 .srow .nmw .nm, .srow .nmw .lab, .srow .nmw .xcmark { flex: 0 0 auto; overflow: visible; text-overflow: clip; }
 
 /* top right: the way in to "what this is and how it works" — quiet but easy to find */
@@ -966,7 +972,7 @@ html body .allw .rx { display: inline-flex; align-items: center; gap: 4px; margi
 html body .allw .rx.ok { color: #2f7d3a !important; box-shadow: 0 0 0 1px #bfe0c4 !important; }
 html body .allw .rx .ic-svg, html body .allw .rx .ic { color: inherit; width: 13px; height: 13px; }
 </style>
-<link rel="stylesheet" href="scripts/ui/grid.css?v=202612021729">
+<link rel="stylesheet" href="scripts/ui/grid.css?v=202612021749">
 <link rel="stylesheet" href="scripts/ui/first.css?v=202612021729">
 <script src="scripts/ui/stats.js?v=202611191636" defer></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
@@ -1661,7 +1667,7 @@ function siteRow(d, s, i, kind) {
   const pills = sitePills(c);
   return `<button type="button" class="srow ${kind}" style="--rc:${qv(c.rating)}" data-site="${s.id}" data-day="${i}" aria-expanded="false">
     <span class="nmrow"><span class="nmw"><span class="nm">${esc(name)}</span>${styleLab(c) ? `<span class="lab" style="color:${labCol(c)}">${esc(styleLab(c))}</span>` : ""}${launchOf(c) ? `<span class="lnch" title="the launch the score is for">${c.xc ? "from" : "at"} ${esc(launchOf(c))}</span>` : ""}</span><span class="dscore sm" style="--rc:${qv(c.rating)}"><span class="dsl">Score:</span><b>${(Math.max(1, Math.min(5, Math.round(c.rating * 2) / 2))).toFixed(1).replace(".0", "")}</b><small>/5</small></span></span>
-    ${pills ? `<span class="spills">${pills}</span>` : ""}<span class="tx"><span class="facts">${siteFacts(c, s)}</span></span>${c.hwind_m && Object.keys(c.hwind_m).length ? `<span class="wtab">${windTable(c)}</span>` : miniStrip(c)}
+    ${pills || launchOf(c) ? `<span class="spills">${launchOf(c) ? `<span class="rx lnchip" title="the launch the score is for">${c.xc ? "from" : "at"} ${esc(launchOf(c))}</span>` : ""}${pills}</span>` : ""}<span class="tx"><span class="facts">${siteFacts(c, s)}</span></span>${c.hwind_m && Object.keys(c.hwind_m).length ? `<span class="wtab">${windTable(c)}</span>` : miniStrip(c)}
     <span class="exp sm" aria-hidden="true"><span class="chev"></span></span>
   </button>`;
 }
