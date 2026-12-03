@@ -2,7 +2,7 @@
   "day": "2026-12-03",
   "label": "tomorrow",
   "median_f": 59.2,
-  "p10_f": 57.1,
+  "p10_f": 57.5,
   "p90_f": 60.5,
   "hrrr_f": 55.0,
   "members": 122,
@@ -15,5 +15,5 @@
   "lon": -117.92,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-12-02T22:41Z"
+  "fetched": "2026-12-03T01:08Z"
 }
