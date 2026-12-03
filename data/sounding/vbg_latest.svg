@@ -2,7 +2,7 @@
 <rect width="800" height="880" fill="#fff"/>
 <defs><clipPath id="c0"><rect x="52" y="84" width="548" height="742"/></clipPath></defs>
 <text x="52" y="24" font-size="16" font-weight="700" fill="#111827">VBG sounding<tspan dx="8" font-size="12.5" font-weight="500" fill="#6b7280">12Z (4 am PST) · 29 Nov 2026</tspan></text>
-<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Dec 2: high 64°F <tspan font-weight="500">(63–65)</tspan> → thermals ~600 ft <tspan font-weight="500">(500–700)</tspan></text>
+<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Nov 29: high 65°F <tspan font-weight="500">(64–67)</tspan> → thermals ~1,200 ft <tspan font-weight="500">(600–2,300)</tspan></text>
 <path d="M52 45h16" stroke="#ff0000" stroke-width="2.4" stroke-linecap="round"/><text x="74" y="49" fill="#111827">Temperature</text>
 <path d="M151.3 45h16" stroke="#00c400" stroke-width="2.4" stroke-linecap="round"/><text x="173.3" y="49" fill="#111827">Dew point</text>
 <path d="M238 45h16" stroke="#0000ff" stroke-width="2.4" stroke-linecap="round"/><text x="260" y="49" fill="#111827">Cloudbase</text>
@@ -45,36 +45,39 @@
 <text x="13" y="455.0" transform="rotate(-90 13 455.0)" text-anchor="middle">Altitude MSL (ft)</text>
 <rect x="52" y="773.1" width="548" height="13.9" fill="#3b6fd8" fill-opacity="0.12"/>
 <rect x="52" y="518.0" width="548" height="46.4" fill="#3b6fd8" fill-opacity="0.12"/>
-<polygon clip-path="url(#c0)" points="473.3,791.6 458.6,761.0 459.3,762.9 460.0,764.7 460.7,766.6 461.4,768.4 462.1,770.3 462.8,772.1 460.7,774.0 448.4,775.8 456.0,791.6" fill="#e07b00" fill-opacity="0.2"/>
+<polygon clip-path="url(#c0)" points="488.9,791.6 403.6,613.5 404.3,615.4 405.0,617.2 405.7,619.1 406.4,621.0 407.1,622.8 407.8,624.7 408.5,626.5 409.1,628.4 409.8,630.2 410.5,632.1 411.2,633.9 411.9,635.8 412.6,637.6 413.3,639.5 414.0,641.4 414.7,643.2 415.4,645.1 416.0,646.9 416.7,648.8 417.4,650.6 418.1,652.5 418.8,654.3 419.5,656.2 420.2,658.1 420.9,659.9 421.6,661.8 422.3,663.6 423.0,665.5 423.7,667.3 424.4,669.2 425.1,671.0 425.7,672.9 426.4,674.7 427.1,676.6 427.8,678.5 428.5,680.3 429.2,682.2 429.9,684.0 430.6,685.9 431.3,687.7 432.0,689.6 432.7,691.4 433.4,693.3 434.1,695.2 434.8,697.0 435.4,698.9 436.1,700.7 436.8,702.6 437.5,704.4 438.2,706.3 438.9,708.1 439.6,710.0 440.3,711.8 441.0,713.7 441.7,715.6 442.4,717.4 443.1,719.3 443.8,721.1 444.5,723.0 445.1,724.8 445.8,726.7 446.5,728.5 447.2,730.4 447.9,732.3 448.6,734.1 449.3,736.0 450.0,737.8 450.7,739.7 451.4,741.5 452.1,743.4 452.7,745.2 453.4,747.1 454.1,748.9 454.8,750.8 455.5,752.7 456.2,754.5 456.9,756.4 457.6,758.2 458.3,760.1 459.0,761.9 459.6,763.8 460.3,765.6 461.0,767.5 461.7,769.4 462.4,771.2 463.1,773.1 458.2,774.0 466.7,791.6" fill="#e07b00" fill-opacity="0.2"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="394.3,791.6 392.0,787.0"/>
 <circle cx="392.0" cy="787.0" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="435.4,791.6 430.1,780.5"/>
 <circle cx="430.1" cy="780.5" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="517.7,791.6 401.7,549.5"/>
 <circle cx="401.7" cy="549.5" r="2.8" fill="#ffa500"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="558.9,791.6 438.4,540.3"/>
+<circle cx="438.4" cy="540.3" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="412.4,791.6 412.5,790.9"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" points="52.0,790.9 600.0,790.9"/>
 <circle cx="412.5" cy="790.9" r="3.6" fill="#fff" stroke="#0000ff" stroke-width="1.8"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#00c400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="412.4,791.6 379.8,789.2 434.6,773.4 422.6,733.2 394.7,640.4 379.8,590.5 369.4,565.5 335.3,551.5 278.5,547.9 113.1,537.3 133.9,520.2 74.8,455.1 59.8,438.6 53.9,372.9 45.9,362.2 -17.2,278.1 -24.5,269.4 -102.4,176.6 -165.3,101.7 -180.0,84.1 -257.5,-8.7"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ff0000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="424.2,791.6 382.7,789.2 450.9,773.4 435.9,733.2 401.3,640.4 382.7,590.5 373.9,565.5 385.7,551.5 399.3,547.9 439.0,537.3 445.0,520.2 433.1,455.1 430.1,438.6 409.4,372.9 406.4,362.2 382.7,278.1 382.0,269.4 374.2,176.6 367.9,101.7 363.3,84.1 339.0,-8.7"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="464.2,791.6 456.2,774.9"/>
-<circle cx="456.2" cy="774.9" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
-<text x="464.2" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">64</text>
+<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="478.2,791.6 441.3,714.6"/>
+<circle cx="441.3" cy="714.6" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
+<text x="478.2" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">65</text>
 <text x="394.3" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">55</text>
 <text x="435.4" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">60</text>
 <text x="517.7" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">70</text>
+<text x="558.9" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">75</text>
 <path d="M600 541.2L605 541.2" stroke="#3b6fd8" stroke-width="1.2"/>
 <rect x="605" y="533.7" width="29.2" height="15" rx="3.5" fill="#3b6fd8"/>
 <text x="619.6" y="545.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">INV</text>
-<path d="M600 774.9L605 774.9" stroke="#e07b00" stroke-width="1.2"/>
-<rect x="605" y="767.4" width="61.2" height="15" rx="3.5" fill="#e07b00"/>
-<text x="635.6" y="778.7" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Top 0.6k</text>
-<path d="M600 780.0L605 791.9" stroke="#3b6fd8" stroke-width="1.2"/>
-<rect x="605" y="784.4" width="29.2" height="15" rx="3.5" fill="#3b6fd8"/>
-<text x="619.6" y="795.7" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">INV</text>
-<path d="M600 790.9L605 808.9" stroke="#0000ff" stroke-width="1.2"/>
-<rect x="605" y="801.4" width="54.8" height="15" rx="3.5" fill="#0000ff"/>
-<text x="632.4" y="812.7" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CB 0.4k</text>
+<path d="M600 714.6L605 714.6" stroke="#e07b00" stroke-width="1.2"/>
+<rect x="605" y="707.1" width="61.2" height="15" rx="3.5" fill="#e07b00"/>
+<text x="635.6" y="718.4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Top 1.2k</text>
+<path d="M600 780.0L605 780.0" stroke="#3b6fd8" stroke-width="1.2"/>
+<rect x="605" y="772.5" width="29.2" height="15" rx="3.5" fill="#3b6fd8"/>
+<text x="619.6" y="783.8" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">INV</text>
+<path d="M600 790.9L605 797.0" stroke="#0000ff" stroke-width="1.2"/>
+<rect x="605" y="789.5" width="54.8" height="15" rx="3.5" fill="#0000ff"/>
+<text x="632.4" y="800.8" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CB 0.4k</text>
 <text x="690" y="75" font-size="12.5" font-weight="600" fill="#111827">Wind</text>
 <path d="M682 791.6h4" stroke="#d1d5db"/>
 <g transform="translate(696 791.6) rotate(320)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
