@@ -1534,7 +1534,8 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
   if ((c.cloud && c.cloud.okta >= 5) || cc < 0) out.push(`<span class="rx${cc < 0 ? " strong" : ""}">${ico("cloud")}${c.cloud ? c.cloud.okta + "/8 " : ""}cloud${dv(cc)}</span>`);
   /* warnings; Torrey shows all of them across its flying day, with when they show up (am, midday, pm) */
   const when = c.when || {};
-  const SAME = { offshore: /^offshore/, gusty: /gust/, aloft: /top of lift/, windy: /too windy|blown/, cross: /outside the launch window/ };   // no pill twice
+  const SAME = { offshore: /^offshore/, gusty: /gust/, aloft: /top of lift/, windy: /too windy|blown/, cross: /outside the launch window/,
+    otb: /^over the back(?! aloft)/, strong: /strong on launch/ };   // no pill twice
   (c.why || []).filter((k) => WHY_TXT[k] && !/rain|showers|cape/.test(k) && !(SAME[k] && adj.some(([t]) => SAME[k].test(t)))).slice(0, full ? 99 : Object.keys(when).length ? 4 : 2)
     .forEach((k) => out.push(`<span class="rx">${ico(k === "lid" || k === "weak" ? "lid" : k === "windy" || k === "gusty" ? "windy" : "warn")}${esc(WHY_TXT[k])}${when[k] ? ` <span class="dv">${esc(when[k])}</span>` : ""}</span>`));
   /* deductions as short chips (the full wording and the points stay in the detail view); the ones that only
