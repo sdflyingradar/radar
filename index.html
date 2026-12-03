@@ -971,8 +971,15 @@ html body details.day:not(#story) .list .srow.srow .spills { gap: 3px !important
 html body .allw .rx { display: inline-flex; align-items: center; gap: 4px; margin: 0; height: 22px; padding: 0 8px; border-radius: 5px; background: #fff !important; color: #c23434 !important; box-shadow: 0 0 0 1px #efc4c4 !important; font-size: .62rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 html body .allw .rx.ok { color: #2f7d3a !important; box-shadow: 0 0 0 1px #bfe0c4 !important; }
 html body .allw .rx .ic-svg, html body .allw .rx .ic { color: inherit; width: 13px; height: 13px; }
+#phoneView { top: 42px; cursor: pointer; font: inherit; font-size: .78rem; }
+html.pview-on body > *:not(#pview) { display: none !important; }
+#pview { position: fixed; inset: 0; z-index: 50; background: #dfe3e8; display: flex; flex-direction: column; align-items: center; }
+#pview[hidden] { display: none; }
+#pview .pvbar { padding: 10px 0 8px; }
+#pview .pvbar .howbtn { position: static; cursor: pointer; font: inherit; }
+#pview iframe { width: 400px; flex: 1; border: 0; border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 6px 30px rgba(20,30,40,.18); }
 </style>
-<link rel="stylesheet" href="scripts/ui/grid.css?v=202612021749">
+<link rel="stylesheet" href="scripts/ui/grid.css?v=202612031116">
 <link rel="stylesheet" href="scripts/ui/first.css?v=202612021729">
 <script src="scripts/ui/stats.js?v=202611191636" defer></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
@@ -998,6 +1005,7 @@ html body .allw .rx .ic-svg, html body .allw .rx .ic { color: inherit; width: 13
 <circle cx="0" cy="38" r="6" fill="#2b1d14"/><path d="M-5 42 L5 42 L3 48 L-3 48 Z" fill="#2b1d14"/></g></svg><span class="wm"><span class="wm1">SD Flying</span><span class="wm2">Radar<svg class="chev3" viewBox="0 0 228 100" aria-hidden="true"><path d="M0 0 H42 L68 50 L42 100 H0 L26 50 Z" fill="#c26a24"/><path d="M80 0 H122 L148 50 L122 100 H80 L106 50 Z" fill="#7a5a44"/><path d="M160 0 H202 L228 50 L202 100 H160 L186 50 Z" fill="#b39a85"/></svg></span></span></h1>
     <p class="fresh-top" id="freshTop"></p>
     <a class="howbtn" href="how.html">What this is<span class="hl2">&nbsp;&amp; how it works</span> <span aria-hidden="true">→</span></a>
+    <button type="button" class="howbtn viewbtn" id="phoneView" hidden title="See the radar as it looks on a phone (stays on this computer)">📱 Phone view</button>
   </header>
 
   <div id="warn"></div>
@@ -1972,5 +1980,32 @@ document.addEventListener("click", (e) => {
 <script src="scripts/ui/sched.js?v=202612021725"></script>
 <script src="scripts/ui/grid.js?v=202611300051"></script>
 <script src="scripts/ui/first.js?v=202611082340"></script>
+<script>
+/* computer: "Phone view" shows the radar as on a phone (the same page in a phone-wide frame, so the phone layout is
+   exact); the choice stays on this computer. Inside that frame (and on a phone) there is no switch */
+(() => {
+  const inFrame = window.self !== window.top, btn = document.getElementById("phoneView");
+  if (!btn || inFrame) return;
+  const wide = () => window.matchMedia("(min-width: 900px)").matches;
+  let pv = null;
+  const show = (on) => {
+    try { localStorage.setItem("viewMode", on ? "phone" : "computer"); } catch (e) {}
+    if (on && !pv) {
+      pv = document.createElement("div"); pv.id = "pview";
+      pv.innerHTML = '<div class="pvbar"><button type="button" class="howbtn">🖥 Computer view</button></div>' +
+        `<iframe title="SD Flying Radar on a phone" src="${location.pathname}${location.search}${location.hash}"></iframe>`;
+      pv.querySelector("button").addEventListener("click", () => show(false));
+      document.body.appendChild(pv);
+    }
+    if (pv) pv.hidden = !on;
+    document.documentElement.classList.toggle("pview-on", on);
+  };
+  btn.addEventListener("click", () => show(true));
+  const sync = () => { btn.hidden = !wide(); if (!wide() && pv) show(false); };
+  window.addEventListener("resize", sync); sync();
+  let saved = null; try { saved = localStorage.getItem("viewMode"); } catch (e) {}
+  if (saved === "phone" && wide()) show(true);
+})();
+</script>
 </body>
 </html>
