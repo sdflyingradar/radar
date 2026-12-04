@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T06:54Z",
+ "generated": "2026-12-04T09:02Z",
  "week": {
   "visits": 725,
   "events": 581
@@ -68,10 +68,14 @@
   {
    "day": "2026-12-03",
    "n": 140
+  },
+  {
+   "day": "2026-12-04",
+   "n": 0
   }
  ],
  "today": {
-  "visits": 140
+  "visits": 0
  },
  "pages": [
   {
@@ -412,7 +416,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 1909
+   "count": 1947
   },
   {
    "name": "Tablet",
@@ -424,17 +428,17 @@
   },
   {
    "name": "Large computer screen",
-   "count": 59
+   "count": 65
   }
  ],
  "systems": [
   {
    "name": "iOS",
-   "count": 1046
+   "count": 1072
   },
   {
    "name": "Android",
-   "count": 879
+   "count": 891
   },
   {
    "name": "macOS",
@@ -442,7 +446,7 @@
   },
   {
    "name": "Windows",
-   "count": 68
+   "count": 74
   },
   {
    "name": "Linux",
@@ -452,7 +456,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 2131
+   "count": 2175
   },
   {
    "name": "Germany",
