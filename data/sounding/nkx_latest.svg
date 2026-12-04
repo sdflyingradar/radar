@@ -2,143 +2,111 @@
 <rect width="800" height="880" fill="#fff"/>
 <defs><clipPath id="c0"><rect x="52" y="84" width="548" height="742"/></clipPath></defs>
 <text x="52" y="24" font-size="16" font-weight="700" fill="#111827">NKX sounding<tspan dx="8" font-size="12.5" font-weight="500" fill="#6b7280">00Z (4 pm PST) · 4 Dec 2026</tspan></text>
-<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Today: high 66°F <tspan font-weight="500">(65–67)</tspan> → thermals ~500 ft <tspan font-weight="500">(500–500)</tspan></text>
+<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Today: high 64°F <tspan font-weight="500">(63–65)</tspan> → thermals ~500 ft <tspan font-weight="500">(500–500)</tspan></text>
 <path d="M52 45h16" stroke="#ff0000" stroke-width="2.4" stroke-linecap="round"/><text x="74" y="49" fill="#111827">Temperature</text>
 <path d="M151.3 45h16" stroke="#00c400" stroke-width="2.4" stroke-linecap="round"/><text x="173.3" y="49" fill="#111827">Dew point</text>
 <path d="M238 45h16" stroke="#0000ff" stroke-width="2.4" stroke-linecap="round"/><text x="260" y="49" fill="#111827">Cloudbase</text>
 <path d="M324.7 45h16" stroke="#ffa500" stroke-width="1.6" stroke-linecap="round"/><text x="346.7" y="49" fill="#111827">Thermals</text>
 <path d="M405.1 45h16" stroke="#e07b00" stroke-width="3.2" stroke-linecap="round"/><text x="427.1" y="49" fill="#111827">Forecast high</text>
 <rect x="517" y="40" width="16" height="10" rx="2" fill="#e07b00" fill-opacity="0.22"/><text x="539" y="49" fill="#111827">Likely range</text>
-<rect x="621" y="40" width="16" height="10" rx="2" fill="#3b6fd8" fill-opacity="0.16"/><text x="643" y="49" fill="#111827">Inversion</text>
-<text x="52" y="70" fill="#111827"><tspan fill="#0000ff" font-weight="600">Cloudbase 3,500 ft</tspan> (trigger 66°F)<tspan fill="#9ca3af" dx="10">·</tspan><tspan dx="10"></tspan><tspan fill="#3b6fd8" font-weight="600">Inversion 8,000–8,200 ft</tspan> (+1°F)<tspan fill="#9ca3af" dx="10">·</tspan><tspan dx="10"></tspan><tspan fill="#3b6fd8" font-weight="600">Inversion 8,700–9,000 ft</tspan> (+3°F)</text>
+<text x="52" y="70" fill="#111827"><tspan fill="#0000ff" font-weight="600">Cloudbase 3,500 ft</tspan> (trigger 66°F)</text>
 <rect x="52" y="84" width="548" height="742" rx="6" fill="#fafbfc" stroke="#d1d5db"/>
-<path d="M52 751.8H600" stroke="#e5e7eb"/>
-<path d="M52 677.6H600" stroke="#e5e7eb"/>
-<path d="M52 603.4H600" stroke="#e5e7eb"/>
-<path d="M52 529.2H600" stroke="#e5e7eb"/>
+<path d="M52 733.3H600" stroke="#e5e7eb"/>
+<path d="M52 640.5H600" stroke="#e5e7eb"/>
+<path d="M52 547.8H600" stroke="#e5e7eb"/>
 <path d="M52 455.0H600" stroke="#e5e7eb"/>
-<path d="M52 380.8H600" stroke="#e5e7eb"/>
-<path d="M52 306.6H600" stroke="#e5e7eb"/>
-<path d="M52 232.4H600" stroke="#e5e7eb"/>
-<path d="M52 158.2H600" stroke="#e5e7eb"/>
-<path d="M73.3 84V826" stroke="#e5e7eb"/>
-<path d="M139.2 84V826" stroke="#e5e7eb"/>
-<path d="M205.0 84V826" stroke="#e5e7eb"/>
+<path d="M52 362.3H600" stroke="#e5e7eb"/>
+<path d="M52 269.5H600" stroke="#e5e7eb"/>
+<path d="M52 176.8H600" stroke="#e5e7eb"/>
+<path d="M106.2 84V826" stroke="#e5e7eb"/>
+<path d="M188.5 84V826" stroke="#e5e7eb"/>
 <path d="M270.8 84V826" stroke="#e5e7eb"/>
-<path d="M336.7 84V826" stroke="#e5e7eb"/>
-<path d="M402.5 84V826" stroke="#e5e7eb"/>
-<path d="M468.3 84V826" stroke="#e5e7eb"/>
-<path d="M534.2 84V826" stroke="#e5e7eb"/>
-<text x="73.3" y="856" text-anchor="middle">0</text>
-<text x="139.2" y="856" text-anchor="middle">10</text>
-<text x="205.0" y="856" text-anchor="middle">20</text>
-<text x="270.8" y="856" text-anchor="middle">30</text>
-<text x="336.7" y="856" text-anchor="middle">40</text>
-<text x="402.5" y="856" text-anchor="middle">50</text>
-<text x="468.3" y="856" text-anchor="middle">60</text>
-<text x="534.2" y="856" text-anchor="middle">70</text>
+<path d="M353.1 84V826" stroke="#e5e7eb"/>
+<path d="M435.4 84V826" stroke="#e5e7eb"/>
+<path d="M517.7 84V826" stroke="#e5e7eb"/>
+<text x="106.2" y="856" text-anchor="middle">20</text>
+<text x="188.5" y="856" text-anchor="middle">30</text>
+<text x="270.8" y="856" text-anchor="middle">40</text>
+<text x="353.1" y="856" text-anchor="middle">50</text>
+<text x="435.4" y="856" text-anchor="middle">60</text>
+<text x="517.7" y="856" text-anchor="middle">70</text>
 <text x="600.0" y="856" text-anchor="middle">80</text>
 <text x="44" y="830.0" text-anchor="end">0</text>
-<text x="44" y="755.8" text-anchor="end">1k</text>
-<text x="44" y="681.6" text-anchor="end">2k</text>
-<text x="44" y="607.4" text-anchor="end">3k</text>
-<text x="44" y="533.2" text-anchor="end">4k</text>
-<text x="44" y="459.0" text-anchor="end">5k</text>
-<text x="44" y="384.8" text-anchor="end">6k</text>
-<text x="44" y="310.6" text-anchor="end">7k</text>
-<text x="44" y="236.4" text-anchor="end">8k</text>
-<text x="44" y="162.2" text-anchor="end">9k</text>
-<text x="44" y="88.0" text-anchor="end">10k</text>
+<text x="44" y="737.3" text-anchor="end">1k</text>
+<text x="44" y="644.5" text-anchor="end">2k</text>
+<text x="44" y="551.8" text-anchor="end">3k</text>
+<text x="44" y="459.0" text-anchor="end">4k</text>
+<text x="44" y="366.3" text-anchor="end">5k</text>
+<text x="44" y="273.5" text-anchor="end">6k</text>
+<text x="44" y="180.8" text-anchor="end">7k</text>
+<text x="44" y="88.0" text-anchor="end">8k</text>
 <text x="326.0" y="873" text-anchor="middle">Temperature (°F)</text>
 <text x="13" y="455.0" transform="rotate(-90 13 455.0)" text-anchor="middle">Altitude MSL (ft)</text>
-<rect x="52" y="214.6" width="548" height="14.8" fill="#3b6fd8" fill-opacity="0.12"/>
-<rect x="52" y="155.3" width="548" height="26.0" fill="#3b6fd8" fill-opacity="0.12"/>
-<polygon clip-path="url(#c0)" points="514.4,793.4 512.6,789.7 496.8,789.7 498.6,793.4" fill="#e07b00" fill-opacity="0.2"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="468.3,793.4 466.6,789.7"/>
-<circle cx="466.6" cy="789.7" r="2.8" fill="#ffa500"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="534.2,793.4 358.2,426.1"/>
-<circle cx="358.2" cy="426.1" r="2.8" fill="#ffa500"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="567.1,793.4 316.1,269.5"/>
-<circle cx="316.1" cy="269.5" r="2.8" fill="#ffa500"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="422.6,793.4 403.2,568.5"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" points="52.0,568.5 600.0,568.5"/>
-<circle cx="403.2" cy="568.5" r="3.6" fill="#fff" stroke="#0000ff" stroke-width="1.8"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#00c400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="422.6,793.4 419.1,779.0 415.5,774.1 410.8,722.5 413.2,713.3 408.4,696.7 409.6,684.8 406.0,680.9 404.9,666.8 402.5,663.6 406.0,651.5 403.7,644.9 404.9,640.5 401.3,634.2 401.3,618.8 393.0,611.3 398.9,607.4 388.3,602.5 389.5,593.5 380.0,592.1 381.2,587.9 391.8,582.6 375.2,576.7 362.2,561.6 369.3,556.3 361.0,552.1 361.0,549.2 366.9,543.1 355.1,535.3 358.6,511.2 352.7,505.6 353.9,502.5 344.4,483.2 344.4,477.6 349.2,470.1 339.7,462.3 344.4,450.1 340.9,442.1 344.4,438.9 336.1,429.7 320.7,424.1 318.4,419.5 319.5,410.9 306.5,406.8 305.3,388.1 300.6,373.7 301.8,361.5 295.8,353.0 295.8,328.7 284.0,318.4 294.7,305.5 293.5,298.5 301.8,291.4 299.4,284.3 306.5,280.0 306.5,267.3 298.2,237.1 273.3,226.7 212.9,216.9 177.3,207.7 83.7,198.7 86.1,196.0 67.1,192.1 58.8,186.2 48.2,183.3 -108.3,169.7 -100.0,162.1 -120.1,156.1 -117.7,150.9 -113.0,149.5 -59.7,144.1 -56.1,138.5 -36.0,133.2 97.9,124.7 151.3,115.2 154.8,111.0 154.8,106.6 145.3,96.7 151.3,79.9 160.7,68.7 179.7,61.1 186.8,53.1 180.9,40.7 182.1,20.5 179.7,10.2"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#ff0000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="510.3,793.4 505.6,788.0 502.0,776.6 497.3,774.1 490.2,753.5 484.3,747.9 460.6,693.8 449.9,678.7 438.0,649.8 430.9,639.3 420.3,610.1 416.7,606.2 414.3,592.1 406.0,581.1 402.5,563.1 391.8,541.4 377.6,500.8 374.1,483.2 364.6,470.1 362.2,465.0 363.4,459.9 350.4,438.9 348.0,431.1 349.2,420.9 343.2,409.5 345.6,406.8 344.4,401.4 324.3,354.0 326.7,351.8 325.5,343.0 311.2,292.9 306.5,284.3 306.5,267.3 298.2,242.7 298.2,226.7 305.3,216.9 306.5,206.0 311.2,198.7 305.3,181.9 314.8,163.4 324.3,154.8 323.1,146.8 327.8,132.0 324.3,121.5 324.3,90.8 312.4,64.0 310.1,30.7 304.1,10.2"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="505.9,793.4 504.1,789.7"/>
-<circle cx="504.1" cy="789.7" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
-<text x="505.9" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">66</text>
-<text x="468.3" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">60</text>
-<text x="534.2" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">70</text>
-<text x="567.1" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">75</text>
-<path d="M600 168.2L605 168.2" stroke="#3b6fd8" stroke-width="1.2"/>
-<rect x="605" y="160.7" width="29.2" height="15" rx="3.5" fill="#3b6fd8"/>
-<text x="619.6" y="172.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">INV</text>
-<path d="M600 222.0L605 222.0" stroke="#3b6fd8" stroke-width="1.2"/>
-<rect x="605" y="214.5" width="29.2" height="15" rx="3.5" fill="#3b6fd8"/>
-<text x="619.6" y="225.8" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">INV</text>
-<path d="M600 568.5L605 568.5" stroke="#0000ff" stroke-width="1.2"/>
-<rect x="605" y="561.0" width="54.8" height="15" rx="3.5" fill="#0000ff"/>
-<text x="632.4" y="572.3" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CB 3.5k</text>
-<path d="M600 789.7L605 789.7" stroke="#e07b00" stroke-width="1.2"/>
-<rect x="605" y="782.2" width="61.2" height="15" rx="3.5" fill="#e07b00"/>
-<text x="635.6" y="793.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Top 0.5k</text>
+<polygon clip-path="url(#c0)" points="475.7,785.2 473.5,780.6 456.2,780.6 458.5,785.2" fill="#e07b00" fill-opacity="0.2"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="435.4,785.2 433.2,780.6"/>
+<circle cx="433.2" cy="780.6" r="2.8" fill="#ffa500"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="517.7,785.2 297.7,326.1"/>
+<circle cx="297.7" cy="326.1" r="2.8" fill="#ffa500"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="378.3,785.2 354.0,504.2"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" points="52.0,504.2 600.0,504.2"/>
+<circle cx="354.0" cy="504.2" r="3.6" fill="#fff" stroke="#0000ff" stroke-width="1.8"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#00c400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="378.3,785.2 373.9,767.3 369.4,761.2 370.9,755.7 366.4,728.3 367.9,723.5 363.5,696.7 366.4,693.0 366.4,685.1 360.5,664.4 362.0,649.5 357.6,644.6 356.1,627.0 353.1,623.0 357.6,607.8 354.6,599.6 356.1,594.1 351.6,586.2 351.6,567.0 341.3,557.6 348.7,552.7 335.3,546.7 333.9,543.0 336.8,535.4 325.0,533.6 326.5,528.4 339.8,521.7 319.0,514.4 313.1,509.5 311.6,503.1 302.8,495.5 311.6,488.8 301.3,483.7 301.3,480.0 308.7,472.4 293.9,462.7 296.8,445.9 295.3,438.9 298.3,432.5 290.9,425.5 292.4,421.6 285.0,410.3 280.5,397.5 280.5,390.5 286.5,384.2 286.5,381.1 283.5,376.2 274.6,371.4 280.5,356.2 276.1,346.1 280.5,342.2 270.2,330.6 250.9,323.6 247.9,317.8 250.9,308.7 249.4,307.2 233.1,302.0 231.7,278.6 228.7,272.8 228.7,264.3 225.7,260.6 227.2,245.4 219.8,234.7 219.8,204.3 205.0,191.5 218.3,175.4 216.8,166.6 227.2,157.8 227.2,152.3 224.2,148.9 233.1,143.5 233.1,127.6 222.8,96.9 222.8,89.9 191.7,76.8 116.1,64.6 71.7,53.1 -45.4,41.8 -42.4,38.5 -66.1,33.6 -76.5,26.3 -89.8,22.7 -226.1,12.6 -285.3,5.6 -275.0,-3.8 -291.2,-8.4"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#ff0000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="487.9,785.2 482.0,778.5 477.5,764.2 471.6,761.2 462.7,735.3 455.3,728.3 425.7,660.8 412.4,641.9 397.6,605.7 388.7,592.6 375.3,556.1 370.9,551.2 370.9,543.0 366.4,535.4 367.9,533.6 365.0,532.7 363.5,526.9 357.6,519.9 353.1,497.4 339.8,470.3 330.9,438.9 322.0,419.5 322.0,410.3 317.6,397.5 305.7,381.1 302.8,374.7 304.2,368.3 287.9,342.2 285.0,332.4 286.5,319.6 279.1,305.3 282.0,302.0 280.5,295.3 271.6,278.6 265.7,264.3 265.7,256.7 255.4,236.0 258.3,233.2 256.8,222.3 252.4,213.4 252.4,204.3 247.9,196.4 243.5,173.6 237.6,161.4 239.1,159.6 233.1,148.9 233.1,127.6 222.8,96.9 222.8,76.8 231.7,64.6 233.1,51.0 239.1,41.8 231.7,20.8 243.5,1.7 243.5,-2.3 250.9,-8.4"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="465.9,785.2 463.6,780.6"/>
+<circle cx="463.6" cy="780.6" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
+<text x="465.9" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">64</text>
+<text x="435.4" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">60</text>
+<text x="517.7" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">70</text>
+<path d="M600 504.2L605 504.2" stroke="#0000ff" stroke-width="1.2"/>
+<rect x="605" y="496.7" width="54.8" height="15" rx="3.5" fill="#0000ff"/>
+<text x="632.4" y="508.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CB 3.5k</text>
+<path d="M600 780.6L605 780.6" stroke="#e07b00" stroke-width="1.2"/>
+<rect x="605" y="773.1" width="61.2" height="15" rx="3.5" fill="#e07b00"/>
+<text x="635.6" y="784.4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Top 0.5k</text>
 <text x="690" y="75" font-size="12.5" font-weight="600" fill="#111827">Wind</text>
-<path d="M682 793.4h4" stroke="#d1d5db"/>
-<g transform="translate(696 793.4) rotate(65)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="797.4" font-size="11.5" font-weight="650" fill="#111827">6<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">245°</tspan></text>
-<path d="M682 755.2h4" stroke="#d1d5db"/>
-<g transform="translate(696 755.2) rotate(56)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="759.2" font-size="11.5" font-weight="650" fill="#111827">11<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">236°</tspan></text>
-<path d="M682 717.9h4" stroke="#d1d5db"/>
-<g transform="translate(696 717.9) rotate(58)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="721.9" font-size="11.5" font-weight="650" fill="#111827">12<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">238°</tspan></text>
-<path d="M682 679.7h4" stroke="#d1d5db"/>
-<g transform="translate(696 679.7) rotate(56)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="683.7" font-size="11.5" font-weight="650" fill="#111827">13<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">236°</tspan></text>
-<path d="M682 641.7h4" stroke="#d1d5db"/>
-<g transform="translate(696 641.7) rotate(51)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="645.7" font-size="11.5" font-weight="650" fill="#111827">15<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">231°</tspan></text>
-<path d="M682 604.5h4" stroke="#d1d5db"/>
-<g transform="translate(696 604.5) rotate(53)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="608.5" font-size="11.5" font-weight="650" fill="#ea580c">17<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">233°</tspan></text>
-<path d="M682 566.3h4" stroke="#d1d5db"/>
-<g transform="translate(696 566.3) rotate(42)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="570.3" font-size="11.5" font-weight="650" fill="#111827">16<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">222°</tspan></text>
-<path d="M682 528.5h4" stroke="#d1d5db"/>
-<g transform="translate(696 528.5) rotate(32)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="532.5" font-size="11.5" font-weight="650" fill="#ea580c">20<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">212°</tspan></text>
-<path d="M682 491.3h4" stroke="#d1d5db"/>
-<g transform="translate(696 491.3) rotate(27)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="495.3" font-size="11.5" font-weight="650" fill="#ea580c">19<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">207°</tspan></text>
-<path d="M682 453.8h4" stroke="#d1d5db"/>
-<g transform="translate(696 453.8) rotate(22)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="457.8" font-size="11.5" font-weight="650" fill="#ea580c">18<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">202°</tspan></text>
-<path d="M682 416.5h4" stroke="#d1d5db"/>
-<g transform="translate(696 416.5) rotate(19)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="420.5" font-size="11.5" font-weight="650" fill="#111827">15<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">199°</tspan></text>
-<path d="M682 379.3h4" stroke="#d1d5db"/>
-<g transform="translate(696 379.3) rotate(17)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="383.3" font-size="11.5" font-weight="650" fill="#111827">9<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">197°</tspan></text>
-<path d="M682 341.6h4" stroke="#d1d5db"/>
-<g transform="translate(696 341.6) rotate(42)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="345.6" font-size="11.5" font-weight="650" fill="#111827">3<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">222°</tspan></text>
-<path d="M682 304.1h4" stroke="#d1d5db"/>
-<g transform="translate(696 304.1) rotate(86)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="308.1" font-size="11.5" font-weight="650" fill="#111827">9<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">266°</tspan></text>
-<path d="M682 265.8h4" stroke="#d1d5db"/>
-<g transform="translate(696 265.8) rotate(110)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="269.8" font-size="11.5" font-weight="650" fill="#111827">11<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">290°</tspan></text>
-<path d="M682 228.4h4" stroke="#d1d5db"/>
-<g transform="translate(696 228.4) rotate(102)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="232.4" font-size="11.5" font-weight="650" fill="#111827">14<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">282°</tspan></text>
-<path d="M682 190.6h4" stroke="#d1d5db"/>
-<g transform="translate(696 190.6) rotate(90)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="194.6" font-size="11.5" font-weight="650" fill="#ea580c">19<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">270°</tspan></text>
-<path d="M682 152.2h4" stroke="#d1d5db"/>
-<g transform="translate(696 152.2) rotate(85)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="156.2" font-size="11.5" font-weight="650" fill="#ea580c">22<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">265°</tspan></text>
-<path d="M682 113.7h4" stroke="#d1d5db"/>
-<g transform="translate(696 113.7) rotate(90)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="706" y="117.7" font-size="11.5" font-weight="650" fill="#ea580c">22<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">270°</tspan></text>
+<path d="M682 785.2h4" stroke="#d1d5db"/>
+<g transform="translate(696 785.2) rotate(65)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="789.2" font-size="11.5" font-weight="650" fill="#111827">6<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">245°</tspan></text>
+<path d="M682 737.4h4" stroke="#d1d5db"/>
+<g transform="translate(696 737.4) rotate(56)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="741.4" font-size="11.5" font-weight="650" fill="#111827">11<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">236°</tspan></text>
+<path d="M682 690.9h4" stroke="#d1d5db"/>
+<g transform="translate(696 690.9) rotate(58)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="694.9" font-size="11.5" font-weight="650" fill="#111827">12<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">238°</tspan></text>
+<path d="M682 643.1h4" stroke="#d1d5db"/>
+<g transform="translate(696 643.1) rotate(56)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="647.1" font-size="11.5" font-weight="650" fill="#111827">13<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">236°</tspan></text>
+<path d="M682 595.6h4" stroke="#d1d5db"/>
+<g transform="translate(696 595.6) rotate(51)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="599.6" font-size="11.5" font-weight="650" fill="#111827">15<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">231°</tspan></text>
+<path d="M682 549.1h4" stroke="#d1d5db"/>
+<g transform="translate(696 549.1) rotate(53)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="553.1" font-size="11.5" font-weight="650" fill="#ea580c">17<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">233°</tspan></text>
+<path d="M682 501.3h4" stroke="#d1d5db"/>
+<g transform="translate(696 501.3) rotate(42)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="505.3" font-size="11.5" font-weight="650" fill="#111827">16<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">222°</tspan></text>
+<path d="M682 454.1h4" stroke="#d1d5db"/>
+<g transform="translate(696 454.1) rotate(32)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="458.1" font-size="11.5" font-weight="650" fill="#ea580c">20<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">212°</tspan></text>
+<path d="M682 407.6h4" stroke="#d1d5db"/>
+<g transform="translate(696 407.6) rotate(27)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="411.6" font-size="11.5" font-weight="650" fill="#ea580c">19<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">207°</tspan></text>
+<path d="M682 360.7h4" stroke="#d1d5db"/>
+<g transform="translate(696 360.7) rotate(22)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="364.7" font-size="11.5" font-weight="650" fill="#ea580c">18<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">202°</tspan></text>
+<path d="M682 314.2h4" stroke="#d1d5db"/>
+<g transform="translate(696 314.2) rotate(19)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="318.2" font-size="11.5" font-weight="650" fill="#111827">15<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">199°</tspan></text>
+<path d="M682 267.6h4" stroke="#d1d5db"/>
+<g transform="translate(696 267.6) rotate(17)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="271.6" font-size="11.5" font-weight="650" fill="#111827">9<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">197°</tspan></text>
+<path d="M682 220.4h4" stroke="#d1d5db"/>
+<g transform="translate(696 220.4) rotate(42)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="224.4" font-size="11.5" font-weight="650" fill="#111827">3<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">222°</tspan></text>
+<path d="M682 173.6h4" stroke="#d1d5db"/>
+<g transform="translate(696 173.6) rotate(86)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="177.6" font-size="11.5" font-weight="650" fill="#111827">9<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">266°</tspan></text>
+<path d="M682 125.8h4" stroke="#d1d5db"/>
+<g transform="translate(696 125.8) rotate(110)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="706" y="129.8" font-size="11.5" font-weight="650" fill="#111827">11<tspan font-size="9.5" font-weight="500" fill="#6b7280" dx="2">mph</tspan><tspan font-size="10.5" font-weight="500" fill="#6b7280" dx="5">290°</tspan></text>
 </svg>
