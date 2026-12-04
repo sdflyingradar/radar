@@ -1,0 +1,56 @@
+{
+  "title": "edw_1800Z_04_Dec_2026",
+  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KEDW&sts=2026-11-27T21:00Z&ets=2026-12-04T21:59Z",
+  "fetched": "2026-12-04T21:26Z",
+  "surface_ft": 2303,
+  "surface_temp_f": 48,
+  "surface_dewpoint_f": 32,
+  "cloudbase_ft_msl": 9800,
+  "trigger_temp_f": 65,
+  "forecast_high": {
+    "day": "2026-12-04",
+    "label": "today",
+    "median_f": 50.1,
+    "p10_f": 48,
+    "p90_f": 53.5,
+    "hrrr_f": 52.8,
+    "members": 122,
+    "models": [
+      "GFS ens (31)",
+      "ECMWF ens (51)",
+      "ICON ens (40)"
+    ],
+    "lat": 34.9,
+    "lon": -117.92,
+    "window": "10:00-17:00 local",
+    "source": "https://open-meteo.com/en/docs/ensemble-api",
+    "fetched": "2026-12-04T21:25Z",
+    "thermal_tops": {
+      "median_ft": 4700,
+      "low_ft": 2400,
+      "high_ft": 5200
+    }
+  },
+  "thermal_tops_ft": [
+    {
+      "surface_f": 40,
+      "top_ft": 2400
+    },
+    {
+      "surface_f": 45,
+      "top_ft": 2400
+    },
+    {
+      "surface_f": 50,
+      "top_ft": 4700
+    },
+    {
+      "surface_f": 55,
+      "top_ft": 5600
+    },
+    {
+      "surface_f": 60,
+      "top_ft": 6600
+    }
+  ]
+}

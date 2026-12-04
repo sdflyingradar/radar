@@ -1,6 +1,11 @@
 {
  "VBG": [
   {
+   "t": "2026-12-04T12Z",
+   "txt": "archive/VBG_20261204_12Z.txt",
+   "track": "archive/VBG_20261204_12Z_track.csv"
+  },
+  {
    "t": "2026-12-03T12Z",
    "txt": "archive/VBG_20261203_12Z.txt",
    "track": "archive/VBG_20261203_12Z_track.csv"
@@ -82,6 +87,11 @@
   }
  ],
  "NKX": [
+  {
+   "t": "2026-12-04T12Z",
+   "txt": "archive/NKX_20261204_12Z.txt",
+   "track": "archive/NKX_20261204_12Z_track.csv"
+  },
   {
    "t": "2026-12-04T00Z",
    "txt": "archive/NKX_20261204_00Z.txt",
@@ -248,7 +258,19 @@
    "track": null
   }
  ],
+ "EDW": [
+  {
+   "t": "2026-12-04T18Z",
+   "txt": "archive/EDW_20261204_18Z.txt",
+   "track": null
+  }
+ ],
  "VEF": [
+  {
+   "t": "2026-12-04T12Z",
+   "txt": "archive/VEF_20261204_12Z.txt",
+   "track": "archive/VEF_20261204_12Z_track.csv"
+  },
   {
    "t": "2026-12-03T12Z",
    "txt": "archive/VEF_20261203_12Z.txt",
