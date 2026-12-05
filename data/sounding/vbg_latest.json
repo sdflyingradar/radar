@@ -11,7 +11,7 @@
     "day": "2026-12-04",
     "label": "Dec 4",
     "median_f": 59.4,
-    "p10_f": 58.7,
+    "p10_f": 58.8,
     "p90_f": 60.1,
     "hrrr_f": 58.2,
     "members": 122,
@@ -24,7 +24,7 @@
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-05T08:58Z",
+    "fetched": "2026-12-05T13:08Z",
     "thermal_tops": {
       "median_ft": 2600,
       "low_ft": 2300,
