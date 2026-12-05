@@ -2,7 +2,7 @@
 <rect width="800" height="880" fill="#fff"/>
 <defs><clipPath id="c0"><rect x="52" y="84" width="548" height="742"/></clipPath></defs>
 <text x="52" y="24" font-size="16" font-weight="700" fill="#111827">NKX sounding<tspan dx="8" font-size="12.5" font-weight="500" fill="#6b7280">12Z (4 am PST) · 4 Dec 2026</tspan></text>
-<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Today: high 64°F <tspan font-weight="500">(63–65)</tspan> → thermals ~1,100 ft <tspan font-weight="500">(700–1,800)</tspan></text>
+<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Today: high 64°F <tspan font-weight="500">(63–65)</tspan> → thermals ~1,100 ft <tspan font-weight="500">(800–1,300)</tspan></text>
 <path d="M52 45h16" stroke="#ff0000" stroke-width="2.4" stroke-linecap="round"/><text x="74" y="49" fill="#111827">Temperature</text>
 <path d="M151.3 45h16" stroke="#00c400" stroke-width="2.4" stroke-linecap="round"/><text x="173.3" y="49" fill="#111827">Dew point</text>
 <path d="M238 45h16" stroke="#0000ff" stroke-width="2.4" stroke-linecap="round"/><text x="260" y="49" fill="#111827">Cloudbase</text>
@@ -44,7 +44,7 @@
 <text x="326.0" y="873" text-anchor="middle">Temperature (°F)</text>
 <text x="13" y="455.0" transform="rotate(-90 13 455.0)" text-anchor="middle">Altitude MSL (ft)</text>
 <rect x="52" y="766.7" width="548" height="18.6" fill="#3b6fd8" fill-opacity="0.12"/>
-<polygon clip-path="url(#c0)" points="476.6,785.2 417.0,660.9 417.3,662.8 418.0,664.6 418.8,666.5 419.1,668.4 420.3,670.2 421.6,672.1 421.8,673.9 422.8,675.8 424.2,677.6 424.7,679.5 425.5,681.3 427.0,683.2 427.7,685.1 429.1,686.9 429.2,688.8 429.2,690.6 429.9,692.5 431.1,694.3 432.5,696.2 433.6,698.0 433.6,699.9 435.0,701.7 435.1,703.6 435.1,705.5 435.7,707.3 435.4,709.2 435.1,711.0 435.1,712.9 436.2,714.7 436.6,716.6 436.6,718.4 437.3,720.3 438.0,722.2 438.6,724.0 439.5,725.9 438.6,727.7 437.3,729.6 436.6,731.4 436.6,733.3 436.7,735.1 438.5,737.0 439.5,738.8 440.7,740.7 441.0,742.6 441.0,744.4 442.5,746.3 444.0,748.1 444.0,750.0 444.0,751.8 445.5,753.7 445.5,755.5 446.8,757.4 445.6,758.3 458.5,785.2" fill="#e07b00" fill-opacity="0.2"/>
+<polygon clip-path="url(#c0)" points="474.9,785.2 434.9,701.7 435.1,703.6 435.1,705.5 435.7,707.3 435.4,709.2 435.1,711.0 435.1,712.9 436.2,714.7 436.6,716.6 436.6,718.4 437.3,720.3 438.0,722.2 438.6,724.0 439.5,725.9 438.6,727.7 437.3,729.6 436.6,731.4 436.6,733.3 436.7,735.1 438.5,737.0 439.5,738.8 440.7,740.7 441.0,742.6 441.0,744.4 442.5,746.3 444.0,748.1 461.7,785.2" fill="#e07b00" fill-opacity="0.2"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="394.3,785.2 392.0,780.6"/>
 <circle cx="392.0" cy="780.6" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="435.4,785.2 433.2,780.6"/>
