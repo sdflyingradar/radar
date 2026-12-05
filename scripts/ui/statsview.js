@@ -52,19 +52,28 @@
       const installs = by("install"), opens = by("app-open");
       d.innerHTML = `<div class="stw">
         <div class="sth"><h3>Visits</h3><small>updated ${esc(updLocal)}</small>${close}</div>
-        <div class="stk"><div><b>${k(S.today)}</b>today</div><div><b>${k(S.week)}</b>7 days</div><div><b>${k(S.month)}</b>30 days</div>${installs || opens ? `<div><b>${installs}</b>installs</div>` : ""}</div>
+        <div class="stk"><div><b>${k(S.today)}</b>today</div><div><b>${S.week ? S.week.visits : (S.daily || []).slice(-7).reduce((a, d) => a + d.n, 0) || "–"}</b>7 days</div><div><b>${k(S.month)}</b>30 days</div>${installs || opens ? `<div><b>${installs}</b>installs</div>` : ""}</div>
+        <details class="sth2"><summary>History</summary>
         ${timeline(S.daily, app)}
         <h4>How long they stay <small>of ${timed} timed visits</small></h4>
         ${stays.length && timed ? STAY.map(([p, l]) => meter(l, by(p), timed)).join("") : `<p class="stn">Counting since Nov 19: shows up with the next update.</p>`}
         <h4>How far they go</h4>
         ${deep.length ? deep.map(([l, c]) => meter(l, c, radar)).join("") : `<p class="stn">Counting since Nov 19: shows up with the next update.</p>`}
         ${chips("From", (S.refs || []).filter((r) => !/sdflyingradar/.test(r.name)).slice(0, 5))}${chips("Screens", S.sizes || [])}${chips("Where", (S.locations || []).slice(0, 5))}
-        <p class="stf">Last 30 days. A visit: a person opening a page, once in 8 hours; stay shares: of timed visits; other shares: of radar visitors. ${full}</p></div>`;
+        <p class="stf">Last 30 days. A visit: a person opening a page, once in 8 hours; stay shares: of timed visits; other shares: of radar visitors. ${full}</p></details></div>`;
     }
     d.querySelector(".stx").onclick = () => d.close();
     d.showModal();
   }
   document.addEventListener("click", (e) => { const a = e.target.closest("#statsLink"); if (a) open(e); });
+  /* the button carries today's number, so a glance is enough; the sheet has the rest */
+  const label = () => {
+    const a = document.getElementById("statsLink"); if (!a || a.hidden) return;
+    fetch(`data/stats.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((S) => {
+      if (S && S.today) a.innerHTML = `Visitors <b>${S.today.visits}</b> today`;
+    }).catch(() => {});
+  };
+  setTimeout(label, 1500);
   const css = document.createElement("style");
   css.textContent = `#statsDlg{border:none;border-radius:16px;padding:0;max-width:min(400px,94vw);width:100%;max-height:88vh;box-shadow:0 12px 40px rgba(16,24,40,.22)}
   #statsDlg::backdrop{background:rgba(16,24,40,.35);backdrop-filter:blur(2px)}
@@ -82,6 +91,8 @@
   .stn{color:#98a2b3;margin:2px 0;font-size:.8rem}
   .stc{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px} .stc span{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#667085;margin-right:2px}
   .stc em{font-style:normal;background:#f6f8fb;border-radius:999px;padding:2px 8px;font-size:.78rem;color:#344054} .stc em b{font-weight:600}
+  .sth2{margin-top:6px} .sth2>summary{cursor:pointer;list-style:none;display:inline-block;font-size:.78rem;font-weight:600;color:#344054;background:#f2f4f7;border-radius:999px;padding:4px 12px;margin-bottom:6px}
+  .sth2>summary::-webkit-details-marker{display:none} .sth2>summary::after{content:" ▾"} .sth2[open]>summary::after{content:" ▴"}
   .stf{color:#98a2b3;font-size:.72rem;margin:12px 0 0} .stw a{color:#2b7fd8;text-decoration:none} .stw a:focus{outline:none}`;
   document.head.appendChild(css);
 })();
