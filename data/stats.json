@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-05T19:29Z",
+ "generated": "2026-12-05T21:30Z",
  "week": {
-  "visits": 800,
-  "events": 644
+  "visits": 803,
+  "events": 646
  },
  "month": {
-  "visits": 2614,
-  "events": 2000
+  "visits": 2617,
+  "events": 2002
  },
  "daily": [
   {
@@ -75,17 +75,17 @@
   },
   {
    "day": "2026-12-05",
-   "n": 66
+   "n": 69
   }
  ],
  "today": {
-  "visits": 66
+  "visits": 69
  },
  "pages": [
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 480,
+   "count": 481,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -104,13 +104,13 @@
     "2026-12-02": 20,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 8
+    "2026-12-05": 9
    }
   },
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 453,
+   "count": 454,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -129,7 +129,7 @@
     "2026-12-02": 25,
     "2026-12-03": 28,
     "2026-12-04": 22,
-    "2026-12-05": 12
+    "2026-12-05": 13
    }
   },
   {
@@ -310,7 +310,7 @@
   {
    "path": "stay-3m",
    "title": "Stayed 3 min+",
-   "count": 53,
+   "count": 54,
    "event": true,
    "days": {
     "2026-11-19": 9,
@@ -329,7 +329,7 @@
     "2026-12-02": 2,
     "2026-12-03": 3,
     "2026-12-04": 1,
-    "2026-12-05": 1
+    "2026-12-05": 2
    }
   },
   {
@@ -428,7 +428,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 2364
+   "count": 2367
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -442,7 +442,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 2113
+   "count": 2115
   },
   {
    "name": "Tablet",
@@ -450,7 +450,7 @@
   },
   {
    "name": "Computer",
-   "count": 418
+   "count": 419
   },
   {
    "name": "Large computer screen",
@@ -464,11 +464,11 @@
   },
   {
    "name": "Android",
-   "count": 966
+   "count": 968
   },
   {
    "name": "macOS",
-   "count": 403
+   "count": 404
   },
   {
    "name": "Windows",
@@ -482,7 +482,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 2359
+   "count": 2362
   },
   {
    "name": "Germany",
