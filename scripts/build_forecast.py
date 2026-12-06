@@ -183,14 +183,22 @@ def base_breakdown(D, base_r):
 OUTLIER_LOW = 1.0     # a global model this far below the best other model is left out of a site's day (optimistic)
 
 
+MODEL_ORDER = ("HRRR", "RRFS", "NAM", "ECMWF", "GFS", "ICON")
+
+
 def keep_models(det_r):
     """Which models rate a site's day, optimistically: a global model (GFS, ECMWF, ICON) more than OUTLIER_LOW
-    below the best other model is an outlier and is left out, so one odd model can't sink the day."""
+    below the best other model is an outlier and is left out, so one odd model can't sink the day. A model that
+    most of the others agree with (within OUTLIER_LOW of their median) isn't odd and stays: three global models
+    agreeing on an offshore day outvote one high-res model."""
     det_r = {k: v for k, v in det_r.items() if v is not None}
     keep = dict(det_r)
     for k, v in det_r.items():
-        others = [x for m, x in det_r.items() if m != k]
-        if k in GLOBAL and others and v < max(others) - OUTLIER_LOW and len(keep) > 1:
+        others = sorted(x for m, x in det_r.items() if m != k)
+        if not (k in GLOBAL and others and v < max(others) - OUTLIER_LOW and len(keep) > 1):
+            continue
+        med = others[len(others) // 2] if len(others) % 2 else (others[len(others) // 2 - 1] + others[len(others) // 2]) / 2
+        if v < med - OUTLIER_LOW:          # odd one out: below most of the others too
             keep.pop(k)
     return keep
 
@@ -2711,6 +2719,15 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 tags.append(grad_warn)
             if rain_later:
                 tags.append("rain later")
+            # a warning only (no points): on days without HRRR, when the models that share the say split (one sees
+            # a flyable day, another a no-go), the card says so. (On HRRR days the globals' coarse winds run
+            # strong at most sites, so their no-gos there aren't shown.)
+            if "HRRR" not in cell["det"] and len(cell["det"]) > 1:
+                _fr = {k: a.get("rating_full", a["rating"]) for k, a in cell["det"].items()}
+                _ok = [k for k in MODEL_ORDER if _fr.get(k, 0) >= 2.5]
+                _no = [k for k in MODEL_ORDER if k in _fr and _fr[k] < 1.6]
+                if _ok and _no:
+                    tags.append("models split: " + "/".join(_ok) + " flyable, " + "/".join(_no) + " no-go")
             spread = (max(det_r.values()) - min(det_r.values())) if len(det_r) > 1 else 0
 
             # key values: median across the regular models (directions from the lead model)
