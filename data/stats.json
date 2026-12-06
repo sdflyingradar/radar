@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-06T10:39Z",
+ "generated": "2026-12-06T13:52Z",
  "week": {
-  "visits": 728,
-  "events": 583
+  "visits": 730,
+  "events": 585
  },
  "month": {
-  "visits": 2697,
-  "events": 2068
+  "visits": 2699,
+  "events": 2070
  },
  "daily": [
   {
@@ -79,11 +79,11 @@
   },
   {
    "day": "2026-12-06",
-   "n": 8
+   "n": 10
   }
  ],
  "today": {
-  "visits": 8
+  "visits": 10
  },
  "pages": [
   {
@@ -140,7 +140,7 @@
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 404,
+   "count": 405,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -160,7 +160,7 @@
     "2026-12-03": 23,
     "2026-12-04": 19,
     "2026-12-05": 23,
-    "2026-12-06": 1
+    "2026-12-06": 2
    }
   },
   {
@@ -242,7 +242,7 @@
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 172,
+   "count": 173,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -261,7 +261,8 @@
     "2026-12-02": 8,
     "2026-12-03": 9,
     "2026-12-04": 9,
-    "2026-12-05": 10
+    "2026-12-05": 10,
+    "2026-12-06": 1
    }
   },
   {
@@ -437,7 +438,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 2447
+   "count": 2449
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -451,7 +452,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 2193
+   "count": 2195
   },
   {
    "name": "Tablet",
@@ -469,7 +470,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1218
+   "count": 1220
   },
   {
    "name": "Android",
@@ -491,7 +492,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 2442
+   "count": 2444
   },
   {
    "name": "Germany",
