@@ -1,5 +1,9 @@
 {
- "generated": "2026-12-06T06:54Z",
+ "generated": "2026-12-06T07:55Z",
+ "week": {
+  "visits": 720,
+  "events": 577
+ },
  "month": {
   "visits": 2689,
   "events": 2062
