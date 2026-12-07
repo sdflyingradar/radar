@@ -4,7 +4,7 @@
   "median_f": 65.2,
   "p10_f": 64.5,
   "p90_f": 67.9,
-  "hrrr_f": 67.3,
+  "hrrr_f": 66.6,
   "members": 122,
   "models": [
     "GFS ens (31)",
@@ -15,5 +15,5 @@
   "lon": -117.12,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-12-06T21:11Z"
+  "fetched": "2026-12-07T01:07Z"
 }
