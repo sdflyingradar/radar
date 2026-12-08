@@ -75,4 +75,12 @@ jobs:
               args = ["gh", "workflow", "run", wf] + ([] if light is None else ["-f", f"light={'true' if hm == light else 'false'}"])
               print("  missing: starting it", args)
               subprocess.run(args, check=True)
+          # the lapse stations' recorder: hourly (GitHub's own schedule drops most of its runs); started when no run
+          # began in the last 50 minutes
+          cutoff = (now - d.timedelta(minutes=50)).strftime("%Y-%m-%dT%H:%M:%SZ")
+          n = subprocess.run(["gh", "run", "list", "-w", "lapse_record.yml", "-L", "3", "--json", "createdAt", "-q",
+                              f'[.[] | select(.createdAt > "{cutoff}")] | length'], capture_output=True, text=True).stdout.strip()
+          print(f"lapse_record.yml: {n or '?'} run(s) in the last 50 min")
+          if n == "0":
+              subprocess.run(["gh", "workflow", "run", "lapse_record.yml"], check=False)
           PY

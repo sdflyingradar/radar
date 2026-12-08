@@ -1,0 +1,47 @@
+name: Aircraft profiles record
+
+# Once a day: the aircraft temperature profiles (ascents/descents) at the airports around our sites, from the
+# public MADIS archive (about 2 days behind), saved to the 'lapse-data' branch beside the lapse stations' readings.
+# The daytime check for which stations show the lapse rate well.
+on:
+  schedule:
+    - cron: "40 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "UTC days to (re)fetch, space-separated YYYY-MM-DD (empty: the last few)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lapse-record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: src
+      - run: git clone -q --depth 1 --branch lapse-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rec
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip -q install netCDF4 numpy
+      - run: python -u src/scripts/live/profiles.py rec ${{ inputs.dates }}
+      - name: Commit
+        run: |
+          cd rec
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add -A profiles
+          git diff --cached --quiet && exit 0
+          git commit -qm "Aircraft profiles $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git push -q origin HEAD:lapse-data && exit 0; git pull -q --rebase origin lapse-data || true; sleep 5; done
+          exit 1
