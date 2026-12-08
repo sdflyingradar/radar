@@ -3,18 +3,18 @@
   "name": "San Diego / Miramar",
   "lat": 32.85,
   "lon": -117.12,
-  "obs": "2026-12-06T12:00Z",
+  "obs": "2026-12-07T12:00Z",
   "file": "stations/NKX_latest.txt",
-  "levels": 3608,
+  "levels": 2653,
   "v": 2
  },
  "VBG": {
   "name": "Vandenberg",
   "lat": 34.75,
   "lon": -120.57,
-  "obs": "2026-12-06T12:00Z",
+  "obs": "2026-12-07T00:00Z",
   "file": "stations/VBG_latest.txt",
-  "levels": 37,
+  "levels": 1,
   "v": 2
  },
  "VEF": {

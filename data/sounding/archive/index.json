@@ -1,6 +1,11 @@
 {
  "NKX": [
   {
+   "t": "2026-12-07T12Z",
+   "txt": "archive/NKX_20261207_12Z.txt",
+   "track": "archive/NKX_20261207_12Z_track.csv"
+  },
+  {
    "t": "2026-12-07T00Z",
    "txt": "archive/NKX_20261207_00Z.txt",
    "track": null
@@ -204,6 +209,11 @@
   }
  ],
  "VBG": [
+  {
+   "t": "2026-12-07T00Z",
+   "txt": "archive/VBG_20261207_00Z.txt",
+   "track": "archive/VBG_20261207_00Z_track.csv"
+  },
   {
    "t": "2026-12-06T12Z",
    "txt": "archive/VBG_20261206_12Z.txt",
