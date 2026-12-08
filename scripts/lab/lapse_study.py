@@ -23,7 +23,7 @@ def at(lev, z):
 
 res = defaultdict(lambda: defaultdict(list))
 for sid, t, tc in obs:
-    near = sorted((abs((pt - t).total_seconds()), p) for pt, p in prof if abs((pt - t).total_seconds()) <= 2700)[:3]
+    near = sorted(((abs((pt - t).total_seconds()), p) for pt, p in prof if abs((pt - t).total_seconds()) <= 2700), key=lambda x: x[0])[:3]
     v = [x for x in (at(p["lev"], ST[sid]["ft"] * 0.3048) for _, p in near) if x is not None]
     if v:
         lh = (t - timedelta(hours=8)).hour
