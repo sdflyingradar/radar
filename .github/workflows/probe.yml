@@ -1,0 +1,17 @@
+name: Probe (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          d=$(date -u -d '3 days ago' +%Y/%m/%d)
+          for u in "https://madis-data.ncep.noaa.gov/madisPublic1/data/archive/$d/point/acarsProfiles/netcdf/" \
+                   "https://madis-data.ncep.noaa.gov/madisPublic1/data/archive/$d/point/acars/netcdf/" \
+                   "https://madis-data.ncep.noaa.gov/madisPublic1/data/archive/$d/point/" \
+                   "https://madis-data.ncep.noaa.gov/madisPublic1/data/LDAD/" \
+                   "https://aviationweather.gov/api/data/aircraftrep?format=json&bbox=32,-118,34,-116" \
+                   "https://mesonet.agron.iastate.edu/json/raob.py?station=KNKX&ts=$(date -u -d '1 day ago' +%Y%m%d)0000" ; do
+            echo "=== $u"; curl -s -m 30 -o /tmp/o -w "%{http_code} %{size_download}\n" "$u"; head -c 800 /tmp/o | tr '\n' ' '; echo; done
