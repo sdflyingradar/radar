@@ -13,7 +13,12 @@ jobs:
           python3 - <<'PY'
           import netCDF4 as N, numpy as np
           ds = N.Dataset("p")
-          for k, v in ds.variables.items(): print(k, v.dimensions, v.shape, getattr(v, "long_name", ""), getattr(v, "units", ""))
-          names = [b"".join(x.compressed() if hasattr(x,'compressed') else x).decode(errors="ignore").strip() for x in ds.variables["staName"][:]] if "staName" in ds.variables else []
-          print("profiles:", len(names), sorted(set(names))[:400])
+          for k, v in list(ds.variables.items())[:30]: print(k, v.dimensions, v.shape, getattr(v, "long_name", ""), getattr(v, "units", ""))
+          import numpy as np
+          lat=ds.variables["trackLat"][:] if "trackLat" in ds.variables else None
+          for nm in ("profileAirport","staName","airport","profileType"):
+              if nm in ds.variables:
+                  v=ds.variables[nm][:]
+                  vals=[bytes(np.ma.filled(x,b" ")).decode(errors="ignore").strip(chr(0)+" ") if getattr(x,"ndim",0) else str(x) for x in v]
+                  print(nm, sorted(set(vals))[:300])
           PY
