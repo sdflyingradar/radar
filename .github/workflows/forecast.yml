@@ -1,11 +1,9 @@
 name: Update forecast
 
 on:
-  schedule:
-    - cron: "30 13,15,16,18,20,22 * * *"   # 5:30, 7:30, 8:30, 10:30 am, 12:30, 2:30 pm PST (an hour later in PDT)
-    - cron: "30 0,2,6 * * *"               # 4:30, 6:30 pm, 10:30 pm PST
-    - cron: "30 10 * * *"                  # 2:30 am PST: HRRR / RRFS only, the global models are reused (budget)
-    - cron: "10 14 * * *"                  # quiet backup for the 5:30 am run (does nothing if that one already came)
+  # no GitHub schedule: it fired 1-2 hours late and fetched slots a second time. The Cloudflare timer starts the
+  # watchdog just after each slot (5:30, 7:30, 8:30, 10:30 am, 12:30, 2:30, 4:30, 6:30, 10:30 pm, 2:30 am light PST),
+  # and the watchdog's own schedule (every 20 min) is the backup if that timer ever stops.
   workflow_dispatch:          # "Run workflow" button on the Actions tab (and the watchdog)
     inputs:
       light:
