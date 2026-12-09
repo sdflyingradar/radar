@@ -1,7 +1,7 @@
 {
   "title": "nkx_1200Z_08_Dec_2026",
   "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-08%2012:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2026-12-08T23:58Z",
+  "fetched": "2026-12-09T01:07Z",
   "surface_ft": 440,
   "surface_temp_f": 46,
   "surface_dewpoint_f": 30,
@@ -24,7 +24,7 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-08T23:58Z",
+    "fetched": "2026-12-09T01:08Z",
     "thermal_tops": {
       "median_ft": 2800,
       "low_ft": 1500,
