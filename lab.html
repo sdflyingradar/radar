@@ -628,7 +628,8 @@ header.top { position: relative; }
 .srow .mstrip .mcells { flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
 .srow .mstrip i { height: 7px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(38,48,58,.55); }
 .srow .mstrip i { position: relative; }
-.srow[aria-expanded="true"] .mstrip, .srow[aria-expanded="true"] .wtab { display: none; }   /* open: the third level takes over */   /* open: the big strip below takes over */
+.srow[aria-expanded="true"] .mstrip, .srow[aria-expanded="true"] .wtab { display: none; }
+.srow[aria-expanded="true"] .spills .rx:not(.ok):not(.lnchip) { display: none !important; }   /* open: its warning pills move down to the big card */   /* open: the third level takes over */   /* open: the big strip below takes over */
 .srow .mstrip { margin-top: 9px; }
 .srow .mstrip .mcells { position: relative; }
 .srow .mstrip em { position: absolute; bottom: calc(100% + 2px); font-size: 8.5px; line-height: 1; font-weight: 600; font-style: normal; color: var(--muted); white-space: nowrap; }
@@ -1020,9 +1021,6 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
 }
 #labbar { max-width: calc(100vw - 16px); }
 #labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
-
-/* open site: its warning pills move down to the big card */
-.srow[aria-expanded="true"] .spills .rx:not(.ok):not(.lnchip) { display: none !important; }
 
 </style>
 </head>

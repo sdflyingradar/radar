@@ -627,7 +627,8 @@ header.top { position: relative; }
 .srow .mstrip .mcells { flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
 .srow .mstrip i { height: 7px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(38,48,58,.55); }
 .srow .mstrip i { position: relative; }
-.srow[aria-expanded="true"] .mstrip, .srow[aria-expanded="true"] .wtab { display: none; }   /* open: the third level takes over */   /* open: the big strip below takes over */
+.srow[aria-expanded="true"] .mstrip, .srow[aria-expanded="true"] .wtab { display: none; }
+.srow[aria-expanded="true"] .spills .rx:not(.ok):not(.lnchip) { display: none !important; }   /* open: its warning pills move down to the big card */   /* open: the third level takes over */   /* open: the big strip below takes over */
 .srow .mstrip { margin-top: 9px; }
 .srow .mstrip .mcells { position: relative; }
 .srow .mstrip em { position: absolute; bottom: calc(100% + 2px); font-size: 8.5px; line-height: 1; font-weight: 600; font-style: normal; color: var(--muted); white-space: nowrap; }
@@ -1780,7 +1781,7 @@ function detail(d, s, inline) {
       <h3 style="font-size:1.1rem;font-family:var(--font-body);font-weight:600">${esc(s.name)} <span class="muted" style="font-size:.9rem;font-weight:500">${r1(c.rating)}/5</span></h3>${labelHtml(c)}</div>
     ${c.note && !/thermals/i.test(c.note) ? `<p class="note">${esc(c.note)}</p>` : ""}`;
   return `${head}
-    ${(() => { const w = otherWarnings(c, s.id); return w ? `<div class="dsec"><span class="dh">Other warnings</span><span class="spills allw" style="display:flex;flex-wrap:wrap;gap:5px">${w}</span></div>` : ""; })()}
+    ${(() => { const w = chipsOf(sitePills(c, true)).filter((x) => !x.classList.contains("ok") && !x.classList.contains("lnchip")).map((x) => x.outerHTML).join(""); return w ? `<div class="dsec"><span class="dh">Warnings</span><span class="spills allw" style="display:flex;flex-wrap:wrap;gap:5px">${w}</span></div>` : ""; })()}
     ${hm ? `<div class="dsec"><span class="dh">Launch wind by model</span>${modelWindTable(c)}</div>` : ""}
     ${tp ? `<div class="dsec">${tp}</div>` : hourStrip ? `<div class="dsec"><span class="dh">Hour by hour</span>${hourStrip}</div>` : ""}
     ${window.scoreLedger ? window.scoreLedger(c, qv) : ""}
