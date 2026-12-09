@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-09T00:16Z",
+ "generated": "2026-12-09T00:50Z",
  "week": {
-  "visits": 737,
-  "events": 587
+  "visits": 738,
+  "events": 588
  },
  "month": {
-  "visits": 2965,
-  "events": 2279
+  "visits": 2966,
+  "events": 2280
  },
  "daily": [
   {
@@ -87,11 +87,11 @@
   },
   {
    "day": "2026-12-08",
-   "n": 55
+   "n": 56
   }
  ],
  "today": {
-  "visits": 55
+  "visits": 56
  },
  "pages": [
   {
@@ -265,7 +265,7 @@
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 189,
+   "count": 190,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -287,7 +287,7 @@
     "2026-12-05": 10,
     "2026-12-06": 5,
     "2026-12-07": 8,
-    "2026-12-08": 4
+    "2026-12-08": 5
    }
   },
   {
@@ -471,7 +471,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 2701
+   "count": 2702
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
