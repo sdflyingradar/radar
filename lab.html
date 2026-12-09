@@ -1021,6 +1021,9 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
 #labbar { max-width: calc(100vw - 16px); }
 #labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
 
+/* open site: its warning pills move down to the big card */
+.srow[aria-expanded="true"] .spills .rx:not(.ok):not(.lnchip) { display: none !important; }
+
 </style>
 </head>
 <body>
@@ -1819,7 +1822,7 @@ function detail(d, s, inline) {
       <h3 style="font-size:1.1rem;font-family:var(--font-body);font-weight:600">${esc(s.name)} <span class="muted" style="font-size:.9rem;font-weight:500">${r1(c.rating)}/5</span></h3>${labelHtml(c)}</div>
     ${c.note && !/thermals/i.test(c.note) ? `<p class="note">${esc(c.note)}</p>` : ""}`;
   return `${head}
-    ${(() => { const w = otherWarnings(c, s.id); return w ? `<div class="dsec"><span class="dh">Other warnings</span><span class="spills allw" style="display:flex;flex-wrap:wrap;gap:5px">${w}</span></div>` : ""; })()}
+    ${(() => { const w = chipsOf(sitePills(c, true)).filter((x) => !x.classList.contains("ok") && !x.classList.contains("lnchip")).map((x) => x.outerHTML).join(""); return w ? `<div class="dsec"><span class="dh">Warnings</span><span class="spills allw" style="display:flex;flex-wrap:wrap;gap:5px">${w}</span></div>` : ""; })()}
     ${hm ? `<div class="dsec"><span class="dh">Launch wind by model</span>${modelWindTable(c)}</div>` : ""}
     ${tp ? `<div class="dsec">${tp}</div>` : hourStrip ? `<div class="dsec"><span class="dh">Hour by hour</span>${hourStrip}</div>` : ""}
     ${window.scoreLedger ? window.scoreLedger(c, qv) : ""}

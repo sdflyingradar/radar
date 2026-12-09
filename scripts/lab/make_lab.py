@@ -27,6 +27,9 @@ LAPSE_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="1
 sub('''g != null ? `${g > 0 ? "+" : ""}${g.toFixed(1).replace("-", "−")} mb` : "gradient"}</small></span></a>`;''',
     '''g != null ? `${g > 0 ? "+" : ""}${g.toFixed(1).replace("-", "−")} mb` : "gradient"}</small></span></a>`
       + `<a class="asset" href="lapse.html" title="Live lapse rate from weather stations at different heights (lab)">''' + LAPSE_ICON + '''<span><b>Lapse</b><small>live</small></span></a>`;''')
+# open site: every warning pill moves from the small card down to the big card (the good-news pills stay up top)
+sub("""    ${(() => { const w = otherWarnings(c, s.id); return w ? `<div class="dsec"><span class="dh">Other warnings</span>""",
+    """    ${(() => { const w = chipsOf(sitePills(c, true)).filter((x) => !x.classList.contains("ok") && !x.classList.contains("lnchip")).map((x) => x.outerHTML).join(""); return w ? `<div class="dsec"><span class="dh">Warnings</span>""")
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)
 print("lab.html written")

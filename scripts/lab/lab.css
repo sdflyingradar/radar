@@ -32,3 +32,6 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
 }
 #labbar { max-width: calc(100vw - 16px); }
 #labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
+
+/* open site: its warning pills move down to the big card */
+.srow[aria-expanded="true"] .spills .rx:not(.ok):not(.lnchip) { display: none !important; }
