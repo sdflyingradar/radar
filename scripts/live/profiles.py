@@ -52,9 +52,9 @@ def day(dstr):
             tk = np.ma.filled(V["temperature"][i, :n].astype(float), np.nan)
             wd = np.ma.filled(V["windDir"][i, :n].astype(float), np.nan) if "windDir" in V else np.full(n, np.nan)
             ws = np.ma.filled(V["windSpeed"][i, :n].astype(float), np.nan) if "windSpeed" in V else np.full(n, np.nan)
-            lev = sorted([round(float(a)), round(float(t) - 273.15, 2),
+            lev = sorted(([round(float(a)), round(float(t) - 273.15, 2),
                           None if np.isnan(w) else round(float(w)), None if np.isnan(s) else round(float(s) * 1.944, 1)]
-                         for a, t, w, s in zip(alt, tk, wd, ws) if not np.isnan(a) and not np.isnan(t) and a <= TOP_M, key=lambda L: L[0])
+                         for a, t, w, s in zip(alt, tk, wd, ws) if not np.isnan(a) and not np.isnan(t) and a <= TOP_M), key=lambda L: L[0])
             if len(lev) < 5:
                 continue
             t = datetime.fromtimestamp(float(V["profileTime"][i]), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
