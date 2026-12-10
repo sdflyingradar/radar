@@ -1,5 +1,5 @@
-# source: https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KEDW&sts=2026-11-27T21:00Z&ets=2026-12-04T21:59Z
-# fetched: 2026-12-04T21:26Z
+# source: https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KEDW&sts=2026-10-11T22:00Z&ets=2026-12-10T22:59Z
+# fetched: 2026-12-10T22:24Z
 72381 EDW Edwards AFB Observations at 18Z 04 Dec 2026
 station,validUTC,levelcode,pressure_mb,height_m,tmpc,dwpc,drct,speed_kts,bearing,range_sm
 KEDW,2026-12-04 18:00:00,4,1000.0,161.0,M,M,M,M,M,M

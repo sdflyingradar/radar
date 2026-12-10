@@ -1,7 +1,7 @@
 {
   "title": "edw_1800Z_04_Dec_2026",
-  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KEDW&sts=2026-11-27T21:00Z&ets=2026-12-04T21:59Z",
-  "fetched": "2026-12-04T21:26Z",
+  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KEDW&sts=2026-10-11T22:00Z&ets=2026-12-10T22:59Z",
+  "fetched": "2026-12-10T22:24Z",
   "surface_ft": 2303,
   "surface_temp_f": 48,
   "surface_dewpoint_f": 32,
