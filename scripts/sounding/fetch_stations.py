@@ -121,9 +121,9 @@ def main():
             print(f"{stn}: no launch found for {c:%Y-%m-%d %HZ}")
             if stn in ("EDW", "YUM", "VBG"):           # military: take their latest launch, whenever it flew
                 try:
-                    text, url, when = iem_latest(stn, now)
+                    text, url, when = iem_latest(stn, now, days=60)   # their last flight, however old (the page flags its age)
                     obs = f"{when:%Y-%m-%dT%H:%M}Z"
-                    if meta.get(stn, {}).get("obs") != obs:
+                    if meta.get(stn, {}).get("obs") != obs or meta[stn].get("levels", 0) < 10:
                         path = f"stations/{stn}_latest.txt"
                         text = f"{wmo} {stn} {name} Observations at {when:%H}Z {when:%d %b %Y}\n" + text
                         with open(os.path.join(OUT, path), "w") as f:
