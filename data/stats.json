@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-10T18:55Z",
+ "generated": "2026-12-10T20:56Z",
  "week": {
-  "visits": 836,
-  "events": 676
+  "visits": 840,
+  "events": 679
  },
  "month": {
-  "visits": 3222,
-  "events": 2490
+  "visits": 3226,
+  "events": 2493
  },
  "daily": [
   {
@@ -95,17 +95,17 @@
   },
   {
    "day": "2026-12-10",
-   "n": 56
+   "n": 60
   }
  ],
  "today": {
-  "visits": 56
+  "visits": 60
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 570,
+   "count": 571,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -129,13 +129,13 @@
     "2026-12-07": 23,
     "2026-12-08": 18,
     "2026-12-09": 29,
-    "2026-12-10": 9
+    "2026-12-10": 10
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 561,
+   "count": 562,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -159,13 +159,13 @@
     "2026-12-07": 17,
     "2026-12-08": 16,
     "2026-12-09": 20,
-    "2026-12-10": 6
+    "2026-12-10": 7
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 487,
+   "count": 488,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -189,7 +189,7 @@
     "2026-12-07": 16,
     "2026-12-08": 14,
     "2026-12-09": 27,
-    "2026-12-10": 8
+    "2026-12-10": 9
    }
   },
   {
@@ -225,7 +225,7 @@
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 266,
+   "count": 267,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -249,7 +249,7 @@
     "2026-12-07": 6,
     "2026-12-08": 7,
     "2026-12-09": 15,
-    "2026-12-10": 5
+    "2026-12-10": 6
    }
   },
   {
@@ -502,7 +502,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 2946
+   "count": 2950
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -528,7 +528,7 @@
   },
   {
    "name": "Computer",
-   "count": 473
+   "count": 477
   },
   {
    "name": "Large computer screen",
@@ -546,7 +546,7 @@
   },
   {
    "name": "macOS",
-   "count": 455
+   "count": 459
   },
   {
    "name": "Windows",
@@ -560,7 +560,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 2964
+   "count": 2968
   },
   {
    "name": "Germany",
