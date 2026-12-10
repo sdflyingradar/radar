@@ -17,10 +17,11 @@ STATIONS = {   # id: (WMO, name, lat, lon)
     "NKX": ("72293", "San Diego / Miramar", 32.85, -117.12),
     "EDW": ("72381", "Edwards AFB", 34.90, -117.92),
     "VBG": ("72393", "Vandenberg", 34.75, -120.57),
-    "YUM": ("74004", "Yuma Proving Ground", 32.87, -114.33),
+    "YUM": ("74005", "Yuma Proving Ground", 32.86, -114.40),   # new id since Jan 2026 (was 74004 / KYUM)
     "VEF": ("72388", "Las Vegas", 36.05, -115.18),
 }
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "sounding")
+IEM_ID = {"YUM": "KLGF"}   # the Iowa archive's ids, where they are not K + our id
 UA = {"User-Agent": "socal-flying-radar sounding fetch (github actions)"}
 
 
@@ -40,7 +41,7 @@ def uwyo(wmo, c):
 
 def iem(stn, c):
     url = ("https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?"
-           f"station=K{stn}&sts={c:%Y-%m-%dT%H}:00Z&ets={c:%Y-%m-%dT%H}:59Z")
+           f"station={IEM_ID.get(stn, 'K' + stn)}&sts={c:%Y-%m-%dT%H}:00Z&ets={c:%Y-%m-%dT%H}:59Z")
     text = get(url)
     if text.count("\n") < 10:
         raise ValueError("empty")
@@ -51,7 +52,7 @@ def iem_latest(stn, now, days=7):
     """The latest launch of the last few days from the Iowa archive, at whatever hour it flew (the military sites
     launch on their own schedule, often not at 12Z). Returns (text, url, launch time) or raises."""
     url = ("https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?"
-           f"station=K{stn}&sts={now - dt.timedelta(days=days):%Y-%m-%dT%H}:00Z&ets={now:%Y-%m-%dT%H}:59Z")
+           f"station={IEM_ID.get(stn, 'K' + stn)}&sts={now - dt.timedelta(days=days):%Y-%m-%dT%H}:00Z&ets={now:%Y-%m-%dT%H}:59Z")
     lines = get(url).strip().splitlines()
     if len(lines) < 10:
         raise ValueError("nothing in the last %d days" % days)
@@ -70,7 +71,8 @@ def iem_latest(stn, now, days=7):
 
 
 def levels(text):
-    return sum(1 for L in text.splitlines() if re.match(r"\s*-?\d", L))
+    """Data lines: the Wyoming table's numeric rows, or the Iowa archive's CSV rows (they start with the station id)."""
+    return sum(1 for L in text.splitlines() if re.match(r"\s*-?\d", L) or re.match(r"K[A-Z0-9]{3},\d{4}-", L))
 
 
 def main():
