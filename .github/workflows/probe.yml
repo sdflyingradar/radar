@@ -1,0 +1,31 @@
+name: Probe (temporary)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          set +e
+          echo "=== IEM RAOB network list (Edwards/Yuma/Vandenberg/etc)"
+          curl -s -m 60 "https://mesonet.agron.iastate.edu/geojson/network/RAOB.geojson" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          for f in d['features']:
+              p=f['properties']; x,y=f['geometry']['coordinates'][:2]
+              if 31<y<37.5 and -122<x<-113: print(p.get('sid'),p.get('sname'),round(y,2),round(x,2),p.get('archive_begin'),p.get('archive_end'))"
+          for s in KEDW KYUM KNYL K1Y7 KYPG KNKX KVBG; do
+            n=$(curl -s -m 60 "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=$s&sts=2026-11-01T00:00Z&ets=2026-12-10T00:00Z" | cut -d, -f2 | sort -u | wc -l); echo "IEM $s launches since Nov 1: $((n-1))"
+            curl -s -m 60 "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=$s&sts=2026-11-01T00:00Z&ets=2026-12-10T00:00Z" | cut -d, -f2 | sort -u | tail -8 | tr '\n' ' '; echo
+          done
+          echo "=== IGRA2 (NCEI) y2d files"
+          for w in USM00072381 USM00074004 USM00072393; do
+            curl -s -m 120 -o $w.zip "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/$w-data-beg2021.txt.zip" -w "$w %{http_code} %{size_download}\n"
+            unzip -p $w.zip 2>/dev/null | grep "^#" | tail -12 | cut -c1-40
+          done
+          echo "=== UWyo station list for last launches (with retries)"
+          for w in 72381 74004; do for dd in 2026-12-08 2026-12-05 2026-12-04 2026-12-02; do for h in 12 18 00; do
+            for k in 1 2 3; do code=$(curl -s -m 40 -o u.html -w "%{http_code}" "https://weather.uwyo.edu/wsgi/sounding?datetime=$dd%20$h:00:00&id=$w&type=TEXT:LIST&src=UNKNOWN"); [ "$code" = 200 ] && break; sleep 8; done
+            echo "UWyo $w $dd ${h}Z: $code $(grep -c 'HGHT' u.html) $(grep -o 'Observations at[^<]*' u.html | head -1)"
+          done; done; done
