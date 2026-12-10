@@ -1,55 +1,56 @@
 {
-  "title": "vbg_1200Z_09_Dec_2026",
-  "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-09%2012:00:00&id=72393&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2026-12-10T01:08Z",
+  "title": "vbg_0000Z_10_Dec_2026",
+  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KVBG&sts=2026-12-03T15:00Z&ets=2026-12-10T15:59Z",
+  "fetched": "2026-12-10T15:19Z",
   "surface_ft": 397,
-  "surface_temp_f": 44,
-  "surface_dewpoint_f": 40,
-  "cloudbase_ft_msl": 13000,
+  "surface_temp_f": 68,
+  "surface_dewpoint_f": 46,
+  "cloudbase_ft_msl": 11800,
   "trigger_temp_f": 97,
   "forecast_high": {
     "day": "2026-12-09",
     "label": "Dec 9",
-    "median_f": 71.1,
-    "p10_f": 69.2,
-    "p90_f": 72.8,
+    "median_f": 72.2,
+    "p10_f": 69.3,
+    "p90_f": 73.1,
     "hrrr_f": 72,
-    "members": 71,
+    "members": 122,
     "models": [
       "GFS ens (31)",
+      "ECMWF ens (51)",
       "ICON ens (40)"
     ],
     "lat": 34.75,
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-10T13:08Z",
+    "fetched": "2026-12-10T15:19Z",
     "thermal_tops": {
-      "median_ft": 1700,
-      "low_ft": 1500,
-      "high_ft": 1900
+      "median_ft": 1100,
+      "low_ft": 900,
+      "high_ft": 1200
     }
   },
   "thermal_tops_ft": [
     {
       "surface_f": 60,
-      "top_ft": 700
+      "top_ft": 400
     },
     {
       "surface_f": 65,
-      "top_ft": 900
+      "top_ft": 400
     },
     {
       "surface_f": 70,
-      "top_ft": 1600
+      "top_ft": 900
     },
     {
       "surface_f": 75,
-      "top_ft": 2100
+      "top_ft": 1500
     },
     {
       "surface_f": 80,
-      "top_ft": 3200
+      "top_ft": 2200
     }
   ]
 }

@@ -1,19 +1,19 @@
 {
-  "title": "nkx_0000Z_10_Dec_2026",
-  "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-10%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2026-12-10T13:07Z",
+  "title": "nkx_1200Z_10_Dec_2026",
+  "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-10%2012:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
+  "fetched": "2026-12-10T15:18Z",
   "surface_ft": 440,
-  "surface_temp_f": 71,
-  "surface_dewpoint_f": 49,
-  "cloudbase_ft_msl": 10800,
-  "trigger_temp_f": 94,
+  "surface_temp_f": 51,
+  "surface_dewpoint_f": 33,
+  "cloudbase_ft_msl": 15600,
+  "trigger_temp_f": 101,
   "forecast_high": {
     "day": "2026-12-10",
     "label": "today",
-    "median_f": 80.7,
+    "median_f": 80.3,
     "p10_f": 77.1,
     "p90_f": 83.1,
-    "hrrr_f": 77.7,
+    "hrrr_f": 76.6,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,33 +24,33 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-10T13:08Z",
+    "fetched": "2026-12-10T15:18Z",
     "thermal_tops": {
-      "median_ft": 4400,
+      "median_ft": 2500,
       "low_ft": 2200,
-      "high_ft": 5200
+      "high_ft": 3300
     }
   },
   "thermal_tops_ft": [
     {
       "surface_f": 70,
-      "top_ft": 500
+      "top_ft": 700
     },
     {
       "surface_f": 75,
-      "top_ft": 1500
+      "top_ft": 1700
     },
     {
       "surface_f": 80,
-      "top_ft": 4200
+      "top_ft": 2400
     },
     {
       "surface_f": 85,
-      "top_ft": 5500
+      "top_ft": 3500
     },
     {
       "surface_f": 90,
-      "top_ft": 6800
+      "top_ft": 4800
     }
   ]
 }
