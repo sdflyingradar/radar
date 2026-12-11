@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-10T22:50Z",
+ "generated": "2026-12-11T00:50Z",
  "week": {
-  "visits": 858,
-  "events": 693
+  "visits": 743,
+  "events": 599
  },
  "month": {
-  "visits": 3244,
-  "events": 2507
+  "visits": 3245,
+  "events": 2508
  },
  "daily": [
   {
@@ -95,11 +95,11 @@
   },
   {
    "day": "2026-12-10",
-   "n": 78
+   "n": 79
   }
  ],
  "today": {
-  "visits": 78
+  "visits": 79
  },
  "pages": [
   {
@@ -165,7 +165,7 @@
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 491,
+   "count": 492,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -189,7 +189,7 @@
     "2026-12-07": 16,
     "2026-12-08": 14,
     "2026-12-09": 27,
-    "2026-12-10": 12
+    "2026-12-10": 13
    }
   },
   {
@@ -503,7 +503,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 2967
+   "count": 2968
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -521,7 +521,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 2675
+   "count": 2676
   },
   {
    "name": "Tablet",
@@ -539,7 +539,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1498
+   "count": 1499
   },
   {
    "name": "Android",
@@ -561,7 +561,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 2986
+   "count": 2987
   },
   {
    "name": "Germany",
