@@ -1,96 +1,4 @@
 {
- "VBG": [
-  {
-   "t": "2026-12-11T12Z",
-   "txt": "archive/VBG_20261211_12Z.txt",
-   "track": "archive/VBG_20261211_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-10T12Z",
-   "txt": "archive/VBG_20261210_12Z.txt",
-   "track": "archive/VBG_20261210_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-10T00Z",
-   "txt": "archive/VBG_20261210_00Z.txt",
-   "track": "archive/VBG_20261210_00Z_track.csv"
-  },
-  {
-   "t": "2026-12-09T12Z",
-   "txt": "archive/VBG_20261209_12Z.txt",
-   "track": "archive/VBG_20261209_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-08T12Z",
-   "txt": "archive/VBG_20261208_12Z.txt",
-   "track": "archive/VBG_20261208_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-07T12Z",
-   "txt": "archive/VBG_20261207_12Z.txt",
-   "track": "archive/VBG_20261207_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-07T00Z",
-   "txt": "archive/VBG_20261207_00Z.txt",
-   "track": "archive/VBG_20261207_00Z_track.csv"
-  },
-  {
-   "t": "2026-12-06T12Z",
-   "txt": "archive/VBG_20261206_12Z.txt",
-   "track": "archive/VBG_20261206_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-05T12Z",
-   "txt": "archive/VBG_20261205_12Z.txt",
-   "track": "archive/VBG_20261205_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-04T12Z",
-   "txt": "archive/VBG_20261204_12Z.txt",
-   "track": "archive/VBG_20261204_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-03T12Z",
-   "txt": "archive/VBG_20261203_12Z.txt",
-   "track": "archive/VBG_20261203_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-02T12Z",
-   "txt": "archive/VBG_20261202_12Z.txt",
-   "track": "archive/VBG_20261202_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-01T12Z",
-   "txt": "archive/VBG_20261201_12Z.txt",
-   "track": "archive/VBG_20261201_12Z_track.csv"
-  },
-  {
-   "t": "2026-11-30T12Z",
-   "txt": "archive/VBG_20261130_12Z.txt",
-   "track": "archive/VBG_20261130_12Z_track.csv"
-  },
-  {
-   "t": "2026-11-29T12Z",
-   "txt": "archive/VBG_20261129_12Z.txt",
-   "track": "archive/VBG_20261129_12Z_track.csv"
-  },
-  {
-   "t": "2026-11-28T12Z",
-   "txt": "archive/VBG_20261128_12Z.txt",
-   "track": "archive/VBG_20261128_12Z_track.csv"
-  },
-  {
-   "t": "2026-11-27T12Z",
-   "txt": "archive/VBG_20261127_12Z.txt",
-   "track": "archive/VBG_20261127_12Z_track.csv"
-  },
-  {
-   "t": "2026-11-26T12Z",
-   "txt": "archive/VBG_20261126_12Z.txt",
-   "track": "archive/VBG_20261126_12Z_track.csv"
-  }
- ],
  "NKX": [
   {
    "t": "2026-12-11T12Z",
@@ -333,13 +241,6 @@
    "track": null
   }
  ],
- "EDW": [
-  {
-   "t": "2026-12-04T18Z",
-   "txt": "archive/EDW_20261204_18Z.txt",
-   "track": null
-  }
- ],
  "VEF": [
   {
    "t": "2026-12-11T12Z",
@@ -412,10 +313,109 @@
    "track": "archive/VEF_20261126_12Z_track.csv"
   }
  ],
+ "VBG": [
+  {
+   "t": "2026-12-11T12Z",
+   "txt": "archive/VBG_20261211_12Z.txt",
+   "track": "archive/VBG_20261211_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-10T12Z",
+   "txt": "archive/VBG_20261210_12Z.txt",
+   "track": "archive/VBG_20261210_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-10T00Z",
+   "txt": "archive/VBG_20261210_00Z.txt",
+   "track": "archive/VBG_20261210_00Z_track.csv"
+  },
+  {
+   "t": "2026-12-09T12Z",
+   "txt": "archive/VBG_20261209_12Z.txt",
+   "track": "archive/VBG_20261209_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-08T12Z",
+   "txt": "archive/VBG_20261208_12Z.txt",
+   "track": "archive/VBG_20261208_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-07T12Z",
+   "txt": "archive/VBG_20261207_12Z.txt",
+   "track": "archive/VBG_20261207_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-07T00Z",
+   "txt": "archive/VBG_20261207_00Z.txt",
+   "track": "archive/VBG_20261207_00Z_track.csv"
+  },
+  {
+   "t": "2026-12-06T12Z",
+   "txt": "archive/VBG_20261206_12Z.txt",
+   "track": "archive/VBG_20261206_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-05T12Z",
+   "txt": "archive/VBG_20261205_12Z.txt",
+   "track": "archive/VBG_20261205_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-04T12Z",
+   "txt": "archive/VBG_20261204_12Z.txt",
+   "track": "archive/VBG_20261204_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-03T12Z",
+   "txt": "archive/VBG_20261203_12Z.txt",
+   "track": "archive/VBG_20261203_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-02T12Z",
+   "txt": "archive/VBG_20261202_12Z.txt",
+   "track": "archive/VBG_20261202_12Z_track.csv"
+  },
+  {
+   "t": "2026-12-01T12Z",
+   "txt": "archive/VBG_20261201_12Z.txt",
+   "track": "archive/VBG_20261201_12Z_track.csv"
+  },
+  {
+   "t": "2026-11-30T12Z",
+   "txt": "archive/VBG_20261130_12Z.txt",
+   "track": "archive/VBG_20261130_12Z_track.csv"
+  },
+  {
+   "t": "2026-11-29T12Z",
+   "txt": "archive/VBG_20261129_12Z.txt",
+   "track": "archive/VBG_20261129_12Z_track.csv"
+  },
+  {
+   "t": "2026-11-28T12Z",
+   "txt": "archive/VBG_20261128_12Z.txt",
+   "track": "archive/VBG_20261128_12Z_track.csv"
+  },
+  {
+   "t": "2026-11-27T12Z",
+   "txt": "archive/VBG_20261127_12Z.txt",
+   "track": "archive/VBG_20261127_12Z_track.csv"
+  },
+  {
+   "t": "2026-11-26T12Z",
+   "txt": "archive/VBG_20261126_12Z.txt",
+   "track": "archive/VBG_20261126_12Z_track.csv"
+  }
+ ],
  "YUM": [
   {
    "t": "2026-11-20T21Z",
    "txt": "archive/YUM_20261120_21Z.txt",
+   "track": null
+  }
+ ],
+ "EDW": [
+  {
+   "t": "2026-12-04T18Z",
+   "txt": "archive/EDW_20261204_18Z.txt",
    "track": null
   }
  ]
