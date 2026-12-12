@@ -9,7 +9,7 @@
   "trigger_temp_f": 57,
   "forecast_high": {
     "day": "2026-12-11",
-    "label": "today",
+    "label": "Dec 11",
     "median_f": 62.1,
     "p10_f": 61,
     "p90_f": 63,
@@ -23,7 +23,7 @@
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-12T06:27Z",
+    "fetched": "2026-12-12T13:08Z",
     "thermal_tops": {
       "median_ft": 2000,
       "low_ft": 1600,
