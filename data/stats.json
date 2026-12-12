@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-12T00:49Z",
+ "generated": "2026-12-12T02:56Z",
  "week": {
-  "visits": 742,
-  "events": 598
+  "visits": 744,
+  "events": 599
  },
  "month": {
-  "visits": 3365,
-  "events": 2605
+  "visits": 3367,
+  "events": 2606
  },
  "daily": [
   {
@@ -99,17 +99,17 @@
   },
   {
    "day": "2026-12-11",
-   "n": 83
+   "n": 85
   }
  ],
  "today": {
-  "visits": 83
+  "visits": 85
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 595,
+   "count": 596,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -134,13 +134,13 @@
     "2026-12-08": 18,
     "2026-12-09": 29,
     "2026-12-10": 19,
-    "2026-12-11": 15
+    "2026-12-11": 16
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 579,
+   "count": 580,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -165,7 +165,7 @@
     "2026-12-08": 16,
     "2026-12-09": 20,
     "2026-12-10": 13,
-    "2026-12-11": 11
+    "2026-12-11": 12
    }
   },
   {
@@ -517,7 +517,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3088
+   "count": 3090
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
