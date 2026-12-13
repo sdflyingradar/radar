@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-13T02:56Z",
+ "generated": "2026-12-13T04:54Z",
  "week": {
-  "visits": 731,
-  "events": 588
+  "visits": 748,
+  "events": 600
  },
  "month": {
-  "visits": 3506,
-  "events": 2718
+  "visits": 3523,
+  "events": 2730
  },
  "daily": [
   {
@@ -103,17 +103,17 @@
   },
   {
    "day": "2026-12-12",
-   "n": 90
+   "n": 107
   }
  ],
  "today": {
-  "visits": 90
+  "visits": 107
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 623,
+   "count": 626,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -139,13 +139,13 @@
     "2026-12-09": 29,
     "2026-12-10": 19,
     "2026-12-11": 25,
-    "2026-12-12": 18
+    "2026-12-12": 21
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 594,
+   "count": 596,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -171,13 +171,13 @@
     "2026-12-09": 20,
     "2026-12-10": 13,
     "2026-12-11": 16,
-    "2026-12-12": 10
+    "2026-12-12": 12
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 532,
+   "count": 533,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -203,13 +203,13 @@
     "2026-12-09": 27,
     "2026-12-10": 17,
     "2026-12-11": 21,
-    "2026-12-12": 15
+    "2026-12-12": 16
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 410,
+   "count": 411,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -235,13 +235,13 @@
     "2026-12-09": 19,
     "2026-12-10": 11,
     "2026-12-11": 15,
-    "2026-12-12": 8
+    "2026-12-12": 9
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 298,
+   "count": 299,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -267,13 +267,13 @@
     "2026-12-09": 15,
     "2026-12-10": 14,
     "2026-12-11": 14,
-    "2026-12-12": 9
+    "2026-12-12": 10
    }
   },
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 253,
+   "count": 254,
    "event": true,
    "days": {
     "2026-11-19": 18,
@@ -299,13 +299,13 @@
     "2026-12-09": 12,
     "2026-12-10": 8,
     "2026-12-11": 8,
-    "2026-12-12": 3
+    "2026-12-12": 4
    }
   },
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 227,
+   "count": 228,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -331,13 +331,13 @@
     "2026-12-09": 8,
     "2026-12-10": 12,
     "2026-12-11": 8,
-    "2026-12-12": 3
+    "2026-12-12": 4
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 225,
+   "count": 228,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -363,13 +363,13 @@
     "2026-12-09": 11,
     "2026-12-10": 10,
     "2026-12-11": 15,
-    "2026-12-12": 11
+    "2026-12-12": 14
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 143,
+   "count": 144,
    "event": false,
    "days": {
     "2026-11-19": 10,
@@ -395,7 +395,7 @@
     "2026-12-09": 9,
     "2026-12-10": 6,
     "2026-12-11": 11,
-    "2026-12-12": 8
+    "2026-12-12": 9
    }
   },
   {
@@ -432,7 +432,7 @@
   {
    "path": "do-skygram",
    "title": "Used the SkyGram",
-   "count": 55,
+   "count": 56,
    "event": true,
    "days": {
     "2026-11-19": 5,
@@ -452,13 +452,13 @@
     "2026-12-06": 1,
     "2026-12-09": 2,
     "2026-12-10": 2,
-    "2026-12-12": 1
+    "2026-12-12": 2
    }
   },
   {
    "path": "/radar/how.html",
    "title": "How SD Flying Radar Works",
-   "count": 43,
+   "count": 44,
    "event": false,
    "days": {
     "2026-11-19": 16,
@@ -473,7 +473,8 @@
     "2026-11-30": 2,
     "2026-12-02": 1,
     "2026-12-03": 2,
-    "2026-12-10": 1
+    "2026-12-10": 1,
+    "2026-12-12": 1
    }
   },
   {
@@ -521,6 +522,15 @@
    }
   },
   {
+   "path": "/radar/lax-dag.html",
+   "title": "LAX\u2013DAG Gradient \u2013 SoCal Flying Radar",
+   "count": 1,
+   "event": false,
+   "days": {
+    "2026-12-12": 1
+   }
+  },
+  {
    "path": "/radar/lapse.html",
    "title": "Live lapse rate \u2013 SD Flying Radar \u00b7 lab",
    "count": 1,
@@ -533,11 +543,11 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3229
+   "count": 3243
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
-   "count": 231
+   "count": 233
   },
   {
    "name": "sdflyingradar.github.io/radar",
@@ -546,6 +556,10 @@
   {
    "name": "Google",
    "count": 5
+  },
+  {
+   "name": "sdflyingradar.github.io/radar/index.html",
+   "count": 1
   }
  ],
  "sizes": [
