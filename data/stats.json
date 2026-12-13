@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-13T20:52Z",
+ "generated": "2026-12-13T22:49Z",
  "week": {
-  "visits": 799,
-  "events": 641
+  "visits": 821,
+  "events": 658
  },
  "month": {
-  "visits": 3574,
-  "events": 2771
+  "visits": 3596,
+  "events": 2788
  },
  "daily": [
   {
@@ -107,17 +107,17 @@
   },
   {
    "day": "2026-12-13",
-   "n": 49
+   "n": 71
   }
  ],
  "today": {
-  "visits": 49
+  "visits": 71
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 635,
+   "count": 639,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -144,13 +144,13 @@
     "2026-12-10": 19,
     "2026-12-11": 25,
     "2026-12-12": 21,
-    "2026-12-13": 9
+    "2026-12-13": 13
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 600,
+   "count": 604,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -177,13 +177,13 @@
     "2026-12-10": 13,
     "2026-12-11": 16,
     "2026-12-12": 12,
-    "2026-12-13": 4
+    "2026-12-13": 8
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 541,
+   "count": 544,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -210,13 +210,13 @@
     "2026-12-10": 17,
     "2026-12-11": 21,
     "2026-12-12": 17,
-    "2026-12-13": 7
+    "2026-12-13": 10
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 415,
+   "count": 418,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -243,13 +243,13 @@
     "2026-12-10": 11,
     "2026-12-11": 15,
     "2026-12-12": 9,
-    "2026-12-13": 4
+    "2026-12-13": 7
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 305,
+   "count": 306,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -276,13 +276,13 @@
     "2026-12-10": 14,
     "2026-12-11": 14,
     "2026-12-12": 11,
-    "2026-12-13": 5
+    "2026-12-13": 6
    }
   },
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 258,
+   "count": 261,
    "event": true,
    "days": {
     "2026-11-19": 18,
@@ -309,13 +309,13 @@
     "2026-12-10": 8,
     "2026-12-11": 8,
     "2026-12-12": 4,
-    "2026-12-13": 4
+    "2026-12-13": 7
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 234,
+   "count": 235,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -342,13 +342,13 @@
     "2026-12-10": 10,
     "2026-12-11": 15,
     "2026-12-12": 14,
-    "2026-12-13": 6
+    "2026-12-13": 7
    }
   },
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 230,
+   "count": 231,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -375,13 +375,13 @@
     "2026-12-10": 12,
     "2026-12-11": 8,
     "2026-12-12": 4,
-    "2026-12-13": 2
+    "2026-12-13": 3
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 149,
+   "count": 150,
    "event": false,
    "days": {
     "2026-11-19": 10,
@@ -408,13 +408,13 @@
     "2026-12-10": 6,
     "2026-12-11": 11,
     "2026-12-12": 9,
-    "2026-12-13": 5
+    "2026-12-13": 6
    }
   },
   {
    "path": "stay-3m",
    "title": "Stayed 3 min+",
-   "count": 76,
+   "count": 77,
    "event": true,
    "days": {
     "2026-11-19": 9,
@@ -440,7 +440,7 @@
     "2026-12-10": 3,
     "2026-12-11": 1,
     "2026-12-12": 3,
-    "2026-12-13": 1
+    "2026-12-13": 2
    }
   },
   {
@@ -559,7 +559,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3293
+   "count": 3315
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -581,7 +581,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 2979
+   "count": 2999
   },
   {
    "name": "Tablet",
@@ -589,7 +589,7 @@
   },
   {
    "name": "Computer",
-   "count": 499
+   "count": 501
   },
   {
    "name": "Large computer screen",
@@ -599,7 +599,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1697
+   "count": 1717
   },
   {
    "name": "Android",
@@ -607,7 +607,7 @@
   },
   {
    "name": "macOS",
-   "count": 481
+   "count": 483
   },
   {
    "name": "Windows",
@@ -621,7 +621,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3316
+   "count": 3336
   },
   {
    "name": "Germany",
@@ -640,11 +640,11 @@
    "count": 6
   },
   {
-   "name": "Austria",
-   "count": 2
+   "name": "Mexico",
+   "count": 4
   },
   {
-   "name": "Mexico",
+   "name": "Austria",
    "count": 2
   }
  ]
