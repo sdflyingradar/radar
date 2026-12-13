@@ -1,8 +1,12 @@
 {
- "generated": "2026-12-13T18:56Z",
+ "generated": "2026-12-13T20:21Z",
+ "week": {
+  "visits": 793,
+  "events": 636
+ },
  "month": {
-  "visits": 3567,
-  "events": 2765
+  "visits": 3568,
+  "events": 2766
  },
  "daily": [
   {
@@ -103,11 +107,11 @@
   },
   {
    "day": "2026-12-13",
-   "n": 42
+   "n": 43
   }
  ],
  "today": {
-  "visits": 42
+  "visits": 43
  },
  "pages": [
   {
@@ -245,7 +249,7 @@
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 304,
+   "count": 305,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -272,7 +276,7 @@
     "2026-12-10": 14,
     "2026-12-11": 14,
     "2026-12-12": 11,
-    "2026-12-13": 4
+    "2026-12-13": 5
    }
   },
   {
@@ -555,7 +559,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3286
+   "count": 3287
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -577,7 +581,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 2972
+   "count": 2973
   },
   {
    "name": "Tablet",
@@ -595,7 +599,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1696
+   "count": 1697
   },
   {
    "name": "Android",
@@ -617,7 +621,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3309
+   "count": 3310
   },
   {
    "name": "Germany",
