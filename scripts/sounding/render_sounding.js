@@ -6,10 +6,12 @@ const STNS = [['nkx', 'nkx_latest.txt', 'surface_forecast.json'], ...['edw', 'vb
 for (const [id, file, fc] of STNS) {
   let txt;
   try { txt = fs.readFileSync(path.join(dir, file), 'utf8'); } catch (e) { console.log(`${id}: no data`); continue; }
-  const snd = parseSounding(txt);
+  let snd;
+  try { snd = parseSounding(txt); } catch (e) { console.log(`${id}: can't read this flight (${e.message}); keeping the last chart`); continue; }
   let forecast = null;
   try { forecast = JSON.parse(fs.readFileSync(path.join(dir, fc), 'utf8')); } catch (e) { /* optional */ }
-  const { svg, analysis: A } = renderSVG(snd, { forecast });
+  let svg, A;
+  try { ({ svg, analysis: A } = renderSVG(snd, { forecast })); } catch (e) { console.log(`${id}: can't draw (${e.message}); keeping the last chart`); continue; }
   fs.writeFileSync(path.join(dir, `${id}_latest.svg`), svg);
   const s = snd.levels[0];
   const summary = {

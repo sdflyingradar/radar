@@ -61,7 +61,9 @@ def iem_latest(stn, now, days=7):
     by = {}
     for L in rows:
         by.setdefault(L.split(",")[col].strip(), []).append(L)
-    good = sorted(t for t, r in by.items() if len(r) >= 10)
+    ti = [h.strip().lower() for h in head.split(",")].index("tmpc")
+    usable = lambda r: sum(1 for L in r if (L.split(",") + [""] * 20)[ti].strip() not in ("", "M"))
+    good = sorted(t for t, r in by.items() if usable(r) >= 8)       # a flight with temperatures at 8+ levels
     print(f"{stn} iem: launches in the last {days} days: {', '.join(good) or 'none'}")
     if not good:
         raise ValueError("no full launch")
