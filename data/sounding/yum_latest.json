@@ -1,37 +1,37 @@
 {
-  "title": "yum_2100Z_20_Nov_2026",
-  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KLGF&sts=2026-10-11T22:00Z&ets=2026-12-10T22:59Z",
-  "fetched": "2026-12-10T22:24Z",
-  "surface_ft": 2546,
-  "surface_temp_f": 56,
-  "surface_dewpoint_f": 36,
-  "cloudbase_ft_msl": 13200,
-  "trigger_temp_f": 84,
+  "title": "yum_1700Z_11_Dec_2026",
+  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KLGF&sts=2026-10-15T16:00Z&ets=2026-12-14T16:59Z",
+  "fetched": "2026-12-14T16:35Z",
+  "surface_ft": 2589,
+  "surface_temp_f": 62,
+  "surface_dewpoint_f": 26,
+  "cloudbase_ft_msl": 16800,
+  "trigger_temp_f": 90,
   "forecast_high": null,
   "thermal_tops_ft": [
-    {
-      "surface_f": 50,
-      "top_ft": 2600
-    },
     {
       "surface_f": 55,
       "top_ft": 2600
     },
     {
       "surface_f": 60,
-      "top_ft": 4600
+      "top_ft": 2600
     },
     {
       "surface_f": 65,
-      "top_ft": 6100
+      "top_ft": 3100
     },
     {
       "surface_f": 70,
-      "top_ft": 7400
+      "top_ft": 4300
     },
     {
       "surface_f": 75,
-      "top_ft": 8800
+      "top_ft": 6100
+    },
+    {
+      "surface_f": 80,
+      "top_ft": 8500
     }
   ]
 }
