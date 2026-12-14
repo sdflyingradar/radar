@@ -5,7 +5,7 @@
 (function () {
   const RUNS = {
     // one update builds the radar and the SkyGram from the same model run
-    forecast: { label: "Radar", col: "#26303a", log: "forecast", utc: ["13:30", "15:30", "16:30", "18:30", "20:30", "22:30", "00:30", "02:30", "06:30", "10:30"] },
+    forecast: { label: "Radar", col: "#26303a", log: "forecast", local: ["00:00", "03:00", "06:00", "07:00", "08:00", "09:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"] },
     balloon: { label: "Balloon", col: "#e07a0c", log: "balloon", utc: ["13:05", "13:45", "01:05", "01:45"] },
   };
   const TZ = "America/Los_Angeles";
@@ -39,7 +39,7 @@
     }
     const rows = [];
     Object.values(RUNS).forEach((r, i) => {
-      const y = 10 + i * 13, ts = runsLocal(r.utc);
+      const y = 10 + i * 13, ts = r.local ? r.local.map((t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; }) : runsLocal(r.utc);
       const all = done[r.log] || [], got = all.filter((d) => dayKey(d) === today).map(localMin);
       o.push(`<text x="${L - 6}" y="${y + 3.4}" text-anchor="end" font-size="9.5" font-weight="600" fill="#667085">${r.label}</text>`);
       o.push(`<line x1="${X(0)}" x2="${X(1440)}" y1="${y}" y2="${y}" stroke="#eef0f3" stroke-width="3" stroke-linecap="round"/>`);
