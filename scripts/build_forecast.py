@@ -277,6 +277,20 @@ class Limited(Exception):
     """Open-Meteo said no: its minute, hour or day limit (429), with its own reason."""
 
 
+OM_USED = [0.0]     # Open-Meteo weighted calls this run (reported in the log)
+
+
+def om_weight(url):
+    """Open-Meteo's count for one request: locations x variables/10 x days/14, each factor at least 1."""
+    if "open-meteo.com" not in url:
+        return 0.0
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+    n = len((q.get("latitude") or [""])[0].split(","))
+    nv = len((q.get("hourly") or [""])[0].split(",")) + len((q.get("daily") or [""])[0].split(",")) * bool(q.get("daily"))
+    days = int((q.get("forecast_days") or ["7"])[0]) + int((q.get("past_days") or ["0"])[0])
+    return n * max(1.0, nv / 10) * max(1.0, days / 14)
+
+
 def http_json(url: str, tries: int = 3, timeout: int = 90) -> object:
     if RESCORE and "open-meteo.com" in url:
         raise Limited("rescore: no fetching")
@@ -285,7 +299,9 @@ def http_json(url: str, tries: int = 3, timeout: int = 90) -> object:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read().decode())
+                out = json.loads(r.read().decode())
+                OM_USED[0] += om_weight(url)
+                return out
         except urllib.error.HTTPError as e:
             if e.code == 429:      # over a limit: asking again only adds to the count
                 try:
@@ -2946,7 +2962,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
         "models": {k: v[0] for k, v in det.items() if v[0]},
         "weights": MODEL_WEIGHT,
         "ensembles": {k: v[0] for k, v in ens.items() if v[0]},
-        "log": log, "sources": sources or [], "nws": nws,
+        "log": log + [f"Open-Meteo: about {OM_USED[0]:.0f} weighted calls this run"], "sources": sources or [], "nws": nws,
         "sites": [{**{k: s.get(k) for k in ("id", "name", "short", "tier", "launch_ft", "lz_ft", "kind", "ok_ft", "xc_top_ft", "xc_span_ft", "note")},
                    # launch direction windows (from, to in degrees) for the little launch dial on the tiles
                    "dirs": [l["dir"] for l in s.get("launches") or [] if l.get("dir")] or ([s["dir"]] if s.get("dir") else [])}

@@ -32,14 +32,18 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, subprocess, datetime as d
+          from zoneinfo import ZoneInfo
           now = d.datetime.now(d.timezone.utc)
-          # (workflow, data file, UTC slots as (hour, minute), the light slot)
-          jobs = [("forecast.yml", "data/forecast.json",
-                   [(h, 30) for h in (13, 15, 16, 18, 20, 22, 0, 2, 6, 10)], (10, 30)),
+          LA, UTC = ZoneInfo("America/Los_Angeles"), d.timezone.utc
+          # the radar's slots, in San Diego time all year: midnight, 3 and 6 am, every hour 7-10 am, then every two
+          # hours 12 noon-10 pm; midnight and 3 am are light runs (they reuse the global models' last fetch)
+          RADAR = [(h, 0) for h in (0, 3, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22)]
+          NIGHT = {(0, 0), (3, 0)}
+          # (workflow, data file, slots as (hour, minute), their time zone, the light slots)
+          jobs = [("forecast.yml", "data/forecast.json", RADAR, LA, NIGHT),
                   # the SkyGram is built by the forecast update; region.yml (on its own) only when that step failed
-                  ("region.yml", "data/region/regions.json",
-                   [(h, 30) for h in (13, 15, 16, 18, 20, 22, 0, 2, 6, 10)], (10, 30)),
-                  ("sounding.yml", "data/sounding/nkx_latest.json", [(13, 5), (1, 5)], None)]
+                  ("region.yml", "data/region/regions.json", RADAR, LA, NIGHT),
+                  ("sounding.yml", "data/sounding/nkx_latest.json", [(13, 5), (1, 5)], UTC, None)]
           def gen(path):
               try:
                   j = json.load(open(path))
@@ -47,17 +51,17 @@ jobs:
                   return d.datetime.fromisoformat(g if "+" in g[10:] else g + "+00:00")
               except Exception:
                   return d.datetime(2000, 1, 1, tzinfo=d.timezone.utc)
-          for wf, path, slots, light in jobs:
+          for wf, path, slots, tz, light in jobs:
               cands = []
               for back in (0, 1):
-                  day = (now - d.timedelta(days=back)).date()
+                  day = (now.astimezone(tz) - d.timedelta(days=back)).date()
                   for h, m in slots:
-                      t = d.datetime(day.year, day.month, day.day, h, m, tzinfo=d.timezone.utc)
+                      t = d.datetime(day.year, day.month, day.day, h, m, tzinfo=tz).astimezone(UTC)
                       if t <= now - d.timedelta(minutes=1):    # an outside timer starts this just after each slot
                           cands.append((t, (h, m)))
               last, hm = max(cands)
               have = gen(path)
-              print(f"{wf}: last slot {last:%H:%M}Z, data from {have:%Y-%m-%d %H:%M}Z")
+              print(f"{wf}: last slot {last.astimezone(tz):%H:%M} ({last:%H:%M}Z), data from {have:%Y-%m-%d %H:%M}Z")
               if have >= last - d.timedelta(minutes=10):
                   continue
               # a run that has sat queued or running for over 90 min is stuck (GitHub sometimes never starts one): ignore it
@@ -72,7 +76,7 @@ jobs:
               if busy not in ("", "0"):
                   print(f"  missing, but a run is already going ({busy})")
                   continue
-              args = ["gh", "workflow", "run", wf] + ([] if light is None else ["-f", f"light={'true' if hm == light else 'false'}"])
+              args = ["gh", "workflow", "run", wf] + ([] if light is None else ["-f", f"light={'true' if hm in light else 'false'}"])
               print("  missing: starting it", args)
               subprocess.run(args, check=True)
           # the lapse stations' recorder: hourly (GitHub's own schedule drops most of its runs); started when no run
