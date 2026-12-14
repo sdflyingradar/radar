@@ -2,7 +2,7 @@ name: Update forecast
 
 on:
   # no GitHub schedule: it fired 1-2 hours late and fetched slots a second time. The Cloudflare timer starts the
-  # watchdog just after each slot (San Diego time: 11:50 pm and 2:50 am light, 5:50, 6:50, 7:50, 8:50, 9:50, 11:50 am, 1:50, 3:50, 5:50, 7:50, 9:50 pm),
+  # watchdog just after each slot (San Diego time: 5:50 am and 5 pm full; 3, 7:30, 9, 11:30 am, 2 and 8:30 pm light),
   # and the watchdog's own schedule (every 20 min) is the backup if that timer ever stops.
   workflow_dispatch:          # "Run workflow" button on the Actions tab (and the watchdog)
     inputs:
@@ -83,7 +83,7 @@ jobs:
         env:
           SHARED_CACHE: cache
         run: |
-          if [ "${{ github.event.schedule }}" = "30 10 * * *" ] || [ "${{ inputs.light }}" = "true" ]; then export REUSE_H=99; fi
+          if [ "${{ github.event.schedule }}" = "30 10 * * *" ] || [ "${{ inputs.light }}" = "true" ]; then export REUSE_H=99 ENS_REUSE_H=99; fi
           python -u scripts/region/build_region.py
       - name: Visitor stats (rides along; GitHub drops many of the stats workflow's own runs)
         continue-on-error: true

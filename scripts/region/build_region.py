@@ -182,17 +182,36 @@ def blend_hours(per_model):
 HOURS = range(7, 20)
 
 
+OVER_LIMIT = [False]     # Open-Meteo's daily (or hourly) limit hit: no more asking this run
+
+
 def http_json(url, tries=3):
+    if OVER_LIMIT[0] and "open-meteo.com" in url:
+        raise RuntimeError("Open-Meteo limit reached earlier this run")
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 429:
+                try:
+                    why = json.loads(e.read().decode()).get("reason") or ""
+                except Exception:  # noqa: BLE001
+                    why = ""
+                if "minutely" in why.lower() and i == 0:   # the per-minute limit clears in a minute: wait once
+                    time.sleep(61)
+                    continue
+                OVER_LIMIT[0] = True                       # the daily/hourly limit: asking again only adds to the count
+                raise RuntimeError(f"429 {why}".strip()[:120]) from None
+            if e.code == 400:
+                raise
+            time.sleep(4 * (i + 1))
         except Exception as e:  # noqa: BLE001
             last = e
-            # Open-Meteo's per-minute limit (this runs right after the radar's fetch): wait it out once
-            time.sleep(61 if "429" in str(e) and i == 0 else 4 * (i + 1))
+            time.sleep(4 * (i + 1))
     raise last
 
 
