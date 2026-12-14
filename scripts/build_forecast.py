@@ -3398,7 +3398,36 @@ def archive_midday(result, folder, now=None):
         except Exception:
             pass
     keep = {"days": [dict(days[0], frozen_at=result.get("generated"))]}
-    return archive_today(keep, folder)
+    path = archive_today(keep, folder)
+    if path:
+        try:                                   # the LAX-DAG gradient beside the scores: each model's (corrected)
+            rec = json.loads(Path(path).read_text())       # forecast for the day as the radar had it then
+            hrs = _day_hours_utc(today)
+            rec["pressure"] = {"unit": "mb LAX-DAG, hourly UTC",
+                               "models": {m: {"bias": v.get("bias"), "hourly": {h: v["hourly"][h] for h in hrs if h in v.get("hourly", {})}}
+                                          for m, v in (GRAD.get("models") or {}).items()},
+                               "obs": (rec.get("pressure") or {}).get("obs", {})}
+            Path(path).write_text(json.dumps(rec, separators=(",", ":")))
+        except Exception:  # noqa: BLE001 - never cost a forecast
+            pass
+    return path
+
+
+def _day_hours_utc(dstr):
+    """The UTC hour keys ('YYYY-MM-DDTHH') of a San Diego day, midnight to midnight."""
+    start = datetime.combine(date.fromisoformat(dstr), datetime.min.time(), tzinfo=_tz()).astimezone(timezone.utc)
+    return [(start + timedelta(hours=k)).strftime("%Y-%m-%dT%H") for k in range(24)]
+
+
+def fill_archive_pressure(folder, obs, days_back=4):
+    """The observed LAX-DAG gradient into the last few archived days (it comes in after the midday freeze)."""
+    for p in sorted(Path(folder).glob("????-??-??.json"))[-days_back:]:
+        rec = json.loads(p.read_text())
+        pr = rec.setdefault("pressure", {"unit": "mb LAX-DAG, hourly UTC", "models": {}})
+        got = {h: obs[h] for h in _day_hours_utc(rec["date"]) if h in obs}
+        if got and got != pr.get("obs"):
+            pr["obs"] = got
+            p.write_text(json.dumps(rec, separators=(",", ":")))
 
 
 def archive_today(result, folder):
@@ -3604,6 +3633,8 @@ def main(argv=None):
             "thresholds": {"weak": GRAD_WEAK, "santa_ana": GRAD_SA, "strong": -6.0}}, separators=(",", ":")))
         try:
             keep_gradient_history(GRAD.get("obs_hourly", {}), log)
+            fill_archive_pressure(ROOT / "data" / "archive",
+                                  json.loads((ROOT / "data" / "gradient_obs.json").read_text()).get("hourly", {}))
             write_day_scores(result, log)
         except Exception as e:  # noqa: BLE001 - the history must never cost a forecast
             log.append(f"gradient history: failed ({e})")
