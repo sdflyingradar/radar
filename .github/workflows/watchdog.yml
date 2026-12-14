@@ -1,7 +1,7 @@
 name: Watchdog
 
 # GitHub's scheduler can run a job an hour or more late, or drop it. An outside timer (a Cloudflare Worker, cron
-# "6,31,35 * * * *") starts this just after each slot; it checks whether the forecast, the thermal charts and the
+# "6,51 * * * *") starts this just after each slot; it checks whether the forecast, the thermal charts and the
 # balloons got their last scheduled update; if one is missing and nothing is running, it starts that run itself. The late scheduled run then does nothing (its gate sees
 # fresh data).
 on:
@@ -35,10 +35,11 @@ jobs:
           from zoneinfo import ZoneInfo
           now = d.datetime.now(d.timezone.utc)
           LA, UTC = ZoneInfo("America/Los_Angeles"), d.timezone.utc
-          # the radar's slots, in San Diego time all year: midnight, 3 and 6 am, every hour 7-10 am, then every two
-          # hours 12 noon-10 pm; midnight and 3 am are light runs (they reuse the global models' last fetch)
-          RADAR = [(h, 0) for h in (0, 3, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22)]
-          NIGHT = {(0, 0), (3, 0)}
+          # the radar's slots, in San Diego time all year, 10 minutes before: midnight, 3 and 6 am, every hour 7-10 am,
+          # then every two hours 12 noon-10 pm (11:50 pm, 2:50, 5:50, 6:50 ...); 11:50 pm and 2:50 am are light runs
+          # (they reuse the global models' last fetch)
+          RADAR = [(h, 50) for h in (23, 2, 5, 6, 7, 8, 9, 11, 13, 15, 17, 19, 21)]
+          NIGHT = {(23, 50), (2, 50)}
           # (workflow, data file, slots as (hour, minute), their time zone, the light slots)
           jobs = [("forecast.yml", "data/forecast.json", RADAR, LA, NIGHT),
                   # the SkyGram is built by the forecast update; region.yml (on its own) only when that step failed
