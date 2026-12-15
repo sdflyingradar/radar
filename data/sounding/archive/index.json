@@ -68,6 +68,11 @@
  ],
  "NKX": [
   {
+   "t": "2026-12-15T12Z",
+   "txt": "archive/NKX_20261215_12Z.txt",
+   "track": "archive/NKX_20261215_12Z_track.csv"
+  },
+  {
    "t": "2026-12-15T00Z",
    "txt": "archive/NKX_20261215_00Z.txt",
    "track": null
@@ -368,6 +373,11 @@
   }
  ],
  "VEF": [
+  {
+   "t": "2026-12-15T12Z",
+   "txt": "archive/VEF_20261215_12Z.txt",
+   "track": "archive/VEF_20261215_12Z_track.csv"
+  },
   {
    "t": "2026-12-14T12Z",
    "txt": "archive/VEF_20261214_12Z.txt",
