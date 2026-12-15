@@ -2,10 +2,13 @@
 <rect width="800" height="880" fill="#fff"/>
 <defs><clipPath id="c0"><rect x="52" y="84" width="548" height="742"/></clipPath></defs>
 <text x="52" y="24" font-size="16" font-weight="700" fill="#111827">YUM sounding<tspan dx="8" font-size="12.5" font-weight="500" fill="#6b7280">17Z (9 am PST) · 11 Dec 2026</tspan></text>
+<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Dec 11: high 73°F <tspan font-weight="500">(71–74)</tspan> → thermals ~5,000 ft <tspan font-weight="500">(4,600–5,700)</tspan></text>
 <path d="M52 45h16" stroke="#ff0000" stroke-width="2.4" stroke-linecap="round"/><text x="74" y="49" fill="#111827">Temperature</text>
 <path d="M151.3 45h16" stroke="#00c400" stroke-width="2.4" stroke-linecap="round"/><text x="173.3" y="49" fill="#111827">Dew point</text>
 <path d="M238 45h16" stroke="#0000ff" stroke-width="2.4" stroke-linecap="round"/><text x="260" y="49" fill="#111827">Cloudbase</text>
 <path d="M324.7 45h16" stroke="#ffa500" stroke-width="1.6" stroke-linecap="round"/><text x="346.7" y="49" fill="#111827">Thermals</text>
+<path d="M405.1 45h16" stroke="#e07b00" stroke-width="3.2" stroke-linecap="round"/><text x="427.1" y="49" fill="#111827">Forecast high</text>
+<rect x="517" y="40" width="16" height="10" rx="2" fill="#e07b00" fill-opacity="0.22"/><text x="539" y="49" fill="#111827">Likely range</text>
 <text x="52" y="70" fill="#111827"><tspan fill="#0000ff" font-weight="600">Cloudbase 16,800 ft</tspan> (trigger 90°F)</text>
 <rect x="52" y="84" width="548" height="742" rx="6" fill="#fafbfc" stroke="#d1d5db"/>
 <path d="M52 743.6H600" stroke="#e5e7eb"/>
@@ -57,10 +60,7 @@
 <text x="44" y="88.0" text-anchor="end">18k</text>
 <text x="326.0" y="873" text-anchor="middle">Temperature (°F)</text>
 <text x="13" y="455.0" transform="rotate(-90 13 455.0)" text-anchor="middle">Altitude MSL (ft)</text>
-<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="472.0,719.3 471.0,717.2"/>
-<circle cx="471.0" cy="717.2" r="2.8" fill="#ffa500"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="490.3,719.3 489.3,717.2"/>
-<circle cx="489.3" cy="717.2" r="2.8" fill="#ffa500"/>
+<polygon clip-path="url(#c0)" points="541.5,719.3 480.8,592.7 481.1,593.6 481.3,594.4 481.6,595.2 481.8,596.0 482.0,596.9 482.3,597.7 482.5,598.5 482.8,599.3 483.0,600.2 483.2,601.0 483.5,601.8 483.7,602.6 484.0,603.5 484.2,604.3 484.4,605.1 484.7,605.9 484.9,606.8 485.2,607.6 485.4,608.4 485.6,609.2 485.9,610.1 486.1,610.9 486.3,611.7 486.6,612.5 486.8,613.4 487.1,614.2 487.3,615.0 487.5,615.8 487.8,616.6 488.0,617.5 488.3,618.3 488.5,619.1 488.7,619.9 489.0,620.8 489.2,621.6 489.5,622.4 489.6,623.2 489.7,624.1 489.8,624.9 489.9,625.7 490.0,626.5 490.1,627.4 490.2,628.2 490.3,629.0 490.4,629.8 490.5,630.7 490.6,631.5 490.7,632.3 490.8,633.1 490.9,634.0 491.0,634.8 491.1,635.6 491.2,636.4 530.9,719.3" fill="#e07b00" fill-opacity="0.2"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="508.6,719.3 498.7,698.7"/>
 <circle cx="498.7" cy="698.7" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="526.8,719.3 492.5,647.6"/>
@@ -74,12 +74,17 @@
 <circle cx="319.4" cy="134.4" r="3.6" fill="#fff" stroke="#0000ff" stroke-width="1.8"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#00c400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="364.2,719.3 233.8,622.5 210.1,404.6 23.8,48.3"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ff0000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="495.8,719.3 484.0,622.5 420.8,404.6 287.1,48.3"/>
-<text x="472.0" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">55</text>
+<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="536.4,719.3 488.6,619.5"/>
+<circle cx="488.6" cy="619.5" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
+<text x="536.4" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">73</text>
 <text x="508.6" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">65</text>
-<text x="545.1" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">75</text>
+<text x="563.4" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">80</text>
 <path d="M600 134.4L605 134.4" stroke="#0000ff" stroke-width="1.2"/>
 <rect x="605" y="126.9" width="61.2" height="15" rx="3.5" fill="#0000ff"/>
 <text x="635.6" y="138.2" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CB 16.8k</text>
+<path d="M600 619.5L605 619.5" stroke="#e07b00" stroke-width="1.2"/>
+<rect x="605" y="612.0" width="61.2" height="15" rx="3.5" fill="#e07b00"/>
+<text x="635.6" y="623.3" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Top 5.0k</text>
 <text x="690" y="75" font-size="12.5" font-weight="600" fill="#111827">Wind</text>
 <path d="M682 719.3h4" stroke="#d1d5db"/>
 <g transform="translate(696 719.3) rotate(300)"><path d="M0 5.5V-5.5M-3.2 -2.2L0 -5.5L3.2 -2.2" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
