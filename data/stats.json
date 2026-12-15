@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T15:50Z",
+ "generated": "2026-12-15T17:11Z",
  "week": {
-  "visits": 809,
-  "events": 647
+  "visits": 825,
+  "events": 660
  },
  "month": {
-  "visits": 3773,
-  "events": 2925
+  "visits": 3789,
+  "events": 2938
  },
  "daily": [
   {
@@ -115,17 +115,17 @@
   },
   {
    "day": "2026-12-15",
-   "n": 4
+   "n": 20
   }
  ],
  "today": {
-  "visits": 4
+  "visits": 20
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 672,
+   "count": 675,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -154,13 +154,13 @@
     "2026-12-12": 21,
     "2026-12-13": 20,
     "2026-12-14": 25,
-    "2026-12-15": 1
+    "2026-12-15": 4
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 627,
+   "count": 629,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -189,13 +189,13 @@
     "2026-12-12": 12,
     "2026-12-13": 12,
     "2026-12-14": 18,
-    "2026-12-15": 1
+    "2026-12-15": 3
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 575,
+   "count": 578,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -224,13 +224,13 @@
     "2026-12-12": 17,
     "2026-12-13": 18,
     "2026-12-14": 22,
-    "2026-12-15": 1
+    "2026-12-15": 4
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 442,
+   "count": 445,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -258,13 +258,14 @@
     "2026-12-11": 15,
     "2026-12-12": 9,
     "2026-12-13": 15,
-    "2026-12-14": 16
+    "2026-12-14": 16,
+    "2026-12-15": 3
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 314,
+   "count": 315,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -292,13 +293,14 @@
     "2026-12-11": 14,
     "2026-12-12": 11,
     "2026-12-13": 8,
-    "2026-12-14": 6
+    "2026-12-14": 6,
+    "2026-12-15": 1
    }
   },
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 273,
+   "count": 274,
    "event": true,
    "days": {
     "2026-11-19": 18,
@@ -326,13 +328,14 @@
     "2026-12-11": 8,
     "2026-12-12": 4,
     "2026-12-13": 13,
-    "2026-12-14": 6
+    "2026-12-14": 6,
+    "2026-12-15": 1
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 251,
+   "count": 252,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -361,13 +364,13 @@
     "2026-12-12": 14,
     "2026-12-13": 12,
     "2026-12-14": 10,
-    "2026-12-15": 1
+    "2026-12-15": 2
    }
   },
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 237,
+   "count": 238,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -395,13 +398,14 @@
     "2026-12-11": 8,
     "2026-12-12": 4,
     "2026-12-13": 5,
-    "2026-12-14": 4
+    "2026-12-14": 4,
+    "2026-12-15": 1
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 160,
+   "count": 161,
    "event": false,
    "days": {
     "2026-11-19": 10,
@@ -429,7 +433,8 @@
     "2026-12-11": 11,
     "2026-12-12": 9,
     "2026-12-13": 9,
-    "2026-12-14": 7
+    "2026-12-14": 7,
+    "2026-12-15": 1
    }
   },
   {
@@ -585,11 +590,11 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3477
+   "count": 3489
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
-   "count": 235
+   "count": 239
   },
   {
    "name": "sdflyingradar.github.io/radar",
@@ -611,7 +616,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3136
+   "count": 3146
   },
   {
    "name": "Tablet",
@@ -619,7 +624,7 @@
   },
   {
    "name": "Computer",
-   "count": 525
+   "count": 531
   },
   {
    "name": "Large computer screen",
@@ -629,15 +634,15 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1818
+   "count": 1824
   },
   {
    "name": "Android",
-   "count": 1334
+   "count": 1338
   },
   {
    "name": "macOS",
-   "count": 516
+   "count": 522
   },
   {
    "name": "Windows",
@@ -651,7 +656,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3506
+   "count": 3522
   },
   {
    "name": "Germany",
