@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-16T19:49Z",
+ "generated": "2026-12-16T22:11Z",
  "week": {
-  "visits": 829,
-  "events": 657
+  "visits": 833,
+  "events": 660
  },
  "month": {
-  "visits": 3944,
-  "events": 3059
+  "visits": 3948,
+  "events": 3062
  },
  "daily": [
   {
@@ -119,17 +119,17 @@
   },
   {
    "day": "2026-12-16",
-   "n": 78
+   "n": 82
   }
  ],
  "today": {
-  "visits": 78
+  "visits": 82
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 705,
+   "count": 706,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -159,13 +159,13 @@
     "2026-12-13": 20,
     "2026-12-14": 25,
     "2026-12-15": 19,
-    "2026-12-16": 15
+    "2026-12-16": 16
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 648,
+   "count": 649,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -195,13 +195,13 @@
     "2026-12-13": 12,
     "2026-12-14": 18,
     "2026-12-15": 11,
-    "2026-12-16": 11
+    "2026-12-16": 12
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 602,
+   "count": 603,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -231,13 +231,13 @@
     "2026-12-13": 18,
     "2026-12-14": 22,
     "2026-12-15": 17,
-    "2026-12-16": 11
+    "2026-12-16": 12
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 464,
+   "count": 465,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -267,7 +267,7 @@
     "2026-12-13": 15,
     "2026-12-14": 16,
     "2026-12-15": 13,
-    "2026-12-16": 9
+    "2026-12-16": 10
    }
   },
   {
@@ -610,7 +610,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3628
+   "count": 3632
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -640,7 +640,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3265
+   "count": 3267
   },
   {
    "name": "Tablet",
@@ -652,13 +652,13 @@
   },
   {
    "name": "Large computer screen",
-   "count": 110
+   "count": 112
   }
  ],
  "systems": [
   {
    "name": "iOS",
-   "count": 1919
+   "count": 1921
   },
   {
    "name": "Android",
@@ -670,7 +670,7 @@
   },
   {
    "name": "Windows",
-   "count": 115
+   "count": 117
   },
   {
    "name": "Linux",
@@ -680,7 +680,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3677
+   "count": 3681
   },
   {
    "name": "Germany",
