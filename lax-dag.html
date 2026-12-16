@@ -34,11 +34,11 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 <header><h1>LAX–DAG gradient</h1><a class="back" href="./">← Radar</a></header>
 <div class="box">
   <div id="fmap"></div>
-  <div class="fnav"><button type="button" id="fback">‹ Earlier</button><div class="ph" id="ftitle">Next days · by model</div><button type="button" id="ffwd" disabled>Later ›</button></div><div id="fchart">Loading…</div><label class="dsw" title="Tint each day by the San Diego day score, with the good-day window"><input type="checkbox" id="dson"><i></i>SD day score</label>
+  <div class="fnav"><button type="button" id="fback">‹ Earlier</button><div class="ph" id="ftitle">Next days · by model</div><button type="button" id="ffwd" disabled>Later ›</button></div><div id="fchart">Loading…</div><label class="dsw" title="Show the San Diego day score under the chart, with the good-day window"><input type="checkbox" id="dson"><i></i>SD day score</label>
   <p class="note">Sea-level pressure at LAX minus Barstow-Daggett, the standard SoCal offshore measure. Below zero the desert pressure is higher and the air pushes offshore: about −2 mb weak, −4 mb a real Santa Ana, −6 mb strong. Black = observed at the two airports; the coloured lines are the models, each corrected by how far it was off the airports' readings over the last three days.</p>
 </div>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
-<script src="scripts/sounding/foehn.js?v=202612152131"></script>
+<script src="scripts/sounding/foehn.js?v=202612152134"></script>
 <script>
 (async () => {
   try {
@@ -51,16 +51,17 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
     try { dson.checked = localStorage.getItem('laxdagDS') === '1'; } catch (e) {}
     let k = 0, H = null;
     const ds = () => (dson.checked ? DS : null);
-    el.innerHTML = foehnChartSVG(G, null, ds());
+    const withDS = (chart, win) => (ds() ? chart.replace('<div class="fleg">', dayScoreSVG(DS, win) + '<div class="fleg">') : chart);   // the score line between the chart and its key
+    el.innerHTML = withDS(foehnChartSVG(G, null, ds()), null);
     dson.addEventListener('change', () => { try { localStorage.setItem('laxdagDS', dson.checked ? '1' : '0'); } catch (e) {} show(); });
     fetch('data/dayscore.json?' + Date.now()).then(r => r.json()).then(j => { DS = j; show(); }).catch(() => {});
     /* scroll back a month at a time through the observed record (data/gradient_obs.json) */
     const toT = (key) => Date.parse(key + ':00:00Z');
     const show = () => {
-      if (k === 0) { el.innerHTML = foehnChartSVG(G, null, ds()); ttl.textContent = 'Next days · by model'; }
+      if (k === 0) { el.innerHTML = withDS(foehnChartSVG(G, null, ds()), null); ttl.textContent = 'Next days · by model'; }
       else {
         const t1 = Date.now() - 2 * 864e5 - (k - 1) * 30 * 864e5, t0 = t1 - 30 * 864e5;     // a month per step
-        el.innerHTML = foehnChartSVG({ obs: { ...H.hourly, ...G.obs } }, { t0, t1 }, ds());
+        el.innerHTML = withDS(foehnChartSVG({ obs: { ...H.hourly, ...G.obs } }, { t0, t1 }, ds()), { t0, t1 });
         const d = (t) => new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' });
         ttl.textContent = `Observed · ${d(t0)} – ${d(t1)}`;
       }

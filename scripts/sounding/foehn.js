@@ -57,8 +57,8 @@ function foehnMapSVG(G) {
 
 const clk = (t) => new Date(t).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: '2-digit' }).replace(/ AM| PM/, (m) => m.toLowerCase().trim()).replace(/(\d) (am|pm)/, '$1$2');
 function foehnChartSVG(G, win, DS) {
-  // DS: the San Diego day scores (data/dayscore.json); given, each day's background is tinted by its score and the
-  // -2..+2 mb window (where most good days fall) is shaded grey
+  // DS: the San Diego day scores (data/dayscore.json); given, the -2..+2 mb window (where most good days fall) is
+  // shaded grey (the scores themselves: dayScoreSVG under the chart)
   const W = 760, H = 320, L = 40, R = 14, T = 16, B = 34;
   // win: {t0, t1} to look back at earlier days (observed only); default: the last 2 days and the next 7
   const now = Date.now(), t0 = win ? win.t0 : now - 2 * 864e5, t1 = win ? win.t1 : now + 7 * 864e5;
@@ -71,22 +71,10 @@ function foehnChartSVG(G, win, DS) {
   const o = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="LAX-DAG gradient forecast">`,
     `<rect width="${W}" height="${H}" rx="10" fill="#fff"/>`];
   const zone = (a, b, c) => o.push(`<rect x="${L}" y="${f(Y(a))}" width="${W - L - R}" height="${f(Math.max(0, Y(b) - Y(a)))}" fill="${c}"/>`);
-  if (DS) {
-    // each day tinted by its score (no-go red .. great blue), forecast days paler; the score small at the top
-    o.push(`<clipPath id="fcl"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath><g clip-path="url(#fcl)">`);
-    for (const [d, x] of Object.entries(DS)) {
-      const a = Date.parse(d + 'T08:00:00Z'), b = a + 864e5;
-      if (b < t0 || a > t1) continue;
-      o.push(`<rect x="${f(X(a))}" y="${T}" width="${f(X(b) - X(a))}" height="${H - T - B}" fill="${dsCol(x.s)}" opacity="${x.obs ? .32 : .18}"><title>${d}: day score ${x.s.toFixed(1)}${x.obs ? '' : ' (forecast)'}</title></rect>`);
-      if (X(b) - X(a) >= 18) o.push(`<text x="${f((X(a) + X(b)) / 2)}" y="${T + 11}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#344054">${x.s.toFixed(1)}</text>`);
-    }
-    o.push('</g>');
-    zone(2, -2, 'rgba(71,84,103,.13)');                      // the window where most good days fall
-    o.push(`<text x="${L + 4}" y="${f(Y(2) + 11)}" font-size="9.5" font-weight="700" fill="#475467">good-day window ±2 mb</text>`);
-  } else {
-    // Santa Ana zones: shaded below the reference lines
-    zone(-2, -4, 'rgba(233,184,44,.12)'); zone(-4, -6, 'rgba(214,69,69,.10)'); zone(-6, y0, 'rgba(214,69,69,.18)');
-  }
+  // the good-day window (where most good days fall), light green; under it the Santa Ana zones
+  zone(2, -2, 'rgba(58,164,87,.13)');
+  o.push(`<text x="${W - R - 4}" y="${f(Y(2) - 4)}" text-anchor="end" font-size="10" font-weight="700" fill="#2f7a45">good-day window \u00b12 mb</text>`);
+  zone(-4, -6, 'rgba(214,69,69,.10)'); zone(-6, y0, 'rgba(214,69,69,.18)');
   for (let v = y0; v <= y1; v++) o.push(`<line x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="#eef0f3"/><text x="${L - 6}" y="${f(Y(v) + 3.5)}" text-anchor="end" font-size="10" fill="#98a2b3">${v}</text>`);
   for (const [v, n, c] of [[-2, 'weak', '#b07a12'], [-4, 'Santa Ana', '#c23434'], [-6, 'strong', '#9b1c1c']]) {
     if (v < y0) continue;
@@ -104,7 +92,7 @@ function foehnChartSVG(G, win, DS) {
     if (long && (dom % 5 !== 1 || dom === 31)) continue;
     if (mid > t0 && mid < t1) o.push(`<text x="${f(X(mid))}" y="${H - B + 16}" text-anchor="middle" font-size="11" font-weight="600" fill="#475467">${new Date(mid).toLocaleDateString('en-US', win ? { timeZone: 'America/Los_Angeles', month: 'numeric', day: 'numeric' } : { timeZone: 'America/Los_Angeles', weekday: 'short' })}</text>`);
   }
-  if (now >= t0 && now <= t1) o.push(`<line x1="${f(X(now))}" x2="${f(X(now))}" y1="${T}" y2="${H - B}" stroke="#26303a" stroke-dasharray="2 3"/><text x="${f(X(now) + 3)}" y="${T + (DS ? 24 : 9)}" font-size="9.5" fill="#26303a">now ${clk(now)}</text>`);
+  if (now >= t0 && now <= t1) o.push(`<line x1="${f(X(now))}" x2="${f(X(now))}" y1="${T}" y2="${H - B}" stroke="#26303a" stroke-dasharray="2 3"/><text x="${f(X(now) + 3)}" y="${T + 9}" font-size="9.5" fill="#26303a">now ${clk(now)}</text>`);
   const line = (pts, c, w, dash) => pts.length > 1 && o.push(`<polyline points="${pts.map(([t, v]) => `${f(X(t))},${f(Y(v))}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`);
   for (const [m, s] of series) line(s, FOEHN_COL[m] || '#6b7280', 1.8);
   // observed: break the line where hours are missing (more than 3 h); thinner on a month
@@ -126,3 +114,28 @@ function dsCol(v) {
 
 if (typeof module !== 'undefined') module.exports = { foehnMapSVG, foehnChartSVG };
 
+
+/* The San Diego day score (best of Little Black, Blossom, Elsinore) as a thick line under the LAX-DAG chart, on
+   the same time axis: one point per day at local noon, coloured by the score (no-go red .. great blue) and blending
+   from day to day; coming days (forecast) dashed and paler. */
+function dayScoreSVG(S, win) {
+  const W = 760, H = 96, L = 40, R = 14, T = 10, B = 18;
+  const now = Date.now(), t0 = win ? win.t0 : now - 2 * 864e5, t1 = win ? win.t1 : now + 7 * 864e5;
+  const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (v) => T + (5 - v) / 4 * (H - T - B), f = (v) => v.toFixed(1);
+  const pts = Object.entries(S || {}).map(([d, x]) => [Date.parse(d + 'T20:00:00Z'), x.s, !!x.obs]).filter(([t]) => t >= t0 - 864e5 && t <= t1 + 864e5).sort((a, b) => a[0] - b[0]);
+  const o = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="dscore" role="img" aria-label="San Diego day score"><rect width="${W}" height="${H}" rx="10" fill="#fff"/><defs><clipPath id="dsc"><rect x="${L}" y="0" width="${W - L - R}" height="${H}"/></clipPath>`];
+  pts.forEach((p, i) => { if (i) o.push(`<linearGradient id="dsg${i}" gradientUnits="userSpaceOnUse" x1="${f(X(pts[i - 1][0]))}" x2="${f(X(p[0]))}" y1="0" y2="0"><stop offset="0" stop-color="${dsCol(pts[i - 1][1])}"/><stop offset="1" stop-color="${dsCol(p[1])}"/></linearGradient>`); });
+  o.push('</defs>');
+  for (const v of [1, 2, 3, 4, 5]) o.push(`<line x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="#eef0f3"/><text x="${L - 6}" y="${f(Y(v) + 3.5)}" text-anchor="end" font-size="9.5" fill="#98a2b3">${v}</text>`);
+  const day = new Date(t0); day.setUTCHours(8, 0, 0, 0);
+  for (let t = day.getTime(); t <= t1; t += 864e5) if (t >= t0) o.push(`<line x1="${f(X(t))}" x2="${f(X(t))}" y1="${T}" y2="${H - B}" stroke="#f0f2f5"/>`);
+  o.push('<g clip-path="url(#dsc)">');
+  pts.forEach((p, i) => { if (!i) return; const q = pts[i - 1]; if (p[0] - q[0] > 1.5 * 864e5) return;
+    o.push(`<line x1="${f(X(q[0]))}" y1="${f(Y(q[1]))}" x2="${f(X(p[0]))}" y2="${f(Y(p[1]))}" stroke="url(#dsg${i})" stroke-width="5" stroke-linecap="round"${p[2] ? '' : ' stroke-dasharray="7 5" opacity=".7"'}/>`); });
+  for (const [t, v, ob] of pts) o.push(`<circle cx="${f(X(t))}" cy="${f(Y(v))}" r="3.6" fill="${ob ? dsCol(v) : '#fff'}" stroke="${dsCol(v)}" stroke-width="2"><title>${new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric' })}: ${v.toFixed(1)}${ob ? '' : ' (forecast)'}</title></circle>`);
+  o.push('</g>');
+  if (now >= t0 && now <= t1) o.push(`<line x1="${f(X(now))}" x2="${f(X(now))}" y1="${T}" y2="${H - B}" stroke="#26303a" stroke-dasharray="2 3"/>`);
+  o.push(`<text x="${L}" y="${H - 4}" font-size="9.5" font-weight="600" fill="#98a2b3">SD day score (best of Little Black, Blossom, Elsinore) \u00b7 dashed = forecast</text></svg>`);
+  return o.join('');
+}
+if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, { dayScoreSVG });
