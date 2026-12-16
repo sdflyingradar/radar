@@ -34,34 +34,33 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
 <header><h1>LAX–DAG gradient</h1><a class="back" href="./">← Radar</a></header>
 <div class="box">
   <div id="fmap"></div>
-  <div class="fnav"><button type="button" id="fback">‹ Earlier</button><div class="ph" id="ftitle">Next days · by model</div><button type="button" id="ffwd" disabled>Later ›</button></div><div id="fchart">Loading…</div><label class="dsw" title="Show the San Diego day score under the chart, on the same days"><input type="checkbox" id="dson"><i></i>SD day score</label>
+  <div class="fnav"><button type="button" id="fback">‹ Earlier</button><div class="ph" id="ftitle">Next days · by model</div><button type="button" id="ffwd" disabled>Later ›</button></div><div id="fchart">Loading…</div><label class="dsw" title="Tint each day by the San Diego day score, with the good-day window"><input type="checkbox" id="dson"><i></i>SD day score</label>
   <p class="note">Sea-level pressure at LAX minus Barstow-Daggett, the standard SoCal offshore measure. Below zero the desert pressure is higher and the air pushes offshore: about −2 mb weak, −4 mb a real Santa Ana, −6 mb strong. Black = observed at the two airports; the coloured lines are the models, each corrected by how far it was off the airports' readings over the last three days.</p>
 </div>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
-<script src="scripts/sounding/foehn.js?v=202612132212"></script>
+<script src="scripts/sounding/foehn.js?v=202612152131"></script>
 <script>
 (async () => {
   try {
     const G = await (await fetch('data/gradient.json?' + Date.now())).json();
     document.getElementById('fmap').innerHTML = foehnMapSVG(G);
     const el = document.getElementById('fchart'), back = document.getElementById('fback'), fwd = document.getElementById('ffwd'), ttl = document.getElementById('ftitle');
-    el.innerHTML = foehnChartSVG(G);
-    /* the San Diego day score under it, on the same time axis */
+    /* the San Diego day score as each day's background tint (switch below the chart) */
     let DS = null;
     const dson = document.getElementById('dson');
     try { dson.checked = localStorage.getItem('laxdagDS') === '1'; } catch (e) {}
-    let curWin = null;
-    const drawDS = (win) => { curWin = win; const old = el.querySelector('svg.dscore'); if (old) old.remove(); const sv = el.querySelector('svg'); if (dson.checked && DS && sv) sv.insertAdjacentHTML('afterend', dayScoreSVG(DS, win)); };
-    dson.addEventListener('change', () => { try { localStorage.setItem('laxdagDS', dson.checked ? '1' : '0'); } catch (e) {} drawDS(curWin); });
-    fetch('data/dayscore.json?' + Date.now()).then(r => r.json()).then(j => { DS = j; drawDS(null); }).catch(() => {});
+    let k = 0, H = null;
+    const ds = () => (dson.checked ? DS : null);
+    el.innerHTML = foehnChartSVG(G, null, ds());
+    dson.addEventListener('change', () => { try { localStorage.setItem('laxdagDS', dson.checked ? '1' : '0'); } catch (e) {} show(); });
+    fetch('data/dayscore.json?' + Date.now()).then(r => r.json()).then(j => { DS = j; show(); }).catch(() => {});
     /* scroll back a month at a time through the observed record (data/gradient_obs.json) */
-    let H = null, k = 0;
     const toT = (key) => Date.parse(key + ':00:00Z');
     const show = () => {
-      if (k === 0) { el.innerHTML = foehnChartSVG(G); drawDS(null); ttl.textContent = 'Next days · by model'; }
+      if (k === 0) { el.innerHTML = foehnChartSVG(G, null, ds()); ttl.textContent = 'Next days · by model'; }
       else {
         const t1 = Date.now() - 2 * 864e5 - (k - 1) * 30 * 864e5, t0 = t1 - 30 * 864e5;     // a month per step
-        el.innerHTML = foehnChartSVG({ obs: { ...H.hourly, ...G.obs } }, { t0, t1 }); drawDS({ t0, t1 });
+        el.innerHTML = foehnChartSVG({ obs: { ...H.hourly, ...G.obs } }, { t0, t1 }, ds());
         const d = (t) => new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' });
         ttl.textContent = `Observed · ${d(t0)} – ${d(t1)}`;
       }
