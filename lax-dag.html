@@ -38,7 +38,7 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
   <p class="note">Sea-level pressure at LAX minus Barstow-Daggett, the standard SoCal offshore measure. Below zero the desert pressure is higher and the air pushes offshore: about −2 mb weak, −4 mb a real Santa Ana, −6 mb strong. Black = observed at the two airports; the coloured lines are the models, each corrected by how far it was off the airports' readings over the last three days.</p>
 </div>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
-<script src="scripts/sounding/foehn.js?v=202612152134"></script>
+<script src="scripts/sounding/foehn.js?v=202612152201"></script>
 <script>
 (async () => {
   try {
@@ -50,10 +50,12 @@ h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
     const dson = document.getElementById('dson');
     try { dson.checked = localStorage.getItem('laxdagDS') === '1'; } catch (e) {}
     let k = 0, H = null;
+    let PS = null;
     const ds = () => (dson.checked ? DS : null);
-    const withDS = (chart, win) => (ds() ? chart.replace('<div class="fleg">', dayScoreSVG(DS, win) + '<div class="fleg">') : chart);   // the score line between the chart and its key
+    const withDS = (chart, win) => (ds() ? chart.replace('<div class="fleg">', dayScoreSVG(DS, win, PS) + '<div class="fleg">') : chart);   // the score line between the chart and its key
     el.innerHTML = withDS(foehnChartSVG(G, null, ds()), null);
     dson.addEventListener('change', () => { try { localStorage.setItem('laxdagDS', dson.checked ? '1' : '0'); } catch (e) {} show(); });
+    fetch('data/pressure_score.json?' + Date.now()).then(r => r.json()).then(j => { PS = j; show(); }).catch(() => {});
     fetch('data/dayscore.json?' + Date.now()).then(r => r.json()).then(j => { DS = j; show(); }).catch(() => {});
     /* scroll back a month at a time through the observed record (data/gradient_obs.json) */
     const toT = (key) => Date.parse(key + ':00:00Z');

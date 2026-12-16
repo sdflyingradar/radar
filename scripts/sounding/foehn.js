@@ -118,7 +118,8 @@ if (typeof module !== 'undefined') module.exports = { foehnMapSVG, foehnChartSVG
 /* The San Diego day score (best of Little Black, Blossom, Elsinore) as a thick line under the LAX-DAG chart, on
    the same time axis: one point per day at local noon, coloured by the score (no-go red .. great blue) and blending
    from day to day; coming days (forecast) dashed and paler. */
-function dayScoreSVG(S, win) {
+function dayScoreSVG(S, win, PS) {
+  // PS: the pressure-pattern score (data/pressure_score.json), drawn as a thin dark line with squares
   const W = 760, H = 96, L = 40, R = 14, T = 10, B = 18;
   const now = Date.now(), t0 = win ? win.t0 : now - 2 * 864e5, t1 = win ? win.t1 : now + 7 * 864e5;
   const X = (t) => L + (t - t0) / (t1 - t0) * (W - L - R), Y = (v) => T + (5 - v) / 4 * (H - T - B), f = (v) => v.toFixed(1);
@@ -133,9 +134,15 @@ function dayScoreSVG(S, win) {
   pts.forEach((p, i) => { if (!i) return; const q = pts[i - 1]; if (p[0] - q[0] > 1.5 * 864e5) return;
     o.push(`<line x1="${f(X(q[0]))}" y1="${f(Y(q[1]))}" x2="${f(X(p[0]))}" y2="${f(Y(p[1]))}" stroke="url(#dsg${i})" stroke-width="5" stroke-linecap="round"${p[2] ? '' : ' stroke-dasharray="7 5" opacity=".7"'}/>`); });
   for (const [t, v, ob] of pts) o.push(`<circle cx="${f(X(t))}" cy="${f(Y(v))}" r="3.6" fill="${ob ? dsCol(v) : '#fff'}" stroke="${dsCol(v)}" stroke-width="2"><title>${new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric' })}: ${v.toFixed(1)}${ob ? '' : ' (forecast)'}</title></circle>`);
+  if (PS) {
+    const pp = Object.entries(PS).filter(([d]) => d[0] !== '_').map(([d, x]) => [Date.parse(d + 'T20:00:00Z'), x.p, x.k]).filter(([t]) => t >= t0 - 864e5 && t <= t1 + 864e5).sort((a, b) => a[0] - b[0]);
+    pp.forEach((p, i) => { if (!i) return; const q = pp[i - 1]; if (p[0] - q[0] > 1.5 * 864e5) return;
+      o.push(`<line x1="${f(X(q[0]))}" y1="${f(Y(q[1]))}" x2="${f(X(p[0]))}" y2="${f(Y(p[1]))}" stroke="#4b3f72" stroke-width="1.6"${p[2] === 'fc' ? ' stroke-dasharray="4 3"' : ''}/>`); });
+    for (const [t, v, k] of pp) o.push(`<rect x="${f(X(t) - 2.6)}" y="${f(Y(v) - 2.6)}" width="5.2" height="5.2" fill="${k === 'fc' ? '#fff' : '#4b3f72'}" stroke="#4b3f72" stroke-width="1.2"><title>${new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric' })}: pressure-pattern score ${v.toFixed(1)}${k === 'fc' ? ' (from forecast pressure)' : k === 'test' ? ' (predicted without this day)' : ''}</title></rect>`);
+  }
   o.push('</g>');
   if (now >= t0 && now <= t1) o.push(`<line x1="${f(X(now))}" x2="${f(X(now))}" y1="${T}" y2="${H - B}" stroke="#26303a" stroke-dasharray="2 3"/>`);
-  o.push(`<text x="${L}" y="${H - 4}" font-size="9.5" font-weight="600" fill="#98a2b3">SD day score (best of Little Black, Blossom, Elsinore) \u00b7 dashed = forecast</text></svg>`);
+  o.push(`<text x="${L}" y="${H - 4}" font-size="9.5" font-weight="600" fill="#98a2b3">SD day score (best of Little Black, Blossom, Elsinore) \u00b7 dashed = forecast${PS ? ` \u00b7 <tspan fill="#4b3f72">\u25a0 pressure-pattern score${PS._meta ? ` (R\u00b2 ${PS._meta.loo_r2} on unseen days)` : ''}</tspan>` : ''}</text></svg>`);
   return o.join('');
 }
 if (typeof module !== 'undefined') module.exports = Object.assign(module.exports || {}, { dayScoreSVG });
