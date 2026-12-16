@@ -1,7 +1,7 @@
 {
   "title": "nkx_0000Z_16_Dec_2026",
   "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-16%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2026-12-16T12:18Z",
+  "fetched": "2026-12-16T13:07Z",
   "surface_ft": 440,
   "surface_temp_f": 72,
   "surface_dewpoint_f": 37,
@@ -13,7 +13,7 @@
     "median_f": 76.6,
     "p10_f": 72.3,
     "p90_f": 79,
-    "hrrr_f": 74.1,
+    "hrrr_f": 73.7,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,7 +24,7 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-16T12:18Z",
+    "fetched": "2026-12-16T13:08Z",
     "thermal_tops": {
       "median_ft": 3700,
       "low_ft": 500,
