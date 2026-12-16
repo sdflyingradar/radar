@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-16T04:51Z",
+ "generated": "2026-12-16T11:09Z",
  "week": {
-  "visits": 729,
-  "events": 579
+  "visits": 751,
+  "events": 596
  },
  "month": {
-  "visits": 3844,
-  "events": 2981
+  "visits": 3866,
+  "events": 2998
  },
  "daily": [
   {
@@ -115,17 +115,21 @@
   },
   {
    "day": "2026-12-15",
-   "n": 75
+   "n": 97
+  },
+  {
+   "day": "2026-12-16",
+   "n": 0
   }
  ],
  "today": {
-  "visits": 75
+  "visits": 0
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 685,
+   "count": 690,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -154,13 +158,13 @@
     "2026-12-12": 21,
     "2026-12-13": 20,
     "2026-12-14": 25,
-    "2026-12-15": 14
+    "2026-12-15": 19
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 634,
+   "count": 637,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -189,13 +193,13 @@
     "2026-12-12": 12,
     "2026-12-13": 12,
     "2026-12-14": 18,
-    "2026-12-15": 8
+    "2026-12-15": 11
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 587,
+   "count": 591,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -224,13 +228,13 @@
     "2026-12-12": 17,
     "2026-12-13": 18,
     "2026-12-14": 22,
-    "2026-12-15": 13
+    "2026-12-15": 17
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 453,
+   "count": 455,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -259,13 +263,13 @@
     "2026-12-12": 9,
     "2026-12-13": 15,
     "2026-12-14": 16,
-    "2026-12-15": 11
+    "2026-12-15": 13
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 316,
+   "count": 317,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -294,13 +298,13 @@
     "2026-12-12": 11,
     "2026-12-13": 8,
     "2026-12-14": 6,
-    "2026-12-15": 2
+    "2026-12-15": 3
    }
   },
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 278,
+   "count": 279,
    "event": true,
    "days": {
     "2026-11-19": 18,
@@ -329,13 +333,13 @@
     "2026-12-12": 4,
     "2026-12-13": 13,
     "2026-12-14": 6,
-    "2026-12-15": 5
+    "2026-12-15": 6
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 258,
+   "count": 260,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -364,13 +368,13 @@
     "2026-12-12": 14,
     "2026-12-13": 12,
     "2026-12-14": 10,
-    "2026-12-15": 8
+    "2026-12-15": 10
    }
   },
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 241,
+   "count": 243,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -399,13 +403,13 @@
     "2026-12-12": 4,
     "2026-12-13": 5,
     "2026-12-14": 4,
-    "2026-12-15": 4
+    "2026-12-15": 6
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 166,
+   "count": 168,
    "event": false,
    "days": {
     "2026-11-19": 10,
@@ -434,7 +438,7 @@
     "2026-12-12": 9,
     "2026-12-13": 9,
     "2026-12-14": 7,
-    "2026-12-15": 6
+    "2026-12-15": 8
    }
   },
   {
@@ -593,7 +597,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3542
+   "count": 3564
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -619,7 +623,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3181
+   "count": 3206
   },
   {
    "name": "Tablet",
@@ -627,29 +631,29 @@
   },
   {
    "name": "Computer",
-   "count": 531
+   "count": 541
   },
   {
    "name": "Large computer screen",
-   "count": 99
+   "count": 105
   }
  ],
  "systems": [
   {
    "name": "iOS",
-   "count": 1859
+   "count": 1880
   },
   {
    "name": "Android",
-   "count": 1338
+   "count": 1342
   },
   {
    "name": "macOS",
-   "count": 523
+   "count": 533
   },
   {
    "name": "Windows",
-   "count": 95
+   "count": 101
   },
   {
    "name": "Linux",
@@ -659,7 +663,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3558
+   "count": 3599
   },
   {
    "name": "Germany",
