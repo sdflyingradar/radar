@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17T11:10Z",
+ "generated": "2026-12-17T14:16Z",
  "week": {
-  "visits": 732,
-  "events": 577
+  "visits": 735,
+  "events": 579
  },
  "month": {
-  "visits": 3977,
-  "events": 3085
+  "visits": 3980,
+  "events": 3087
  },
  "daily": [
   {
@@ -123,17 +123,17 @@
   },
   {
    "day": "2026-12-17",
-   "n": 1
+   "n": 4
   }
  ],
  "today": {
-  "visits": 1
+  "visits": 4
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 711,
+   "count": 712,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -163,13 +163,14 @@
     "2026-12-13": 20,
     "2026-12-14": 25,
     "2026-12-15": 19,
-    "2026-12-16": 21
+    "2026-12-16": 21,
+    "2026-12-17": 1
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 652,
+   "count": 653,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -199,13 +200,14 @@
     "2026-12-13": 12,
     "2026-12-14": 18,
     "2026-12-15": 11,
-    "2026-12-16": 15
+    "2026-12-16": 15,
+    "2026-12-17": 1
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 608,
+   "count": 609,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -235,7 +237,8 @@
     "2026-12-13": 18,
     "2026-12-14": 22,
     "2026-12-15": 17,
-    "2026-12-16": 17
+    "2026-12-16": 17,
+    "2026-12-17": 1
    }
   },
   {
@@ -615,7 +618,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3660
+   "count": 3663
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -645,7 +648,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3289
+   "count": 3292
   },
   {
    "name": "Tablet",
@@ -663,7 +666,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1938
+   "count": 1941
   },
   {
    "name": "Android",
@@ -685,7 +688,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3710
+   "count": 3713
   },
   {
    "name": "Germany",
