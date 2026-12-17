@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17T10:32Z",
+ "generated": "2026-12-17T11:10Z",
  "week": {
-  "visits": 731,
-  "events": 576
+  "visits": 732,
+  "events": 577
  },
  "month": {
-  "visits": 3976,
-  "events": 3084
+  "visits": 3977,
+  "events": 3085
  },
  "daily": [
   {
@@ -123,11 +123,11 @@
   },
   {
    "day": "2026-12-17",
-   "n": 0
+   "n": 1
   }
  ],
  "today": {
-  "visits": 0
+  "visits": 1
  },
  "pages": [
   {
@@ -241,7 +241,7 @@
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 469,
+   "count": 470,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -271,7 +271,8 @@
     "2026-12-13": 15,
     "2026-12-14": 16,
     "2026-12-15": 13,
-    "2026-12-16": 14
+    "2026-12-16": 14,
+    "2026-12-17": 1
    }
   },
   {
@@ -614,7 +615,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3659
+   "count": 3660
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -652,7 +653,7 @@
   },
   {
    "name": "Computer",
-   "count": 561
+   "count": 562
   },
   {
    "name": "Large computer screen",
@@ -670,7 +671,7 @@
   },
   {
    "name": "macOS",
-   "count": 544
+   "count": 545
   },
   {
    "name": "Windows",
@@ -684,7 +685,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3709
+   "count": 3710
   },
   {
    "name": "Germany",
