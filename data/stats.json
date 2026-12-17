@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17T15:50Z",
+ "generated": "2026-12-17T16:55Z",
  "week": {
-  "visits": 751,
-  "events": 592
+  "visits": 759,
+  "events": 598
  },
  "month": {
-  "visits": 3996,
-  "events": 3100
+  "visits": 4004,
+  "events": 3106
  },
  "daily": [
   {
@@ -123,17 +123,17 @@
   },
   {
    "day": "2026-12-17",
-   "n": 20
+   "n": 28
   }
  ],
  "today": {
-  "visits": 20
+  "visits": 28
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 715,
+   "count": 717,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -164,13 +164,13 @@
     "2026-12-14": 25,
     "2026-12-15": 19,
     "2026-12-16": 21,
-    "2026-12-17": 4
+    "2026-12-17": 6
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 655,
+   "count": 657,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -201,13 +201,13 @@
     "2026-12-14": 18,
     "2026-12-15": 11,
     "2026-12-16": 15,
-    "2026-12-17": 3
+    "2026-12-17": 5
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 611,
+   "count": 613,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -238,13 +238,13 @@
     "2026-12-14": 22,
     "2026-12-15": 17,
     "2026-12-16": 17,
-    "2026-12-17": 3
+    "2026-12-17": 5
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 472,
+   "count": 473,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -275,13 +275,13 @@
     "2026-12-14": 16,
     "2026-12-15": 13,
     "2026-12-16": 14,
-    "2026-12-17": 3
+    "2026-12-17": 4
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 327,
+   "count": 328,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -312,7 +312,7 @@
     "2026-12-14": 6,
     "2026-12-15": 3,
     "2026-12-16": 9,
-    "2026-12-17": 1
+    "2026-12-17": 2
    }
   },
   {
@@ -623,7 +623,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3679
+   "count": 3687
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -653,7 +653,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3302
+   "count": 3305
   },
   {
    "name": "Tablet",
@@ -661,7 +661,7 @@
   },
   {
    "name": "Computer",
-   "count": 568
+   "count": 573
   },
   {
    "name": "Large computer screen",
@@ -671,7 +671,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1948
+   "count": 1951
   },
   {
    "name": "Android",
@@ -679,7 +679,7 @@
   },
   {
    "name": "macOS",
-   "count": 551
+   "count": 556
   },
   {
    "name": "Windows",
@@ -693,7 +693,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3729
+   "count": 3737
   },
   {
    "name": "Germany",
