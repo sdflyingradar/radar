@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18T14:23Z",
+ "generated": "2026-12-18T15:50Z",
  "week": {
-  "visits": 791,
-  "events": 621
+  "visits": 797,
+  "events": 625
  },
  "month": {
-  "visits": 4152,
-  "events": 3223
+  "visits": 4158,
+  "events": 3227
  },
  "daily": [
   {
@@ -127,17 +127,17 @@
   },
   {
    "day": "2026-12-18",
-   "n": 3
+   "n": 9
   }
  ],
  "today": {
-  "visits": 3
+  "visits": 9
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 745,
+   "count": 747,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -169,13 +169,13 @@
     "2026-12-15": 19,
     "2026-12-16": 21,
     "2026-12-17": 33,
-    "2026-12-18": 1
+    "2026-12-18": 3
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 675,
+   "count": 677,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -207,13 +207,13 @@
     "2026-12-15": 11,
     "2026-12-16": 15,
     "2026-12-17": 22,
-    "2026-12-18": 1
+    "2026-12-18": 3
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 637,
+   "count": 638,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -245,7 +245,7 @@
     "2026-12-15": 17,
     "2026-12-16": 17,
     "2026-12-17": 28,
-    "2026-12-18": 1
+    "2026-12-18": 2
    }
   },
   {
@@ -362,7 +362,7 @@
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 284,
+   "count": 285,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -393,7 +393,8 @@
     "2026-12-14": 10,
     "2026-12-15": 10,
     "2026-12-16": 9,
-    "2026-12-17": 15
+    "2026-12-17": 15,
+    "2026-12-18": 1
    }
   },
   {
@@ -634,7 +635,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3832
+   "count": 3838
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -664,7 +665,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3437
+   "count": 3443
   },
   {
    "name": "Tablet",
@@ -682,11 +683,11 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 2038
+   "count": 2041
   },
   {
    "name": "Android",
-   "count": 1415
+   "count": 1418
   },
   {
    "name": "macOS",
@@ -704,7 +705,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3885
+   "count": 3891
   },
   {
    "name": "Germany",
