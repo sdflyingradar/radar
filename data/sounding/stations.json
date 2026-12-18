@@ -12,9 +12,9 @@
   "name": "Vandenberg",
   "lat": 34.75,
   "lon": -120.57,
-  "obs": "2026-12-13T12:00Z",
+  "obs": "2026-12-17T12:00Z",
   "file": "stations/VBG_latest.txt",
-  "levels": 155,
+  "levels": 166,
   "v": 2
  },
  "VEF": {
