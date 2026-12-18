@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18T07:11Z",
+ "generated": "2026-12-18T11:10Z",
  "week": {
-  "visits": 765,
-  "events": 600
+  "visits": 788,
+  "events": 619
  },
  "month": {
-  "visits": 4126,
-  "events": 3202
+  "visits": 4149,
+  "events": 3221
  },
  "daily": [
   {
@@ -123,17 +123,21 @@
   },
   {
    "day": "2026-12-17",
-   "n": 150
+   "n": 173
+  },
+  {
+   "day": "2026-12-18",
+   "n": 0
   }
  ],
  "today": {
-  "visits": 150
+  "visits": 0
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 741,
+   "count": 744,
    "event": true,
    "days": {
     "2026-11-19": 23,
@@ -164,13 +168,13 @@
     "2026-12-14": 25,
     "2026-12-15": 19,
     "2026-12-16": 21,
-    "2026-12-17": 30
+    "2026-12-17": 33
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 673,
+   "count": 674,
    "event": false,
    "days": {
     "2026-11-19": 104,
@@ -201,13 +205,13 @@
     "2026-12-14": 18,
     "2026-12-15": 11,
     "2026-12-16": 15,
-    "2026-12-17": 21
+    "2026-12-17": 22
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 633,
+   "count": 636,
    "event": true,
    "days": {
     "2026-11-19": 31,
@@ -238,13 +242,13 @@
     "2026-12-14": 22,
     "2026-12-15": 17,
     "2026-12-16": 17,
-    "2026-12-17": 25
+    "2026-12-17": 28
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 487,
+   "count": 490,
    "event": true,
    "days": {
     "2026-11-19": 25,
@@ -275,13 +279,13 @@
     "2026-12-14": 16,
     "2026-12-15": 13,
     "2026-12-16": 14,
-    "2026-12-17": 18
+    "2026-12-17": 21
    }
   },
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 336,
+   "count": 338,
    "event": true,
    "days": {
     "2026-11-19": 12,
@@ -312,13 +316,13 @@
     "2026-12-14": 6,
     "2026-12-15": 3,
     "2026-12-16": 9,
-    "2026-12-17": 10
+    "2026-12-17": 12
    }
   },
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 294,
+   "count": 297,
    "event": true,
    "days": {
     "2026-11-19": 18,
@@ -349,13 +353,13 @@
     "2026-12-14": 6,
     "2026-12-15": 6,
     "2026-12-16": 6,
-    "2026-12-17": 9
+    "2026-12-17": 12
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 283,
+   "count": 284,
    "event": true,
    "days": {
     "2026-11-19": 13,
@@ -386,13 +390,13 @@
     "2026-12-14": 10,
     "2026-12-15": 10,
     "2026-12-16": 9,
-    "2026-12-17": 14
+    "2026-12-17": 15
    }
   },
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 259,
+   "count": 261,
    "event": true,
    "days": {
     "2026-11-19": 11,
@@ -423,13 +427,13 @@
     "2026-12-14": 4,
     "2026-12-15": 6,
     "2026-12-16": 7,
-    "2026-12-17": 9
+    "2026-12-17": 11
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 183,
+   "count": 185,
    "event": false,
    "days": {
     "2026-11-19": 10,
@@ -460,13 +464,13 @@
     "2026-12-14": 7,
     "2026-12-15": 8,
     "2026-12-16": 6,
-    "2026-12-17": 9
+    "2026-12-17": 11
    }
   },
   {
    "path": "stay-3m",
    "title": "Stayed 3 min+",
-   "count": 85,
+   "count": 87,
    "event": true,
    "days": {
     "2026-11-19": 9,
@@ -496,7 +500,7 @@
     "2026-12-14": 2,
     "2026-12-15": 2,
     "2026-12-16": 1,
-    "2026-12-17": 2
+    "2026-12-17": 4
    }
   },
   {
@@ -532,7 +536,7 @@
   {
    "path": "/radar/how.html",
    "title": "How SD Flying Radar Works",
-   "count": 55,
+   "count": 56,
    "event": false,
    "days": {
     "2026-11-19": 16,
@@ -553,7 +557,7 @@
     "2026-12-14": 2,
     "2026-12-15": 1,
     "2026-12-16": 3,
-    "2026-12-17": 1
+    "2026-12-17": 2
    }
   },
   {
@@ -627,7 +631,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3807
+   "count": 3829
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -651,13 +655,13 @@
   },
   {
    "name": "sdflyingradar.github.io/radar/index.html",
-   "count": 6
+   "count": 7
   }
  ],
  "sizes": [
   {
    "name": "Phone",
-   "count": 3362
+   "count": 3434
   },
   {
    "name": "Tablet",
@@ -665,29 +669,29 @@
   },
   {
    "name": "Computer",
-   "count": 573
+   "count": 577
   },
   {
    "name": "Large computer screen",
-   "count": 123
+   "count": 124
   }
  ],
  "systems": [
   {
    "name": "iOS",
-   "count": 1998
+   "count": 2035
   },
   {
    "name": "Android",
-   "count": 1380
+   "count": 1415
   },
   {
    "name": "macOS",
-   "count": 557
+   "count": 561
   },
   {
    "name": "Windows",
-   "count": 127
+   "count": 128
   },
   {
    "name": "Linux",
@@ -697,7 +701,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3805
+   "count": 3882
   },
   {
    "name": "Germany",
