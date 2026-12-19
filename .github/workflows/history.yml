@@ -1,8 +1,8 @@
 name: HRRR history backfill
 
 # Fills history/hrrr/ on the "history" branch with past days of HRRR from NOAA's public archive (no call limit),
-# newest first, and scores them with the radar's current rules (history/scores/). Each run works about 5 hours,
-# commits, and the next run carries on where it stopped (days already there are skipped).
+# newest first, and scores them with the radar's current rules (history/scores/). Each run works about 4.5 hours,
+# committing every 45 minutes; the next run carries on where it stopped (days already there are skipped).
 
 on:
   schedule:
@@ -39,21 +39,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q numcodecs pyproj numpy
-      - name: Backfill and score
+      - name: Backfill and score, committing every 45 minutes
         env:
-          MAX_MIN: "300"
+          MAX_MIN: "45"
         run: |
           start="${{ inputs.start }}"; [ -z "$start" ] && start=2021-01-01
           end="${{ inputs.end }}"; [ -z "$end" ] && end=$(date -u -d '3 days ago' +%F)
-          python -u scripts/history/hrrr_backfill.py "$start" "$end"
-          python -u scripts/history/replay.py "$start" "$end" > /tmp/replay.log 2>&1 || true
-          tail -5 /tmp/replay.log
-      - name: Commit to the history branch
-        run: |
-          cd hist
-          git config user.name "forecast-bot"
-          git config user.email "forecast-bot@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -q -m "HRRR history $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin history
+          git -C hist config user.name "forecast-bot"
+          git -C hist config user.email "forecast-bot@users.noreply.github.com"
+          for round in 1 2 3 4 5 6; do
+            python -u scripts/history/hrrr_backfill.py "$start" "$end"
+            python -u scripts/history/replay.py "$start" "$end" > /tmp/replay.log 2>&1 || true
+            tail -3 /tmp/replay.log
+            (cd hist && git add -A && { git diff --cached --quiet || { git commit -q -m "HRRR history $(date -u +%Y-%m-%dT%H:%MZ)" && git push -q origin history; }; })
+          done
