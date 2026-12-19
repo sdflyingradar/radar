@@ -88,6 +88,11 @@
  ],
  "NKX": [
   {
+   "t": "2026-12-19T00Z",
+   "txt": "archive/NKX_20261219_00Z.txt",
+   "track": null
+  },
+  {
    "t": "2026-12-18T12Z",
    "txt": "archive/NKX_20261218_12Z.txt",
    "track": "archive/NKX_20261218_12Z_track.csv"
