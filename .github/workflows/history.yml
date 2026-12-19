@@ -1,0 +1,59 @@
+name: HRRR history backfill
+
+# Fills history/hrrr/ on the "history" branch with past days of HRRR from NOAA's public archive (no call limit),
+# newest first, and scores them with the radar's current rules (history/scores/). Each run works about 5 hours,
+# commits, and the next run carries on where it stopped (days already there are skipped).
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "oldest day (YYYY-MM-DD)"
+        default: "2021-01-01"
+      end:
+        description: "newest day (YYYY-MM-DD; empty = 3 days ago)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - name: History branch
+        run: |
+          git fetch origin history:history 2>/dev/null || true
+          if git show-ref --quiet refs/heads/history; then git worktree add hist history
+          else git worktree add --orphan -b history hist; fi
+          rm -rf history && ln -s hist history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numcodecs pyproj numpy
+      - name: Backfill and score
+        env:
+          MAX_MIN: "300"
+        run: |
+          start="${{ inputs.start }}"; [ -z "$start" ] && start=2021-01-01
+          end="${{ inputs.end }}"; [ -z "$end" ] && end=$(date -u -d '3 days ago' +%F)
+          python -u scripts/history/hrrr_backfill.py "$start" "$end"
+          python -u scripts/history/replay.py "$start" "$end" > /tmp/replay.log 2>&1 || true
+          tail -5 /tmp/replay.log
+      - name: Commit to the history branch
+        run: |
+          cd hist
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "HRRR history $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin history
