@@ -45,12 +45,23 @@ details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:" ›";color:#98a2b3}
 details.more[open] summary::after{content:" ⌄"}
 .err{font-size:13px;color:#b42318;padding:20px 4px}
+.top{display:flex;align-items:center;gap:14px;margin:2px 2px 12px}
+.big{flex:none;text-align:center;min-width:112px;padding:8px 10px;border-radius:10px;color:#fff}
+.big b{display:block;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{display:block;font-size:10.5px;font-weight:600;opacity:.92;margin-top:3px}
+.big i{display:block;font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-top:5px}
+.tl{flex:1;min-width:0}
+.tl b{display:block;font-size:17px;letter-spacing:-.01em}
+.tl span{display:block;font-size:12.5px;color:#475467;margin-top:3px;line-height:1.45}
+.sec{font-size:13px;font-weight:700;margin:16px 2px 8px;border-top:1px solid var(--line);padding-top:12px}
 .mapbox{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .mh{font-size:13px;font-weight:700;margin:0 2px 8px}
 .mkey{columns:2 150px;column-gap:14px;font-size:10.5px;color:#475467;margin:8px 2px 0;line-height:1.55}
 .mkey div{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mkey b{display:inline-block;width:20px;color:#2b2622}
 #map svg{width:100%;height:auto;display:block;border-radius:10px}
+/* phones: keep the map and the chart at a readable size and let them scroll sideways */
+@media (max-width:620px){ #map,#chart{overflow-x:auto;-webkit-overflow-scrolling:touch} #map svg{min-width:600px} #chart svg{min-width:560px} .scrollhint{display:block!important} }
 .leg .bl{display:inline-block;width:16px;height:0;border-top:2px solid #9aa4b2;margin-right:5px;vertical-align:3px}
 .leg .hs{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid rgba(0,0,0,.08)}
 </style>
@@ -62,16 +73,20 @@ details.more[open] summary::after{content:" ⌄"}
 <div class="box">
   <div class="tabs" id="tabs"></div>
   <div class="pname" id="pname"></div>
-  <div class="head"><div class="verdict" id="verdict"><b>Loading stations…</b><span>&nbsp;</span></div><div class="chip" id="chip" hidden></div></div>
+  <div class="top"><div class="big" id="big" style="background:#98a2b3"><b>–</b><small>°C per 1,000 ft</small><i>loading</i></div>
+    <div class="tl" id="verdict"><b>Loading stations…</b><span>&nbsp;</span></div></div>
+  <div class="chip" id="chip" hidden></div>
+  <div class="sec" style="border-top:0;padding-top:0;margin-top:4px">Pseudo-sounding: the stations by height</div>
   <div id="chart"></div>
   <div class="vt"><button type="button" id="det" aria-pressed="false">Detailed</button></div>
   <div class="leg" id="leg"></div>
-  <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
+  <div class="sec">Station temperatures now (°F)</div>
+  <div class="note scrollhint" style="display:none;margin:0 2px 6px">Swipe sideways to see the whole map.</div>
+  <div id="map"></div><div class="leg" id="mleg"></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
-  <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <figure class="check" style="margin:14px 0 0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected: offsets by hour, steadiness by height, corrected stations against aircraft and balloon, and before/after heatmaps" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
-  <figcaption style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45">How the stations were picked and corrected (Nov 29 – Dec 20, 2026). <b>a</b> Station minus aircraft air at the same height by hour: warm at midday, cold at night. <b>b</b> Day-to-day scatter once each station's hourly offset is removed: 77 steady stations kept, 33 left out (grey on the map). <b>c</b> Corrected stations against aircraft (dots) and the 4 pm balloon (triangles). <b>d</b> Each kept station minus the free air on days not used to build its correction, raw and corrected, smallest correction on top. Tap to enlarge.</figcaption></figure>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot on the line is its stations' median. <b>Detailed</b> swaps the line for a ribbon as wide as how sure each median is (narrow when the stations agree), its colour running from a likely better lapse rate (left) to a likely worse one (right), with the range under each rate; only the checked stations are used (the others are grey on the map); readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. Every station was checked against aircraft (San Diego airport climbs and descents) and the 4 pm balloon over three winter weeks: the ones that tracked the free air steadily are used, each with its measured time-of-day offset removed (stations run about 2–3 °C warm at midday in the sun), and the rest are shown grey on the map and left out. One lapse rate for the whole county: splitting into regions was tested and gave the same lapse rate.</p>
+  <div class="sec">How the stations were checked</div>
+  <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
+  <figcaption class="note" style="margin-top:6px">110 stations were compared with aircraft climbs at San Diego airport and the 4 pm balloon (Nov 29 – Dec 20). The 77 that tracked the free air steadily are used, each corrected for its time-of-day warmth (about +3 °C at midday in the sun); the rest are grey on the map. On days held out, the corrected lapse rate matched the aircraft to about ±0.4 °C per 1,000 ft. One county line: regions gave the same lapse rate. Tap to enlarge.</figcaption></figure>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -135,17 +150,16 @@ details.more[open] summary::after{content:" ⌄"}
         v = m && m.t != null ? { t: m.t, e: m.e, time: Date.now() - 20 * 60e3, name: id } : null;
       } else {
         const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
-        const r = await fetch(`https://api.weather.gov/stations/${id}/observations/latest`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
+        /* the last few reports: the newest with a temperature, and one about an hour before it (the trend) */
+        const r = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=8`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
         clearTimeout(to);
         if (r.ok) {
-          let p = (await r.json()).properties || {};
-          /* airports often post a short special report without temperature: then the newest of the last few with one */
-          if (p.temperature == null || p.temperature.value == null) {
-            const r2 = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=6`, { headers: { Accept: "application/geo+json" } });
-            if (r2.ok) { const f = ((await r2.json()).features || []).map((x) => x.properties).find((q) => q.temperature && q.temperature.value != null); if (f) p = f; }
+          const fs = ((await r.json()).features || []).map((x) => x.properties).filter((q) => q.temperature && q.temperature.value != null && q.elevation && q.elevation.value != null);
+          if (fs.length) {
+            const p = fs[0], t0 = Date.parse(p.timestamp);
+            const q = fs.find((x) => { const dt = t0 - Date.parse(x.timestamp); return dt >= 45 * 60e3 && dt <= 100 * 60e3; });
+            v = { t: p.temperature.value, e: p.elevation.value, time: t0, prev: q ? { t: q.temperature.value, time: Date.parse(q.timestamp) } : null };
           }
-          const t = p.temperature && p.temperature.value, e = p.elevation && p.elevation.value;
-          if (t != null && e != null) v = { t, e, time: Date.parse(p.timestamp) };
         }
       }
     } catch (e) { v = null; }
@@ -287,8 +301,8 @@ details.more[open] summary::after{content:" ⌄"}
     B.forEach((b) => {
       b.st.forEach((x) => {
         const cx = X(x.o.t), cy = Y(x.o.e * FT), ft = x.o.e * FT;
-        o.push(`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${x.out ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1"><title>${esc(NAMES[x.id] || x.id)} ${Math.round(ft)} ft ${x.o.t.toFixed(1)} °C${x.out ? " (left out)" : ""}</title></circle>`);
-        if (CODES[x.id]) lbl.push([cx, cy, CODES[x.id]]);
+        o.push(`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${x.out ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1"><title>${esc(NAMES[x.id] || x.id)} · ${Math.round(ft).toLocaleString()} ft · ${x.o.t.toFixed(1)} °C corrected (reads ${Math.round(x.o.raw * 9 / 5 + 32)} °F)${x.out ? " (left out)" : ""}</title></circle>`);
+        /* no codes on the chart any more: the map shows each station's temperature, and a dot names its station on tap */
       });
 
     });
@@ -389,10 +403,10 @@ details.more[open] summary::after{content:" ⌄"}
     byH.slice().sort((a, b) => crowd(b) - crowd(a)).forEach((id) => {
       const [nm, la, lo, ft] = STN[id], x = X(lo), y = Y(la);
       /* the area maps: code, name and height; the county map (111 stations): the code, with the key under the map */
-      const full = prof.keepAll ? (CODES[id] || nm.slice(0, 2)) : `${CODES[id] ? CODES[id] + " " : ""}${nm} ${ft.toLocaleString()}`;
+      const tr = TEMPS[id], full = tr != null ? `${Math.round(tr * 9 / 5 + 32)}°` : "–";
       let done = false;
-      for (const t of prof.keepAll ? [full] : [full, CODES[id] || nm.slice(0, 2)]) {
-        const w = t.length * 5.5;
+      for (const t of [full]) {
+        const w = t.length * 6.6;
         for (const r of prof.keepAll ? [6, 11, 17, 24, 32, 42] : [7, 14, 24, 36, 50, 66, 84, 104, 128]) {
           for (const a of dirs) {
             const dx = Math.cos(a) * r, dy = Math.sin(a) * r, anc = dx < -1 ? "end" : "start", tx = x + dx, ty = y + dy + 3.5;
@@ -400,14 +414,14 @@ details.more[open] summary::after{content:" ⌄"}
             if (!isFree(b)) continue;
             placed.push(b);
             if (r > 8) lines.push(`<path d="M${f(x)} ${f(y)}L${f(tx)} ${f(ty - 3.5)}" stroke="#57534e" stroke-width=".7" opacity=".55"/>`);
-            texts.push(`<text x="${f(tx)}" y="${f(ty)}" text-anchor="${anc}" font-size="9.5" fill="#2b2622" paint-order="stroke" stroke="#fff" stroke-width="2.6">${esc(t)}</text>`);
+            texts.push(`<text x="${f(tx)}" y="${f(ty)}" text-anchor="${anc}" font-size="11" font-weight="700" fill="#1f2937" paint-order="stroke" stroke="#fff" stroke-width="3"><title>${esc(nm)} · ${ft.toLocaleString()} ft</title>${esc(t)}</text>`);
             done = true; break;
           }
           if (done) break;
         }
         if (done) break;
       }
-      if (!done) texts.push(`<text x="${f(x + 6)}" y="${f(y + 3.5)}" font-size="9.5" fill="#2b2622" paint-order="stroke" stroke="#fff" stroke-width="2.6">${esc(CODES[id] || nm.slice(0, 2))}</text>`);
+      if (!done) texts.push(`<text x="${f(x + 6)}" y="${f(y + 3.5)}" font-size="11" font-weight="700" fill="#1f2937" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(full)}</text>`);
     });
     o.push(lines.join(""), texts.join(""));
     const mi5 = 8047 / (111200 * cl) / (2 * hw) * W;
@@ -417,6 +431,14 @@ details.more[open] summary::after{content:" ⌄"}
     return o.join("");
   }
 
+  /* ---- the one number: lapse rate 1,000-5,000 ft from a straight line through the corrected stations ---- */
+  function lineLapse(pts) {
+    const P = pts.filter((p) => p.h >= 700 && p.h <= 5600);
+    if (P.length < 12) return null;
+    const n = P.length, mh = P.reduce((s, p) => s + p.h, 0) / n, mt = P.reduce((s, p) => s + p.t, 0) / n;
+    let a = 0, b = 0; P.forEach((p) => { a += (p.h - mh) * (p.t - mt); b += (p.h - mh) ** 2; });
+    return b ? -a / b * 1000 : null;
+  }
   /* ---- headline: how high it thermals now, read from the lowest launch up ---- */
   const r100 = (h) => (Math.round(h / 100) * 100).toLocaleString();
   function verdict(B, S, prof) {
@@ -446,11 +468,11 @@ details.more[open] summary::after{content:" ⌄"}
   const detBtn = $("det"); detBtn.setAttribute("aria-pressed", DET);
   detBtn.addEventListener("click", () => { DET = !DET; detBtn.setAttribute("aria-pressed", DET); try { localStorage.setItem("lapseDetail", DET ? "1" : "0"); } catch (x) {} draw(); });
   $("reload").addEventListener("click", () => { Object.keys(OBS).forEach((k) => delete OBS[k]); draw(); });
-  let busy = 0, CODES = {};
+  let busy = 0, CODES = {}, TEMPS = {};
   async function draw() {
     const me = ++busy, prof = P[cur];
     [...$("tabs").children].forEach((b) => b.classList.toggle("on", b.dataset.k === cur));
-    $("pname").textContent = prof.name;
+    $("pname").textContent = "";
     const ids = [...new Set(prof.bands.flat())];
     CODES = codesOf(ids);
     const raw = await pool(ids, 6, getObs);
@@ -460,25 +482,29 @@ details.more[open] summary::after{content:" ⌄"}
     const got = ids.filter((id) => obs[id]).length;
     if (B.length < 2) {
       $("chart").innerHTML = `<div class="err">Only ${got} of ${ids.length} stations answered. The station service may be busy; try Refresh in a minute.</div>`;
-      $("verdict").innerHTML = `<b>Not enough stations reporting</b><span>&nbsp;</span>`; $("chip").hidden = true;
+      $("verdict").innerHTML = `<b>Not enough stations reporting</b><span>&nbsp;</span>`; $("chip").hidden = true; $("big").innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>no data</i>`;
       $("map").innerHTML = mapSVG(prof, []); return;
     }
     $("chart").innerHTML = chartSVG(B, S, prof);
     $("leg").innerHTML = LR.map((r) => `<span><i style="background:${r[3]}"></i>${r[4]} ${r[0] < -50 ? "(warmer up)" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</span>`).join("")
     + `<span><span class="ln"></span>dry adiabat</span>${BAL ? `<span><span class="bl"></span>balloon ${BAL.when}</span>` : ""}<span><b style="color:#7c3aed">▶</b> launch</span>${(P[cur].lz || []).length ? `<span><span class="ln" style="border-color:#2f855a"></span>LZ</span>` : ""}`;
+
+    const now = Date.now(), fresh = ids.filter((id) => obs[id] && now - obs[id].time <= MAXAGE);
+    const lr = lineLapse(fresh.map((id) => ({ h: obs[id].e * FT, t: obs[id].t })));
+    const prevPts = fresh.filter((id) => raw[id].prev).map((id) => ({ h: obs[id].e * FT, t: raw[id].prev.t - offAt(id, raw[id].prev.time) }));
+    const lr0 = prevPts.length >= 0.7 * fresh.length ? lineLapse(prevPts) : null;
+    TEMPS = Object.fromEntries(fresh.map((id) => [id, raw[id].t]));
     $("map").innerHTML = mapSVG(prof, B);
-    $("mkey").innerHTML = prof.keepAll ? Object.entries(CODES).filter(([id]) => STN[id]).sort((a, b) => a[1].localeCompare(b[1]))
-      .map(([id, c]) => `<div><b>${c}</b>${esc(STN[id][0])} ${STN[id][3].toLocaleString()}</div>`).join("") : "";
     const v = verdict(B, S, prof);
-    $("verdict").innerHTML = `<b>${v.b}</b><span>${v.s}</span>`;
-    const ch = $("chip"); if (v.chip) { ch.hidden = false; ch.textContent = v.chip[4]; ch.style.background = v.chip[3]; } else ch.hidden = true;
+    let trend = "";
+    if (lr != null && lr0 != null) { const d = lr - lr0; trend = Math.abs(d) < 0.15 ? "steady over the last hour" : d > 0 ? `steepening: ${d.toFixed(1)} more than an hour ago` : `flattening: ${(-d).toFixed(1)} less than an hour ago`; }
+    const bg = $("big");
+    if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}</b><small>°C per 1,000 ft</small><i>${c[4]}</i>`; }
+    else { bg.style.background = "#98a2b3"; bg.innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>too few</i>`; }
+    $("verdict").innerHTML = `<b>${v.b}</b><span>Lapse rate 1,000–5,000 ft across the county (3.0 = dry adiabat; 2.3+ thermals work well)${trend ? ` · ${trend}` : ""}<br>${v.s}</span>`;
+    $("chip").hidden = true;
     const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
     $("asof").textContent = `${got} of ${ids.length} checked stations, corrected for time of day · ${(prof.dropped || []).length} left out (grey) · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
-    const rows = [...B].reverse().map((b, i, a) => {
-      const s = S.find((x) => x.b === b);
-      return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${DET ? ` <span style="color:#98a2b3">(${s.best.toFixed(1)} to ${s.worst.toFixed(1)})</span>` : ""}` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
-    }).join("");
-    $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Layer below</th><th>Stations</th></tr>${rows}`;
   }
   Promise.all([
     fetch(`data/lapse_corr.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { CORR = j; }).catch(() => {}),
