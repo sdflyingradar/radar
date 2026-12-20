@@ -76,14 +76,14 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="top"><div class="big" id="big" style="background:#98a2b3"><b>–</b><small>°C per 1,000 ft</small><i>loading</i></div>
     <div class="tl" id="verdict"><b>Loading stations…</b><span>&nbsp;</span></div></div>
   <div class="chip" id="chip" hidden></div>
-  <div class="sec" style="border-top:0;padding-top:0;margin-top:4px">Pseudo-sounding: the stations by height</div>
-  <div id="chart"></div>
-  <div class="vt"><button type="button" id="det" aria-pressed="false">Detailed</button></div>
-  <div class="leg" id="leg"></div>
-  <div class="sec">Station temperatures now (°F)</div>
+  <div class="sec" style="border-top:0;padding-top:0;margin-top:4px">Station temperatures now (°F)</div>
   <div class="note scrollhint" style="display:none;margin:0 2px 6px">Swipe sideways to see the whole map.</div>
   <div id="map"></div><div class="leg" id="mleg"></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
+  <div class="sec">Pseudo-sounding: the stations by height</div>
+  <div id="chart"></div>
+  <div class="vt"><button type="button" id="det" aria-pressed="false">Detailed</button></div>
+  <div class="leg" id="leg"></div>
   <div class="sec">How the stations were checked</div>
   <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
   <figcaption class="note" style="margin-top:6px">110 stations were compared with aircraft climbs at San Diego airport and the 4 pm balloon (Nov 29 – Dec 20). The 77 that tracked the free air steadily are used, each corrected for its time-of-day warmth (about +3 °C at midday in the sun); the rest are grey on the map. On days held out, the corrected lapse rate matched the aircraft to about ±0.4 °C per 1,000 ft. One county line: regions gave the same lapse rate. Tap to enlarge.</figcaption></figure>
@@ -431,7 +431,7 @@ details.more[open] summary::after{content:" ⌄"}
     return o.join("");
   }
 
-  /* ---- the one number: lapse rate 1,000-5,000 ft from a straight line through the corrected stations ---- */
+  /* ---- the one number: lapse rate 700-5,600 ft from a straight line through the corrected stations ---- */
   function lineLapse(pts) {
     const P = pts.filter((p) => p.h >= 700 && p.h <= 5600);
     if (P.length < 12) return null;
@@ -501,7 +501,7 @@ details.more[open] summary::after{content:" ⌄"}
     const bg = $("big");
     if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}</b><small>°C per 1,000 ft</small><i>${c[4]}</i>`; }
     else { bg.style.background = "#98a2b3"; bg.innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>too few</i>`; }
-    $("verdict").innerHTML = `<b>${v.b}</b><span>Lapse rate 1,000–5,000 ft across the county (3.0 = dry adiabat; 2.3+ thermals work well)${trend ? ` · ${trend}` : ""}<br>${v.s}</span>`;
+    $("verdict").innerHTML = `<b>${v.b}</b><span>Lapse rate 700–5,600 ft across the county (3.0 = dry adiabat; 2.3+ thermals work well)${trend ? ` · ${trend}` : ""}<br>${v.s}</span>`;
     $("chip").hidden = true;
     const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
     $("asof").textContent = `${got} of ${ids.length} checked stations, corrected for time of day · ${(prof.dropped || []).length} left out (grey) · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
