@@ -107,8 +107,8 @@ details.more[open] summary::after{content:" ⌄"}
   <div id="hist">Loading…</div><div class="leg" id="hleg"></div>
   <div class="note" style="margin-top:4px">The same number as at the top (checked stations, corrected, 700–5,600 ft), hourly since Oct 1 (Oct 1 – Nov 29 filled in from the NOAA MADIS archive). Grey = night. Dots mark each day's highest value between 9 am and 5 pm. Below: the SD day score for the same days.</div>
   <details class="more" style="border-top:1px solid var(--line);padding-top:10px;margin-top:14px"><summary>How the stations were checked</summary>
-  <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/lapse_station_check.png?v=202612200935" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
-  <figcaption class="note" style="margin-top:6px">a–d: the first check (Nov 29 – Dec 20, December only): 110 stations compared with aircraft climbs at San Diego airport and the 4 pm balloon; the 77 that tracked the free air steadily were kept and corrected for their time-of-day warmth. Since then a weekly check redoes this with all data (now Oct–Dec, 75 kept) and a correction per calendar month (e: larger in October; the other months fill in as data arrives); left-out stations are grey on the map. f–g: the station thermal top at the hour of each county flight's best height (Little Black, Blossom, Whales, since Oct 1) against the height flown and the radar's top. The page's rule (f) sits at about 1,000 ft every day while pilots climbed to 2,400–4,800 ft; lifting the sun-warmed station air dry-adiabatically (g, a test) lands much closer. Tap to enlarge.</figcaption></figure>
+  <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/lapse_station_check.png?v=202612200945" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
+  <figcaption class="note" style="margin-top:6px">a–d: the first check (Nov 29 – Dec 20, December only): 110 stations compared with aircraft climbs at San Diego airport and the 4 pm balloon; the 77 that tracked the free air steadily were kept and corrected for their time-of-day warmth. Since then a weekly check redoes this with all data (now Oct–Dec, 75 kept) and a correction per calendar month (e: larger in October; the other months fill in as data arrives); left-out stations are grey on the map. f: the page's thermal top (the sun-warmed 700–1,600 ft station air lifted at 3 °C per 1,000 ft until it meets the corrected profile) at the hour of each county flight's best height (Little Black, Blossom, Whales, since Oct 1), against the height flown and the radar's top. Tap to enlarge.</figcaption></figure>
   </details>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
@@ -479,7 +479,20 @@ details.more[open] summary::after{content:" ⌄"}
   }
   /* ---- headline: how high it thermals now, read from the lowest launch up ---- */
   const r100 = (h) => (Math.round(h / 100) * 100).toLocaleString();
-  function verdict(B, S, prof) {
+  /* the thermal top, parcel style: the sun-warmed air at the 700-1,600 ft stations (their raw, uncorrected readings)
+     rises cooling at the dry rate, 3 °C per 1,000 ft, until it is no warmer than the corrected profile (the free air).
+     Checked against county flights Oct-Dec 2026, it lands near the heights flown; the old rule (first layer under
+     2.3 °C/1,000 ft) said ~1,000 ft every day. */
+  function parcel(B, obs, prof) {
+    const now = Date.now(), ids = [...new Set(prof.bands.flat())];
+    const low = ids.map((id) => obs[id]).filter((o) => o && now - o.time <= MAXAGE && o.e * FT >= 700 && o.e * FT < 1600);
+    if (low.length < 3 || B.length < 3) return null;
+    const hb = med(low.map((o) => o.e * FT)), tp = med(low.map((o) => o.raw));
+    const prAt = (h) => { for (let i = 1; i < B.length; i++) if (h <= B[i].h) { const a = B[i - 1], b = B[i]; return a.t + (b.t - a.t) * (h - a.h) / (b.h - a.h); } return null; };
+    for (let h = hb; h <= B[B.length - 1].h; h += 50) { const pr = prAt(h); if (pr != null && tp - 3.0 * (h - hb) / 1000 < pr) return { top: h, base: hb, atLeast: false, none: h - hb < 100 }; }
+    return { top: B[B.length - 1].h, base: hb, atLeast: true, none: false };
+  }
+  function verdict(B, S, prof, obs) {
     const f = fcTop(prof.site), base = baseFt(prof) || B[0].h;
     const up = S.filter((s) => s.b.h > base + 50);                 // the layers above launch
     const where = (prof.launches || []).length ? "launch" : `${base.toLocaleString()} ft`;
@@ -493,6 +506,8 @@ details.more[open] summary::after{content:" ⌄"}
     const lid = up.slice(k).find((s) => s.lr < 0);
     if (lid) bits.push(`lid ${r100(lid.a.h)}–${r100(lid.b.h)} ft`);
     if (f && f.top) bits.push(`predicted top of lift ${r100(f.top)} ft (${f.r.toFixed(1)} ${f.label})`);
+    const pc = obs ? parcel(B, obs, prof) : null;
+    if (pc) return { b, s: bits.join(" · ") || "&nbsp;", chip, top: pc.top, atLeast: pc.atLeast, none: pc.none, lid: up.find((x) => x.lr < 0 && x.a.h >= pc.top - 50), f };
     const top = k === 0 ? base : k === up.length ? B[B.length - 1].h : up[k].a.h;
     return { b, s: bits.join(" · ") || "&nbsp;", chip, top, atLeast: k === up.length && k > 0, lid, f };
   }
@@ -533,14 +548,14 @@ details.more[open] summary::after{content:" ⌄"}
     const lr0 = null;   // the hour-earlier line comes in the background, below
     TEMPS = Object.fromEntries(fresh.map((id) => [id, raw[id].t]));
     $("map").innerHTML = mapSVG(prof, B);
-    const v = verdict(B, S, prof);
+    const v = verdict(B, S, prof, obs);
     let trend = "";
     let arrow = "";
     if (lr != null && lr0 != null) { const d = lr - lr0; [trend, arrow] = Math.abs(d) < 0.15 ? ["steady", "→"] : d > 0 ? ["increasing", "↑"] : ["decreasing", "↓"]; }
     const bg = $("big");
     if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}${arrow ? `<span class="tr" title="last hour: ${trend}">${arrow}</span>` : ""}</b><small>°C / 1,000 ft · 700–5,600 ft</small><i>${c[4]}${trend ? ` · ${trend}` : ""}</i>`; }
     else { bg.style.background = "#98a2b3"; bg.innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>too few</i>`; }
-    const tTxt = v.top == null ? "–" : v.top <= (baseFt(prof) || 0) + 50 ? "< 1,000 ft" : `${v.atLeast ? "≥ " : "~"}${r100(v.top)} ft`;
+    const tTxt = v.top == null ? "–" : v.none ? "no climb yet" : `${v.atLeast ? "≥ " : "~"}${r100(v.top)} ft`;
     $("verdict").innerHTML = `<b>${tTxt}</b><small>thermals reach now${v.lid ? ` · lid ${r100(v.lid.a.h)}–${r100(v.lid.b.h)} ft` : ""}${v.f && v.f.top ? ` · radar forecast ${r100(v.f.top)} ft` : ""}</small>`;
     const curC = lr == null ? null : lrc(lr);
     $("scale").innerHTML = LR.map((r) => `<div class="${curC && curC[2] === r[2] ? "on" : ""}" style="background:${r[3]}"><b>${r[4]}</b>${r[0] < -50 ? "below 0" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</div>`).join("");
