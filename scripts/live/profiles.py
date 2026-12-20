@@ -69,15 +69,24 @@ def day(dstr):
 
 os.makedirs(os.path.join(OUT, "profiles"), exist_ok=True)
 today = datetime.now(timezone.utc).date()
-dates = sys.argv[2:] or [str(today - timedelta(days=k)) for k in (4, 3, 2)]
+# MADIS fills a day in over several days, so a day saved early is partial: look again at days 2-8 ago until a saved
+# day covers 20+ UTC hours, and never replace a saved day with a smaller one.
+dates = sys.argv[2:] or [str(today - timedelta(days=k)) for k in range(8, 1, -1)]
+
+
+def hours(ps):
+    return len({p["t"][11:13] for p in ps})
+
+
 for dstr in dates:
     fn = os.path.join(OUT, "profiles", f"{dstr}.json")
-    if os.path.exists(fn) and not sys.argv[2:]:
+    old = json.load(open(fn)) if os.path.exists(fn) else []
+    if old and hours(old) >= 20 and not sys.argv[2:]:
         continue
     ps = day(dstr)
-    if ps:
+    if len(ps) > len(old):
         json.dump(ps, open(fn, "w"), separators=(",", ":"))
     by = {}
     for p in ps:
         by[p["ap"]] = by.get(p["ap"], 0) + 1
-    print(dstr, len(ps), "profiles", by)
+    print(dstr, len(ps), "profiles over", hours(ps), "UTC hours (saved before:", len(old), ")", by)
