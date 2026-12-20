@@ -1083,6 +1083,7 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
     <a id="runNow" class="btnlink" href="#" target="_blank" rel="noopener" hidden title="Opens GitHub: press Run workflow and pick radar + SkyGram, balloons or everything">Run an update</a>
     <a id="statsLink" class="btnlink" href="https://sdflyingradar.goatcounter.com" target="_blank" rel="noopener" hidden>Visitor stats</a>
     <a id="scoreLink" class="btnlink" href="scoring.html" hidden>Scoring sheet</a>
+    <a id="labLink" class="btnlink" href="lab.html" hidden title="The test version of the radar">Lab</a>
     <a id="learnLink" class="btnlink" href="learn.html" hidden title="The radar rebuilt from HRRR history next to what pilots flew at each site">Flights vs. radar</a>
     <button id="wdog" type="button" class="btnlink" hidden aria-label="Watchdog status">🐶<i></i><span></span></button>
   </footer>
@@ -1929,7 +1930,8 @@ try {
   if (q != null) localStorage.setItem("radarAdmin", q === "0" ? "0" : "1");
   ADMIN = localStorage.getItem("radarAdmin") === "1";
 } catch (e) { /* no storage: no button */ }
-if (ADMIN) { $("#archBtn").hidden = false; for (const id of ["#scoreLink", "#learnLink"]) { const l = $(id); if (l) l.hidden = false; } }   // the archive, the scoring sheet and the flights page are for the owner only
+if (ADMIN) { $("#archBtn").hidden = false; for (const id of ["#scoreLink", "#learnLink", "#labLink"]) { const l = $(id); if (l) l.hidden = false; }
+  const ll = $("#labLink"); if (ll && /lab\.html$/.test(location.pathname)) { ll.href = "./"; ll.textContent = "Live radar"; ll.title = "The live radar"; } }   // the archive, the scoring sheet and the flights page are for the owner only
 if (ADMIN && location.hostname.endsWith(".github.io")) {
   const user = location.hostname.split(".")[0], repo = location.pathname.split("/").filter(Boolean)[0];
   if (user && repo) { const a = $("#runNow"); a.href = `https://github.com/${user}/${repo}/actions/workflows/run.yml`; a.hidden = false;
