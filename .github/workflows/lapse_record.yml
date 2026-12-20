@@ -31,12 +31,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -u src/scripts/live/record.py rec
+      - name: Hourly lapse history for the page's chart
+        run: python -u src/scripts/live/lapse_history.py rec || true
       - name: Commit
         run: |
           cd rec
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add -A obs
+          git add -A obs lapse_history.json 2>/dev/null || git add -A obs
           git diff --cached --quiet && exit 0
           git commit -qm "Lapse stations $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git push -q origin HEAD:lapse-data && exit 0; git pull -q --rebase origin lapse-data || true; sleep 5; done
