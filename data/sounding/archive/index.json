@@ -1,6 +1,11 @@
 {
  "NKX": [
   {
+   "t": "2026-12-20T12Z",
+   "txt": "archive/NKX_20261220_12Z.txt",
+   "track": "archive/NKX_20261220_12Z_track.csv"
+  },
+  {
    "t": "2026-12-20T00Z",
    "txt": "archive/NKX_20261220_00Z.txt",
    "track": null
@@ -108,7 +113,7 @@
   {
    "t": "2026-12-09T12Z",
    "txt": "archive/NKX_20261209_12Z.txt",
-   "track": "archive/NKX_20261209_12Z_track.csv"
+   "track": null
   },
   {
    "t": "2026-12-09T00Z",
@@ -118,7 +123,7 @@
   {
    "t": "2026-12-08T12Z",
    "txt": "archive/NKX_20261208_12Z.txt",
-   "track": "archive/NKX_20261208_12Z_track.csv"
+   "track": null
   },
   {
    "t": "2026-12-08T00Z",
@@ -128,7 +133,7 @@
   {
    "t": "2026-12-07T12Z",
    "txt": "archive/NKX_20261207_12Z.txt",
-   "track": "archive/NKX_20261207_12Z_track.csv"
+   "track": null
   },
   {
    "t": "2026-12-07T00Z",
@@ -138,7 +143,7 @@
   {
    "t": "2026-12-06T12Z",
    "txt": "archive/NKX_20261206_12Z.txt",
-   "track": "archive/NKX_20261206_12Z_track.csv"
+   "track": null
   },
   {
    "t": "2026-12-06T00Z",
@@ -148,7 +153,7 @@
   {
    "t": "2026-12-05T12Z",
    "txt": "archive/NKX_20261205_12Z.txt",
-   "track": "archive/NKX_20261205_12Z_track.csv"
+   "track": null
   },
   {
    "t": "2026-12-05T00Z",
@@ -158,7 +163,7 @@
   {
    "t": "2026-12-04T12Z",
    "txt": "archive/NKX_20261204_12Z.txt",
-   "track": "archive/NKX_20261204_12Z_track.csv"
+   "track": null
   },
   {
    "t": "2026-12-04T00Z",
@@ -328,6 +333,11 @@
  ],
  "VBG": [
   {
+   "t": "2026-12-20T12Z",
+   "txt": "archive/VBG_20261220_12Z.txt",
+   "track": "archive/VBG_20261220_12Z_track.csv"
+  },
+  {
    "t": "2026-12-19T12Z",
    "txt": "archive/VBG_20261219_12Z.txt",
    "track": "archive/VBG_20261219_12Z_track.csv"
@@ -381,44 +391,14 @@
    "t": "2026-12-10T00Z",
    "txt": "archive/VBG_20261210_00Z.txt",
    "track": "archive/VBG_20261210_00Z_track.csv"
-  },
-  {
-   "t": "2026-12-09T12Z",
-   "txt": "archive/VBG_20261209_12Z.txt",
-   "track": "archive/VBG_20261209_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-08T12Z",
-   "txt": "archive/VBG_20261208_12Z.txt",
-   "track": "archive/VBG_20261208_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-07T12Z",
-   "txt": "archive/VBG_20261207_12Z.txt",
-   "track": "archive/VBG_20261207_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-07T00Z",
-   "txt": "archive/VBG_20261207_00Z.txt",
-   "track": "archive/VBG_20261207_00Z_track.csv"
-  },
-  {
-   "t": "2026-12-06T12Z",
-   "txt": "archive/VBG_20261206_12Z.txt",
-   "track": "archive/VBG_20261206_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-05T12Z",
-   "txt": "archive/VBG_20261205_12Z.txt",
-   "track": "archive/VBG_20261205_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-04T12Z",
-   "txt": "archive/VBG_20261204_12Z.txt",
-   "track": "archive/VBG_20261204_12Z_track.csv"
   }
  ],
  "VEF": [
+  {
+   "t": "2026-12-20T12Z",
+   "txt": "archive/VEF_20261220_12Z.txt",
+   "track": "archive/VEF_20261220_12Z_track.csv"
+  },
   {
    "t": "2026-12-19T12Z",
    "txt": "archive/VEF_20261219_12Z.txt",
@@ -468,31 +448,6 @@
    "t": "2026-12-10T12Z",
    "txt": "archive/VEF_20261210_12Z.txt",
    "track": "archive/VEF_20261210_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-09T12Z",
-   "txt": "archive/VEF_20261209_12Z.txt",
-   "track": "archive/VEF_20261209_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-08T12Z",
-   "txt": "archive/VEF_20261208_12Z.txt",
-   "track": "archive/VEF_20261208_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-07T12Z",
-   "txt": "archive/VEF_20261207_12Z.txt",
-   "track": "archive/VEF_20261207_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-05T12Z",
-   "txt": "archive/VEF_20261205_12Z.txt",
-   "track": "archive/VEF_20261205_12Z_track.csv"
-  },
-  {
-   "t": "2026-12-04T12Z",
-   "txt": "archive/VEF_20261204_12Z.txt",
-   "track": "archive/VEF_20261204_12Z_track.csv"
   }
  ],
  "EDW": [
@@ -500,22 +455,12 @@
    "t": "2026-12-04T23Z",
    "txt": "archive/EDW_20261204_23Z.txt",
    "track": null
-  },
-  {
-   "t": "2026-12-04T18Z",
-   "txt": "archive/EDW_20261204_18Z.txt",
-   "track": null
   }
  ],
  "YUM": [
   {
    "t": "2026-12-11T17Z",
    "txt": "archive/YUM_20261211_17Z.txt",
-   "track": null
-  },
-  {
-   "t": "2026-11-20T21Z",
-   "txt": "archive/YUM_20261120_21Z.txt",
    "track": null
   }
  ]
