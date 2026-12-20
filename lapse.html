@@ -445,10 +445,10 @@ details.more[open] summary::after{content:" ⌄"}
     return o.join("");
   }
 
-  /* ---- the one number: lapse rate 1,000-5,000 ft from a straight line through the corrected stations ---- */
+  /* ---- the one number: lapse rate 700-5,600 ft (the stations' real range) from a straight line through the corrected stations ---- */
   function lineLapse(pts) {
-    const P = pts.filter((p) => p.h >= 1000 && p.h <= 5000);
-    if (P.length < 10) return null;
+    const P = pts.filter((p) => p.h >= 700 && p.h <= 5600);
+    if (P.length < 12) return null;
     const n = P.length, mh = P.reduce((s, p) => s + p.h, 0) / n, mt = P.reduce((s, p) => s + p.t, 0) / n;
     let a = 0, b = 0; P.forEach((p) => { a += (p.h - mh) * (p.t - mt); b += (p.h - mh) ** 2; });
     return b ? -a / b * 1000 : null;
@@ -515,7 +515,7 @@ details.more[open] summary::after{content:" ⌄"}
     let arrow = "";
     if (lr != null && lr0 != null) { const d = lr - lr0; [trend, arrow] = Math.abs(d) < 0.15 ? ["steady", "→"] : d > 0 ? ["increasing", "↑"] : ["decreasing", "↓"]; }
     const bg = $("big");
-    if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}${arrow ? `<span class="tr" title="last hour: ${trend}">${arrow}</span>` : ""}</b><small>°C / 1,000 ft · 1–5k ft</small><i>${c[4]}${trend ? ` · ${trend}` : ""}</i>`; }
+    if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}${arrow ? `<span class="tr" title="last hour: ${trend}">${arrow}</span>` : ""}</b><small>°C / 1,000 ft · 700–5,600 ft</small><i>${c[4]}${trend ? ` · ${trend}` : ""}</i>`; }
     else { bg.style.background = "#98a2b3"; bg.innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>too few</i>`; }
     const tTxt = v.top == null ? "–" : v.top <= (baseFt(prof) || 0) + 50 ? "< 1,000 ft" : `${v.atLeast ? "≥ " : "~"}${r100(v.top)} ft`;
     $("verdict").innerHTML = `<b>${tTxt}</b><small>thermals reach now${v.lid ? ` · lid ${r100(v.lid.a.h)}–${r100(v.lid.b.h)} ft` : ""}${v.f && v.f.top ? ` · radar forecast ${r100(v.f.top)} ft` : ""}</small>`;
