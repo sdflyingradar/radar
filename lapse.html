@@ -98,9 +98,10 @@ details.more[open] summary::after{content:" ⌄"}
   <div id="chart"></div>
   <div class="vt"><button type="button" id="det" aria-pressed="false">Detailed</button></div>
   <div class="leg" id="leg"></div>
-  <div class="sec">How the stations were checked</div>
-  <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
+  <details class="more" style="border-top:1px solid var(--line);padding-top:10px;margin-top:14px"><summary>How the stations were checked</summary>
+  <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
   <figcaption class="note" style="margin-top:6px">110 stations were compared with aircraft climbs at San Diego airport and the 4 pm balloon (Nov 29 – Dec 20). The 77 that tracked the free air steadily are used, each corrected for its time-of-day warmth (about +3 °C at midday in the sun); the rest are grey on the map. On days held out, the corrected lapse rate matched the aircraft to about ±0.4 °C per 1,000 ft. One county line: regions gave the same lapse rate. Tap to enlarge.</figcaption></figure>
+  </details>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
@@ -164,21 +165,33 @@ details.more[open] summary::after{content:" ⌄"}
         v = m && m.t != null ? { t: m.t, e: m.e, time: Date.now() - 20 * 60e3, name: id } : null;
       } else {
         const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
-        /* the last few reports: the newest with a temperature, and one about an hour before it (the trend) */
-        const r = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=8`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
+        const r = await fetch(`https://api.weather.gov/stations/${id}/observations/latest`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
         clearTimeout(to);
         if (r.ok) {
-          const fs = ((await r.json()).features || []).map((x) => x.properties).filter((q) => q.temperature && q.temperature.value != null && q.elevation && q.elevation.value != null);
-          if (fs.length) {
-            const p = fs[0], t0 = Date.parse(p.timestamp);
-            const q = fs.find((x) => { const dt = t0 - Date.parse(x.timestamp); return dt >= 45 * 60e3 && dt <= 100 * 60e3; });
-            v = { t: p.temperature.value, e: p.elevation.value, time: t0, prev: q ? { t: q.temperature.value, time: Date.parse(q.timestamp) } : null };
+          let p = (await r.json()).properties || {};
+          /* airports often post a short special report without temperature: then the newest of the last few with one */
+          if (p.temperature == null || p.temperature.value == null) {
+            const r2 = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=6`, { headers: { Accept: "application/geo+json" } });
+            if (r2.ok) { const f = ((await r2.json()).features || []).map((x) => x.properties).find((q) => q.temperature && q.temperature.value != null); if (f) p = f; }
           }
+          const t = p.temperature && p.temperature.value, e = p.elevation && p.elevation.value;
+          if (t != null && e != null) v = { t, e, time: Date.parse(p.timestamp) };
         }
       }
     } catch (e) { v = null; }
     OBS[id] = { at: Date.now(), v };
     return v;
+  }
+  const PREV = {};
+  async function getPrev(id, t0) {
+    const k = `${id}@${t0}`; if (k in PREV) return PREV[k];
+    let v = null;
+    try {
+      const iso = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, "Z");
+      const r = await fetch(`https://api.weather.gov/stations/${id}/observations?start=${iso(t0 - 100 * 60e3)}&end=${iso(t0 - 45 * 60e3)}&limit=3`, { headers: { Accept: "application/geo+json" } });
+      if (r.ok) { const f = ((await r.json()).features || []).map((x) => x.properties).find((q) => q.temperature && q.temperature.value != null); if (f) v = { t: f.temperature.value, time: Date.parse(f.timestamp) }; }
+    } catch (e) { v = null; }
+    return (PREV[k] = v);
   }
   async function pool(ids, n, fn) {
     const out = {}; let k = 0;
@@ -506,8 +519,7 @@ details.more[open] summary::after{content:" ⌄"}
 
     const now = Date.now(), fresh = ids.filter((id) => obs[id] && now - obs[id].time <= MAXAGE);
     const lr = lineLapse(fresh.map((id) => ({ h: obs[id].e * FT, t: obs[id].t })));
-    const prevPts = fresh.filter((id) => raw[id].prev).map((id) => ({ h: obs[id].e * FT, t: raw[id].prev.t - offAt(id, raw[id].prev.time) }));
-    const lr0 = prevPts.length >= 0.7 * fresh.length ? lineLapse(prevPts) : null;
+    const lr0 = null;   // the hour-earlier line comes in the background, below
     TEMPS = Object.fromEntries(fresh.map((id) => [id, raw[id].t]));
     $("map").innerHTML = mapSVG(prof, B);
     const v = verdict(B, S, prof);
@@ -522,6 +534,15 @@ details.more[open] summary::after{content:" ⌄"}
     const curC = lr == null ? null : lrc(lr);
     $("scale").innerHTML = LR.map((r) => `<div class="${curC && curC[2] === r[2] ? "on" : ""}" style="background:${r[3]}"><b>${r[4]}</b>${r[0] < -50 ? "below 0" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</div>`).join("");
     $("chip").hidden = true;
+    /* the trend: the same line from readings about an hour earlier, fetched after the page has drawn */
+    if (lr != null && !mock) pool(fresh, 6, (id) => getPrev(id, raw[id].time)).then((pv) => {
+      if (me !== busy) return;
+      const pts = fresh.filter((id) => pv[id]).map((id) => ({ h: obs[id].e * FT, t: pv[id].t - offAt(id, pv[id].time) }));
+      const l0 = pts.length >= 0.7 * fresh.length ? lineLapse(pts) : null;
+      if (l0 == null) return;
+      const d = lr - l0, [tw, ar] = Math.abs(d) < 0.15 ? ["steady", "→"] : d > 0 ? ["increasing", "↑"] : ["decreasing", "↓"], c = lrc(lr);
+      bg.innerHTML = `<b>${lr.toFixed(1)}<span class="tr" title="last hour: ${tw}">${ar}</span></b><small>°C / 1,000 ft · 700–5,600 ft</small><i>${c[4]} · ${tw}</i>`;
+    });
     const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
     $("asof").textContent = `${got} of ${ids.length} checked stations, corrected for time of day · ${(prof.dropped || []).length} left out (grey) · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
   }
