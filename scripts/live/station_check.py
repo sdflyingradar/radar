@@ -227,7 +227,7 @@ for sid, (R, off, offm) in S1.items():
 
 kept = sum(v["keep"] for v in out.values())
 doc = {"made": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-       "period": f"{t_start:%Y-%m-%d} – {t_end:%Y-%m-%d}", "hours": "local 9-17",
+       "period": f"{max(t_start, min(x[0] for v in S1.values() for x in v[0])):%Y-%m-%d} – {t_end:%Y-%m-%d}", "hours": "local 9-17",
        "rule": "station minus free air (SAN aircraft within 45 min at station height), mean per calendar month and local hour; "
                "fewer than 4 days in a month-hour -> that hour's mean over all months. Kept: >=10 days, day scatter <=1.2 C, "
                "warm-cold <=0.8 C, r>=0.85, balloon spread <=1.6 C, midday offset <4 C in its calmest month. Scatter and warm-cold are measured against the median of all stations in the same hour; aircraft climbs with an inversion below 1,800 m and faulty aircraft are left out of the reference.",
