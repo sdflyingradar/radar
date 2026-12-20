@@ -64,7 +64,7 @@ td.n { font-family:var(--font-data); font-size:.8rem; white-space:nowrap; }
 <section class="sum">
   <figure><figcaption><b>Radar's top of lift vs. highest point near the site</b><span>One dot per site and day: the best height within 10 km of launch. Above the line: higher than the radar said.</span></figcaption><svg id="c1" viewBox="0 0 460 340"></svg><div class="key" id="k1"></div></figure>
   <figure><figcaption><b>Radar rating vs. distance flown</b><span>Best flight of the day from each site. Distance doesn't judge the forecast (the forecast is for the site), but it shows what the big days looked like on the radar.</span></figcaption><svg id="c3" viewBox="0 0 460 340"></svg><div class="key" id="k3"></div></figure>
-  <figure><figcaption><b>Radar rating vs. height gained over launch</b><span>Height over launch near the site, best flight of the day. Climbs in the day list: typical / best thermal near the site (from the IGC). Right and high is a good call; low ratings on high days are the misses to learn from.</span></figcaption><svg id="c2" viewBox="0 0 460 340"></svg><div class="key" id="k2"></div></figure>
+
 </section>
 
 <section style="display:grid;gap:10px"><h2>What makes a big day</h2><p class="intro" style="font-size:.9rem">Site-days grouped by the day's longest flight, with the radar's numbers for that site and day (medians). Local days include sled rides and evening flights, where nobody tried to go far, so treat that group with care.</p><div class="wrapx"><table id="big"></table></div><ul class="lessons" id="bigl"></ul></section>
@@ -94,6 +94,7 @@ function scatter(svg, pts, o) {
   const W = 460, H = 340, L = 52, R = 14, T = 14, B = 40;
   const X = v => L + (v - o.x0) / (o.x1 - o.x0) * (W - L - R), Y = v => H - B - (v - o.y0) / (o.y1 - o.y0) * (H - T - B);
   let s = "";
+  for (const [a, b, c] of (o.bands || [])) s += `<rect x="${X(a)}" y="${T}" width="${X(b) - X(a)}" height="${H - B - T}" fill="${c}" fill-opacity=".16"/>`;
   for (const t of o.yt) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="axl" x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${o.yf(t)}</text>`;
   for (const t of o.xt) s += `<text class="axl" x="${X(t)}" y="${H - B + 16}" text-anchor="middle">${o.xf(t)}</text>`;
   s += `<text class="axl" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">${o.xl}</text>`;
@@ -120,14 +121,11 @@ fetch(`data/learn.json?t=${Date.now()}`).then(r => r.json()).then(D => {
   const ticks = []; for (let t = 0; t <= top; t += 2000) ticks.push(t);
   scatter(document.getElementById("c1"), days.map(d => ({ x: d.top_ft, y: d.near_max_ft, c: col[d.site], hol: !d.climbed_out, t: tip(d) })),
     { x0: 0, x1: top, y0: 0, y1: top, xt: ticks, yt: ticks, xf: v => v ? `${v / 1000}k` : "0", yf: v => v ? `${v / 1000}k` : "0", xl: "radar top of lift (ft)", yl: "highest point near the site (ft)", diag: true });
-  const g = days.map(d => d.near_max_ft - d.launch_ft), gmax = Math.ceil(Math.max(...g, 1000) / 1000) * 1000, gt = [];
-  for (let t = 0; t <= gmax; t += 1000) gt.push(t);
-  scatter(document.getElementById("c2"), days.map(d => ({ x: d.rating, y: Math.max(0, d.near_max_ft - d.launch_ft), c: col[d.site], hol: !d.climbed_out, t: tip(d) })),
-    { x0: 1, x1: 5, y0: 0, y1: gmax, xt: [1, 2, 3, 4, 5], yt: gt, xf: v => v, yf: v => v ? `${v / 1000}k` : "0", xl: "radar rating", yl: "height gained over launch (ft)" });
   const dmax = Math.max(40, Math.ceil(Math.max(...days.map(d => d.best_dist_km)) / 20) * 20), dt = []; for (let t = 0; t <= dmax; t += 20) dt.push(t);
   scatter(document.getElementById("c3"), days.map(d => ({ x: d.rating, y: d.best_dist_km, c: col[d.site], hol: !d.climbed_out, t: tip(d) + ` · ${d.best_dist_km.toFixed(0)} km` })),
-    { x0: 1, x1: 5, y0: 0, y1: dmax, xt: [1, 2, 3, 4, 5], yt: dt, xf: v => v, yf: v => v, xl: "radar rating", yl: "longest flight that day (km)" });
-  key(document.getElementById("k1"), sites, col); key(document.getElementById("k2"), sites, col); key(document.getElementById("k3"), sites, col);
+    { x0: 1, x1: 5, y0: 0, y1: dmax, xt: [1, 2, 3, 4, 5], yt: dt, xf: v => v, yf: v => v, xl: "radar rating", yl: "longest flight that day (km)",
+      bands: [[1, 1.5, "var(--q0)"], [1.5, 2.5, "var(--q1)"], [2.5, 3, "var(--q2)"], [3, 3.5, "var(--q3)"], [3.5, 4.5, "var(--q4)"], [4.5, 5, "var(--q5)"]] });
+  key(document.getElementById("k1"), sites, col); key(document.getElementById("k3"), sites, col);
 
   const CL = [["Big XC (30 km+)", d => d.best_dist_km >= 30], ["Short XC (10–30 km)", d => d.best_dist_km >= 10 && d.best_dist_km < 30], ["Local (under 10 km)", d => d.best_dist_km < 10]];
   const windy = d => (d.tags || []).includes("windy");
