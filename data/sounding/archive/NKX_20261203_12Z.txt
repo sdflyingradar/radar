@@ -1,6 +1,6 @@
 # source: https://weather.uwyo.edu/wsgi/sounding?datetime=2026-12-03%2012:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN
-# fetched: 2026-12-03T13:11Z
-72293 NKX San Diego / Miramar Observations at 12Z 03 Dec 2026
+# fetched: 2026-12-04T01:08Z
+72293 NKX San Diego Observations at 12Z 03 Dec 2026
 
 
 
@@ -45,6 +45,7 @@ Wyoming Weather Web
 Other data for Station 72293
 
 00Z Dec 03 
+00Z Dec 04 
 
               Thermodyamic Indices
 
