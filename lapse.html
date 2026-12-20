@@ -69,42 +69,45 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="mapbox"><div class="mh">Where the stations are</div><div id="map"></div><div class="leg" id="mleg"></div><div class="mkey" id="mkey"></div></div>
   <div class="foot"><span id="asof"></span><button type="button" id="reload">↻ Refresh</button></div>
   <details class="more"><summary>Stations by height</summary><table class="bands" id="bands"></table></details>
-  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot on the line is its stations' median. <b>Detailed</b> swaps the line for a ribbon as wide as how sure each median is (narrow when the stations agree), its colour running from a likely better lapse rate (left) to a likely worse one (right), with the range under each rate; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. By day the slope stations sit in sun-heated air, so the live lapse rate reads a little better than the free air.</p>
+  <p class="note">Live readings from weather stations at different heights (SDG&amp;E fire-weather stations, RAWS, HPWREN and airports, via the NWS), in height bands. A band's small dark dot on the line is its stations' median. <b>Detailed</b> swaps the line for a ribbon as wide as how sure each median is (narrow when the stations agree), its colour running from a likely better lapse rate (left) to a likely worse one (right), with the range under each rate; in the area charts a station more than 2&nbsp;°C off it is left out (hollow), while SD County keeps every station; readings older than 90 minutes are dropped. The numbers are how many °C it cools per 1,000&nbsp;ft; the dashed guides cool at 3&nbsp;°C, where thermals rise freely. The headline reads the air from the lowest launch up (Palomar, with no launch, from 1,000&nbsp;ft). Brown is below the site's valley floor (its LZ), light blue from there to the highest launch. The grey line is the latest afternoon Miramar balloon (4&nbsp;pm), the free air near the coast; the night balloon is left out. Every station was checked against aircraft (San Diego airport climbs and descents) and the 4 pm balloon over three winter weeks: the ones that tracked the free air steadily are used, each with its measured time-of-day offset removed (stations run about 2–3 °C warm at midday in the sun), and the rest are shown grey on the map and left out. The West, East and North charts each use their region's stations; the County chart uses all of them.</p>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
 <script>
 (() => {
   /* ---- profiles: height bands of three or more stations (NWS ids), low to high ---- */
+  /* three regions (north, west, east) plus the county: every station checked against aircraft and balloon air
+     (data/lapse_corr.json) and only the reliable ones used, each with its time-of-day offset removed */
   const P = {
-    county: { short: "County", name: "SD County", site: "lb", launches: ["torrey", "lb", "blossom", "whalesv", "otay", "horse", "laguna"], bands: null, keepAll: true },   // every station below, by height, none left out
-    lb: { short: "LB/Poway", name: "Little Black / Poway / Mt Woodson", site: "lb", launches: ["lb"], lz: [["LZ", 750]], bands: [
-      ["SDRSD", "DDHSD"], ["HDMSD", "DDSSD", "SVCSD", "MADSD", "KNKX", "MPESD", "MPEC1"], ["BMRSD", "WRBSD", "POWSD", "BLUSD", "RPQSD"],
-      ["SYCSD", "HVWSD", "OLVSD"], ["HVYSD", "KRNM", "HVLSD", "ARHSD", "HF004", "IMTSD"], ["MWGSD", "LOGSD"]] },
-    blossom: { short: "Blossom/Alpine", name: "Blossom / Alpine", site: "blossom", launches: ["blossom"], lz: [["LZ", 700]], bands: [
-      ["KSEE", "ECJSD", "ELMSD"], ["RIOSD", "COCSD", "EUCSD", "DEHSD"], ["HARSD", "JAMSD", "BVYSD"],
-      ["BNASD", "CSTSD", "WALSD", "PTZSD", "PWRSD"], ["ANESD", "LLDSD", "TAVSD", "SQTSD", "PVDSD"],
-      ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"]] },
-    coast: { short: "Coast", name: "Coast / Torrey", site: "torrey", launches: ["torrey"], bands: [
-      ["LJAC1"], ["MVNSD", "TCNSD", "BVDC1", "MSDSD"], ["KMYF", "LJHSD", "MPESD", "KNKX", "MPEC1"]] },
-    palomar: { short: "Palomar", name: "Palomar / Valley Center", site: null, launches: [], base: 1000, lz: [["Pauma Valley floor", 450]], bands: [["PAUSD", "PZAC1", "MCNSD", "PMASD"], ["RCESD", "RCRSD", "KCKSD", "PCKSD", "RINSD"], ["ROVSD", "CGDSD", "CVYSD", "NHGSD", "FTVSD"], ["LHCSD", "GURSD", "HHCSD", "PMTSD"], ["POMSD", "CCRSD", "DIASD"], ["MGDSD", "HP016", "HP004"], ["HP014", "PAMSD", "PAMC1", "CLNSD"]] },
-    laguna: { short: "Lagunas", name: "Lagunas / Cuyamaca", site: "lagunahorse", launches: ["horse", "laguna"], lz: [["Laguna LZ", 2210], ["Horse LZ", 3300]], bands: [
-      ["VICSD", "VJSSD", "WCVSD", "VMTSD", "AVYSD"], ["VGDSD", "NDCSD", "SWRSD", "DCOSD"], ["GTYSD", "PIVSD", "GVYSD", "CTMSD", "SRHSD"],
-      ["LFRSD", "LCMSD", "HP030", "LAGSD"], ["MLGC1", "MLGSD"]] },
-    otay: { short: "Otay", name: "Otay / Whale's V", site: "otay", launches: ["otay", "whalesv"], lz: [["LZ", 600]], bands: [
-      ["MIGSD", "KSDM", "OMBSD"], ["RODB1", "OTYSD", "JAMSD"], ["DZRSD"], ["DHVSD", "WCVSD"], ["OTYC1", "OTMSD"]] },
+    county: { short: "County", name: "SD County", site: "lb", launches: ["torrey", "lb", "blossom", "whalesv", "otay", "horse", "laguna"], region: null, bands: [], keepAll: true },
+    west: { short: "West", name: "West: Torrey, Little Black / Poway", site: "lb", launches: ["torrey", "lb"], lz: [["LB LZ", 750]], region: "west", bands: [] },
+    east: { short: "East", name: "East: Blossom, Lagunas, Otay / Whale's V", site: "blossom", launches: ["blossom", "whalesv", "otay", "horse", "laguna"], lz: [["Blossom LZ", 700], ["Laguna LZ", 2210], ["Horse LZ", 3300]], region: "east", bands: [] },
+    north: { short: "North", name: "North: Palomar / Valley Center", site: null, launches: [], base: 1000, lz: [["Pauma Valley floor", 450]], region: "north", bands: [] },
   };
+  const OLDTAB = { lb: "west", coast: "west", blossom: "east", laguna: "east", otay: "east", palomar: "north" };
   /* launches (name, lat, lon, ft) from sites.json, and the stations' names and positions (from the station inventory) */
   /* Little Black has three launches, named by their height above the LZ (750 ft): the 300, 500 and 800 */
   const LAUNCH = { lb: ["Little Black", 32.988, -117.122, 1050, [["LB 300", 1050], ["LB 500", 1250], ["LB 800", 1550]]], blossom: ["Blossom", 32.877, -116.848, 1500], whalesv: ["Whale's V", 32.645, -116.887, 1600],
     otay: ["Otay", 32.574, -116.894, 1550], horse: ["Horse", 32.775, -116.477, 4540], laguna: ["Laguna", 32.934, -116.482, 5630], torrey: ["Torrey", 32.890, -117.252, 300] };
   const STN = {"ANESD":["Alpine",32.827,-116.773,1801],"ARHSD":["Archie Moore",33.04,-116.959,1506],"AVYSD":["Anderson Valley",32.865,-116.748,2684],"BLUSD":["Blue Sky",33.015,-117.005,797],"BMRSD":["Black Mountain Ranch",32.995,-117.133,659],"BNASD":["Barona",32.934,-116.876,1316],"BVDC1":["Mission Valley",32.783,-117.136,299],"BVYSD":["Blossom Valley",32.868,-116.843,1168],"COCSD":["Los Coches",32.851,-116.896,751],"CSTSD":["Crest",32.812,-116.854,1483],"CTMSD":["Corte Madera",32.783,-116.55,4009],"DCOSD":["Descanso",32.855,-116.601,3498],"DDHSD":["Del Dios Highway",33.037,-117.165,308],"DDSSD":["Del Dios South",33.059,-117.122,495],"DEHSD":["Dehesa",32.787,-116.835,761],"DHVSD":["Deerhorn Valley",32.687,-116.762,2392],"DZRSD":["Dulzura",32.615,-116.758,1450],"ECJSD":["El Cajon",32.795,-116.973,436],"ELMSD":["El Monte Road",32.867,-116.896,436],"EUCSD":["Eucalyptus Hills",32.875,-116.932,758],"GTYSD":["Guatay",32.855,-116.574,3904],"GVYSD":["Green Valley",32.909,-116.575,3983],"HARSD":["Harbison Canyon",32.822,-116.829,991],"HDMSD":["Hodges Dam",33.043,-117.135,417],"HF004":["Little Black launch",32.982,-117.117,1558],"HP030":["Los Pinos",32.735,-116.578,4807],"HVLSD":["High Valley",32.997,-116.992,1447],"HVWSD":["Highland Valley West",33.067,-116.99,1142],"HVYSD":["Highland Valley",33.029,-116.936,1365],"IMTSD":["Iron Mountain Trail",32.976,-116.973,1611],"JAMSD":["Jamul",32.714,-116.87,1040],"KMYF":["Montgomery Field",32.814,-117.136,420],"KNKX":["Miramar MCAS/Mitscher Field A",32.868,-117.142,479],"KRNM":["Ramona, Ramona Airport",33.038,-116.916,1391],"KSDM":["Brown Field Fieldrt",32.575,-116.993,538],"KSEE":["Gillespie Field Airport",32.827,-116.974,364],"LAGSD":["Laguna",32.845,-116.472,5036],"LCMSD":["Lake Cuyamaca",32.997,-116.595,4800],"LFRSD":["Lucky Five Ranch",32.933,-116.528,4751],"LJAC1":["La Jolla",32.867,-117.258,0],"LJHSD":["La Jolla Heights",32.844,-117.24,427],"LLDSD":["Loveland",32.808,-116.789,1818],"LOGSD":["Longs Gulch",32.96,-116.875,1673],"MADSD":["Maderas",33.041,-117.03,623],"MIGSD":["San Miguel",32.685,-116.981,489],"MLGC1":["Mt. Laguna",32.881,-116.429,5738],"MLGSD":["Mt. Laguna",32.878,-116.424,5775],"MPEC1":["Camp Elliott",32.859,-117.106,538],"MPESD":["Camp Elliott",32.852,-117.119,443],"MSDSD":["Mt. Soledad",32.814,-117.241,335],"MVNSD":["Mission Valley North",32.781,-117.138,262],"MWGSD":["Mt. Woodson Golf Club",33.017,-116.972,1706],"NDCSD":["North Descanso",32.883,-116.647,3379],"OLVSD":["Olivenhain",33.08,-117.13,1168],"OMBSD":["Otay Mesa Border",32.558,-116.9,568],"OTMSD":["Otay Mountain",32.599,-116.843,3360],"OTYC1":["Otay Mountain",32.601,-116.841,3284],"OTYSD":["Otay",32.72,-116.928,866],"PIVSD":["Pine Valley",32.817,-116.521,3957],"POWSD":["Poway",32.982,-117.04,751],"PSQC1":["San Pasqual",33.091,-117.012,256],"PTZSD":["Peutz Valley",32.859,-116.768,1591],"PVDSD":["Palo Verde",32.813,-116.734,1834],"PWRSD":["Power Ranch",32.9,-116.867,1601],"RIOSD":["Rios Canyon",32.843,-116.881,659],"RODB1":["Presa  Abelardo L Rodriguez",32.614,-116.908,732],"RPQSD":["Rancho Penasquitos",32.972,-117.117,830],"SDRSD":["San Dieguito River",33.023,-117.169,249],"SQTSD":["Sequan Truck Trail",32.798,-116.779,1828],"SRHSD":["Sunrise Highway",32.808,-116.508,4019],"SVCSD":["San Vicente",32.912,-116.952,532],"SWRSD":["Sweetwater River",32.832,-116.628,3412],"SYCSD":["Sycamore Canyon",32.915,-117.03,1020],"TAVSD":["Tavern",32.846,-116.786,1824],"TCNSD":["Tecolote Canyon",32.791,-117.184,282],"VGDSD":["Viejas Grade",32.864,-116.662,3238],"VICSD":["Victoria",32.846,-116.752,2320],"VJSSD":["Viejas",32.845,-116.706,2336],"VMTSD":["Viejas Mtn Trail",32.854,-116.742,2644],"WALSD":["West Alpine",32.83,-116.8,1578],"WCVSD":["Wisecarver",32.733,-116.762,2530],"WRBSD":["West Rancho Bernardo",33.031,-117.122,745],"PAUSD":["Pauma Valley",33.371,-117.079,413],"PZAC1":["Pala",33.361,-117.106,456],"MCNSD":["Marion Canyon",33.369,-117.04,699],"PMASD":["Pauma",33.312,-117.004,745],"RCESD":["Rincon Central",33.271,-116.946,892],"RCRSD":["Rincon Reservation",33.251,-116.957,925],"KCKSD":["Keyes Creek",33.313,-117.086,1024],"PCKSD":["Pauma Creek",33.329,-116.981,1030],"RINSD":["Rincon",33.288,-116.956,1060],"ROVSD":["Rim of the Valley",33.286,-116.987,1663],"CGDSD":["Cole Grade",33.285,-117.016,1690],"CVYSD":["Cool Valley",33.265,-116.994,1801],"NHGSD":["Nate Harrison Grade",33.322,-116.962,1814],"FTVSD":["Fruitvale",33.256,-116.982,1828],"LHCSD":["Lower Hellhole Canyon",33.22,-116.959,1847],"GURSD":["Guejito Ranch",33.167,-116.955,1923],"HHCSD":["Hellhole Canyon",33.224,-116.924,2001],"PMTSD":["Paradise Mountain",33.203,-116.93,2215],"POMSD":["Poomacha",33.276,-116.873,2471],"CCRSD":["Cuca Ranch",33.301,-116.913,2539],"DIASD":["Diamond Hill",33.286,-116.871,2690],"MGDSD":["Mesa Grande",33.168,-116.759,3343],"HP016":["Big Black Mountain",33.16,-116.808,3993],"HP004":["Mesa Grande",33.188,-116.761,4282],"HP014":["Boucher Hill",33.335,-116.92,5414],"PAMSD":["Mt. Palomar",33.352,-116.863,5486],"PAMC1":["Palomar",33.352,-116.863,5486],"CLNSD":["Crestline",33.308,-116.855,5551]};
-  /* SD County: every station of the other charts, pooled into height bands */
-  {
-    const all = [...new Set(Object.values(P).filter((p) => p.bands).flatMap((p) => p.bands.flat()))].filter((id) => STN[id]);
-    const cuts = [0, 350, 700, 1000, 1300, 1600, 1900, 2300, 2800, 3500, 4300, 5200, 7000];
-    P.county.bands = cuts.slice(1).map((c, i) => all.filter((id) => STN[id][3] >= cuts[i] && STN[id][3] < c)).filter((b) => b.length);
+  let CORR = null;
+  const CUTS = [0, 350, 700, 1000, 1300, 1600, 1900, 2300, 2800, 3500, 4300, 5200, 7000];
+  function buildBands() {
+    const st = (CORR && CORR.stations) || {};
+    for (const p of Object.values(P)) {
+      const mine = Object.keys(STN).filter((id) => st[id] && (p.region == null || st[id].region === p.region));
+      const ok = mine.filter((id) => st[id].keep);
+      p.dropped = mine.filter((id) => !st[id].keep);
+      p.bands = CUTS.slice(1).map((c, i) => ok.filter((id) => STN[id][3] >= CUTS[i] && STN[id][3] < c)).filter((b) => b.length);
+    }
   }
+  /* a station's offset from the free air at its height for this local hour (9 am-5 pm measured; nearest hour otherwise) */
+  const offAt = (id, time) => {
+    const e = CORR && CORR.stations[id]; if (!e || !e.off) return 0;
+    const h = +new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/Los_Angeles" }).format(new Date(time));
+    const k = String(Math.min(17, Math.max(9, h)));
+    return e.off[k] != null ? e.off[k] : 0;
+  };
   const NAMES = Object.fromEntries(Object.entries(STN).map(([k, v]) => [k, v[0]]));
   const FT = 3.28084, MAXAGE = 90 * 60e3, OUT_C = 2.0;
   /* lapse rate (°C lost per 1,000 ft) -> class, colour, words; the radar's score colours, red = bad to blue = great */
@@ -118,6 +121,7 @@ details.more[open] summary::after{content:" ⌄"}
   const mock = /[?&]mock\b/.test(location.search);
   let cur = "county";
   try { cur = localStorage.getItem("lapseTab") || cur; } catch (e) {}
+  if (OLDTAB[cur]) cur = OLDTAB[cur];
   if (!P[cur]) cur = "county";
 
   /* ---- data: the latest observation of each station, straight from the NWS (cached for 5 minutes) ---- */
@@ -337,7 +341,8 @@ details.more[open] summary::after{content:" ⌄"}
   let TER = null;
   function mapSVG(prof, B) {
     const ids = [...new Set(prof.bands.flat())].filter((id) => STN[id]);
-    const pts = ids.map((id) => [STN[id][1], STN[id][2]]).concat((prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).map((l) => [l[1], l[2]]));
+    const drop = (prof.dropped || []).filter((id) => STN[id]);
+    const pts = ids.concat(drop).map((id) => [STN[id][1], STN[id][2]]).concat((prof.launches || []).map((k) => LAUNCH[k]).filter(Boolean).map((l) => [l[1], l[2]]));
     let la0 = Math.min(...pts.map((p) => p[0])), la1 = Math.max(...pts.map((p) => p[0])), lo0 = Math.min(...pts.map((p) => p[1])), lo1 = Math.max(...pts.map((p) => p[1]));
     const W = 600, H = prof.keepAll ? 560 : 400, cla = (la0 + la1) / 2, clo = (lo0 + lo1) / 2, cl = Math.cos(cla * Math.PI / 180);
     let hw = Math.max((lo1 - lo0) / 2 * 1.25, 0.08), hh = Math.max((la1 - la0) / 2 * 1.25, 0.055);
@@ -362,6 +367,8 @@ details.more[open] summary::after{content:" ⌄"}
     /* stations: dot coloured by height, ringed; left-out ones hollow; labels where they fit */
     const placed = [];
     const outIds = new Set(B.flatMap((b) => b.st.filter((x) => x.out).map((x) => x.id)));
+    drop.forEach((id) => { const [nm, la, lo, ft] = STN[id], why = (CORR.stations[id] || {}).why || "";
+      o.push(`<circle cx="${f(X(lo))}" cy="${f(Y(la))}" r="3.6" fill="#d1d5db" stroke="#9ca3af" stroke-width="1"><title>${esc(nm)} · ${ft.toLocaleString()} ft · left out: ${esc(why)}</title></circle>`); placed.push([X(lo) - 4, Y(la) - 4, 8, 8]); });
     const byH = ids.slice().sort((a, b) => STN[b][3] - STN[a][3]);
     byH.forEach((id) => { const [, la, lo, ft] = STN[id]; o.push(`<circle cx="${f(X(lo))}" cy="${f(Y(la))}" r="4.6" fill="${outIds.has(id) ? "#fff" : hcol(ft)}" stroke="#3f3a36" stroke-width="1.3"><title>${esc(STN[id][0])} · ${ft.toLocaleString()} ft</title></circle>`); placed.push([X(lo) - 5, Y(la) - 5, 10, 10]); });
     /* launches */
@@ -434,7 +441,7 @@ details.more[open] summary::after{content:" ⌄"}
   /* ---- render ---- */
   const $ = (id) => document.getElementById(id);
   $("tabs").innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" title="${esc(p.name)}">${esc(p.short || p.name)}</button>`).join("");
-  $("mleg").innerHTML = HB.map(([h, c], i) => `<span><span class="hs" style="background:${c}"></span>${i === HB.length - 1 ? `${h.toLocaleString()}+` : `${h.toLocaleString()}–${HB[i + 1][0].toLocaleString()}`}</span>`).join("") + `<span>ft · contours every 500 ft · <b style="color:#7c3aed">▲</b> launch</span>`;
+  $("mleg").innerHTML = HB.map(([h, c], i) => `<span><span class="hs" style="background:${c}"></span>${i === HB.length - 1 ? `${h.toLocaleString()}+` : `${h.toLocaleString()}–${HB[i + 1][0].toLocaleString()}`}</span>`).join("") + `<span>ft · contours every 500 ft · <b style="color:#7c3aed">▲</b> launch · <span class="hs" style="background:#d1d5db;border-radius:50%"></span>left out (unreliable)</span>`;
   $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.k; try { localStorage.setItem("lapseTab", cur); } catch (x) {} draw(); });
   let DET = false; try { DET = localStorage.getItem("lapseDetail") === "1"; } catch (x) {}
   const detBtn = $("det"); detBtn.setAttribute("aria-pressed", DET);
@@ -447,8 +454,9 @@ details.more[open] summary::after{content:" ⌄"}
     $("pname").textContent = prof.name;
     const ids = [...new Set(prof.bands.flat())];
     CODES = codesOf(ids);
-    const obs = await pool(ids, 6, getObs);
+    const raw = await pool(ids, 6, getObs);
     if (me !== busy) return;
+    const obs = Object.fromEntries(Object.entries(raw).map(([id, o]) => [id, o ? { ...o, raw: o.t, t: o.t - offAt(id, o.time) } : o]));
     const B = bandsOf(prof, obs), S = segs(B);
     const got = ids.filter((id) => obs[id]).length;
     if (B.length < 2) {
@@ -466,7 +474,7 @@ details.more[open] summary::after{content:" ⌄"}
     $("verdict").innerHTML = `<b>${v.b}</b><span>${v.s}</span>`;
     const ch = $("chip"); if (v.chip) { ch.hidden = false; ch.textContent = v.chip[4]; ch.style.background = v.chip[3]; } else ch.hidden = true;
     const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
-    $("asof").textContent = `${got} of ${ids.length} stations · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
+    $("asof").textContent = `${got} of ${ids.length} checked stations, corrected for time of day · ${(prof.dropped || []).length} left out (grey) · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
     const rows = [...B].reverse().map((b, i, a) => {
       const s = S.find((x) => x.b === b);
       return `<tr><td class="num">${(Math.round(b.h / 10) * 10).toLocaleString()} ft</td><td class="num">${b.t.toFixed(1)} °C</td><td>${s ? `<span class="sw" style="background:${s.c[3]}"></span>${(Math.abs(s.lr) < 0.05 ? 0 : s.lr).toFixed(1)}° ${s.c[4]}${DET ? ` <span style="color:#98a2b3">(${s.best.toFixed(1)} to ${s.worst.toFixed(1)})</span>` : ""}` : ""}</td><td class="st">${b.st.map((x) => { const t = `${CODES[x.id] ? `<b>${CODES[x.id]}</b> ` : ""}${esc(NAMES[x.id] || x.id)}`; return x.out ? `<s>${t}</s>` : t; }).join(", ")}</td></tr>`;
@@ -474,6 +482,7 @@ details.more[open] summary::after{content:" ⌄"}
     $("bands").innerHTML = `<tr><th>Height</th><th>Temp</th><th>Layer below</th><th>Stations</th></tr>${rows}`;
   }
   Promise.all([
+    fetch(`data/lapse_corr.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { CORR = j; }).catch(() => {}),
     fetch("data/terrain/sd_contours.json").then((r) => (r.ok ? r.json() : null)).then((j) => { TER = j; }).catch(() => {}),
     fetch(`data/forecast.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => { FC = j; }).catch(() => {}),
     fetch(`data/sounding/nkx_latest.txt?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.text()).then((t) => {
@@ -483,7 +492,7 @@ details.more[open] summary::after{content:" ⌄"}
       BAL = { rows: p.levels.map((r) => ({ hf: r.z * 1000, t: (r.t - 32) * 5 / 9 })),
         when: isFinite(at) ? new Date(at).toLocaleString("en-US", { weekday: "short", hour: "numeric", timeZone: "America/Los_Angeles" }) : "" };
     }).catch(() => {}),
-  ]).then(draw);
+  ]).then(() => { buildBands(); draw(); });
   setInterval(() => { if (!document.hidden) { Object.keys(OBS).forEach((k) => delete OBS[k]); draw(); } }, 10 * 60e3);
 })();
 </script>
