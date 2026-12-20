@@ -105,7 +105,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="sec">History: the lapse rate hour by hour</div>
   <div class="hnav"><button type="button" id="hback">‹ Earlier</button><div class="ph" id="htitle">Last 7 days</div><button type="button" id="hfwd" disabled>Later ›</button></div>
   <div id="hist">Loading…</div><div class="leg" id="hleg"></div>
-  <div class="note" style="margin-top:4px">The same number as at the top (checked stations, corrected, 700–5,600 ft), hourly since Oct 1 (Oct 1 – Nov 29 filled in from the NOAA MADIS archive). Grey = night. Dots mark each day's highest value between 9 am and 5 pm. Below: the SD day score for the same days.</div>
+  <div class="note" style="margin-top:4px">The same number as at the top (checked stations, corrected, 700–5,600 ft), hourly since Oct 1 (Oct 1 – Nov 29 filled in from the NOAA MADIS archive). Grey = night. Dots mark each day's highest value between 9 am and 5 pm, with the hour it was reached. Below: the SD day score for the same days.</div>
   <details class="more" style="border-top:1px solid var(--line);padding-top:10px;margin-top:14px"><summary>How the stations were checked</summary>
   <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/lapse_station_check.png?v=202612200945" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
   <figcaption class="note" style="margin-top:6px">a–d: the first check (Nov 29 – Dec 20, December only): 110 stations compared with aircraft climbs at San Diego airport and the 4 pm balloon; the 77 that tracked the free air steadily were kept and corrected for their time-of-day warmth. Since then a weekly check redoes this with all data (now Oct–Dec, 75 kept) and a correction per calendar month (e: larger in October; the other months fill in as data arrives); left-out stations are grey on the map. f: the page's thermal top (the sun-warmed 700–1,600 ft station air lifted at 3 °C per 1,000 ft until it meets the corrected profile) at the hour of each county flight's best height (Little Black, Blossom, Whales, since Oct 1), against the height flown and the radar's top. Tap to enlarge.</figcaption></figure>
@@ -630,7 +630,12 @@ details.more[open] summary::after{content:" ⌄"}
       /* each day's highest value in the flying hours (9 am – 5 pm): dot in its class colour, number above */
       const days = {};
       for (const [t, v] of P) { const h = lh(t); if (h < 9 || h > 17) continue; const dk = dkey(t); if (!days[dk] || v > days[dk][1]) days[dk] = [t, v]; }
-      for (const [t, v] of Object.values(days)) s += `<circle cx="${X(t)}" cy="${Y(v)}" r="3.6" fill="${lrc(v)[3]}" stroke="#111827" stroke-width="1"/><text x="${X(t)}" y="${Y(v) - 7}" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">${v.toFixed(1)}</text>`;
+      /* the time of the peak beside the bubble (local hour of the reading) */
+      const hm = (t) => new Date(t).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric" }).replace(" AM", "a").replace(" PM", "p");
+      for (const [t, v] of Object.values(days)) s += `<circle cx="${X(t)}" cy="${Y(v)}" r="5.4" fill="${lrc(v)[3]}" stroke="#111827" stroke-width="1.2"/>`
+        + `<text x="${X(t)}" y="${Y(v) - 9}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827" paint-order="stroke" stroke="#fff" stroke-width="3">${v.toFixed(1)}</text>`
+        + (X(t) > W - R - 28 ? `<text x="${X(t) - 8}" y="${Y(v) + 3.5}" font-size="9.5" text-anchor="end" fill="#344054" paint-order="stroke" stroke="#fff" stroke-width="3">${hm(t)}</text>`
+                             : `<text x="${X(t) + 8}" y="${Y(v) + 3.5}" font-size="9.5" fill="#344054" paint-order="stroke" stroke="#fff" stroke-width="3">${hm(t)}</text>`);
       s += `<text x="11" y="${T}" font-size="9.5" fill="#667085" transform="rotate(-90 11 ${T})" text-anchor="end">°C / 1,000 ft</text>`;
       el.innerHTML = s + "</svg>" + (typeof dayScoreSVG === "function" ? dayScoreSVG(DS, { t0, t1 }) : "");
       $("hleg").innerHTML = `${LR.map((r) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r[3]};opacity:.55;vertical-align:-1px;margin-right:4px"></i>${r[4]}</span>`).join("")}`;
