@@ -48,7 +48,7 @@ details.more[open] summary::after{content:" ⌄"}
 .hnav{display:flex;align-items:center;gap:8px;margin:4px 0 6px}.hnav .ph{flex:1;text-align:center;font-size:13px;font-weight:700}
 .hnav button{font:600 .74rem/1 system-ui,sans-serif;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:6px 11px;cursor:pointer}
 .hnav button:disabled{opacity:.35;cursor:default}
-#hist{overflow-x:auto;-webkit-overflow-scrolling:touch}#hist svg{width:100%;min-width:640px;height:auto;display:block}
+#hist{overflow-x:auto;-webkit-overflow-scrolling:touch}#hist svg{width:100%;min-width:640px;height:auto;display:block}#hist svg.dscore{margin-top:2px}
 .top{display:flex;align-items:center;gap:14px;margin:2px 2px 12px}
 .big{flex:none;text-align:center;min-width:112px;padding:8px 10px;border-radius:10px;color:#fff}
 .big b{display:block;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -105,7 +105,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="sec">History: the lapse rate hour by hour</div>
   <div class="hnav"><button type="button" id="hback">‹ Earlier</button><div class="ph" id="htitle">Last 7 days</div><button type="button" id="hfwd" disabled>Later ›</button></div>
   <div id="hist">Loading…</div><div class="leg" id="hleg"></div>
-  <div class="note" style="margin-top:4px">The same number as at the top (checked stations, corrected, 700–5,600 ft), recorded every hour since Nov 29. Grey = night. Dots mark each day's highest value.</div>
+  <div class="note" style="margin-top:4px">The same number as at the top (checked stations, corrected, 700–5,600 ft), hourly since Oct 1 (Oct 1 – Nov 29 filled in from the NOAA MADIS archive). Grey = night. Dots mark each day's highest value between 9 am and 5 pm. Below: the SD day score for the same days.</div>
   <details class="more" style="border-top:1px solid var(--line);padding-top:10px;margin-top:14px"><summary>How the stations were checked</summary>
   <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
   <figcaption class="note" style="margin-top:6px">110 stations were compared with aircraft climbs at San Diego airport and the 4 pm balloon (Nov 29 – Dec 20). The 77 that tracked the free air steadily are used, each corrected for its time-of-day warmth (about +3 °C at midday in the sun); the rest are grey on the map. On days held out, the corrected lapse rate matched the aircraft to about ±0.4 °C per 1,000 ft. One county line: regions gave the same lapse rate. Tap to enlarge.</figcaption></figure>
@@ -113,6 +113,7 @@ details.more[open] summary::after{content:" ⌄"}
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
+<script src="scripts/sounding/foehn.js?v=202612152201"></script>
 <script>
 (() => {
   /* ---- profiles: height bands of three or more stations (NWS ids), low to high ---- */
@@ -576,6 +577,11 @@ details.more[open] summary::after{content:" ⌄"}
       const url = mock ? "data/lapse_history.json" : "https://raw.githubusercontent.com/sdflyingradar/radar/lapse-data/lapse_history.json?" + Date.now();
       H = (await (await fetch(url)).json()).hourly;
     } catch (e) { el.textContent = "No history yet."; back.disabled = true; return; }
+    /* the SD day score under the chart: as the radar said it on the day, and before that archive began, the
+       radar's replay from HRRR history (data/dayscore_replay.json) */
+    let DS = {};
+    try { const [a, b] = await Promise.all(["data/dayscore_replay.json", "data/dayscore.json"].map((u) => fetch(u + "?" + Date.now()).then((r) => r.json()).catch(() => ({}))));
+      DS = { ...a, ...b }; } catch (e) {}
     const pts = Object.entries(H).map(([k, v]) => [Date.parse(k + ":00:00Z"), v]).sort((a, b) => a[0] - b[0]);
     if (!pts.length) { el.textContent = "No history yet."; back.disabled = true; return; }
     const first = pts[0][0], WEEK = 7 * 864e5, TZ = "America/Los_Angeles";
@@ -585,7 +591,7 @@ details.more[open] summary::after{content:" ⌄"}
     const show = () => {
       const t1 = Date.now() - k * WEEK, t0 = t1 - WEEK;
       const P = pts.filter(([t]) => t >= t0 && t <= t1);
-      const W = 720, Hh = 230, L = 40, R = 8, T = 10, B = 34, y0 = -1, y1 = 3.5;
+      const W = 760, Hh = 230, L = 40, R = 14, T = 10, B = 34, y0 = -1, y1 = 3.5;
       const X = (t) => L + (t - t0) / WEEK * (W - L - R), Y = (v) => T + (y1 - Math.max(y0, Math.min(y1, v))) / (y1 - y0) * (Hh - T - B);
       let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Lapse rate by hour">`;
       /* class bands behind, faint */
@@ -604,12 +610,12 @@ details.more[open] summary::after{content:" ⌄"}
       let d = "", prev = null;
       for (const [t, v] of P) { d += `${prev && t - prev < 3 * 36e5 ? "L" : "M"}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; prev = t; }
       s += `<path d="${d}" fill="none" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>`;
-      /* each day's highest value: dot in its class colour, number above */
+      /* each day's highest value in the flying hours (9 am – 5 pm): dot in its class colour, number above */
       const days = {};
-      for (const [t, v] of P) { const dk = dkey(t); if (!days[dk] || v > days[dk][1]) days[dk] = [t, v]; }
+      for (const [t, v] of P) { const h = lh(t); if (h < 9 || h > 17) continue; const dk = dkey(t); if (!days[dk] || v > days[dk][1]) days[dk] = [t, v]; }
       for (const [t, v] of Object.values(days)) s += `<circle cx="${X(t)}" cy="${Y(v)}" r="3.6" fill="${lrc(v)[3]}" stroke="#111827" stroke-width="1"/><text x="${X(t)}" y="${Y(v) - 7}" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">${v.toFixed(1)}</text>`;
       s += `<text x="11" y="${T}" font-size="9.5" fill="#667085" transform="rotate(-90 11 ${T})" text-anchor="end">°C / 1,000 ft</text>`;
-      el.innerHTML = s + "</svg>";
+      el.innerHTML = s + "</svg>" + (typeof dayScoreSVG === "function" ? dayScoreSVG(DS, { t0, t1 }) : "");
       $("hleg").innerHTML = `${LR.map((r) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r[3]};opacity:.55;vertical-align:-1px;margin-right:4px"></i>${r[4]}</span>`).join("")}`;
       const f = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: TZ, month: "short", day: "numeric" });
       el.scrollLeft = el.scrollWidth;   /* phones: start at the newest end */
