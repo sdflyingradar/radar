@@ -108,7 +108,7 @@ details.more[open] summary::after{content:" ⌄"}
   <div class="note" style="margin-top:4px">The same number as at the top (checked stations, corrected, 700–5,600 ft), hourly since Oct 1 (Oct 1 – Nov 29 filled in from the NOAA MADIS archive). Grey = night. Dots mark each day's highest value between 9 am and 5 pm. Below: the SD day score for the same days.</div>
   <details class="more" style="border-top:1px solid var(--line);padding-top:10px;margin-top:14px"><summary>How the stations were checked</summary>
   <figure class="check" style="margin:0"><a href="assets/lapse_station_check.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/lapse_station_check.png?v=202612192305" alt="How the stations were picked and corrected" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff"></a>
-  <figcaption class="note" style="margin-top:6px">110 stations were compared with aircraft climbs at San Diego airport and the 4 pm balloon (Nov 29 – Dec 20). The 77 that tracked the free air steadily are used, each corrected for its time-of-day warmth (about +3 °C at midday in the sun); the rest are grey on the map. On days held out, the corrected lapse rate matched the aircraft to about ±0.4 °C per 1,000 ft. One county line: regions gave the same lapse rate. Tap to enlarge.</figcaption></figure>
+  <figcaption class="note" style="margin-top:6px">110 stations are checked every week against aircraft climbs at San Diego airport and the 4 pm balloon (now Oct 1 – Dec 18; climbs with a marine-layer inversion and faulty aircraft left out). The 75 that track the free air steadily are used, each corrected for its time-of-day warmth for that calendar month (larger in October than December); the rest are grey on the map. With the monthly corrections the station lapse rate matched the aircraft to about ±0.2 °C per 1,000 ft in Oct–Dec. One county line: regions gave the same lapse rate. The figure shows the first check (Nov 29 – Dec 20). Tap to enlarge.</figcaption></figure>
   </details>
 </div>
 <script src="scripts/sounding/core.js?v=202611162033"></script>
@@ -143,8 +143,10 @@ details.more[open] summary::after{content:" ⌄"}
   const offAt = (id, time) => {
     const e = CORR && CORR.stations[id]; if (!e || !e.off) return 0;
     const h = +new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/Los_Angeles" }).format(new Date(time));
+    const mo = new Intl.DateTimeFormat("en-US", { month: "numeric", timeZone: "America/Los_Angeles" }).format(new Date(time));
     const k = String(Math.min(17, Math.max(9, h)));
-    return e.off[k] != null ? e.off[k] : 0;
+    const o = (e.offm && e.offm[mo]) || e.off;      /* this month's offsets when the check has them, else all months */
+    return o[k] != null ? o[k] : (e.off[k] != null ? e.off[k] : 0);
   };
   const NAMES = Object.fromEntries(Object.entries(STN).map(([k, v]) => [k, v[0]]));
   const FT = 3.28084, MAXAGE = 90 * 60e3, OUT_C = 2.0;

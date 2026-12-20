@@ -14,17 +14,21 @@ CORR = json.load(open(os.path.join(HERE, "..", "..", "data", "lapse_corr.json"))
 LO, HI, MIN_N = 700, 5600, 12
 
 
-def pacific_hour(t):
-    """Local hour in San Diego (PDT from the 2nd Sunday of March to the 1st Sunday of November)."""
+def local(t):
+    """Local time in San Diego (PDT from the 2nd Sunday of March to the 1st Sunday of November)."""
     y = t.year
     m = datetime(y, 3, 8, 10, tzinfo=timezone.utc); m += timedelta(days=(6 - m.weekday()) % 7)
     n = datetime(y, 11, 1, 9, tzinfo=timezone.utc); n += timedelta(days=(6 - n.weekday()) % 7)
-    return (t + timedelta(hours=-7 if m <= t < n else -8)).hour
+    return t + timedelta(hours=-7 if m <= t < n else -8)
 
 
 def offset(sid, t):
-    off = (CORR.get(sid) or {}).get("off") or {}
-    return off.get(str(min(17, max(9, pacific_hour(t)))), 0.0)
+    """The station's offset for this local hour, from its own calendar month when the check has one."""
+    e = CORR.get(sid) or {}
+    off = e.get("off") or {}
+    o = (e.get("offm") or {}).get(str(local(t).month)) or off
+    k = str(min(17, max(9, local(t).hour)))
+    return o.get(k, off.get(k, 0.0))
 
 
 def lapse(points):

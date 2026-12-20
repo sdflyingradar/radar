@@ -1,0 +1,40 @@
+name: Lapse station check
+
+# Weekly: recheck every lapse station against the aircraft and balloon air (scripts/live/station_check.py) and
+# refresh data/lapse_corr.json, with its warmth offsets per calendar month, so each month of the year gets its own
+# correction as the data comes in. Balloons are cached on the 'lapse-data' branch.
+on:
+  schedule:
+    - cron: "41 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lapse-record
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: src
+      - name: The data branch
+        run: git clone -q --depth 1 --branch lapse-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rec
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -u src/scripts/live/station_check.py rec src/data/lapse_corr.json
+      - name: Commit
+        run: |
+          for d in rec src; do (cd $d && git config user.name "forecast-bot" && git config user.email "forecast-bot@users.noreply.github.com"); done
+          cd rec && git add -A balloons && (git diff --cached --quiet || git commit -qm "Balloon cache for the station check") && \
+            for i in 1 2 3; do git push -q origin HEAD:lapse-data && break; git pull -q --rebase origin lapse-data || true; sleep 5; done
+          cd ../src && git add data/lapse_corr.json && (git diff --cached --quiet && exit 0 || true) && \
+            git commit -qm "Lapse station check $(date -u +%Y-%m-%d)" && \
+            for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main || true; sleep 5; done
