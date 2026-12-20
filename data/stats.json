@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-20T18:49Z",
+ "generated": "2026-12-20T19:39Z",
  "week": {
-  "visits": 859,
-  "events": 671
+  "visits": 870,
+  "events": 678
  },
  "month": {
-  "visits": 4010,
-  "events": 3180
+  "visits": 4021,
+  "events": 3187
  },
  "daily": [
   {
@@ -127,17 +127,17 @@
   },
   {
    "day": "2026-12-20",
-   "n": 61
+   "n": 72
   }
  ],
  "today": {
-  "visits": 61
+  "visits": 72
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 752,
+   "count": 755,
    "event": true,
    "days": {
     "2026-11-20": 15,
@@ -170,13 +170,13 @@
     "2026-12-17": 33,
     "2026-12-18": 30,
     "2026-12-19": 21,
-    "2026-12-20": 11
+    "2026-12-20": 14
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 627,
+   "count": 628,
    "event": true,
    "days": {
     "2026-11-20": 12,
@@ -209,13 +209,13 @@
     "2026-12-17": 28,
     "2026-12-18": 22,
     "2026-12-19": 15,
-    "2026-12-20": 10
+    "2026-12-20": 11
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 584,
+   "count": 586,
    "event": false,
    "days": {
     "2026-11-20": 14,
@@ -248,7 +248,7 @@
     "2026-12-17": 22,
     "2026-12-18": 20,
     "2026-12-19": 17,
-    "2026-12-20": 9
+    "2026-12-20": 11
    }
   },
   {
@@ -332,7 +332,7 @@
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 292,
+   "count": 294,
    "event": true,
    "days": {
     "2026-11-20": 1,
@@ -365,7 +365,7 @@
     "2026-12-17": 15,
     "2026-12-18": 14,
     "2026-12-19": 11,
-    "2026-12-20": 4
+    "2026-12-20": 6
    }
   },
   {
@@ -449,7 +449,7 @@
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 188,
+   "count": 190,
    "event": false,
    "days": {
     "2026-11-20": 2,
@@ -482,13 +482,13 @@
     "2026-12-17": 11,
     "2026-12-18": 10,
     "2026-12-19": 5,
-    "2026-12-20": 2
+    "2026-12-20": 4
    }
   },
   {
    "path": "stay-3m",
    "title": "Stayed 3 min+",
-   "count": 74,
+   "count": 75,
    "event": true,
    "days": {
     "2026-11-20": 1,
@@ -518,7 +518,8 @@
     "2026-12-15": 2,
     "2026-12-16": 1,
     "2026-12-17": 4,
-    "2026-12-18": 1
+    "2026-12-18": 1,
+    "2026-12-20": 1
    }
   },
   {
@@ -649,7 +650,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 4007
+   "count": 4018
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -683,7 +684,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3684
+   "count": 3691
   },
   {
    "name": "Tablet",
@@ -691,7 +692,7 @@
   },
   {
    "name": "Computer",
-   "count": 616
+   "count": 620
   },
   {
    "name": "Large computer screen",
@@ -701,7 +702,7 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 2168
+   "count": 2175
   },
   {
    "name": "Android",
@@ -709,7 +710,7 @@
   },
   {
    "name": "macOS",
-   "count": 601
+   "count": 605
   },
   {
    "name": "Windows",
@@ -723,7 +724,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 4195
+   "count": 4206
   },
   {
    "name": "Germany",
