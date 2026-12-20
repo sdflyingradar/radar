@@ -53,6 +53,8 @@ details.more[open] summary::after{content:" ⌄"}
 .tl{flex:1;min-width:0}
 .tl b{display:block;font-size:17px;letter-spacing:-.01em}
 .tl span{display:block;font-size:12.5px;color:#475467;margin-top:3px;line-height:1.45}
+.tl .scale{font-size:11px;color:#98a2b3}
+.tl .scale em{font-style:normal;font-weight:600;white-space:nowrap}
 .sec{font-size:13px;font-weight:700;margin:16px 2px 8px;border-top:1px solid var(--line);padding-top:12px}
 .mapbox{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .mh{font-size:13px;font-weight:700;margin:0 2px 8px}
@@ -431,10 +433,10 @@ details.more[open] summary::after{content:" ⌄"}
     return o.join("");
   }
 
-  /* ---- the one number: lapse rate 700-5,600 ft from a straight line through the corrected stations ---- */
+  /* ---- the one number: lapse rate 1,000-5,000 ft from a straight line through the corrected stations ---- */
   function lineLapse(pts) {
-    const P = pts.filter((p) => p.h >= 700 && p.h <= 5600);
-    if (P.length < 12) return null;
+    const P = pts.filter((p) => p.h >= 1000 && p.h <= 5000);
+    if (P.length < 10) return null;
     const n = P.length, mh = P.reduce((s, p) => s + p.h, 0) / n, mt = P.reduce((s, p) => s + p.t, 0) / n;
     let a = 0, b = 0; P.forEach((p) => { a += (p.h - mh) * (p.t - mt); b += (p.h - mh) ** 2; });
     return b ? -a / b * 1000 : null;
@@ -497,11 +499,12 @@ details.more[open] summary::after{content:" ⌄"}
     $("map").innerHTML = mapSVG(prof, B);
     const v = verdict(B, S, prof);
     let trend = "";
-    if (lr != null && lr0 != null) { const d = lr - lr0; trend = Math.abs(d) < 0.15 ? "steady over the last hour" : d > 0 ? `steepening: ${d.toFixed(1)} more than an hour ago` : `flattening: ${(-d).toFixed(1)} less than an hour ago`; }
+    if (lr != null && lr0 != null) { const d = lr - lr0; trend = Math.abs(d) < 0.15 ? "steady" : d > 0 ? `↑ increasing (+${d.toFixed(1)} in the last hour)` : `↓ decreasing (−${(-d).toFixed(1)} in the last hour)`; }
     const bg = $("big");
     if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}</b><small>°C per 1,000 ft</small><i>${c[4]}</i>`; }
     else { bg.style.background = "#98a2b3"; bg.innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>too few</i>`; }
-    $("verdict").innerHTML = `<b>${v.b}</b><span>Lapse rate 700–5,600 ft across the county (3.0 = dry adiabat; 2.3+ thermals work well)${trend ? ` · ${trend}` : ""}<br>${v.s}</span>`;
+    const scale = LR.map((r) => `<em style="color:${ink(r[3])}">${r[4]} ${r[0] < -50 ? "<0" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</em>`).join(" · ");
+    $("verdict").innerHTML = `<b>${v.b}</b><span>1,000–5,000 ft${trend ? ` · ${trend}` : ""}</span><span class="scale">${scale}</span>`;
     $("chip").hidden = true;
     const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
     $("asof").textContent = `${got} of ${ids.length} checked stations, corrected for time of day · ${(prof.dropped || []).length} left out (grey) · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
