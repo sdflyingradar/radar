@@ -2,13 +2,13 @@
 kept station's warmth offset per local hour (9 am - 5 pm), per calendar month, so the sun's changing strength
 through the year gets its own correction.
 
-Reference air: aircraft climbs and descents at San Diego airport without an inversion below 1,800 m (profiles/*.json from profiles.py) within 45 min
+Reference air: aircraft climbs and descents at San Diego airport (above any inversion below 1,800 m) (profiles/*.json from profiles.py) within 45 min
 of a reading, interpolated to the station's height; and the 4 pm (00Z) Miramar balloon (Iowa Mesonet RAOB
 archive, cached in <rec>/balloons/) within 40 min.
 
 Offsets: a station's mean (station - air) per month and local hour; with fewer than 4 days in that month-hour,
-its offset over all months for that hour. Quality (over the last DAYS days): kept if at least 10 days, day-to-day
-scatter of the corrected reading against the other stations that hour <= 1.2 C, warm vs cold days within 0.8 C, r >= 0.85 with the aircraft, balloon
+its offset over all months for that hour. Quality (over the last DAYS days, a year): kept if at least 10 days, day-to-day
+scatter of the corrected reading against the other stations that hour <= 1.2 C in a typical month, warm vs cold days within 0.8 C, r >= 0.85 with the aircraft, balloon
 spread <= 1.6 C, midday offset under 4 C (the cuts of the first check, Dec 2026).
 
     python scripts/live/station_check.py <rec folder with obs/ and profiles/> [out json]"""
@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REC = sys.argv[1] if len(sys.argv) > 1 else "rec"
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "..", "data", "lapse_corr.json")
 ST = json.load(open(os.path.join(HERE, "stations.json")))
-DAYS = int(os.environ.get("CHECK_DAYS", 120))   # quality window
+DAYS = int(os.environ.get("CHECK_DAYS", 365))   # quality window
 HOURS = range(9, 18)
 CUT = dict(days=10, day_sd=1.2, warmcold=0.8, corr=0.85, bal_sd=1.6, noon=4.0)
 FT = 0.3048
@@ -53,23 +53,27 @@ def corr(x, y):
 prof = []
 for fn in sorted(glob.glob(os.path.join(REC, "profiles", "*.json"))):
     for p in json.load(open(fn)):
-        if p.get("ap") == "SAN" and p.get("lev"):
-            prof.append((datetime.strptime(p["t"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc), sorted(p["lev"])))
+        lev = sorted(([l[0], l[1]] for l in (p.get("lev") or []) if l[0] is not None and l[1] is not None), key=lambda l: l[0])   # some climbs lack a value
+        if p.get("ap") == "SAN" and len(lev) >= 2:
+            prof.append((datetime.strptime(p["t"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc), lev))
 
 
 
-def inverted(lev, top=1800, by=1.0):
-    """True if the air warms by more than `by` C going up anywhere below `top` m: a marine layer or subsidence
-    inversion. Over the coast that air is not what inland stations at the same height sit in, so such climbs are
-    left out of the reference."""
-    lo = None
-    for z, t, *_ in lev:
+def inv_top(lev, top=1800, by=1.0):
+    """Top of a marine-layer or subsidence inversion below `top` m (the air warms by more than `by` C going up):
+    the height of the warmest air under `top` m, else 0. Below that height the coastal air is not what inland
+    stations sit in (cool marine air under, or a sun-baked mixed layer inland), so a climb counts as the reference
+    only above it. On most summer days this leaves only the stations above the marine layer."""
+    lo = None; inv = False
+    for z, t in lev:
         if z > top:
             break
         lo = t if lo is None else min(lo, t)
-        if t - lo > by:
-            return True
-    return False
+        inv = inv or t - lo > by
+    if not inv:
+        return 0
+    below = [(t, z) for z, t in lev if z <= top]
+    return max(below)[1] if below else 0
 
 
 prof.sort(key=lambda x: x[0])
@@ -77,13 +81,15 @@ prof.sort(key=lambda x: x[0])
 # the other San Diego climbs within 3 hours, at 300 m and at 1,200 m
 for zq in (300, 1200):
     v = [(p[0], interp(p[1], zq)) for p in prof]
+    ts = [t for t, _ in v]
     good = []
     for i, (t, x) in enumerate(v):
-        near = [y for j, (u, y) in enumerate(v) if j != i and y is not None and abs((u - t).total_seconds()) <= 10800]
+        lo_, hi_ = bisect_left(ts, t - timedelta(hours=3)), bisect_left(ts, t + timedelta(hours=3, seconds=1))
+        near = [v[j][1] for j in range(lo_, hi_) if j != i and v[j][1] is not None]
         if x is None or len(near) < 3 or abs(x - median(near)) <= 4:
             good.append(prof[i])
     prof = good
-prof = [p for p in prof if not inverted(p[1])]
+prof = [(p[0], p[1], inv_top(p[1])) for p in prof]
 PT = [p[0] for p in prof]
 if not prof:
     sys.exit("no SAN aircraft profiles")
@@ -91,10 +97,10 @@ t_end = PT[-1]; t_start = t_end - timedelta(days=DAYS)
 
 
 def air_at(t, z):
-    """Free-air temperature at height z (m): the median of the SAN climbs within 45 min that reach it."""
+    """Free-air temperature at height z (m): the median of the SAN climbs within 45 min that reach it, above any inversion."""
     i = bisect_left(PT, t); vals = []
     for j in range(max(0, i - 40), min(len(prof), i + 40)):
-        if abs((PT[j] - t).total_seconds()) <= 2700:
+        if abs((PT[j] - t).total_seconds()) <= 2700 and z > prof[j][2] + 50:
             v = interp(prof[j][1], z)
             if v is not None:
                 vals.append(v)
@@ -138,7 +144,7 @@ for fn in sorted(glob.glob(os.path.join(REC, "obs", "*.csv"))):
                 rows[sid].append((t, lt, float(r["t_c"]), a))
         b0 = t.replace(minute=0, second=0) + (timedelta(hours=1) if t.minute >= 30 else timedelta())
         if b0.hour == 0 and abs((t - b0).total_seconds()) <= 2400 and b0 in bal:
-            bv = interp(bal[b0], z)
+            bv = interp(bal[b0], z) if z > inv_top(bal[b0]) + 50 else None
             if bv is not None:
                 brow[sid].append((lt, float(r["t_c"]), bv))
 
@@ -205,12 +211,27 @@ for sid, (R, off, offm) in S1.items():
         for t, lt, tc, a in Q:
             res[lt.date()].append(tc - a - o_at(sid, lt) - peer[lt.strftime("%Y-%m-%d %H")]); airday[lt.date()].append(a)
         dm = {d: mean(v) for d, v in res.items()}
-        day_sd = pstdev(list(dm.values()))
-        mid = median(mean(v) for v in airday.values())
-        warm = [dm[d] for d in dm if mean(airday[d]) >= mid]; cold = [dm[d] for d in dm if mean(airday[d]) < mid]
+        # day-to-day stray in a typical month: the median over months with 8+ days (seasons differ in how much
+        # the weather moves stations apart; a faulty station strays in every month)
+        bym = defaultdict(list)
+        for d, v in dm.items():
+            bym[(d.year, d.month)].append(v)
+        msd = [pstdev(v) for v in bym.values() if len(v) >= 8]
+        day_sd = median(msd) if msd else pstdev(list(dm.values()))
+        # warm vs cold days within each month (so summer vs winter is the monthly offsets' job, not a fault)
+        mmid = defaultdict(list)
+        for d, v in airday.items():
+            mmid[(d.year, d.month)].append(mean(v))
+        mmid = {k: median(v) for k, v in mmid.items()}
+        warm = [dm[d] for d in dm if mean(airday[d]) >= mmid[(d.year, d.month)]]
+        cold = [dm[d] for d in dm if mean(airday[d]) < mmid[(d.year, d.month)]]
         wc = mean(warm) - mean(cold) if warm and cold else 0.0
         r_ = corr([x[2] - o_at(sid, x[1]) for x in Q], [x[3] for x in Q])     # corrected reading vs the free air
-        B = [(tc - bv - o_at(sid, lt)) for lt, tc, bv in brow.get(sid, []) if lt.replace(tzinfo=timezone.utc) >= t_start - timedelta(hours=8)]
+        Bm = defaultdict(list)
+        for lt, tc, bv in brow.get(sid, []):
+            if lt.replace(tzinfo=timezone.utc) >= t_start - timedelta(hours=8):
+                Bm[(lt.year, lt.month)].append(tc - bv - o_at(sid, lt))
+        B = [x - mean(v) for v in Bm.values() if len(v) >= 3 for x in v]      # spread around each month's own mean
         bsd = pstdev(B) if len(B) >= 4 else None
         noon = min([max(abs(o.get("12", 0)), abs(o.get("13", 0))) for o in offm.values()] or [max(abs(off.get("12", 0)), abs(off.get("13", 0)))])
         rec.update(days=len(days), day_sd=round(day_sd, 2), warmcold=round(wc, 2), corr=round(r_, 3),
