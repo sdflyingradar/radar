@@ -1,9 +1,9 @@
 {
   "day": "2026-12-19",
   "label": "today",
-  "median_f": 75.0,
+  "median_f": 74.5,
   "p10_f": 72.3,
-  "p90_f": 76.0,
+  "p90_f": 75.6,
   "hrrr_f": 71.9,
   "members": 122,
   "models": [
@@ -15,5 +15,5 @@
   "lon": -120.57,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-12-20T01:09Z"
+  "fetched": "2026-12-20T06:10Z"
 }
