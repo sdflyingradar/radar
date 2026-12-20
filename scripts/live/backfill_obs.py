@@ -9,8 +9,10 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
-import netCDF4
+import threading
+
 import numpy as np
+import scipy.io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REC, MONTH = sys.argv[1], sys.argv[2]
@@ -20,6 +22,7 @@ UA = {"User-Agent": "sdflyingradar lapse backfill (github.com/sdflyingradar/rada
 y, m = map(int, MONTH.split("-"))
 t0 = datetime(y, m, 1, tzinfo=timezone.utc)
 t1 = datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=timezone.utc)
+LOCK = threading.Lock()
 best = {}    # (id, 'YYYY-MM-DDTHH') -> (|min-20|, time, t_c)
 
 
@@ -47,13 +50,12 @@ def madis(t):
     raw = get(f"https://madis-data.ncep.noaa.gov/madisPublic1/data/archive/{t:%Y/%m/%d}/LDAD/mesonet/netCDF/{t:%Y%m%d_%H}00.gz")
     if not raw:
         return []
-    with tempfile.NamedTemporaryFile(suffix=".nc") as f:
-        f.write(gzip.decompress(raw)); f.flush()
-        nc = netCDF4.Dataset(f.name)
-        ids = np.array([bytes(np.ma.filled(x, b" ")).decode(errors="ignore").strip("\x00 ") for x in nc.variables["stationId"][:]])
+    with LOCK:     # the files are netCDF3; read one at a time
+        nc = scipy.io.netcdf_file(io.BytesIO(gzip.decompress(raw)), "r", mmap=False)
+        ids = np.array([x.tobytes().decode(errors="ignore").strip("\x00 ") for x in nc.variables["stationId"][:]])
         msk = np.isin(ids, list(IDS))
-        T = np.ma.filled(nc.variables["temperature"][:], np.nan)[msk]
-        ot = np.ma.filled(nc.variables["observationTime"][:], np.nan)[msk]
+        T = np.array(nc.variables["temperature"][:], dtype=float)[msk]
+        ot = np.array(nc.variables["observationTime"][:], dtype=float)[msk]
         nc.close()
     return [(i, datetime.fromtimestamp(float(o), timezone.utc), float(x) - 273.15) for i, o, x in zip(ids[msk], ot, T)
             if np.isfinite(x) and np.isfinite(o) and 180 < x < 340]
