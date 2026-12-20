@@ -1,0 +1,82 @@
+name: Lapse backfill
+
+# By hand: fill months of station readings (NOAA MADIS + Iowa ASOS) and San Diego-area aircraft climbs (MADIS ACARS)
+# into the 'lapse-data' branch, so the weekly station check can learn a correction for every calendar month and the
+# thermal top can be compared with more flying days. One job per month, a few at a time.
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months, space-separated YYYY-MM"
+        required: true
+        default: "2026-01 2026-02 2026-03"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      months: ${{ steps.m.outputs.months }}
+    steps:
+      - id: m
+        run: echo "months=$(echo '${{ inputs.months }}' | python3 -c 'import sys,json; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  fill:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        month: ${{ fromJson(needs.plan.outputs.months) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q netCDF4 numpy
+      - name: Fetch
+        run: |
+          mkdir -p rec
+          python -u src/scripts/live/backfill_obs.py rec ${{ matrix.month }}
+          DATES=$(python3 -c "
+          from datetime import date, timedelta
+          y, m = map(int, '${{ matrix.month }}'.split('-')); d = date(y, m, 1); out = []
+          while d.month == m: out.append(str(d)); d += timedelta(days=1)
+          print(' '.join(out))")
+          python -u src/scripts/live/profiles.py rec $DATES
+      - name: Commit to lapse-data
+        run: |
+          git clone -q --depth 1 --branch lapse-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ld
+          cd ld && git config user.name "forecast-bot" && git config user.email "forecast-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            mkdir -p obs profiles
+            # merge: keep rows already on the branch, add the backfill's new hours
+            python3 - <<'EOF'
+          import csv, glob, os, shutil
+          for fn in glob.glob("../rec/obs/*.csv"):
+              dst = os.path.join("obs", os.path.basename(fn))
+              new = list(csv.reader(open(fn)))
+              if not os.path.exists(dst):
+                  shutil.copy(fn, dst); continue
+              old = list(csv.reader(open(dst))); have = {(r[0], r[1][:13]) for r in old[1:]}
+              rows = old[1:] + [r for r in new[1:] if (r[0], r[1][:13]) not in have]
+              with open(dst, "w", newline="") as g:
+                  w = csv.writer(g); w.writerow(old[0]); w.writerows(sorted(rows, key=lambda r: (r[1], r[0])))
+          for fn in glob.glob("../rec/profiles/*.json"):
+              dst = os.path.join("profiles", os.path.basename(fn))
+              if not os.path.exists(dst) or os.path.getsize(fn) > os.path.getsize(dst):
+                  shutil.copy(fn, dst)
+          EOF
+            git add -A obs profiles
+            git diff --cached --quiet && exit 0
+            git commit -qm "Lapse backfill ${{ matrix.month }}"
+            git push -q origin HEAD:lapse-data && exit 0
+            git fetch -q --depth 1 origin lapse-data && git reset -q --hard FETCH_HEAD; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
