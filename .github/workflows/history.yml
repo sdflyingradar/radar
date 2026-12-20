@@ -47,7 +47,11 @@ jobs:
           end="${{ inputs.end }}"; [ -z "$end" ] && end=$(date -u -d '3 days ago' +%F)
           git -C hist config user.name "forecast-bot"
           git -C hist config user.email "forecast-bot@users.noreply.github.com"
-          for round in 1 2 3 4 5 6; do
+          t0=$(date +%s)
+          for round in 1 2 3 4 5 6 7; do
+            # a round is ~45 min of fetching plus ~10 min of scoring and the save: no new round after 4 h 20 min,
+            # so the last save lands well before the job's 5 h 40 min limit
+            [ $(( $(date +%s) - t0 )) -gt 15600 ] && { echo "time: last round done, stopping"; break; }
             python -u scripts/history/hrrr_backfill.py "$start" "$end"
             python -u scripts/history/replay.py "$start" "$end" > /tmp/replay.log 2>&1 || true
             tail -3 /tmp/replay.log
