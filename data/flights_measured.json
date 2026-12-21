@@ -1,0 +1,3837 @@
+[
+{
+"date": "2021-01-26",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:48",
+"hours": 3.66,
+"near_max_ft": 4564,
+"max_dist_km": 83.5,
+"hourly": {
+"12": 3271,
+"13": 4564
+},
+"n_thermals": 37,
+"climb_med": 0.85,
+"climb_best": 2.67,
+"file": "2021-01-26-XTR-92D64CC98844-02.IGC"
+},
+{
+"date": "2021-03-16",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:29",
+"hours": 5.1,
+"near_max_ft": 4990,
+"max_dist_km": 107.8,
+"hourly": {
+"11": 4990,
+"12": 4616
+},
+"n_thermals": 45,
+"climb_med": 1.04,
+"climb_best": 2.29,
+"file": "2021-03-16-XFH-000-01.IGC"
+},
+{
+"date": "2021-03-16",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:04",
+"hours": 4.87,
+"near_max_ft": 4278,
+"max_dist_km": 83.1,
+"hourly": {
+"12": 4075,
+"13": 4278
+},
+"n_thermals": 44,
+"climb_med": 1.22,
+"climb_best": 1.84,
+"file": "2021-03-16-XFH-000-01 (1).IGC"
+},
+{
+"date": "2021-06-13",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "12:39",
+"hours": 3.78,
+"near_max_ft": 5787,
+"max_dist_km": 31.7,
+"hourly": {
+"12": 5243,
+"13": 5787,
+"14": 5715
+},
+"n_thermals": 41,
+"climb_med": 1.08,
+"climb_best": 1.99,
+"file": "b6f15893-2021-06-13-XFH-000-01.igc"
+},
+{
+"date": "2021-06-13",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "11:56",
+"hours": 3.55,
+"near_max_ft": 6024,
+"max_dist_km": 30.8,
+"hourly": {
+"11": 4150,
+"12": 4948,
+"13": 6024,
+"14": 5643
+},
+"n_thermals": 28,
+"climb_med": 1.34,
+"climb_best": 2.56,
+"file": "d29a9f00-2021-06-13-XCM-FXI-03.igc"
+},
+{
+"date": "2021-08-01",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:26",
+"hours": 6.88,
+"near_max_ft": 7917,
+"max_dist_km": 144.9,
+"hourly": {
+"11": 4314,
+"12": 7746,
+"13": 7917
+},
+"n_thermals": 60,
+"climb_med": 1.23,
+"climb_best": 2.77,
+"file": "2021-08-01-XTR-13501A55803E-01.IGC"
+},
+{
+"date": "2021-09-21",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:18",
+"hours": 6.39,
+"near_max_ft": 5548,
+"max_dist_km": 136.3,
+"hourly": {
+"12": 4806,
+"13": 5548
+},
+"n_thermals": 50,
+"climb_med": 0.99,
+"climb_best": 2.55,
+"file": "2021-09-21-XFH-000-02.IGC"
+},
+{
+"date": "2021-09-21",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:22",
+"hours": 4.98,
+"near_max_ft": 5059,
+"max_dist_km": 102.6,
+"hourly": {
+"12": 4485,
+"13": 5059
+},
+"n_thermals": 47,
+"climb_med": 1.18,
+"climb_best": 2.87,
+"file": "2021-09-21-XTR-A23C8B2A18A8-01.IGC"
+},
+{
+"date": "2021-10-10",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "12:40",
+"hours": 2.5,
+"near_max_ft": 5676,
+"max_dist_km": 33.5,
+"hourly": {
+"12": 4944,
+"13": 5676
+},
+"n_thermals": 23,
+"climb_med": 1.62,
+"climb_best": 8.82,
+"file": "88529782-2021-10-10-XCT-KCO-01.igc"
+},
+{
+"date": "2021-10-10",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "12:24",
+"hours": 2.3,
+"near_max_ft": 6496,
+"max_dist_km": 32.6,
+"hourly": {
+"12": 4987,
+"13": 6496
+},
+"n_thermals": 21,
+"climb_med": 1.6,
+"climb_best": 2.47,
+"file": "8d45cbc3-2021-10-10-XFH-000-01.igc"
+},
+{
+"date": "2022-03-06",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:28",
+"hours": 2.65,
+"near_max_ft": 4898,
+"max_dist_km": 40.2,
+"hourly": {
+"12": 4898
+},
+"n_thermals": 24,
+"climb_med": 1.02,
+"climb_best": 2.31,
+"file": "2022-03-06-XCT-DSO-01.igc"
+},
+{
+"date": "2022-03-24",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "11:52",
+"hours": 6.68,
+"near_max_ft": 5561,
+"max_dist_km": 105.1,
+"hourly": {
+"11": 2110,
+"12": 5561,
+"13": 4875
+},
+"n_thermals": 62,
+"climb_med": 0.89,
+"climb_best": 2.11,
+"file": "2022-03-24-XFH-000-01.IGC"
+},
+{
+"date": "2022-04-14",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:05",
+"hours": 1.22,
+"near_max_ft": 3091,
+"max_dist_km": 3.9,
+"hourly": {
+"17": 2244,
+"18": 3091
+},
+"n_thermals": 9,
+"climb_med": 1.05,
+"climb_best": 1.47,
+"file": "ZaK7wLcmZ2oAAAAAAAACFw__2022_04_15_Blossom_Valley_US.igc"
+},
+{
+"date": "2022-04-15",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:49",
+"hours": 1.59,
+"near_max_ft": 5292,
+"max_dist_km": 23.4,
+"hourly": {
+"12": 1562,
+"13": 5292
+},
+"n_thermals": 10,
+"climb_med": 1.62,
+"climb_best": 2.09,
+"file": "ZaK7wLcmZ2oAAAAAAAAB-A__2022_04_15_Blossom_Valley_US_2.igc"
+},
+{
+"date": "2022-05-30",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "14:50",
+"hours": 2.91,
+"near_max_ft": 6768,
+"max_dist_km": 13.9,
+"hourly": {
+"14": 5095,
+"15": 6768,
+"16": 5650,
+"17": 5617
+},
+"n_thermals": 25,
+"climb_med": 1.17,
+"climb_best": 2.1,
+"file": "a865d6c6-2022-05-30-XCS-AAA-02.igc"
+},
+{
+"date": "2022-10-09",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:34",
+"hours": 0.41,
+"near_max_ft": 2277,
+"max_dist_km": 0.7,
+"hourly": {
+"16": 2277
+},
+"n_thermals": 7,
+"climb_med": 0.7,
+"climb_best": 1.41,
+"file": "ZaK7wLcmZ2oAAAAAAAABng__2022_10_09_Blossom_Valley_US.igc"
+},
+{
+"date": "2022-10-09",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:09",
+"hours": 0.38,
+"near_max_ft": 1693,
+"max_dist_km": 0.7,
+"hourly": {
+"17": 1693
+},
+"n_thermals": 3,
+"climb_med": 0.6,
+"climb_best": 0.7,
+"file": "ZaK7wLcmZ2oAAAAAAAABmw__2022_10_10_Blossom_Valley_US.igc"
+},
+{
+"date": "2022-10-20",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:40",
+"hours": 2.03,
+"near_max_ft": 9331,
+"max_dist_km": 29.9,
+"hourly": {
+"12": 4491,
+"13": 9331
+},
+"n_thermals": 17,
+"climb_med": 1.12,
+"climb_best": 2.8,
+"file": "2022-10-20-XFH-000-01.IGC"
+},
+{
+"date": "2022-10-28",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:06",
+"hours": 3.65,
+"near_max_ft": 4606,
+"max_dist_km": 34.3,
+"hourly": {
+"12": 3986,
+"13": 4606
+},
+"n_thermals": 31,
+"climb_med": 1.12,
+"climb_best": 2.06,
+"file": "2022-10-28-XFH-000-01.IGC"
+},
+{
+"date": "2023-02-11",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "11:09",
+"hours": 1.83,
+"near_max_ft": 600,
+"max_dist_km": 2.7,
+"hourly": {
+"11": 600,
+"12": 338
+},
+"n_thermals": 8,
+"climb_med": 0.7,
+"climb_best": 1.0,
+"file": "ZaK7wLcmZ2oAAAAAAAABlQ__2023_02_11_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-02-12",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:41",
+"hours": 1.19,
+"near_max_ft": 4386,
+"max_dist_km": 14.1,
+"hourly": {
+"11": 1923,
+"12": 4386
+},
+"n_thermals": 8,
+"climb_med": 1.05,
+"climb_best": 1.61,
+"file": "ZaK7wLcmZ2oAAAAAAAABkg__2023_02_12_Little_Black_US.igc"
+},
+{
+"date": "2023-03-08",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "13:04",
+"hours": 1.08,
+"near_max_ft": 518,
+"max_dist_km": 2.3,
+"hourly": {
+"13": 518,
+"14": 328
+},
+"n_thermals": 4,
+"climb_med": 0.5,
+"climb_best": 0.52,
+"file": "ZaK7wLcmZ2oAAAAAAAABlw__2023_03_08_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-03-12",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "15:13",
+"hours": 0.62,
+"near_max_ft": 1388,
+"max_dist_km": 0.5,
+"hourly": {
+"15": 1388
+},
+"n_thermals": 3,
+"climb_med": 0.62,
+"climb_best": 0.72,
+"file": "ZaK7wLcmZ2oAAAAAAAABmQ__2023_03_12_Little_Black_US.igc"
+},
+{
+"date": "2023-03-23",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "16:45",
+"hours": 0.64,
+"near_max_ft": 925,
+"max_dist_km": 2.0,
+"hourly": {
+"16": 479,
+"17": 925
+},
+"n_thermals": 7,
+"climb_med": 0.57,
+"climb_best": 0.85,
+"file": "ZaK7wLcmZ2oAAAAAAAABiA__2023_03_23_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-03-23",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:31",
+"hours": 0.22,
+"near_max_ft": 486,
+"max_dist_km": 0.4,
+"hourly": {
+"15": 486
+},
+"n_thermals": 5,
+"climb_med": 0.5,
+"climb_best": 0.7,
+"file": "ZaK7wLcmZ2oAAAAAAAABiw__2023_03_23_Torrey_Pines_US_2.igc"
+},
+{
+"date": "2023-03-24",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "12:11",
+"hours": 0.46,
+"near_max_ft": 528,
+"max_dist_km": 2.3,
+"hourly": {
+"12": 528
+},
+"n_thermals": 4,
+"climb_med": 0.75,
+"climb_best": 0.8,
+"file": "ZaK7wLcmZ2oAAAAAAAABfQ__2023_03_24_Torrey_Pines_US_3.igc"
+},
+{
+"date": "2023-03-25",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:21",
+"hours": 2.69,
+"near_max_ft": 4649,
+"max_dist_km": 40.2,
+"hourly": {
+"11": 2618,
+"12": 4649
+},
+"n_thermals": 13,
+"climb_med": 1.2,
+"climb_best": 2.33,
+"file": "ZaK7wLcmZ2oAAAAAAAABjA__2023_03_25_Little_Black_US.igc"
+},
+{
+"date": "2023-03-31",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "13:00",
+"hours": 1.63,
+"near_max_ft": 4859,
+"max_dist_km": 30.9,
+"hourly": {
+"13": 4859
+},
+"n_thermals": 15,
+"climb_med": 1.02,
+"climb_best": 1.9,
+"file": "ZaK7wLcmZ2oAAAAAAAABdg__2023_03_31_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-04-14",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:48",
+"hours": 0.47,
+"near_max_ft": 410,
+"max_dist_km": 2.5,
+"hourly": {
+"15": 410,
+"16": 384
+},
+"n_thermals": 2,
+"climb_med": 0.52,
+"climb_best": 0.52,
+"file": "ZaK7wLcmZ2oAAAAAAAABcg__2023_04_14_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-04-18",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:27",
+"hours": 0.99,
+"near_max_ft": 1844,
+"max_dist_km": 1.0,
+"hourly": {
+"16": 1844,
+"17": 1368
+},
+"n_thermals": 12,
+"climb_med": 0.75,
+"climb_best": 1.2,
+"file": "ZaK7wLcmZ2oAAAAAAAABdA__2023_04_18_Little_Black_US.igc"
+},
+{
+"date": "2023-04-27",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:37",
+"hours": 0.83,
+"near_max_ft": 3002,
+"max_dist_km": 3.8,
+"hourly": {
+"15": 2136,
+"16": 3002
+},
+"n_thermals": 12,
+"climb_med": 1.03,
+"climb_best": 1.23,
+"file": "ZaK7wLcmZ2oAAAAAAAABeA__2023_04_27_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-05-02",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:00",
+"hours": 1.47,
+"near_max_ft": 3383,
+"max_dist_km": 4.0,
+"hourly": {
+"17": 2910,
+"18": 3383
+},
+"n_thermals": 18,
+"climb_med": 0.73,
+"climb_best": 2.19,
+"file": "ZaK7wLcmZ2oAAAAAAAABfA__2023_05_03_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-05-05",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:48",
+"hours": 1.74,
+"near_max_ft": 469,
+"max_dist_km": 2.7,
+"hourly": {
+"15": 381,
+"16": 466,
+"17": 469
+},
+"n_thermals": 14,
+"climb_med": 0.52,
+"climb_best": 0.68,
+"file": "ZaK7wLcmZ2oAAAAAAAABYw__2023_05_05_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-05-11",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "18:00",
+"hours": 0.66,
+"near_max_ft": 594,
+"max_dist_km": 2.8,
+"hourly": {
+"18": 594
+},
+"n_thermals": 4,
+"climb_med": 0.51,
+"climb_best": 0.66,
+"file": "ZaK7wLcmZ2oAAAAAAAABZw__2023_05_12_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-05-28",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:13",
+"hours": 1.02,
+"near_max_ft": 2543,
+"max_dist_km": 1.5,
+"hourly": {
+"17": 2543,
+"18": 1841
+},
+"n_thermals": 14,
+"climb_med": 0.62,
+"climb_best": 0.97,
+"file": "ZaK7wLcmZ2oAAAAAAAABcQ__2023_05_29_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-06-03",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:01",
+"hours": 0.6,
+"near_max_ft": 1594,
+"max_dist_km": 0.9,
+"hourly": {
+"17": 1594
+},
+"n_thermals": 5,
+"climb_med": 0.7,
+"climb_best": 1.33,
+"file": "ZaK7wLcmZ2oAAAAAAAABaQ__2023_06_04_Little_Black_US.igc"
+},
+{
+"date": "2023-06-07",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:03",
+"hours": 0.33,
+"near_max_ft": 1220,
+"max_dist_km": 0.4,
+"hourly": {
+"17": 1220
+},
+"n_thermals": 3,
+"climb_med": 0.48,
+"climb_best": 0.95,
+"file": "ZaK7wLcmZ2oAAAAAAAABbQ__2023_06_08_Little_Black_US.igc"
+},
+{
+"date": "2023-06-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:54",
+"hours": 1.22,
+"near_max_ft": 2001,
+"max_dist_km": 1.3,
+"hourly": {
+"17": 1512,
+"18": 2001,
+"19": 1211
+},
+"n_thermals": 15,
+"climb_med": 0.62,
+"climb_best": 1.18,
+"file": "ZaK7wLcmZ2oAAAAAAAABWA__2023_06_09_Little_Black_US.igc"
+},
+{
+"date": "2023-06-09",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:34",
+"hours": 0.6,
+"near_max_ft": 1401,
+"max_dist_km": 0.7,
+"hourly": {
+"17": 1401,
+"18": 1365
+},
+"n_thermals": 2,
+"climb_med": 0.71,
+"climb_best": 0.71,
+"file": "ZaK7wLcmZ2oAAAAAAAABWQ__2023_06_10_Little_Black_US.igc"
+},
+{
+"date": "2023-06-16",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:57",
+"hours": 0.19,
+"near_max_ft": 1129,
+"max_dist_km": 0.4,
+"hourly": {
+"17": 1115,
+"18": 1129
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABXg__2023_06_17_Little_Black_US.igc"
+},
+{
+"date": "2023-08-11",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:50",
+"hours": 4.19,
+"near_max_ft": 6339,
+"max_dist_km": 31.7,
+"hourly": {
+"11": 4295,
+"12": 5899,
+"13": 6119,
+"15": 6339,
+"16": 1414
+},
+"n_thermals": 51,
+"climb_med": 1.18,
+"climb_best": 2.89,
+"file": "2023-08-11-XFH-000-02.IGC"
+},
+{
+"date": "2023-08-18",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:22",
+"hours": 1.34,
+"near_max_ft": 2956,
+"max_dist_km": 4.2,
+"hourly": {
+"16": 2956,
+"17": 2723
+},
+"n_thermals": 13,
+"climb_med": 0.75,
+"climb_best": 1.04,
+"file": "ZaK7wLcmZ2oAAAAAAAABVQ__2023_08_18_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-08-18",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:44",
+"hours": 0.21,
+"near_max_ft": 1709,
+"max_dist_km": 0.5,
+"hourly": {
+"17": 1709
+},
+"n_thermals": 2,
+"climb_med": 0.72,
+"climb_best": 0.72,
+"file": "ZaK7wLcmZ2oAAAAAAAABSQ__2023_08_19_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-08-26",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:30",
+"hours": 0.1,
+"near_max_ft": 1168,
+"max_dist_km": 0.4,
+"hourly": {
+"17": 1168
+},
+"n_thermals": 1,
+"climb_med": 0.45,
+"climb_best": 0.45,
+"file": "ZaK7wLcmZ2oAAAAAAAABPQ__2023_08_27_Little_Black_US.igc"
+},
+{
+"date": "2023-08-27",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:32",
+"hours": 1.86,
+"near_max_ft": 5059,
+"max_dist_km": 4.8,
+"hourly": {
+"11": 3589,
+"12": 4219,
+"13": 5059
+},
+"n_thermals": 23,
+"climb_med": 0.87,
+"climb_best": 1.68,
+"file": "ZaK7wLcmZ2oAAAAAAAABOQ__2023_08_27_Elsinore_CA_US.igc"
+},
+{
+"date": "2023-09-02",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:18",
+"hours": 0.54,
+"near_max_ft": 2940,
+"max_dist_km": 1.4,
+"hourly": {
+"16": 2940
+},
+"n_thermals": 6,
+"climb_med": 0.9,
+"climb_best": 1.03,
+"file": "ZaK7wLcmZ2oAAAAAAAABNg__2023_09_02_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-09-02",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:20",
+"hours": 0.43,
+"near_max_ft": 2789,
+"max_dist_km": 2.0,
+"hourly": {
+"17": 2789
+},
+"n_thermals": 3,
+"climb_med": 0.6,
+"climb_best": 0.85,
+"file": "ZaK7wLcmZ2oAAAAAAAABOg__2023_09_03_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-09-04",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:32",
+"hours": 0.53,
+"near_max_ft": 2425,
+"max_dist_km": 2.2,
+"hourly": {
+"16": 2425,
+"17": 1220
+},
+"n_thermals": 8,
+"climb_med": 0.95,
+"climb_best": 1.77,
+"file": "ZaK7wLcmZ2oAAAAAAAABQQ__2023_09_04_Little_Black_US_2.igc"
+},
+{
+"date": "2023-09-04",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:44",
+"hours": 0.47,
+"near_max_ft": 2451,
+"max_dist_km": 4.7,
+"hourly": {
+"11": 1864,
+"12": 2451
+},
+"n_thermals": 4,
+"climb_med": 1.15,
+"climb_best": 1.55,
+"file": "ZaK7wLcmZ2oAAAAAAAABNw__2023_09_04_Little_Black_US.igc"
+},
+{
+"date": "2023-09-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:03",
+"hours": 0.06,
+"near_max_ft": 1175,
+"max_dist_km": 0.4,
+"hourly": {
+"17": 1175
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABLg__2023_09_09_Little_Black_US.igc"
+},
+{
+"date": "2023-09-13",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:16",
+"hours": 0.36,
+"near_max_ft": 463,
+"max_dist_km": 2.5,
+"hourly": {
+"14": 463
+},
+"n_thermals": 2,
+"climb_med": 0.62,
+"climb_best": 0.62,
+"file": "ZaK7wLcmZ2oAAAAAAAABLA__2023_09_13_Torrey_Pines_US.igc"
+},
+{
+"date": "2023-09-19",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:02",
+"hours": 0.29,
+"near_max_ft": 1217,
+"max_dist_km": 0.5,
+"hourly": {
+"17": 1217
+},
+"n_thermals": 1,
+"climb_med": 0.65,
+"climb_best": 0.65,
+"file": "ZaK7wLcmZ2oAAAAAAAABKQ__2023_09_20_Little_Black_US.igc"
+},
+{
+"date": "2023-09-20",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "10:45",
+"hours": 5.4,
+"near_max_ft": 4206,
+"max_dist_km": 112.2,
+"hourly": {
+"10": 2959,
+"11": 4206
+},
+"n_thermals": 63,
+"climb_med": 1.05,
+"climb_best": 2.2,
+"file": "2023-09-20-XFH-000-01.IGC"
+},
+{
+"date": "2023-09-29",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "15:51",
+"hours": 1.73,
+"near_max_ft": 2287,
+"max_dist_km": 3.0,
+"hourly": {
+"15": 1591,
+"16": 2287,
+"17": 2073
+},
+"n_thermals": 28,
+"climb_med": 0.67,
+"climb_best": 1.8,
+"file": "ZaK7wLcmZ2oAAAAAAAABMQ__2023_09_29_Little_Black_US.igc"
+},
+{
+"date": "2023-10-01",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:43",
+"hours": 3.86,
+"near_max_ft": 4596,
+"max_dist_km": 43.4,
+"hourly": {
+"12": 2930,
+"13": 4596
+},
+"n_thermals": 35,
+"climb_med": 1.32,
+"climb_best": 3.14,
+"file": "2023-10-01-XFH-000-02.IGC"
+},
+{
+"date": "2023-10-28",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:03",
+"hours": 1.29,
+"near_max_ft": 4324,
+"max_dist_km": 5.3,
+"hourly": {
+"15": 4324,
+"16": 2976
+},
+"n_thermals": 15,
+"climb_med": 0.93,
+"climb_best": 1.66,
+"file": "ZaK7wLcmZ2oAAAAAAAABNQ__2023_10_28_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-11-14",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "11:39",
+"hours": 0.42,
+"near_max_ft": 2031,
+"max_dist_km": 2.4,
+"hourly": {
+"11": 2031,
+"12": 906
+},
+"n_thermals": 4,
+"climb_med": 0.55,
+"climb_best": 0.74,
+"file": "ZaK7wLcmZ2oAAAAAAAABJg__2023_11_14_Blossom_Valley_US.igc"
+},
+{
+"date": "2023-11-14",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "11:26",
+"hours": 0.16,
+"near_max_ft": 1663,
+"max_dist_km": 0.4,
+"hourly": {
+"11": 1663
+},
+"n_thermals": 1,
+"climb_med": 0.67,
+"climb_best": 0.67,
+"file": "ZaK7wLcmZ2oAAAAAAAABIw__2023_11_14_Blossom_Valley_US_2.igc"
+},
+{
+"date": "2023-11-16",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "14:45",
+"hours": 0.07,
+"near_max_ft": 1142,
+"max_dist_km": 0.4,
+"hourly": {
+"14": 1142
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABJA__2023_11_16_Little_Black_US.igc"
+},
+{
+"date": "2023-11-18",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "13:11",
+"hours": 0.51,
+"near_max_ft": 1319,
+"max_dist_km": 0.7,
+"hourly": {
+"13": 1319
+},
+"n_thermals": 3,
+"climb_med": 0.53,
+"climb_best": 0.64,
+"file": "ZaK7wLcmZ2oAAAAAAAABFQ__2023_11_18_Little_Black_US.igc"
+},
+{
+"date": "2023-11-19",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:39",
+"hours": 0.95,
+"near_max_ft": 3100,
+"max_dist_km": 12.8,
+"hourly": {
+"12": 2684,
+"13": 3100
+},
+"n_thermals": 10,
+"climb_med": 0.98,
+"climb_best": 1.66,
+"file": "ZaK7wLcmZ2oAAAAAAAABGg__2023_11_19_Little_Black_US.igc"
+},
+{
+"date": "2023-12-01",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "13:33",
+"hours": 1.36,
+"near_max_ft": 6240,
+"max_dist_km": 5.1,
+"hourly": {
+"13": 5128,
+"14": 6240
+},
+"n_thermals": 13,
+"climb_med": 1.01,
+"climb_best": 2.09,
+"file": "2023-12-01-XCT-KDO-21.igc"
+},
+{
+"date": "2023-12-07",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:11",
+"hours": 0.12,
+"near_max_ft": 1168,
+"max_dist_km": 0.3,
+"hourly": {
+"12": 1168
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABEw__2023_12_07_Little_Black_US.igc"
+},
+{
+"date": "2023-12-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:56",
+"hours": 0.44,
+"near_max_ft": 2208,
+"max_dist_km": 1.3,
+"hourly": {
+"12": 1312,
+"13": 2208
+},
+"n_thermals": 2,
+"climb_med": 1.07,
+"climb_best": 1.07,
+"file": "ZaK7wLcmZ2oAAAAAAAABGQ__2023_12_08_Little_Black_US.igc"
+},
+{
+"date": "2023-12-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:49",
+"hours": 0.28,
+"near_max_ft": 1457,
+"max_dist_km": 0.6,
+"hourly": {
+"11": 1457,
+"12": 1132
+},
+"n_thermals": 4,
+"climb_med": 0.75,
+"climb_best": 0.75,
+"file": "ZaK7wLcmZ2oAAAAAAAAA-Q__2023_12_08_Little_Black_US_2.igc"
+},
+{
+"date": "2023-12-30",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:47",
+"hours": 0.72,
+"near_max_ft": 673,
+"max_dist_km": 2.4,
+"hourly": {
+"14": 551,
+"15": 673
+},
+"n_thermals": 1,
+"climb_med": 0.53,
+"climb_best": 0.53,
+"file": "ZaK7wLcmZ2oAAAAAAAAA9w__2023_12_30_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-01-01",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:47",
+"hours": 0.45,
+"near_max_ft": 614,
+"max_dist_km": 2.1,
+"hourly": {
+"14": 610,
+"15": 614
+},
+"n_thermals": 1,
+"climb_med": 0.4,
+"climb_best": 0.4,
+"file": "ZaK7wLcmZ2oAAAAAAAABAw__2024_01_01_Torrey_Pines_US_2.igc"
+},
+{
+"date": "2024-01-01",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "13:52",
+"hours": 0.31,
+"near_max_ft": 492,
+"max_dist_km": 1.4,
+"hourly": {
+"13": 456,
+"14": 492
+},
+"n_thermals": 1,
+"climb_med": 0.68,
+"climb_best": 0.68,
+"file": "ZaK7wLcmZ2oAAAAAAAAA_Q__2024_01_01_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-02-09",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:59",
+"hours": 0.21,
+"near_max_ft": 472,
+"max_dist_km": 1.3,
+"hourly": {
+"15": 295,
+"16": 472
+},
+"n_thermals": 1,
+"climb_med": 0.6,
+"climb_best": 0.6,
+"file": "ZaK7wLcmZ2oAAAAAAAAA9A__2024_02_09_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-02-10",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "13:21",
+"hours": 1.09,
+"near_max_ft": 2352,
+"max_dist_km": 0.9,
+"hourly": {
+"13": 2352,
+"14": 1982
+},
+"n_thermals": 10,
+"climb_med": 0.83,
+"climb_best": 1.68,
+"file": "ZaK7wLcmZ2oAAAAAAAAA5g__2024_02_10_Little_Black_US.igc"
+},
+{
+"date": "2024-02-13",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "16:10",
+"hours": 0.36,
+"near_max_ft": 525,
+"max_dist_km": 2.0,
+"hourly": {
+"16": 525
+},
+"n_thermals": 1,
+"climb_med": 0.53,
+"climb_best": 0.53,
+"file": "ZaK7wLcmZ2oAAAAAAAAA6A__2024_02_14_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-02-16",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:12",
+"hours": 0.44,
+"near_max_ft": 348,
+"max_dist_km": 1.0,
+"hourly": {
+"15": 348
+},
+"n_thermals": 1,
+"climb_med": 0.45,
+"climb_best": 0.45,
+"file": "ZaK7wLcmZ2oAAAAAAAAA4Q__2024_02_16_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-02-18",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "13:41",
+"hours": 0.21,
+"near_max_ft": 515,
+"max_dist_km": 1.3,
+"hourly": {
+"13": 515
+},
+"n_thermals": 1,
+"climb_med": 0.57,
+"climb_best": 0.57,
+"file": "ZaK7wLcmZ2oAAAAAAAAA2g__2024_02_18_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-02-25",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "13:34",
+"hours": 0.4,
+"near_max_ft": 1365,
+"max_dist_km": 0.6,
+"hourly": {
+"13": 1365
+},
+"n_thermals": 2,
+"climb_med": 0.72,
+"climb_best": 0.72,
+"file": "ZaK7wLcmZ2oAAAAAAAAA3g__2024_02_25_Little_Black_US.igc"
+},
+{
+"date": "2024-02-27",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "14:02",
+"hours": 0.11,
+"near_max_ft": 1129,
+"max_dist_km": 0.4,
+"hourly": {
+"14": 1129
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAA2A__2024_02_27_Little_Black_US.igc"
+},
+{
+"date": "2024-02-27",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:45",
+"hours": 0.65,
+"near_max_ft": 673,
+"max_dist_km": 2.9,
+"hourly": {
+"15": 440,
+"16": 673
+},
+"n_thermals": 7,
+"climb_med": 0.57,
+"climb_best": 1.07,
+"file": "ZaK7wLcmZ2oAAAAAAAAA1Q__2024_02_27_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-02-27",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "16:44",
+"hours": 0.06,
+"near_max_ft": 400,
+"max_dist_km": 0.2,
+"hourly": {
+"16": 400
+},
+"n_thermals": 1,
+"climb_med": 0.39,
+"climb_best": 0.39,
+"file": "ZaK7wLcmZ2oAAAAAAAAA1g__2024_02_28_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-03-09",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:13",
+"hours": 3.12,
+"near_max_ft": 4236,
+"max_dist_km": 80.5,
+"hourly": {
+"12": 4236
+},
+"n_thermals": 29,
+"climb_med": 1.17,
+"climb_best": 2.11,
+"file": "2024-03-09-XFH-000-02.IGC"
+},
+{
+"date": "2024-03-10",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "13:59",
+"hours": 1.88,
+"near_max_ft": 5719,
+"max_dist_km": 31.4,
+"hourly": {
+"13": 1302,
+"14": 5719
+},
+"n_thermals": 19,
+"climb_med": 0.99,
+"climb_best": 2.74,
+"file": "ZaK7wLcmZ2oAAAAAAAAA0Q__2024_03_10_Blossom_Valley_US.igc"
+},
+{
+"date": "2024-03-13",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "16:58",
+"hours": 1.18,
+"near_max_ft": 538,
+"max_dist_km": 2.8,
+"hourly": {
+"16": 354,
+"17": 538,
+"18": 512
+},
+"n_thermals": 9,
+"climb_med": 0.45,
+"climb_best": 0.62,
+"file": "ZaK7wLcmZ2oAAAAAAAAAzg__2024_03_13_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-03-15",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:46",
+"hours": 0.06,
+"near_max_ft": 1119,
+"max_dist_km": 0.4,
+"hourly": {
+"11": 1119
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAAyQ__2024_03_15_Little_Black_US.igc"
+},
+{
+"date": "2024-03-17",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:13",
+"hours": 0.95,
+"near_max_ft": 2638,
+"max_dist_km": 5.7,
+"hourly": {
+"12": 2638,
+"13": 2457
+},
+"n_thermals": 12,
+"climb_med": 0.75,
+"climb_best": 1.38,
+"file": "ZaK7wLcmZ2oAAAAAAAAA0g__2024_03_17_Little_Black_US.igc"
+},
+{
+"date": "2024-03-22",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:29",
+"hours": 1.62,
+"near_max_ft": 4390,
+"max_dist_km": 5.1,
+"hourly": {
+"15": 3766,
+"16": 4390,
+"17": 2303
+},
+"n_thermals": 19,
+"climb_med": 0.86,
+"climb_best": 1.8,
+"file": "ZaK7wLcmZ2oAAAAAAAAAzA__2024_03_22_Blossom_Valley_US.igc"
+},
+{
+"date": "2024-03-22",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:28",
+"hours": 0.18,
+"near_max_ft": 1591,
+"max_dist_km": 0.4,
+"hourly": {
+"17": 1591
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAA1A__2024_03_23_Blossom_Valley_US.igc"
+},
+{
+"date": "2024-03-27",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:08",
+"hours": 1.22,
+"near_max_ft": 3379,
+"max_dist_km": 4.8,
+"hourly": {
+"16": 2651,
+"17": 3379
+},
+"n_thermals": 10,
+"climb_med": 0.76,
+"climb_best": 1.44,
+"file": "ZaK7wLcmZ2oAAAAAAAAAxw__2024_03_27_Blossom_Valley_US.igc"
+},
+{
+"date": "2024-03-29",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:18",
+"hours": 0.93,
+"near_max_ft": 3054,
+"max_dist_km": 2.2,
+"hourly": {
+"11": 3054,
+"12": 2434
+},
+"n_thermals": 11,
+"climb_med": 0.81,
+"climb_best": 1.87,
+"file": "ZaK7wLcmZ2oAAAAAAAAAug__2024_03_29_Little_Black_US.igc"
+},
+{
+"date": "2024-03-29",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:15",
+"hours": 0.7,
+"near_max_ft": 643,
+"max_dist_km": 2.5,
+"hourly": {
+"14": 643
+},
+"n_thermals": 9,
+"climb_med": 0.62,
+"climb_best": 0.85,
+"file": "ZaK7wLcmZ2oAAAAAAAAAvg__2024_03_29_Torrey_Pines_US.igc"
+},
+{
+"date": "2024-04-01",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:16",
+"hours": 0.24,
+"near_max_ft": 1529,
+"max_dist_km": 1.2,
+"hourly": {
+"11": 1529
+},
+"n_thermals": 1,
+"climb_med": 0.97,
+"climb_best": 0.97,
+"file": "ZaK7wLcmZ2oAAAAAAAAArA__2024_04_01_Little_Black_US.igc"
+},
+{
+"date": "2024-04-01",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:11",
+"hours": 0.13,
+"near_max_ft": 1217,
+"max_dist_km": 0.5,
+"hourly": {
+"12": 1217
+},
+"n_thermals": 1,
+"climb_med": 0.43,
+"climb_best": 0.43,
+"file": "ZaK7wLcmZ2oAAAAAAAAAsA__2024_04_01_Little_Black_US_2.igc"
+},
+{
+"date": "2024-04-06",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "14:05",
+"hours": 2.24,
+"near_max_ft": 5823,
+"max_dist_km": 21.8,
+"hourly": {
+"14": 4167,
+"15": 5823
+},
+"n_thermals": 24,
+"climb_med": 1.11,
+"climb_best": 1.85,
+"file": "2024-04-06-XCT-QMU-21.igc"
+},
+{
+"date": "2024-04-06",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:58",
+"hours": 2.83,
+"near_max_ft": 4928,
+"max_dist_km": 42.1,
+"hourly": {
+"12": 1493,
+"13": 4928
+},
+"n_thermals": 25,
+"climb_med": 1.04,
+"climb_best": 2.74,
+"file": "ZaK7wLcmZ2oAAAAAAAAAwg__2024_04_06_Little_Black_US.igc"
+},
+{
+"date": "2024-04-21",
+"site": "lagunahorse",
+"launch": "Horse",
+"launch_ft": 4540,
+"kind": "convergence",
+"takeoff_local": "13:14",
+"hours": 3.76,
+"near_max_ft": 9570,
+"max_dist_km": 78.5,
+"hourly": {
+"13": 9570,
+"14": 8921
+},
+"n_thermals": 27,
+"climb_med": 0.93,
+"climb_best": 1.96,
+"file": "2024-04-21-XFH-000-01.IGC"
+},
+{
+"date": "2024-04-28",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:52",
+"hours": 1.82,
+"near_max_ft": 5915,
+"max_dist_km": 30.9,
+"hourly": {
+"12": 2556,
+"13": 5915
+},
+"n_thermals": 15,
+"climb_med": 1.2,
+"climb_best": 2.02,
+"file": "ZaK7wLcmZ2oAAAAAAAAAmw__2024_04_28_Blossom_Valley_US.igc"
+},
+{
+"date": "2024-05-19",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:22",
+"hours": 0.54,
+"near_max_ft": 505,
+"max_dist_km": 2.0,
+"hourly": {
+"14": 505
+},
+"n_thermals": 5,
+"climb_med": 0.47,
+"climb_best": 0.55,
+"file": "ZaK7wLcmZ2oAAAAAAAABpQ__2024_05_19_Torrey_Pines_Gliderport_2.igc"
+},
+{
+"date": "2024-05-19",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "12:05",
+"hours": 0.49,
+"near_max_ft": 712,
+"max_dist_km": 2.0,
+"hourly": {
+"12": 712
+},
+"n_thermals": 4,
+"climb_med": 0.62,
+"climb_best": 0.65,
+"file": "ZaK7wLcmZ2oAAAAAAAABpA__2024_05_19_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2024-05-27",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "13:20",
+"hours": 0.6,
+"near_max_ft": 768,
+"max_dist_km": 2.7,
+"hourly": {
+"13": 768
+},
+"n_thermals": 6,
+"climb_med": 0.59,
+"climb_best": 0.65,
+"file": "ZaK7wLcmZ2oAAAAAAAABlg__2024_05_27_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2024-07-25",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "12:06",
+"hours": 3.89,
+"near_max_ft": 6060,
+"max_dist_km": 108.2,
+"hourly": {
+"12": 6060,
+"13": 3891
+},
+"n_thermals": 38,
+"climb_med": 1.16,
+"climb_best": 3.59,
+"file": "2024-07-25-XNA-160025-01.igc"
+},
+{
+"date": "2024-07-28",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "12:27",
+"hours": 4.43,
+"near_max_ft": 6496,
+"max_dist_km": 15.7,
+"hourly": {
+"12": 5794,
+"13": 5528,
+"14": 6070,
+"15": 6496,
+"16": 5203
+},
+"n_thermals": 59,
+"climb_med": 1.12,
+"climb_best": 2.5,
+"file": "5b658e3c-2024-07-28-XCT-OWH-03.igc"
+},
+{
+"date": "2024-08-01",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "16:11",
+"hours": 0.89,
+"near_max_ft": 384,
+"max_dist_km": 2.1,
+"hourly": {
+"16": 384,
+"17": 269
+},
+"n_thermals": 2,
+"climb_med": 0.4,
+"climb_best": 0.4,
+"file": "ZaK7wLcmZ2oAAAAAAAABcA__2024_08_01_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2024-08-04",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:27",
+"hours": 0.84,
+"near_max_ft": 2972,
+"max_dist_km": 4.3,
+"hourly": {
+"17": 2972,
+"18": 1978
+},
+"n_thermals": 8,
+"climb_med": 0.88,
+"climb_best": 1.2,
+"file": "ZaK7wLcmZ2oAAAAAAAABbA__2024_08_04_Blossom_Valley.igc"
+},
+{
+"date": "2024-08-04",
+"site": "lagunahorse",
+"launch": "Laguna",
+"launch_ft": 5630,
+"kind": "convergence",
+"takeoff_local": "10:58",
+"hours": 5.07,
+"near_max_ft": 7221,
+"max_dist_km": 92.8,
+"hourly": {
+"10": 6060,
+"11": 7221
+},
+"n_thermals": 43,
+"climb_med": 1.25,
+"climb_best": 2.86,
+"file": "2024-08-04-XCT-OWH-17.igc"
+},
+{
+"date": "2024-08-18",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:36",
+"hours": 0.6,
+"near_max_ft": 1594,
+"max_dist_km": 1.0,
+"hourly": {
+"16": 1594,
+"17": 1499
+},
+"n_thermals": 6,
+"climb_med": 0.8,
+"climb_best": 0.93,
+"file": "ZaK7wLcmZ2oAAAAAAAABaw__2024_08_18_Little_Black.igc"
+},
+{
+"date": "2024-08-22",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "16:19",
+"hours": 0.68,
+"near_max_ft": 417,
+"max_dist_km": 2.4,
+"hourly": {
+"16": 417
+},
+"n_thermals": 8,
+"climb_med": 0.55,
+"climb_best": 0.72,
+"file": "ZaK7wLcmZ2oAAAAAAAABZQ__2024_08_22_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2024-08-23",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:50",
+"hours": 0.21,
+"near_max_ft": 1198,
+"max_dist_km": 0.4,
+"hourly": {
+"16": 1198,
+"17": 1079
+},
+"n_thermals": 1,
+"climb_med": 0.62,
+"climb_best": 0.62,
+"file": "ZaK7wLcmZ2oAAAAAAAABZA__2024_08_23_Little_Black.igc"
+},
+{
+"date": "2024-08-27",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "15:44",
+"hours": 0.62,
+"near_max_ft": 489,
+"max_dist_km": 2.4,
+"hourly": {
+"15": 489,
+"16": 453
+},
+"n_thermals": 5,
+"climb_med": 0.57,
+"climb_best": 0.82,
+"file": "ZaK7wLcmZ2oAAAAAAAABVw__2024_08_27_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2024-08-29",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "17:17",
+"hours": 0.51,
+"near_max_ft": 502,
+"max_dist_km": 1.9,
+"hourly": {
+"17": 502
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABUQ__2024_08_29_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2024-08-31",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:39",
+"hours": 2.96,
+"near_max_ft": 7523,
+"max_dist_km": 30.5,
+"hourly": {
+"11": 3615,
+"12": 3629,
+"13": 7523
+},
+"n_thermals": 37,
+"climb_med": 0.85,
+"climb_best": 1.88,
+"file": "ZaK7wLcmZ2oAAAAAAAABWw__2024_08_31_Lake_Elsinore.igc"
+},
+{
+"date": "2024-09-05",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:42",
+"hours": 5.55,
+"near_max_ft": 13438,
+"max_dist_km": 41.6,
+"hourly": {
+"11": 5607,
+"12": 13438,
+"13": 8753,
+"16": 11375,
+"17": 6260
+},
+"n_thermals": 36,
+"climb_med": 1.12,
+"climb_best": 2.39,
+"file": "2024-09-05-XFH-000-01.IGC"
+},
+{
+"date": "2024-09-06",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:23",
+"hours": 5.91,
+"near_max_ft": 16060,
+"max_dist_km": 42.9,
+"hourly": {
+"11": 16060,
+"12": 15778,
+"13": 14459,
+"16": 13136
+},
+"n_thermals": 39,
+"climb_med": 1.22,
+"climb_best": 3.59,
+"file": "2024-09-06-XFH-000-01.IGC"
+},
+{
+"date": "2024-09-06",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:29",
+"hours": 5.82,
+"near_max_ft": 14806,
+"max_dist_km": 39.9,
+"hourly": {
+"11": 14806,
+"12": 14803,
+"13": 14236,
+"16": 12618
+},
+"n_thermals": 44,
+"climb_med": 1.25,
+"climb_best": 3.49,
+"file": "2024-09-06-XNA-622E03CCBE6AF469B2BDF96006C240DE-01.igc"
+},
+{
+"date": "2024-09-06",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:28",
+"hours": 5.58,
+"near_max_ft": 10883,
+"max_dist_km": 39.8,
+"hourly": {
+"11": 4088,
+"12": 10883,
+"16": 9199,
+"17": 2946
+},
+"n_thermals": 36,
+"climb_med": 1.17,
+"climb_best": 3.03,
+"file": "2024-09-06-XFH-000-01 (1).IGC"
+},
+{
+"date": "2024-09-12",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:55",
+"hours": 0.47,
+"near_max_ft": 1375,
+"max_dist_km": 0.8,
+"hourly": {
+"16": 1280,
+"17": 1375
+},
+"n_thermals": 3,
+"climb_med": 0.65,
+"climb_best": 0.68,
+"file": "ZaK7wLcmZ2oAAAAAAAABUg__2024_09_12_Little_Black.igc"
+},
+{
+"date": "2024-09-17",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:35",
+"hours": 1.05,
+"near_max_ft": 3615,
+"max_dist_km": 10.5,
+"hourly": {
+"12": 2323,
+"13": 3615
+},
+"n_thermals": 13,
+"climb_med": 0.97,
+"climb_best": 1.61,
+"file": "ZaK7wLcmZ2oAAAAAAAABQg__2024_09_17_Little_Black_2.igc"
+},
+{
+"date": "2024-09-17",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:24",
+"hours": 0.1,
+"near_max_ft": 1457,
+"max_dist_km": 1.2,
+"hourly": {
+"11": 1457
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABXw__2024_09_17_Little_Black.igc"
+},
+{
+"date": "2024-09-18",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:43",
+"hours": 0.98,
+"near_max_ft": 1631,
+"max_dist_km": 1.3,
+"hourly": {
+"16": 1503,
+"17": 1631
+},
+"n_thermals": 6,
+"climb_med": 0.57,
+"climb_best": 0.65,
+"file": "ZaK7wLcmZ2oAAAAAAAABPg__2024_09_18_Little_Black.igc"
+},
+{
+"date": "2024-10-05",
+"site": "lagunahorse",
+"launch": "Laguna",
+"launch_ft": 5630,
+"kind": "convergence",
+"takeoff_local": "10:25",
+"hours": 7.39,
+"near_max_ft": 11293,
+"max_dist_km": 223.4,
+"hourly": {
+"10": 11293
+},
+"n_thermals": 52,
+"climb_med": 1.28,
+"climb_best": 4.32,
+"file": "2024-10-05-XFH-000-01.IGC"
+},
+{
+"date": "2024-10-05",
+"site": "lagunahorse",
+"launch": "Laguna",
+"launch_ft": 5630,
+"kind": "convergence",
+"takeoff_local": "10:13",
+"hours": 7.27,
+"near_max_ft": 7549,
+"max_dist_km": 150.1,
+"hourly": {
+"10": 6263,
+"11": 7549
+},
+"n_thermals": 46,
+"climb_med": 1.28,
+"climb_best": 3.33,
+"file": "2024-10-05-Laguna2Yucca.igc"
+},
+{
+"date": "2024-10-06",
+"site": "lagunahorse",
+"launch": "Horse",
+"launch_ft": 4540,
+"kind": "convergence",
+"takeoff_local": "11:22",
+"hours": 3.8,
+"near_max_ft": 15056,
+"max_dist_km": 104.7,
+"hourly": {
+"11": 6532,
+"12": 15056
+},
+"n_thermals": 40,
+"climb_med": 1.76,
+"climb_best": 5.24,
+"file": "2024-10-06-XCT-MCH-01.igc"
+},
+{
+"date": "2024-10-29",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:44",
+"hours": 0.96,
+"near_max_ft": 2677,
+"max_dist_km": 7.9,
+"hourly": {
+"11": 1631,
+"12": 2677
+},
+"n_thermals": 9,
+"climb_med": 1.05,
+"climb_best": 1.44,
+"file": "ZaK7wLcmZ2oAAAAAAAABRw__2024_10_29_Little_Black.igc"
+},
+{
+"date": "2024-11-18",
+"site": "whalesv",
+"launch": "Whale's V",
+"launch_ft": 1600,
+"kind": "thermal",
+"takeoff_local": "10:52",
+"hours": 4.41,
+"near_max_ft": 3012,
+"max_dist_km": 95.4,
+"hourly": {
+"10": 2028,
+"11": 3012
+},
+"n_thermals": 44,
+"climb_med": 1.03,
+"climb_best": 2.16,
+"file": "2024-11-18-XFH-000-02.IGC"
+},
+{
+"date": "2024-12-07",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "13:39",
+"hours": 1.57,
+"near_max_ft": 4291,
+"max_dist_km": 4.3,
+"hourly": {
+"13": 1969,
+"14": 4291,
+"15": 2221
+},
+"n_thermals": 17,
+"climb_med": 0.76,
+"climb_best": 1.48,
+"file": "ZaK7wLcmZ2oAAAAAAAABSg__2024_12_07_Blossom_Valley_2.igc"
+},
+{
+"date": "2024-12-07",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "13:22",
+"hours": 0.25,
+"near_max_ft": 1870,
+"max_dist_km": 0.5,
+"hourly": {
+"13": 1870
+},
+"n_thermals": 4,
+"climb_med": 0.77,
+"climb_best": 0.8,
+"file": "ZaK7wLcmZ2oAAAAAAAABQw__2024_12_07_Blossom_Valley.igc"
+},
+{
+"date": "2024-12-07",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:25",
+"hours": 0.07,
+"near_max_ft": 1581,
+"max_dist_km": 0.5,
+"hourly": {
+"15": 1581
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABTA__2024_12_07_Blossom_Valley_3.igc"
+},
+{
+"date": "2024-12-26",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "15:10",
+"hours": 0.07,
+"near_max_ft": 1119,
+"max_dist_km": 0.4,
+"hourly": {
+"15": 1119
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABOA__2024_12_26_Little_Black.igc"
+},
+{
+"date": "2025-01-04",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:55",
+"hours": 0.28,
+"near_max_ft": 1302,
+"max_dist_km": 0.4,
+"hourly": {
+"11": 1194,
+"12": 1302
+},
+"n_thermals": 1,
+"climb_med": 0.83,
+"climb_best": 0.83,
+"file": "ZaK7wLcmZ2oAAAAAAAABNA__2025_01_04_Little_Black.igc"
+},
+{
+"date": "2025-01-04",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "13:37",
+"hours": 0.75,
+"near_max_ft": 413,
+"max_dist_km": 1.9,
+"hourly": {
+"13": 413,
+"14": 364
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAABLQ__2025_01_04_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2025-01-28",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:45",
+"hours": 3.08,
+"near_max_ft": 4213,
+"max_dist_km": 29.5,
+"hourly": {
+"11": 3084,
+"12": 4213
+},
+"n_thermals": 25,
+"climb_med": 1.09,
+"climb_best": 2.27,
+"file": "2025-01-28-XFH-000-01.IGC"
+},
+{
+"date": "2025-01-28",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:54",
+"hours": 2.4,
+"near_max_ft": 4160,
+"max_dist_km": 27.9,
+"hourly": {
+"11": 2270,
+"12": 4160
+},
+"n_thermals": 25,
+"climb_med": 1.04,
+"climb_best": 2.16,
+"file": "ZaK7wLcmZ2oAAAAAAAABIQ__2025_01_28_Little_Black.igc"
+},
+{
+"date": "2025-02-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:51",
+"hours": 0.64,
+"near_max_ft": 1801,
+"max_dist_km": 0.9,
+"hourly": {
+"12": 1640,
+"13": 1801
+},
+"n_thermals": 6,
+"climb_med": 0.7,
+"climb_best": 0.8,
+"file": "ZaK7wLcmZ2oAAAAAAAABIg__2025_02_08_Little_Black.igc"
+},
+{
+"date": "2025-02-20",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "13:03",
+"hours": 2.53,
+"near_max_ft": 4803,
+"max_dist_km": 19.1,
+"hourly": {
+"13": 4580,
+"14": 4803,
+"15": 4797
+},
+"n_thermals": 28,
+"climb_med": 0.87,
+"climb_best": 1.74,
+"file": "2025-02-20-XFH-000-01.IGC"
+},
+{
+"date": "2025-02-23",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:41",
+"hours": 1.19,
+"near_max_ft": 3435,
+"max_dist_km": 3.3,
+"hourly": {
+"12": 1982,
+"13": 3435
+},
+"n_thermals": 13,
+"climb_med": 0.75,
+"climb_best": 1.82,
+"file": "ZaK7wLcmZ2oAAAAAAAABKA__2025_02_23_Blossom_Valley.igc"
+},
+{
+"date": "2025-03-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:57",
+"hours": 0.44,
+"near_max_ft": 3550,
+"max_dist_km": 5.5,
+"hourly": {
+"11": 1499,
+"12": 3550
+},
+"n_thermals": 3,
+"climb_med": 1.07,
+"climb_best": 1.65,
+"file": "ZaK7wLcmZ2oAAAAAAAABJw__2025_03_08_Little_Black.igc"
+},
+{
+"date": "2025-03-15",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:25",
+"hours": 2.37,
+"near_max_ft": 4488,
+"max_dist_km": 12.2,
+"hourly": {
+"12": 3593,
+"13": 4016,
+"14": 4488
+},
+"n_thermals": 31,
+"climb_med": 0.97,
+"climb_best": 2.45,
+"file": "2025-03-15-XNA-622E03CCBE6AF469B2BDF96006C240DE-01 (1).igc"
+},
+{
+"date": "2025-03-22",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:29",
+"hours": 0.48,
+"near_max_ft": 1490,
+"max_dist_km": 0.6,
+"hourly": {
+"12": 1490
+},
+"n_thermals": 6,
+"climb_med": 0.6,
+"climb_best": 0.62,
+"file": "ZaK7wLcmZ2oAAAAAAAABKw__2025_03_22_Little_Black.igc"
+},
+{
+"date": "2025-04-20",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:52",
+"hours": 3.03,
+"near_max_ft": 6726,
+"max_dist_km": 44.6,
+"hourly": {
+"11": 4203,
+"12": 6726
+},
+"n_thermals": 33,
+"climb_med": 1.18,
+"climb_best": 2.16,
+"file": "2025-04-20-XNA-622E03CCBE6AF469B2BDF96006C240DE-01.igc"
+},
+{
+"date": "2025-04-24",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "10:50",
+"hours": 2.44,
+"near_max_ft": 4026,
+"max_dist_km": 12.7,
+"hourly": {
+"10": 2687,
+"11": 4026,
+"12": 3655,
+"13": 3839
+},
+"n_thermals": 35,
+"climb_med": 1.0,
+"climb_best": 1.85,
+"file": "2025-04-24-XFH-000-01.IGC"
+},
+{
+"date": "2025-04-30",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "12:59",
+"hours": 0.25,
+"near_max_ft": 430,
+"max_dist_km": 2.4,
+"hourly": {
+"12": 308,
+"13": 430
+},
+"n_thermals": 1,
+"climb_med": 0.45,
+"climb_best": 0.45,
+"file": "ZaK7wLcmZ2oAAAAAAAABHQ__2025_04_30_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2025-05-09",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:34",
+"hours": 4.77,
+"near_max_ft": 8760,
+"max_dist_km": 114.1,
+"hourly": {
+"13": 7598,
+"14": 8760
+},
+"n_thermals": 29,
+"climb_med": 1.49,
+"climb_best": 2.57,
+"file": "2025-05-09-Marshall2Palmdale.igc"
+},
+{
+"date": "2025-05-09",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:36",
+"hours": 4.72,
+"near_max_ft": 9350,
+"max_dist_km": 32.6,
+"hourly": {
+"13": 9350,
+"14": 9275,
+"17": 8914,
+"18": 5256
+},
+"n_thermals": 39,
+"climb_med": 1.17,
+"climb_best": 3.08,
+"file": "2025-05-09-XCT-RBO-01.igc"
+},
+{
+"date": "2025-05-09",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:46",
+"hours": 1.79,
+"near_max_ft": 9058,
+"max_dist_km": 11.2,
+"hourly": {
+"13": 7254,
+"14": 8917,
+"15": 9058
+},
+"n_thermals": 15,
+"climb_med": 1.43,
+"climb_best": 2.3,
+"file": "2025-05-09-XCT-OWH-20.igc"
+},
+{
+"date": "2025-05-25",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "12:44",
+"hours": 0.65,
+"near_max_ft": 692,
+"max_dist_km": 2.9,
+"hourly": {
+"12": 646,
+"13": 692
+},
+"n_thermals": 9,
+"climb_med": 0.75,
+"climb_best": 1.05,
+"file": "ZaK7wLcmZ2oAAAAAAAABFg__2025_05_25_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2025-05-25",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:20",
+"hours": 0.24,
+"near_max_ft": 571,
+"max_dist_km": 1.7,
+"hourly": {
+"14": 571
+},
+"n_thermals": 4,
+"climb_med": 0.78,
+"climb_best": 0.88,
+"file": "ZaK7wLcmZ2oAAAAAAAABFw__2025_05_25_Torrey_Pines_Gliderport_2.igc"
+},
+{
+"date": "2025-05-30",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:48",
+"hours": 3.6,
+"near_max_ft": 8593,
+"max_dist_km": 13.2,
+"hourly": {
+"13": 5738,
+"14": 6965,
+"15": 7054,
+"16": 8593,
+"17": 4259
+},
+"n_thermals": 40,
+"climb_med": 1.03,
+"climb_best": 2.11,
+"file": "0974b82f-2025-05-30-XCT-KCO-01.igc"
+},
+{
+"date": "2025-05-30",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:52",
+"hours": 2.18,
+"near_max_ft": 7343,
+"max_dist_km": 8.9,
+"hourly": {
+"13": 5423,
+"14": 5892,
+"15": 7343,
+"16": 2641
+},
+"n_thermals": 18,
+"climb_med": 1.04,
+"climb_best": 2.14,
+"file": "2025-05-30-XCT-OWH-20.igc"
+},
+{
+"date": "2025-08-19",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:02",
+"hours": 0.08,
+"near_max_ft": 1142,
+"max_dist_km": 0.4,
+"hourly": {
+"17": 1142
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAA7g__2025_08_19_Little_Black.igc"
+},
+{
+"date": "2025-08-29",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:05",
+"hours": 2.04,
+"near_max_ft": 3868,
+"max_dist_km": 43.8,
+"hourly": {
+"11": 3868
+},
+"n_thermals": 26,
+"climb_med": 1.09,
+"climb_best": 2.2,
+"file": "ZaK7wLcmZ2oAAAAAAAAA6g__2025_08_29_Little_Black.igc"
+},
+{
+"date": "2025-09-07",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:10",
+"hours": 2.54,
+"near_max_ft": 7392,
+"max_dist_km": 42.6,
+"hourly": {
+"11": 7392
+},
+"n_thermals": 26,
+"climb_med": 0.86,
+"climb_best": 2.93,
+"file": "2025-09-07-XNA-622E03CCBE6AF469B2BDF96006C240DE-01.igc"
+},
+{
+"date": "2025-09-07",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "10:53",
+"hours": 2.36,
+"near_max_ft": 6493,
+"max_dist_km": 43.4,
+"hourly": {
+"10": 3809,
+"11": 6493
+},
+"n_thermals": 21,
+"climb_med": 1.0,
+"climb_best": 2.24,
+"file": "ZaK7wLcmZ2oAAAAAAAAA7w__2025_09_07_Lake_Elsinore.igc"
+},
+{
+"date": "2025-09-10",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:31",
+"hours": 1.08,
+"near_max_ft": 3763,
+"max_dist_km": 4.8,
+"hourly": {
+"17": 3763,
+"18": 3064
+},
+"n_thermals": 8,
+"climb_med": 1.07,
+"climb_best": 1.71,
+"file": "ZaK7wLcmZ2oAAAAAAAAA3w__2025_09_10_Blossom_Valley.igc"
+},
+{
+"date": "2025-09-14",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:50",
+"hours": 0.98,
+"near_max_ft": 3219,
+"max_dist_km": 4.6,
+"hourly": {
+"16": 1827,
+"17": 3219
+},
+"n_thermals": 9,
+"climb_med": 0.8,
+"climb_best": 1.68,
+"file": "ZaK7wLcmZ2oAAAAAAAAA4w__2025_09_14_Blossom_Valley.igc"
+},
+{
+"date": "2025-09-20",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:34",
+"hours": 4.17,
+"near_max_ft": 7280,
+"max_dist_km": 54.2,
+"hourly": {
+"11": 4341,
+"12": 7280
+},
+"n_thermals": 45,
+"climb_med": 0.97,
+"climb_best": 3.23,
+"file": "2025-09-20-XNA-622E03CCBE6AF469B2BDF96006C240DE-01.igc"
+},
+{
+"date": "2025-09-28",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:30",
+"hours": 1.39,
+"near_max_ft": 3753,
+"max_dist_km": 4.6,
+"hourly": {
+"15": 2733,
+"16": 3753
+},
+"n_thermals": 19,
+"climb_med": 0.9,
+"climb_best": 1.47,
+"file": "2025-09-28-XCT-JGE-22.igc"
+},
+{
+"date": "2025-10-04",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:30",
+"hours": 0.72,
+"near_max_ft": 1558,
+"max_dist_km": 0.9,
+"hourly": {
+"16": 1558,
+"17": 1545
+},
+"n_thermals": 7,
+"climb_med": 0.57,
+"climb_best": 0.9,
+"file": "ZaK7wLcmZ2oAAAAAAAAA3Q__2025_10_04_Little_Black.igc"
+},
+{
+"date": "2025-10-04",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:18",
+"hours": 0.05,
+"near_max_ft": 1119,
+"max_dist_km": 0.5,
+"hourly": {
+"17": 1119
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAAyw__2025_10_04_Little_Black_2.igc"
+},
+{
+"date": "2025-10-12",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:55",
+"hours": 1.52,
+"near_max_ft": 3642,
+"max_dist_km": 4.9,
+"hourly": {
+"15": 1693,
+"16": 3642,
+"17": 3402
+},
+"n_thermals": 18,
+"climb_med": 0.8,
+"climb_best": 1.15,
+"file": "ZaK7wLcmZ2oAAAAAAAAA3A__2025_10_12_Blossom_Valley.igc"
+},
+{
+"date": "2025-11-06",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "11:51",
+"hours": 0.66,
+"near_max_ft": 397,
+"max_dist_km": 0.6,
+"hourly": {
+"11": 367,
+"12": 397
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAA2Q__2025_11_06_Torrey_Pines_Gliderport.igc"
+},
+{
+"date": "2025-11-08",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:08",
+"hours": 0.16,
+"near_max_ft": 1345,
+"max_dist_km": 0.8,
+"hourly": {
+"11": 1345
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAAxg__2025_11_08_Little_Black.igc"
+},
+{
+"date": "2025-11-09",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:46",
+"hours": 0.07,
+"near_max_ft": 1339,
+"max_dist_km": 0.9,
+"hourly": {
+"11": 1339
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAAzw__2025_11_09_Little_Black.igc"
+},
+{
+"date": "2026-02-13",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "14:33",
+"hours": 0.83,
+"near_max_ft": 2451,
+"max_dist_km": 1.4,
+"hourly": {
+"14": 2451,
+"15": 2303
+},
+"n_thermals": 11,
+"climb_med": 0.57,
+"climb_best": 1.13,
+"file": "ZaK7wLcmZ2oAAAAAAAAAuA__2026_02_13_Little_Black.igc"
+},
+{
+"date": "2026-03-13",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "14:03",
+"hours": 0.41,
+"near_max_ft": 1325,
+"max_dist_km": 0.6,
+"hourly": {
+"14": 1325
+},
+"n_thermals": 2,
+"climb_med": 0.75,
+"climb_best": 0.75,
+"file": "ZaK7wLcmZ2oAAAAAAAAApg__2026_03_13_Little_Black.igc"
+},
+{
+"date": "2026-03-13",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:55",
+"hours": 3.3,
+"near_max_ft": 7769,
+"max_dist_km": 9.4,
+"hourly": {
+"13": 5000,
+"14": 7769,
+"15": 6657,
+"16": 7582,
+"17": 2828
+},
+"n_thermals": 25,
+"climb_med": 0.81,
+"climb_best": 2.06,
+"file": "3bf9b0a5-2026-03-13-XFH-000-01.igc"
+},
+{
+"date": "2026-03-18",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:10",
+"hours": 3.68,
+"near_max_ft": 7287,
+"max_dist_km": 24.5,
+"hourly": {
+"13": 6506,
+"14": 7287,
+"15": 6457,
+"16": 6624
+},
+"n_thermals": 42,
+"climb_med": 1.01,
+"climb_best": 2.33,
+"file": "de5a0ccf-2026-03-18-XCM-FXI-01.igc"
+},
+{
+"date": "2026-03-18",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "13:17",
+"hours": 3.58,
+"near_max_ft": 8520,
+"max_dist_km": 24.4,
+"hourly": {
+"13": 7789,
+"14": 8520,
+"15": 7054,
+"16": 6808
+},
+"n_thermals": 33,
+"climb_med": 1.2,
+"climb_best": 2.06,
+"file": "1c065ecb-2026-03-18-XFH-000-01.igc"
+},
+{
+"date": "2026-03-25",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:24",
+"hours": 1.75,
+"near_max_ft": 3022,
+"max_dist_km": 4.4,
+"hourly": {
+"16": 2454,
+"17": 3022,
+"18": 1509
+},
+"n_thermals": 19,
+"climb_med": 0.68,
+"climb_best": 1.08,
+"file": "ZaK7wLcmZ2oAAAAAAAAAog__2026_03_25_Blossom_Valley.igc"
+},
+{
+"date": "2026-03-28",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "12:13",
+"hours": 0.43,
+"near_max_ft": 2182,
+"max_dist_km": 2.8,
+"hourly": {
+"12": 2182
+},
+"n_thermals": 3,
+"climb_med": 0.68,
+"climb_best": 0.81,
+"file": "ZaK7wLcmZ2oAAAAAAAAAqw__2026_03_28_Blossom_Valley.igc"
+},
+{
+"date": "2026-04-05",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "11:40",
+"hours": 4.37,
+"near_max_ft": 7671,
+"max_dist_km": 63.8,
+"hourly": {
+"11": 5492,
+"12": 7671
+},
+"n_thermals": 42,
+"climb_med": 1.23,
+"climb_best": 2.74,
+"file": "ZaK7wLcmZ2oAAAAAAAAAhQ__2026_04_05_Elsinore_CA_US.igc"
+},
+{
+"date": "2026-04-11",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:39",
+"hours": 1.09,
+"near_max_ft": 3668,
+"max_dist_km": 12.0,
+"hourly": {
+"11": 3343,
+"12": 3668
+},
+"n_thermals": 14,
+"climb_med": 0.93,
+"climb_best": 1.24,
+"file": "ZaK7wLcmZ2oAAAAAAAAAlw__2026_04_11_Little_Black.igc"
+},
+{
+"date": "2026-04-14",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:56",
+"hours": 0.94,
+"near_max_ft": 2392,
+"max_dist_km": 1.3,
+"hourly": {
+"16": 1214,
+"17": 2392
+},
+"n_thermals": 11,
+"climb_med": 0.76,
+"climb_best": 1.13,
+"file": "ZaK7wLcmZ2oAAAAAAAAAkQ__2026_04_14_Little_Black.igc"
+},
+{
+"date": "2026-04-16",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:01",
+"hours": 0.91,
+"near_max_ft": 1844,
+"max_dist_km": 1.0,
+"hourly": {
+"17": 1844
+},
+"n_thermals": 10,
+"climb_med": 0.57,
+"climb_best": 1.13,
+"file": "ZaK7wLcmZ2oAAAAAAAAAkA__2026_04_16_Little_Black.igc"
+},
+{
+"date": "2026-04-19",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:08",
+"hours": 1.14,
+"near_max_ft": 3583,
+"max_dist_km": 4.8,
+"hourly": {
+"17": 3583,
+"18": 2448
+},
+"n_thermals": 17,
+"climb_med": 0.82,
+"climb_best": 1.42,
+"file": "ZaK7wLcmZ2oAAAAAAAAAlA__2026_04_19_Blossom_Valley.igc"
+},
+{
+"date": "2026-05-01",
+"site": "lagunahorse",
+"launch": "Horse",
+"launch_ft": 4540,
+"kind": "convergence",
+"takeoff_local": "12:15",
+"hours": 5.0,
+"near_max_ft": 11407,
+"max_dist_km": 55.5,
+"hourly": {
+"12": 11407,
+"16": 9039,
+"17": 7602
+},
+"n_thermals": 29,
+"climb_med": 1.18,
+"climb_best": 2.77,
+"file": "2026-05-01-XNA-190350-04.igc"
+},
+{
+"date": "2026-05-02",
+"site": "lagunahorse",
+"launch": "Horse",
+"launch_ft": 4540,
+"kind": "convergence",
+"takeoff_local": "11:03",
+"hours": 3.31,
+"near_max_ft": 12825,
+"max_dist_km": 79.0,
+"hourly": {
+"11": 12825
+},
+"n_thermals": 24,
+"climb_med": 1.42,
+"climb_best": 2.72,
+"file": "2026-05-02-XFH-000-01.IGC"
+},
+{
+"date": "2026-05-09",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "16:43",
+"hours": 0.13,
+"near_max_ft": 1194,
+"max_dist_km": 0.5,
+"hourly": {
+"16": 1194
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAAmg__2026_05_09_Little_Black.igc"
+},
+{
+"date": "2026-05-16",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:32",
+"hours": 1.09,
+"near_max_ft": 2415,
+"max_dist_km": 1.5,
+"hourly": {
+"17": 2356,
+"18": 2415
+},
+"n_thermals": 15,
+"climb_med": 0.68,
+"climb_best": 1.18,
+"file": "ZaK7wLcmZ2oAAAAAAAAAhA__2026_05_16_Blossom_Valley.igc"
+},
+{
+"date": "2026-05-22",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "18:04",
+"hours": 0.51,
+"near_max_ft": 1427,
+"max_dist_km": 0.9,
+"hourly": {
+"18": 1427
+},
+"n_thermals": 1,
+"climb_med": 0.75,
+"climb_best": 0.75,
+"file": "ZaK7wLcmZ2oAAAAAAAAAfg__2026_05_22_Little_Black.igc"
+},
+{
+"date": "2026-05-29",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:44",
+"hours": 1.33,
+"near_max_ft": 2402,
+"max_dist_km": 1.7,
+"hourly": {
+"17": 1729,
+"18": 2402,
+"19": 1473
+},
+"n_thermals": 14,
+"climb_med": 0.8,
+"climb_best": 1.24,
+"file": "ZaK7wLcmZ2oAAAAAAAAAgA__2026_05_29_Little_Black.igc"
+},
+{
+"date": "2026-05-29",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "19:13",
+"hours": 0.15,
+"near_max_ft": 1247,
+"max_dist_km": 0.4,
+"hourly": {
+"19": 1247
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAAfA__2026_05_29_Little_Black_2.igc"
+},
+{
+"date": "2026-05-30",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "16:46",
+"hours": 1.7,
+"near_max_ft": 3648,
+"max_dist_km": 5.1,
+"hourly": {
+"16": 2733,
+"17": 3648,
+"18": 3100
+},
+"n_thermals": 19,
+"climb_med": 0.85,
+"climb_best": 1.79,
+"file": "ZaK7wLcmZ2oAAAAAAAAAeg__2026_05_30_Blossom_Valley.igc"
+},
+{
+"date": "2026-09-01",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:46",
+"hours": 0.79,
+"near_max_ft": 3291,
+"max_dist_km": 4.8,
+"hourly": {
+"17": 2372,
+"18": 3291
+},
+"n_thermals": 7,
+"climb_med": 0.73,
+"climb_best": 1.25,
+"file": "ZaK7wLcmZ2oAAAAAAAAAVw__2026_09_01_Blossom_Valley.igc"
+},
+{
+"date": "2026-09-05",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "17:15",
+"hours": 1.15,
+"near_max_ft": 4875,
+"max_dist_km": 5.0,
+"hourly": {
+"17": 4875,
+"18": 4491
+},
+"n_thermals": 9,
+"climb_med": 0.95,
+"climb_best": 2.21,
+"file": "2026-09-06-XFH-000-01.IGC"
+},
+{
+"date": "2026-10-09",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "17:10",
+"hours": 0.12,
+"near_max_ft": 1119,
+"max_dist_km": 0.5,
+"hourly": {
+"17": 1119
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAGNQ__2026-10-10-XCT-JME-01.igc"
+},
+{
+"date": "2026-10-18",
+"site": "elsinore",
+"launch": "Elsinore",
+"launch_ft": 2650,
+"kind": "convergence",
+"takeoff_local": "12:18",
+"hours": 1.45,
+"near_max_ft": 5997,
+"max_dist_km": 10.7,
+"hourly": {
+"12": 5656,
+"13": 5997
+},
+"n_thermals": 19,
+"climb_med": 0.82,
+"climb_best": 2.11,
+"file": "ZaK7wLcmZ2oAAAAAAAAGOw__2026-10-18-XCT-JME-19.igc"
+},
+{
+"date": "2026-10-19",
+"site": "lagunahorse",
+"launch": "Horse",
+"launch_ft": 4540,
+"kind": "convergence",
+"takeoff_local": "15:45",
+"hours": 1.53,
+"near_max_ft": 9629,
+"max_dist_km": 4.2,
+"hourly": {
+"15": 9629,
+"16": 9006,
+"17": 5741
+},
+"n_thermals": 11,
+"climb_med": 0.77,
+"climb_best": 2.55,
+"file": "2026-10-19-XCT-OWH-22.igc"
+},
+{
+"date": "2026-10-22",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:03",
+"hours": 2.15,
+"near_max_ft": 1224,
+"max_dist_km": 2.1,
+"hourly": {
+"14": 1066,
+"15": 1224,
+"16": 1165
+},
+"n_thermals": 28,
+"climb_med": 0.57,
+"climb_best": 1.27,
+"file": "ZaK7wLcmZ2oAAAAAAAAGPA__2026-10-22-XCT-JME-21.igc"
+},
+{
+"date": "2026-10-23",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "13:39",
+"hours": 0.67,
+"near_max_ft": 2375,
+"max_dist_km": 1.1,
+"hourly": {
+"13": 1804,
+"14": 2375
+},
+"n_thermals": 8,
+"climb_med": 0.74,
+"climb_best": 0.95,
+"file": "ZaK7wLcmZ2oAAAAAAAAGOg__2026-10-23-XCT-JME-20.igc"
+},
+{
+"date": "2026-10-24",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:52",
+"hours": 1.19,
+"near_max_ft": 3402,
+"max_dist_km": 2.8,
+"hourly": {
+"11": 2047,
+"12": 3402,
+"13": 981
+},
+"n_thermals": 14,
+"climb_med": 1.08,
+"climb_best": 1.93,
+"file": "ZaK7wLcmZ2oAAAAAAAAGPQ__2026-10-24-XCT-JME-18.igc"
+},
+{
+"date": "2026-10-27",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:47",
+"hours": 2.84,
+"near_max_ft": 3501,
+"max_dist_km": 43.7,
+"hourly": {
+"12": 1824,
+"13": 3501
+},
+"n_thermals": 20,
+"climb_med": 1.14,
+"climb_best": 2.73,
+"file": "2026-10-27-XFH-000-02.IGC"
+},
+{
+"date": "2026-10-27",
+"site": "torrey",
+"launch": "Torrey Pines",
+"launch_ft": 300,
+"kind": "ridge",
+"takeoff_local": "14:45",
+"hours": 0.63,
+"near_max_ft": 633,
+"max_dist_km": 2.7,
+"hourly": {
+"14": 518,
+"15": 633
+},
+"n_thermals": 9,
+"climb_med": 0.57,
+"climb_best": 0.93,
+"file": "ZaK7wLcmZ2oAAAAAAAAGPw__2026-10-27-XCT-JME-01.igc"
+},
+{
+"date": "2026-10-28",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "13:24",
+"hours": 1.78,
+"near_max_ft": 3245,
+"max_dist_km": 10.0,
+"hourly": {
+"13": 1909,
+"14": 3245,
+"15": 1926
+},
+"n_thermals": 24,
+"climb_med": 0.85,
+"climb_best": 2.23,
+"file": "ZaK7wLcmZ2oAAAAAAAAGQA__2026-10-28-XCT-JME-20.igc"
+},
+{
+"date": "2026-10-28",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:23",
+"hours": 0.11,
+"near_max_ft": 1345,
+"max_dist_km": 0.8,
+"hourly": {
+"12": 1345
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAGQQ__2026-10-28-XCT-JME-01.igc"
+},
+{
+"date": "2026-11-05",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "14:40",
+"hours": 1.64,
+"near_max_ft": 1906,
+"max_dist_km": 0.8,
+"hourly": {
+"14": 1854,
+"15": 1906,
+"16": 1604
+},
+"n_thermals": 13,
+"climb_med": 0.62,
+"climb_best": 1.25,
+"file": "ZaK7wLcmZ2oAAAAAAAAGQw__2026-11-05-XCT-JME-22.igc"
+},
+{
+"date": "2026-11-05",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:34",
+"hours": 3.68,
+"near_max_ft": 2356,
+"max_dist_km": 43.1,
+"hourly": {
+"11": 2356,
+"12": 1850
+},
+"n_thermals": 34,
+"climb_med": 0.9,
+"climb_best": 1.33,
+"file": "2026-11-05-XFH-000-02.IGC"
+},
+{
+"date": "2026-11-05",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:36",
+"hours": 0.1,
+"near_max_ft": 1332,
+"max_dist_km": 0.8,
+"hourly": {
+"11": 1332
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAGQg__2026-11-05-XCT-JME-01.igc"
+},
+{
+"date": "2026-11-09",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "11:18",
+"hours": 4.67,
+"near_max_ft": 7621,
+"max_dist_km": 37.5,
+"hourly": {
+"11": 7621,
+"15": 4154
+},
+"n_thermals": 49,
+"climb_med": 1.0,
+"climb_best": 2.18,
+"file": "86162613-2026-11-09-XCT-XXX-01.igc"
+},
+{
+"date": "2026-11-09",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "14:47",
+"hours": 1.27,
+"near_max_ft": 7379,
+"max_dist_km": 6.8,
+"hourly": {
+"14": 4196,
+"15": 7379,
+"16": 1909
+},
+"n_thermals": 7,
+"climb_med": 1.01,
+"climb_best": 2.27,
+"file": "408dab9b-2026-11-09-XCT-KKI-22.igc"
+},
+{
+"date": "2026-11-09",
+"site": "marshall",
+"launch": "Marshall / Crestline",
+"launch_ft": 4040,
+"kind": "thermal",
+"takeoff_local": "09:39",
+"hours": 0.6,
+"near_max_ft": 6066,
+"max_dist_km": 4.8,
+"hourly": {
+"9": 6066,
+"10": 3917
+},
+"n_thermals": 6,
+"climb_med": 1.01,
+"climb_best": 1.23,
+"file": "1c446bd0-2026-11-09-XFH-000-01.IGC"
+},
+{
+"date": "2026-11-12",
+"site": "blossom",
+"launch": "Blossom Valley",
+"launch_ft": 1500,
+"kind": "thermal",
+"takeoff_local": "15:26",
+"hours": 0.23,
+"near_max_ft": 1604,
+"max_dist_km": 0.8,
+"hourly": {
+"15": 1604
+},
+"n_thermals": 0,
+"climb_med": null,
+"climb_best": null,
+"file": "ZaK7wLcmZ2oAAAAAAAAGRA__2026-11-12-XCT-JME-01.igc"
+},
+{
+"date": "2026-11-12",
+"site": "whalesv",
+"launch": "Whale's V",
+"launch_ft": 1600,
+"kind": "thermal",
+"takeoff_local": "11:29",
+"hours": 1.64,
+"near_max_ft": 3540,
+"max_dist_km": 25.7,
+"hourly": {
+"11": 3540,
+"12": 2743
+},
+"n_thermals": 22,
+"climb_med": 1.0,
+"climb_best": 1.98,
+"file": "2026-11-12-XFH-000-01.IGC"
+},
+{
+"date": "2026-11-15",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "12:12",
+"hours": 2.45,
+"near_max_ft": 4754,
+"max_dist_km": 26.9,
+"hourly": {
+"12": 4754,
+"13": 3009
+},
+"n_thermals": 29,
+"climb_med": 0.68,
+"climb_best": 1.51,
+"file": "ZaK7wLcmZ2oAAAAAAAAGRg__2026-11-15-XCT-JME-20.igc"
+},
+{
+"date": "2026-11-22",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "11:02",
+"hours": 2.45,
+"near_max_ft": 3822,
+"max_dist_km": 41.5,
+"hourly": {
+"11": 3822
+},
+"n_thermals": 19,
+"climb_med": 1.01,
+"climb_best": 2.28,
+"file": "2026-11-22-XNA-97AC6B83AC25EBD99BA8205F24C5973E-01.igc"
+},
+{
+"date": "2026-12-19",
+"site": "lagunahorse",
+"launch": "Horse",
+"launch_ft": 4540,
+"kind": "convergence",
+"takeoff_local": "12:05",
+"hours": 1.49,
+"near_max_ft": 7900,
+"max_dist_km": 5.2,
+"hourly": {
+"12": 7900,
+"13": 7431
+},
+"n_thermals": 12,
+"climb_med": 1.08,
+"climb_best": 1.89,
+"file": "2026-12-19-XCT-OWH-20.igc"
+},
+{
+"date": "2026-12-20",
+"site": "lb",
+"launch": "Little Black",
+"launch_ft": 1050,
+"kind": "thermal",
+"takeoff_local": "13:11",
+"hours": 1.43,
+"near_max_ft": 2169,
+"max_dist_km": 1.3,
+"hourly": {
+"13": 2169,
+"14": 1949
+},
+"n_thermals": 15,
+"climb_med": 0.62,
+"climb_best": 1.04,
+"file": "184cb8f2-2026-12-20-XCT-JME-21.igc"
+}
+]
