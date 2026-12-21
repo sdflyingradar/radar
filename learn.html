@@ -102,6 +102,11 @@ function scatter(svg, pts, o) {
   if (o.diag) s += `<line x1="${X(o.x0)}" y1="${Y(o.x0)}" x2="${X(Math.min(o.x1, o.y1))}" y2="${Y(Math.min(o.x1, o.y1))}" stroke="#999" stroke-dasharray="4 4"/><text class="axl" x="${X(Math.min(o.x1, o.y1)) - 4}" y="${Y(Math.min(o.x1, o.y1)) + 14}" text-anchor="end">same height</text>`;
   for (const p of pts) {
     const x = X(Math.max(o.x0, Math.min(o.x1, p.x))), y = Y(Math.max(o.y0, Math.min(o.y1, p.y)));
+    if (o.edge && p.y > o.y1) {   /* off the chart: a triangle on the top edge, with its value */
+      s += `<path d="M${x - 6} ${y + 5} L${x + 6} ${y + 5} L${x} ${y - 6} Z" fill="${p.hol ? "#fff" : p.c}" stroke="${p.c}" stroke-width="${p.hol ? 2 : 1}"><title>${esc(p.t)}</title></path>`
+        + `<text class="axl" x="${x + 8}" y="${y + 4}">${o.edge(p.y)}</text>`;
+      continue;
+    }
     s += `<circle cx="${x}" cy="${y}" r="5.5" fill="${p.hol ? "#fff" : p.c}" stroke="${p.c}" stroke-width="${p.hol ? 2 : 1}" fill-opacity=".9"><title>${esc(p.t)}</title></circle>`;
   }
   svg.innerHTML = s;
@@ -121,9 +126,10 @@ fetch(`data/learn.json?t=${Date.now()}`).then(r => r.json()).then(D => {
   const ticks = []; for (let t = 0; t <= top; t += 2000) ticks.push(t);
   scatter(document.getElementById("c1"), days.map(d => ({ x: d.top_ft, y: d.near_max_ft, c: col[d.site], hol: !d.climbed_out, t: tip(d) })),
     { x0: 0, x1: top, y0: 0, y1: top, xt: ticks, yt: ticks, xf: v => v ? `${v / 1000}k` : "0", yf: v => v ? `${v / 1000}k` : "0", xl: "radar top of lift (ft)", yl: "highest point near the site (ft)", diag: true });
-  const dmax = Math.max(40, Math.ceil(Math.max(...days.map(d => d.best_dist_km)) / 20) * 20), dt = []; for (let t = 0; t <= dmax; t += 20) dt.push(t);
+  /* flights over 120 km are rare here: the axis stops at 120 and longer ones sit on the top edge with their distance */
+  const dmax = Math.min(120, Math.max(40, Math.ceil(Math.max(...days.map(d => d.best_dist_km)) / 20) * 20)), dt = []; for (let t = 0; t <= dmax; t += 20) dt.push(t);
   scatter(document.getElementById("c3"), days.map(d => ({ x: d.rating, y: d.best_dist_km, c: col[d.site], hol: !d.climbed_out, t: tip(d) + ` · ${d.best_dist_km.toFixed(0)} km` })),
-    { x0: 1, x1: 5, y0: 0, y1: dmax, xt: [1, 2, 3, 4, 5], yt: dt, xf: v => v, yf: v => v, xl: "radar rating", yl: "longest flight that day (km)",
+    { x0: 1, x1: 5, y0: 0, y1: dmax, xt: [1, 2, 3, 4, 5], yt: dt, xf: v => v, yf: v => v, xl: "radar rating", yl: "longest flight that day (km)", edge: v => `${Math.round(v)} km`,
       bands: [[1, 1.5, "var(--q0)"], [1.5, 2.5, "var(--q1)"], [2.5, 3, "var(--q2)"], [3, 3.5, "var(--q3)"], [3.5, 4.5, "var(--q4)"], [4.5, 5, "var(--q5)"]] });
   key(document.getElementById("k1"), sites, col); key(document.getElementById("k3"), sites, col);
 
