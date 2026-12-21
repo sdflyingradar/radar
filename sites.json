@@ -782,10 +782,9 @@
         15
       ],
       "aloft_max_kt": 15,
-      "aloft_bad": [
-        320,
-        110
-      ],
+      "aloft_bad": [320, 60],
+      "cross": [[60, 150, "along the range, E"], [260, 320, "along the range, W"]],
+      "otb_thermal": {"mph": 10, "wstar": 1.4},
       "xc_top_ft": 5100,
       "xc_span_ft": 700,
       "routes": [
