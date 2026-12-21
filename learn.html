@@ -67,6 +67,8 @@ td.n { font-family:var(--font-data); font-size:.8rem; white-space:nowrap; }
 
 </section>
 
+<section style="display:grid;gap:10px"><h2>Radar rating vs. what happened</h2><p class="intro" style="font-size:.9rem">Site-days with a flight that took off before 3:30 pm, grouped by the radar's rating. Site fly: 30 min or more in the air, or 500 ft over launch. Evening flights are counted apart: the rating is for the middle of the day.</p><div class="wrapx"><table id="bands"></table></div><ul class="lessons" id="bandl"></ul></section>
+
 <section style="display:grid;gap:10px"><h2>What makes a big day</h2><p class="intro" style="font-size:.9rem">Site-days grouped by the day's longest flight, with the radar's numbers for that site and day (medians). Local days include sled rides and evening flights, where nobody tried to go far, so treat that group with care.</p><div class="wrapx"><table id="big"></table></div><ul class="lessons" id="bigl"></ul></section>
 
 <section><h2>What we learn</h2><ul class="lessons" id="lessons"></ul></section>
@@ -132,6 +134,18 @@ fetch(`data/learn.json?t=${Date.now()}`).then(r => r.json()).then(D => {
     { x0: 1, x1: 5, y0: 0, y1: dmax, xt: [1, 2, 3, 4, 5], yt: dt, xf: v => v, yf: v => v, xl: "radar rating", yl: "longest flight that day (km)", edge: v => `${Math.round(v)} km`,
       bands: [[1, 1.5, "var(--q0)"], [1.5, 2.5, "var(--q1)"], [2.5, 3, "var(--q2)"], [3, 3.5, "var(--q3)"], [3.5, 4.5, "var(--q4)"], [4.5, 5, "var(--q5)"]] });
   key(document.getElementById("k1"), sites, col); key(document.getElementById("k3"), sites, col);
+
+  const BANDS = [["under 2.5", 0, 2.5], ["2.5–3", 2.5, 3], ["3–3.5", 3, 3.5], ["3.5–4.5", 3.5, 4.5], ["4.5+", 4.5, 9]];
+  const mids = days.filter(d => d.midday);
+  document.getElementById("bands").innerHTML = `<tr><th>Rating</th><th>Site-days</th><th>Site fly</th><th>XC 25 km+</th><th>Median gain over launch</th></tr>`
+    + BANDS.map(([n, lo, hi]) => { const a = mids.filter(d => d.rating >= lo && d.rating < hi), sf = a.filter(d => d.mid_site_fly).length, xc = a.filter(d => d.mid_dist_km >= 25).length;
+      return `<tr><td><span class="badge" style="background:${QC((lo + Math.min(hi, 5)) / 2)}">${n}</span></td><td class="n">${a.length}</td><td class="n">${a.length ? `${sf} (${Math.round(100 * sf / a.length)}%)` : "–"}</td><td class="n">${a.length ? `${xc} (${Math.round(100 * xc / a.length)}%)` : "–"}</td><td class="n">${a.length ? ft(med(a.map(d => d.mid_gain_ft))) + " ft" : "–"}</td></tr>`; }).join("");
+  const eve = days.filter(d => d.eve_site_fly != null), eg = eve.filter(d => d.eve_site_fly).length;
+  const lowgood = mids.filter(d => d.rating < 2.5 && d.mid_site_fly), highbad = mids.filter(d => d.rating >= 3.5 && !d.mid_site_fly);
+  document.getElementById("bandl").innerHTML = [
+    `<b>Flown well, rated under 2.5:</b> ${lowgood.length ? lowgood.map(d => `${esc(d.name)} ${d.date} (${d.rating.toFixed(1)})`).join(" · ") : "none"}.`,
+    `<b>Rated 3.5+, no site fly:</b> ${highbad.length ? highbad.map(d => `${esc(d.name)} ${d.date} (${d.rating.toFixed(1)})`).join(" · ") : "none"}.`,
+    `<b>Evening flights:</b> ${eg} of ${eve.length} evenings with a flight after 3:30 pm were site flies.`].map(x => `<li>${x}</li>`).join("");
 
   const CL = [["Big XC (30 km+)", d => d.best_dist_km >= 30], ["Short XC (10–30 km)", d => d.best_dist_km >= 10 && d.best_dist_km < 30], ["Local (under 10 km)", d => d.best_dist_km < 10]];
   const windy = d => (d.tags || []).includes("windy");
