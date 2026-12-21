@@ -2,12 +2,9 @@ name: Lab scores
 
 # The lab (lab.html) shows the radar scored with the rules on the 'lab' branch: build_forecast.py and sites.json
 # from there, the model runs the live radar already fetched (no Open-Meteo calls). It runs after every forecast
-# update and by hand. When the lab branch's rules are the same as live, the lab shows the live scores.
+# update (forecast.yml starts it; the workflow_run trigger stopped firing in Dec 2026) and by hand. When the lab branch's rules are the same as live, the lab shows the live scores.
 # data/lab/state.json says which (so the lab page never asks for a lab file that isn't there).
 on:
-  workflow_run:
-    workflows: ["Update forecast"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       note:

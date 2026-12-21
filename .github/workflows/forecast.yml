@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the lab scoring when the forecast is saved
 
 concurrency:
   group: forecast
@@ -119,3 +120,8 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Score the lab with the new model runs
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run lab.yml -R "$GITHUB_REPOSITORY" || echo "could not start the lab run"
