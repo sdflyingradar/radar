@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21T19:57Z",
+ "generated": "2026-12-21T22:10Z",
  "week": {
-  "visits": 843,
-  "events": 657
+  "visits": 848,
+  "events": 661
  },
  "month": {
-  "visits": 3880,
-  "events": 3074
+  "visits": 3885,
+  "events": 3078
  },
  "daily": [
   {
@@ -127,17 +127,17 @@
   },
   {
    "day": "2026-12-21",
-   "n": 75
+   "n": 80
   }
  ],
  "today": {
-  "visits": 75
+  "visits": 80
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 734,
+   "count": 735,
    "event": true,
    "days": {
     "2026-11-21": 5,
@@ -170,13 +170,13 @@
     "2026-12-18": 30,
     "2026-12-19": 21,
     "2026-12-20": 21,
-    "2026-12-21": 17
+    "2026-12-21": 18
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 610,
+   "count": 611,
    "event": true,
    "days": {
     "2026-11-21": 4,
@@ -209,13 +209,13 @@
     "2026-12-18": 22,
     "2026-12-19": 15,
     "2026-12-20": 15,
-    "2026-12-21": 15
+    "2026-12-21": 16
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 557,
+   "count": 558,
    "event": false,
    "days": {
     "2026-11-21": 5,
@@ -248,13 +248,13 @@
     "2026-12-18": 20,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 13
+    "2026-12-21": 14
    }
   },
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 464,
+   "count": 465,
    "event": true,
    "days": {
     "2026-11-21": 4,
@@ -287,7 +287,7 @@
     "2026-12-18": 17,
     "2026-12-19": 14,
     "2026-12-20": 11,
-    "2026-12-21": 9
+    "2026-12-21": 10
    }
   },
   {
@@ -409,7 +409,7 @@
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 242,
+   "count": 243,
    "event": true,
    "days": {
     "2026-11-21": 2,
@@ -442,7 +442,7 @@
     "2026-12-18": 8,
     "2026-12-19": 4,
     "2026-12-20": 5,
-    "2026-12-21": 2
+    "2026-12-21": 3
    }
   },
   {
@@ -648,7 +648,7 @@
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
-   "count": 225
+   "count": 230
   },
   {
    "name": "sdflyingradar.github.io/radar",
@@ -678,7 +678,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3657
+   "count": 3662
   },
   {
    "name": "Tablet",
@@ -700,7 +700,7 @@
   },
   {
    "name": "Android",
-   "count": 1510
+   "count": 1515
   },
   {
    "name": "macOS",
@@ -718,7 +718,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 4170
+   "count": 4175
   },
   {
    "name": "Germany",
