@@ -58,7 +58,14 @@ def get(url, shape, tries=7):
     for k in range(tries):
         try:
             raw = urllib.request.urlopen(url, timeout=60).read()
-            return np.frombuffer(_CODEC.decode(raw), dtype="<f4").reshape(shape)
+            buf = bytes(_CODEC.decode(raw)); n = math.prod(shape)
+            # the archive stores float32 from Aug 2024 and float16 before (some fields of Aug 19, 2024 too):
+            # tell them apart by the chunk's size
+            if len(buf) == 4 * n:
+                return np.frombuffer(buf, dtype="<f4").reshape(shape)
+            if len(buf) == 2 * n:
+                return np.frombuffer(buf, dtype="<f2").astype("<f4").reshape(shape)
+            return None                                   # a chunk of another size: treat as missing, don't retry
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
