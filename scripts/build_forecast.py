@@ -1836,7 +1836,8 @@ GRAD_SA, GRAD_WEAK = -4.0, -2.0          # alone a Santa Ana / with some offshor
 # offshore sites (offshore_nogo): light offshore through the window costs before the no-go. East wind in the flying
 # layer of 3+ mph, or LAX-DAG of -3 mb or less: -1; 4+ mph, or -4 mb or less: 2 at most; 6+ mph: no-go
 OFF_STEP = (3.0, 4.0)
-OFF_FREE, OFF_FULL = 4.0, 13.0           # offshore in the flying layer costs from 4 mph, a no-go from 13 mph
+OFF_FREE, OFF_FULL = 6.0, 13.0           # offshore in the flying layer costs from 6 mph (5-7 mph flew big days, 2021-26), a no-go from 13 mph
+GRAD_FREE = 4.0          # the LAX-DAG gradient (a Santa Ana) counts once the east wind at the site averages this, mph
 GRAD_STEP = (-3.0, -4.0)
 OBS_SLP = {}                              # the latest sea-level pressure at both airports (for the map)
 GRAD = {}                                 # filled in main(): {"obs": {...}, "models": {name: {"bias", "daily", "n"}}}
@@ -2627,14 +2628,14 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
                 if gday is not None and gday <= GRAD_STEP[1] and om >= 6.0:
                     # a Santa Ana: the gradient and a real east wind at the site together
                     caps.append((1.0, f"Santa Ana (LAX-DAG {gday:.1f} mb, offshore {om:.0f} mph aloft): no-go"))
-                # the gradient only counts when the site itself sees east wind (OFF_FREE mph or more): offshore flow
+                # the gradient only counts when the site itself sees east wind (GRAD_FREE mph or more): offshore flow
                 # that doesn't reach the site costs nothing. Then the east wind or the gradient, whichever costs
                 # more (not both: they are the same flow)
                 gcut = 0.0
-                if gday is not None and om >= OFF_FREE:
+                if gday is not None and om >= GRAD_FREE:
                     gcut = 1.5 if gday <= GRAD_STEP[1] else 1.0 if gday <= GRAD_STEP[0] else 0.0
                 # a warning only (no points) when the gradient is offshore but the east wind isn't at the site
-                if gday is not None and gday <= GRAD_STEP[0] and om < OFF_FREE:
+                if gday is not None and gday <= GRAD_STEP[0] and om < GRAD_FREE:
                     grad_warn = f"offshore gradient {gday:.1f} mb"
                 if max(wcut, gcut) > 0:
                     r0 = rating; rating = max(1.0, rating - max(wcut, gcut))
