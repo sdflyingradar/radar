@@ -783,6 +783,21 @@ def compass_word(d):
             "W": "west", "NW": "north-west"}[["N", "NE", "E", "SE", "S", "SW", "W", "NW"][int((d % 360) / 45 + 0.5) % 8]]
 
 
+# Honest chances for the days ahead: from the finished rating and how many days out it is, fitted on 60 mornings of
+# saved forecasts (Oct 24 - Dec 21, 2026; 9 thermal sites, 1-6 days ahead) against the radar's own rating on the
+# morning itself, checked on weeks left out of the fit. The share of model runs said 80-100% XC and was right 22% of
+# the time. (constant, per rating point over 3, per day after the first, both together)
+ODDS = {"xc": (-1.196, 1.670, -0.160, -0.224), "fly": (0.389, 1.551, -0.271, -0.231)}
+ODDS_SKIP = ("torrey", "owens")       # the ridge and the watch site were not in the fit
+
+
+def day_odds(kind, rating, lead):
+    """Chance that a site rated `rating`, `lead` days ahead, is XC (3.5+) or flyable (2.5+) on the day."""
+    a, b, c, d = ODDS[kind]
+    r, n = rating - 3.0, min(lead, 6) - 1
+    return 1 / (1 + math.exp(-(a + b * r + c * n + d * r * n)))
+
+
 def clamp(x, lo=0.0, hi=1.0):
     return max(lo, min(hi, x))
 
@@ -2691,6 +2706,9 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             else:
                 p_fly = sum(r >= 2.5 for r in det_r.values()) / len(det_r)
                 p_xc = sum(a["xc_day"] > 0 for a in D.values()) / len(D)
+            lead_d = (date.fromisoformat(dstr) - date.fromisoformat(today)).days
+            if s["id"] not in ODDS_SKIP:            # today is taken like tomorrow (the fit starts one day ahead)
+                p_fly, p_xc = day_odds("fly", rating, max(1, lead_d)), day_odds("xc", rating, max(1, lead_d))
             det_xc = (sum(model_weight(k, D) for k, a in D.items() if a["xc_day"] > 0)
                       / max(1, sum(model_weight(k, D) for k in D)))
             # XC is the verdict on the finished score at the thermal sites (3.5+); Torrey still needs its models'

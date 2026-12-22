@@ -29,12 +29,6 @@ sub('''</small></span></a>`
     '''</small></span></a>`
       + `<a class="asset" href="lapse.html" title="Live lapse rate from weather stations at different heights (lab)">''' + LAPSE_ICON + '''<span><b>Lapse</b><small>live</small></span></a>`
       + `<a class="asset" href="lax-dag.html"''')
-# outlook: days 4-7 (3+ days ahead) look less certain: a small heading before them, colours fading day by day,
-# a dashed verdict and "XC?" (of the sites rated 3.5+ that far out, about 1 in 4 still were on the morning)
-sub("    const open = openDays.has(d.date);\n",
-    "    const open = openDays.has(d.date);\n"
-    "    const ahead = Math.round((new Date(d.date + \"T12:00:00\") - new Date(data.days[0].date + \"T12:00:00\")) / 864e5), far = data.days.includes(d) && ahead >= 3;\n")
-sub('return `<details class="day" id="day-${i}"', 'return `${far && ahead === 3 ? `<div class="outlook"><b>Outlook</b><span>about 1 in 4 good ratings this far out hold</span></div>` : ""}<details class="day${far ? ` far far${ahead}` : ""}" id="day-${i}"')
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)
 print("lab.html written")
