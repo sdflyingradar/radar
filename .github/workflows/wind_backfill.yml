@@ -1,0 +1,55 @@
+name: Wind stations backfill
+
+# By hand: a month (or several) of flying-hours wind for every public station around the San Diego sites, saved on the
+# 'wind-data' branch, for choosing which stations show the free wind.
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months, space-separated YYYY-MM"
+        required: true
+        default: "2026-12"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      months: ${{ steps.m.outputs.months }}
+    steps:
+      - id: m
+        env:
+          MONTHS: ${{ inputs.months }}
+        run: echo "months=$(python3 -c 'import os,json; print(json.dumps(os.environ["MONTHS"].split()))')" >> "$GITHUB_OUTPUT"
+  fill:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        month: ${{ fromJson(needs.plan.outputs.months) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy scipy
+      - run: python -u scripts/live/wind_backfill.py out ${{ matrix.month }}
+      - name: Save to wind-data
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf wd
+            git clone -q --depth 1 --branch wind-data "$URL" wd 2>/dev/null || { mkdir wd && git -C wd init -q -b wind-data && git -C wd remote add origin "$URL"; }
+            cp out/* wd/ && cd wd
+            git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+            git add -A; git diff --cached --quiet && exit 0
+            git commit -qm "Wind ${{ matrix.month }}"
+            git push -q origin HEAD:wind-data && exit 0
+            cd ..; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
