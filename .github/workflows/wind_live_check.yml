@@ -1,0 +1,19 @@
+name: Wind stations live check
+# By hand: which stations can be read live from the NWS, how old and how often.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Station ids, space-separated"
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          IDS: ${{ inputs.ids }}
+        run: python3 -u scripts/live/wind_live_check.py $IDS
