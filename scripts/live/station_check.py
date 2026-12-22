@@ -12,7 +12,7 @@ scatter of the corrected reading against the other stations that hour <= 1.2 C i
 spread <= 1.6 C, midday offset under 4 C (the cuts of the first check, Dec 2026).
 
     python scripts/live/station_check.py <rec folder with obs/ and profiles/> [out json]"""
-import csv, glob, json, os, sys, urllib.request
+import csv, glob, json, os, sys, time, urllib.request
 from bisect import bisect_left
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -110,13 +110,15 @@ def air_at(t, z):
 # ---- balloons (4 pm, 00Z), cached
 bdir = os.path.join(REC, "balloons"); os.makedirs(bdir, exist_ok=True)
 bal = {}
-d = (t_start - timedelta(days=200)).date()
+# only the days that have station readings, and at most 15 minutes of trying (the archive can be slow; the rest next week)
+obs_days = sorted(os.path.basename(f)[:10] for f in glob.glob(os.path.join(REC, "obs", "*.csv")))
+d = datetime.strptime(obs_days[0], "%Y-%m-%d").date(); fetch_by = time.time() + 900
 while d <= t_end.date() + timedelta(days=1):
     key = d.strftime("%Y%m%d"); fn = os.path.join(bdir, f"NKX_{key}_00Z.json")
-    if not os.path.exists(fn) and d <= datetime.now(timezone.utc).date():
+    if not os.path.exists(fn) and d <= datetime.now(timezone.utc).date() and time.time() < fetch_by:
         try:
             u = f"https://mesonet.agron.iastate.edu/json/raob.py?ts={key}0000&station=KNKX"
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "sdflyingradar"}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "sdflyingradar"}), timeout=20) as r:
                 j = json.loads(r.read())
             lev = sorted([[x["hght"], x["tmpc"]] for x in (j.get("profiles") or [{}])[0].get("profile", []) if x.get("hght") is not None and x.get("tmpc") is not None])
             json.dump(lev, open(fn, "w"))

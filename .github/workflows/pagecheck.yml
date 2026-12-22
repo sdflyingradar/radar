@@ -1,7 +1,9 @@
 name: Page check
 
-# By hand: open the live lab pages in a real browser and print errors and what they show.
+# Every day: open the live pages in a real browser; fails (GitHub mails the owner) when one is broken.
 on:
+  schedule:
+    - cron: "23 16 * * *"
   workflow_dispatch:
 
 permissions:

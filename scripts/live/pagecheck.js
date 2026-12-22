@@ -1,33 +1,32 @@
-// One-off check of the live lab pages in a real browser: console errors, failed requests, what the pages say.
+// Daily check of the live pages in a real browser (phone size): fails, so GitHub mails the owner, when a page throws
+// an error, one of our own files is missing, or the page doesn't show what it should.
 const { chromium, devices } = require("playwright");
+const PAGES = [
+  ["index.html", () => document.querySelectorAll("details.day[data-date]").length >= 6],
+  ["lab.html", () => document.querySelectorAll("details.day[data-date]").length >= 6 && !!document.getElementById("labbar")],
+  ["lapse.html", () => !!document.querySelector("#chart svg") && !!document.querySelector("#hist svg")],
+  ["sounding.html", () => document.body.innerText.length > 200],
+  ["learn.html?admin", () => document.querySelectorAll("#bands tr").length >= 5],
+];
 (async () => {
-  const b = await chromium.launch();
-  const c = await b.newContext({ ...devices["iPhone 13"] });
-  const base = "https://sdflyingradar.github.io/radar/";
-  for (const path of ["lab.html", "lapse.html"]) {
-    const p = await c.newPage(); const errs = [], bad = [];
-    p.on("pageerror", (e) => errs.push("pageerror " + e.message));
-    p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") errs.push(m.type() + " " + m.text().slice(0, 200)); });
-    p.on("requestfailed", (r) => bad.push("FAILED " + r.url().slice(0, 120) + " " + (r.failure() || {}).errorText));
-    p.on("response", (r) => { if (r.status() >= 400) bad.push(r.status() + " " + r.url().slice(0, 120)); });
-    await p.goto(base + path + "?t=" + Date.now(), { waitUntil: "networkidle", timeout: 90000 }).catch((e) => errs.push("goto " + e.message));
-    await p.waitForTimeout(8000);
-    console.log("=== " + path);
-    if (path === "lapse.html") {
-      for (const k of ["inland", "lb", "blossom", "coast", "otay"]) {
-        await p.click(`button[data-k=${k}]`).catch(() => {}); await p.waitForTimeout(6000);
-        const t = await p.evaluate(() => ({ v: document.getElementById("verdict").innerText, asof: document.getElementById("asof").innerText,
-          chart: !!document.querySelector("#chart svg"), err: (document.querySelector("#chart .err") || {}).innerText || "",
-          bands: [...document.querySelectorAll("#bands tr")].slice(1).map((r) => r.innerText.replace(/\s+/g, " ")).join(" | ") }));
-        console.log(k, JSON.stringify(t));
-      }
-    } else {
-      const t = await p.evaluate(() => ({ lapse: !!document.querySelector('a.asset[href="lapse.html"]'), bar: (document.querySelector("#labbar, .labbar") || {}).innerText || "", title: document.title }));
-      console.log(JSON.stringify(t));
+  const b = await chromium.launch(), c = await b.newContext({ ...devices["iPhone 13"] });
+  const base = process.env.BASE || "https://sdflyingradar.github.io/radar/", host = new URL(base).host;
+  let failed = 0;
+  for (const [path, ok] of PAGES) {
+    let why = [];
+    for (let go = 0; go < 2; go++) {          // a second try, so one slow answer doesn't raise an alarm
+      why = [];
+      const p = await c.newPage();
+      p.on("pageerror", (e) => why.push("error: " + e.message));
+      p.on("response", (r) => { if (r.status() >= 400 && new URL(r.url()).host === host) why.push(r.status() + " " + r.url()); });
+      await p.goto(base + path, { waitUntil: "load", timeout: 60000 }).catch((e) => why.push("did not load: " + e.message));
+      await p.waitForFunction(ok, null, { timeout: 45000 }).catch(() => why.push("content missing"));
+      await p.close();
+      if (!why.length) break;
     }
-    console.log("errors:", JSON.stringify(errs.slice(0, 20)));
-    console.log("bad requests:", JSON.stringify(bad.slice(0, 30)));
-    await p.close();
+    console.log(why.length ? "FAIL" : "ok  ", path, why.slice(0, 5).join(" | "));
+    failed += why.length ? 1 : 0;
   }
   await b.close();
+  process.exit(failed ? 1 : 0);
 })();
