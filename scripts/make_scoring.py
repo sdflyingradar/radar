@@ -143,7 +143,7 @@ RULES = [("Start", "height of usable lift on the site's scale × climb (ridge: r
          ("Gusts", "typical gust: to 8 free · 10 −0.2 · 12 −0.5 · 14 −1 · 16+ −1.5 · within 4 of the wind: half · 18 too windy · 10+ gusting 15+: max 2.5"),
          ("Launch direction", "outer 20° of the window −0.3 · up to 20° outside (cross) −1 · further (behind): max 2 · over the back / blown out in part of the best hours: that share of the score, most: no-go · strong: half"),
          ("Top of lift wind", "over 15 mph −0.5 · 20 −1 · 25 too windy · over the back aloft: max 2"),
-         ("Offshore", "east in the flying layer: under 4 free, graded to −4 at 13, 13+ no-go · LAX–DAG −3 mb −1, −4 mb −1.5 only with 4+ mph east (larger counts) · −4 mb + 6 mph east: no-go"),
+         ("Offshore", "east in the flying layer: under 6 free, graded to −4 at 13, 13+ no-go · LAX–DAG −3 mb −1, −4 mb −1.5 only with 4+ mph east (larger counts) · −4 mb + 6 mph east: no-go"),
          ("Climb", "weak climbs scale the score down (0 m/s ×0.35 · 1 ×0.7 · 2+ ×1); XC needs 1 m/s"),
          ("A 5", "needs the site's great height, a breeze into launch and a clean day (else max 4)"),
          ("Models", "HRRR ×2 + RRFS, then RRFS + globals (RRFS 2:1, 1:1 at 2+ days), then globals; height/climb from the best two globals, wind from all blended; a global 1+ below the best is left out"),
