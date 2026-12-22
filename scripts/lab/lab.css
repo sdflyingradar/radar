@@ -35,3 +35,17 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
 }
 #labbar { max-width: calc(100vw - 16px); }
 #labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
+
+/* lab: outlook (days 4-7): the colours get paler with each day ahead, the verdict is dashed, XC becomes XC? */
+.outlook { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 8px 4px -4px; color: #667085; font: 500 .8rem/1.3 var(--font-body); }
+.outlook b { font-weight: 700; font-size: .95rem; color: #344054; }
+.outlook::after { content: ""; flex: 1; border-top: 1px dashed #98a2b3; transform: translateY(-3px); }
+details.day.far3 { --fill: 26%; --edge: 48%; --day: .85; } details.day.far4 { --fill: 20%; --edge: 40%; --day: .75; }
+details.day.far5 { --fill: 15%; --edge: 33%; --day: .66; } details.day.far6 { --fill: 11%; --edge: 27%; --day: .58; }
+html body details.day.day.far[data-date]:not(#story) > summary.hd .sum .sc.sc.sc.sc { background: color-mix(in srgb, var(--rc) var(--fill), #fff) !important; border-color: color-mix(in srgb, var(--rc) var(--edge), #fff) !important; }
+html body details.day.day.far[data-date]:not(#story) .srow.srow.srow.srow { background: color-mix(in srgb, var(--rc) calc(var(--fill) * .45), #fff) !important; border-color: color-mix(in srgb, var(--rc) var(--edge), #fff) !important; }
+html body details.day.far[data-date]:not(#story) > summary.hd .when .dn { opacity: var(--day); }
+html body details.day.far[data-date]:not(#story) > summary.hd .when .dword { background: transparent !important; border: 1.5px dashed color-mix(in srgb, var(--dc) 70%, #fff) !important; }
+details.day.far .xcmark::after { content: "?"; }
+/* phones: the lab bar shows no list of experiments, so its buttons fit */
+@media (max-width: 560px) { #labbar .lt { display: none; } }
