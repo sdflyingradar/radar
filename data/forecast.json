@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T01:18+00:00",
+ "generated": "2026-12-22T02:26+00:00",
  "sample": false,
  "calib": {
   "2026-12-21": {
@@ -33836,8 +33836,8 @@
  },
  "overview": "Front now \u00b7 Santa Ana Wed \u00b7 showers now \u00b7 post-frontal Tue",
  "gradient": {
-  "now": 3.6,
-  "at": "2026-12-22T00:00Z",
+  "now": 3.2,
+  "at": "2026-12-22T01:00Z",
   "n": 72
  },
  "models": {
@@ -33861,29 +33861,29 @@
   "ICON ens": "icon_global"
  },
  "log": [
-  "HRRR: using the last good run, fetched 0.2 h ago",
-  "RRFS: using the last good run, fetched 0.2 h ago",
-  "GFS: using the last good run, fetched 0.1 h ago",
-  "ECMWF: using the last good run, fetched 0.1 h ago",
-  "ICON: using the last good run, fetched 0.1 h ago",
-  "ens GFS ens: using the last good run, fetched 11.1 h ago",
-  "ens ECMWF ens: using the last good run, fetched 11.1 h ago",
-  "ens ICON ens: using the last good run, fetched 11.0 h ago",
+  "HRRR: using the last good run, fetched 1.3 h ago",
+  "RRFS: using the last good run, fetched 1.3 h ago",
+  "GFS: using the last good run, fetched 1.3 h ago",
+  "ECMWF: using the last good run, fetched 1.2 h ago",
+  "ICON: using the last good run, fetched 1.2 h ago",
+  "ens GFS ens: using the last good run, fetched 12.2 h ago",
+  "ens ECMWF ens: using the last good run, fetched 12.2 h ago",
+  "ens ICON ens: using the last good run, fetched 12.1 h ago",
   "NWS AFD: ok",
-  "grad HRRR: using the last good run, fetched 0.1 h ago",
+  "grad HRRR: using the last good run, fetched 1.2 h ago",
   "gradient HRRR: bias +2.0 mb over 72 h",
-  "grad RRFS: using the last good run, fetched 0.1 h ago",
+  "grad RRFS: using the last good run, fetched 1.2 h ago",
   "gradient RRFS: bias -0.2 mb over 72 h",
-  "grad GFS: using the last good run, fetched 0.1 h ago",
+  "grad GFS: using the last good run, fetched 1.2 h ago",
   "gradient GFS: bias +1.4 mb over 72 h",
-  "grad ECMWF: using the last good run, fetched 0.1 h ago",
+  "grad ECMWF: using the last good run, fetched 1.2 h ago",
   "gradient ECMWF: bias +0.3 mb over 72 h",
-  "grad ICON: using the last good run, fetched 0.1 h ago",
+  "grad ICON: using the last good run, fetched 1.2 h ago",
   "gradient ICON: bias -0.6 mb over 72 h",
-  "clouds HRRR: using the last good run, fetched 0.1 h ago",
-  "clouds RRFS: using the last good run, fetched 0.1 h ago",
-  "clouds ECMWF: using the last good run, fetched 0.1 h ago",
-  "clouds ICON: using the last good run, fetched 0.1 h ago",
+  "clouds HRRR: using the last good run, fetched 1.2 h ago",
+  "clouds RRFS: using the last good run, fetched 1.2 h ago",
+  "clouds ECMWF: using the last good run, fetched 1.2 h ago",
+  "clouds ICON: using the last good run, fetched 1.2 h ago",
   "wind: GFS and ICON use ECMWF's winds where RRFS and ECMWF overlap",
   "Open-Meteo: about 0 weighted calls this run"
  ],
@@ -34261,7 +34261,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 0 h ago"
+   "note": "cached, fetched 1 h ago"
   },
   {
    "name": "RRFS",
@@ -34636,7 +34636,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 0 h ago"
+   "note": "cached, fetched 1 h ago"
   },
   {
    "name": "GFS",
@@ -35011,7 +35011,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 0 h ago"
+   "note": "cached, fetched 1 h ago"
   },
   {
    "name": "ECMWF",
@@ -35386,7 +35386,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 0 h ago"
+   "note": "cached, fetched 1 h ago"
   },
   {
    "name": "ICON",
@@ -35761,7 +35761,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 0 h ago"
+   "note": "cached, fetched 1 h ago"
   },
   {
    "name": "GFS ens",
@@ -36136,7 +36136,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 11 h ago"
+   "note": "cached, fetched 12 h ago"
   },
   {
    "name": "ECMWF ens",
@@ -36511,7 +36511,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 11 h ago"
+   "note": "cached, fetched 12 h ago"
   },
   {
    "name": "ICON ens",
@@ -36886,7 +36886,7 @@
      -118.2923
     ]
    ],
-   "note": "cached, fetched 11 h ago"
+   "note": "cached, fetched 12 h ago"
   },
   {
    "name": "NWS San Diego forecast discussion",
@@ -36895,7 +36895,7 @@
    "id": "AFD SGX",
    "status": "ok",
    "run": "2026-12-22T00:09:00+00:00",
-   "fetched": "2026-12-22T01:18+00:00",
+   "fetched": "2026-12-22T02:26+00:00",
    "url": "https://forecast.weather.gov/product.php?site=SGX&issuedby=SGX&product=AFD"
   },
   {
@@ -36904,8 +36904,8 @@
    "provider": "NOAA / Open-Meteo",
    "id": "LAX-DAG",
    "status": "ok",
-   "run": "2026-12-22T00:00Z",
-   "fetched": "2026-12-22T01:18+00:00",
+   "run": "2026-12-22T01:00Z",
+   "fetched": "2026-12-22T02:26+00:00",
    "url": "https://www.weather.gov/lox/LAXGRDNEW"
   },
   {
@@ -36915,7 +36915,7 @@
    "id": "cloud_cover_mid/high",
    "status": "ok",
    "run": null,
-   "fetched": "2026-12-22T01:18+00:00",
+   "fetched": "2026-12-22T02:26+00:00",
    "url": "https://open-meteo.com/en/docs"
   }
  ],
@@ -37931,7 +37931,7 @@
       "11": 1.0,
       "12": 2.0,
       "13": 1.0,
-      "14": 1.7,
+      "14": 2.1,
       "15": 1.0,
       "16": 1.0
      },
@@ -40336,7 +40336,7 @@
       {
        "k": "Wind 1 pm",
        "v": "N 9g12",
-       "sub": "later N 13g17 \u00b7 over the back",
+       "sub": "later N 13g17 \u00b7 strong",
        "q": 0.4
       },
       {
@@ -40531,7 +40531,7 @@
       "w850": "W 16",
       "w700": "WSW 33",
       "rh": 62,
-      "grad": 0.8
+      "grad": 0.9
      },
      "RRFS": {
       "rain_mm": 3.9,
@@ -41583,7 +41583,7 @@
      "adj": [],
      "base_parts": null,
      "hours": {
-      "9": 1.2,
+      "9": 1.3,
       "10": 1.0,
       "11": 1.0,
       "12": 1.0,
@@ -42168,7 +42168,7 @@
       "13": 2.9,
       "14": 3.0,
       "15": 2.5,
-      "16": 2.3
+      "16": 2.5
      },
      "win": [
       11,
@@ -42448,7 +42448,7 @@
       "13": 1.0,
       "14": 1.0,
       "15": 2.6,
-      "16": 1.7
+      "16": 1.9
      },
      "win": [
       11,
@@ -44299,11 +44299,11 @@
      "adj": [
       [
        "offshore 10 mph aloft",
-       -2.8
+       -2.5
       ],
       [
        "Santa Ana (LAX-DAG -4.0 mb, offshore 10 mph aloft): no-go",
-       -0.7
+       -1.0
       ]
      ],
      "base_parts": {
@@ -44342,7 +44342,7 @@
       "9": 1.0,
       "10": 1.0,
       "11": 1.0,
-      "12": 1.4,
+      "12": 1.6,
       "13": 3.0,
       "14": 2.7,
       "15": 2.5,
@@ -45095,13 +45095,13 @@
      "trend": 0.0
     },
     "soboba": {
-     "rating": 1.52,
-     "label": "No go",
+     "rating": 1.67,
+     "label": "Marginal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.02,
+     "base": 3.17,
      "adj": [
       [
        "offshore LAX-DAG -4.0 mb",
@@ -45113,15 +45113,15 @@
       "steps": [
        [
         "climb",
-        -0.53
+        -0.38
        ]
       ]
      },
      "hours": {
       "9": 1.3,
       "10": 2.0,
-      "11": 1.9,
-      "12": 2.9,
+      "11": 2.0,
+      "12": 3.2,
       "13": 3.4,
       "14": 3.4,
       "15": 2.8,
@@ -45185,20 +45185,20 @@
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "not flyable",
-     "p_fly": 0.14,
-     "p_xc": 0.03,
+     "note": "weak thermals to 3,600 ft",
+     "p_fly": 0.16,
+     "p_xc": 0.04,
      "agree": "mixed",
      "models": {
-      "RRFS": 2.9,
-      "GFS": 3.5,
-      "ECMWF": 2.7,
-      "ICON": 3.3
+      "RRFS": 3.0,
+      "GFS": 3.8,
+      "ECMWF": 2.8,
+      "ICON": 3.5
      },
      "n_members": 122,
      "lead": "ECMWF",
      "top_ft": 3600.0,
-     "base_ft": 11500.0,
+     "base_ft": 10900.0,
      "wstar": 1.6,
      "sink": 1.1,
      "core": 1.4,
@@ -45234,8 +45234,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 2.9 \u00b7 GFS 3.5 \u00b7 ECMWF 2.7 \u00b7 ICON 3.3",
-       "q": 0.65
+       "sub": "RRFS 3.0 \u00b7 GFS 3.8 \u00b7 ECMWF 2.8 \u00b7 ICON 3.5",
+       "q": 0.63
       }
      ],
      "alt_source": "RRFS",
@@ -45246,7 +45246,7 @@
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 2.9,
+       "r": 3.0,
        "top": 3600.0,
        "w": 1.7,
        "wind": [
@@ -45264,7 +45264,7 @@
        "used": true
       },
       "GFS": {
-       "r": 3.5,
+       "r": 3.8,
        "top": 4700.0,
        "w": 1.4,
        "wind": [
@@ -45282,7 +45282,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 2.7,
+       "r": 2.8,
        "top": 3300.0,
        "w": 1.4,
        "wind": [
@@ -45300,7 +45300,7 @@
        "used": true
       },
       "ICON": {
-       "r": 3.3,
+       "r": 3.5,
        "top": 4300.0,
        "w": 1.5,
        "wind": [
@@ -45337,7 +45337,7 @@
       }
      },
      "was": 1.0,
-     "trend": 0.5
+     "trend": 0.7
     },
     "otay": {
      "rating": 1.0,
@@ -45348,7 +45348,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.95,
+     "base": 4.07,
      "adj": [
       [
        "gusts over 12 mph",
@@ -45360,7 +45360,7 @@
       ],
       [
        "over the back part of the time",
-       -0.2
+       -0.3
       ],
       [
        "crosswind, up to 20\u00b0 outside the launch window",
@@ -45372,20 +45372,13 @@
       "steps": [
        [
         "climb",
-        -0.42,
+        -0.3,
         [
          [
           "GFS",
           [
            44,
            6
-          ]
-         ],
-         [
-          "ECMWF",
-          [
-           43,
-           7
           ]
          ],
          [
@@ -45402,11 +45395,11 @@
      "hours": {
       "9": 1.0,
       "10": 1.8,
-      "11": 2.3,
+      "11": 2.7,
       "12": 2.7,
-      "13": 3.1,
+      "13": 3.3,
       "14": 2.8,
-      "15": 2.6,
+      "15": 2.7,
       "16": 2.0
      },
      "win": [
@@ -45467,15 +45460,15 @@
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "over the back",
+     "note": "offshore (Santa Ana) aloft",
      "p_fly": 0.07,
      "p_xc": 0.01,
      "agree": "mixed",
      "models": {
-      "RRFS": 4.4,
-      "GFS": 3.5,
-      "ECMWF": 3.0,
-      "ICON": 3.9
+      "RRFS": 4.5,
+      "GFS": 3.8,
+      "ECMWF": 3.3,
+      "ICON": 4.0
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -45516,8 +45509,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 4.4 \u00b7 GFS 3.5 \u00b7 ECMWF 3.0 \u00b7 ICON 3.9",
-       "q": 0.43
+       "sub": "RRFS 4.5 \u00b7 GFS 3.8 \u00b7 ECMWF 3.3 \u00b7 ICON 4.0",
+       "q": 0.52
       }
      ],
      "alt_source": "RRFS",
@@ -45525,14 +45518,14 @@
      "launch_ft": 1550,
      "style": "window",
      "why": [
+      "offshore",
       "otb",
-      "gusty",
-      "offshore"
+      "gusty"
      ],
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 4.4,
+       "r": 4.5,
        "top": 4000.0,
        "w": 1.9,
        "wind": [
@@ -45552,7 +45545,7 @@
        "used": true
       },
       "GFS": {
-       "r": 3.5,
+       "r": 3.8,
        "top": 3300.0,
        "w": 1.3,
        "wind": [
@@ -45574,7 +45567,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 3.0,
+       "r": 3.3,
        "top": 2600.0,
        "w": 1.9,
        "wind": [
@@ -45589,14 +45582,14 @@
        "wet": 0.0,
        "wind_src": "ECMWF",
        "why": [
+        "offshore",
         "otb",
-        "gusty",
-        "offshore"
+        "gusty"
        ],
        "used": true
       },
       "ICON": {
-       "r": 3.9,
+       "r": 4.0,
        "top": 3600.0,
        "w": 1.6,
        "wind": [
@@ -45644,7 +45637,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 4.03,
+     "base": 4.14,
      "adj": [
       [
        "gusts over 10 mph",
@@ -45656,7 +45649,7 @@
       ],
       [
        "Santa Ana (LAX-DAG -4.0 mb, offshore 6 mph aloft): no-go",
-       -1.2
+       -1.3
       ]
      ],
      "base_parts": {
@@ -45664,14 +45657,14 @@
       "steps": [
        [
         "climb",
-        -0.57
+        -0.46
        ]
       ]
      },
      "hours": {
       "9": 1.0,
       "10": 1.0,
-      "11": 1.7,
+      "11": 1.9,
       "12": 1.0,
       "13": 1.0,
       "14": 1.2,
@@ -45736,15 +45729,15 @@
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "over the back",
+     "note": "offshore (Santa Ana) aloft",
      "p_fly": 0.07,
      "p_xc": 0.01,
      "agree": "mixed",
      "models": {
-      "RRFS": 4.3,
-      "GFS": 3.6,
-      "ECMWF": 3.4,
-      "ICON": 4.3
+      "RRFS": 4.4,
+      "GFS": 3.8,
+      "ECMWF": 3.5,
+      "ICON": 4.4
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -45785,8 +45778,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 4.3 \u00b7 GFS 3.6 \u00b7 ECMWF 3.4 \u00b7 ICON 4.3",
-       "q": 0.64
+       "sub": "RRFS 4.4 \u00b7 GFS 3.8 \u00b7 ECMWF 3.5 \u00b7 ICON 4.4",
+       "q": 0.62
       }
      ],
      "alt_source": "RRFS",
@@ -45794,14 +45787,12 @@
      "launch_ft": 1600,
      "style": "thermal",
      "why": [
-      "otb",
-      "windy",
       "offshore"
      ],
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 4.3,
+       "r": 4.4,
        "top": 4200.0,
        "w": 1.8,
        "wind": [
@@ -45823,7 +45814,7 @@
        "used": true
       },
       "GFS": {
-       "r": 3.6,
+       "r": 3.8,
        "top": 3300.0,
        "w": 1.3,
        "wind": [
@@ -45844,7 +45835,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 3.4,
+       "r": 3.5,
        "top": 2900.0,
        "w": 1.8,
        "wind": [
@@ -45859,14 +45850,12 @@
        "wet": 0.0,
        "wind_src": "ECMWF",
        "why": [
-        "otb",
-        "windy",
         "offshore"
        ],
        "used": true
       },
       "ICON": {
-       "r": 4.3,
+       "r": 4.4,
        "top": 3900.0,
        "w": 1.7,
        "wind": [
@@ -46464,7 +46453,7 @@
       "13": 4.2,
       "14": 4.0,
       "15": 2.8,
-      "16": 1.9
+      "16": 1.6
      },
      "win": [
       11,
@@ -46717,11 +46706,11 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.71,
+     "base": 2.83,
      "adj": [
       [
        "wind at top of lift over 15 mph: no-go",
-       -1.7
+       -1.8
       ]
      ],
      "base_parts": {
@@ -46729,14 +46718,30 @@
       "steps": [
        [
         "climb",
-        -0.45
+        -0.32,
+        [
+         [
+          "RRFS",
+          [
+           345,
+           42
+          ]
+         ],
+         [
+          "ICON",
+          [
+           338,
+           21
+          ]
+         ]
+        ]
        ]
       ]
      },
      "hours": {
       "9": 1.5,
       "10": 1.7,
-      "11": 1.7,
+      "11": 1.9,
       "12": 1.9,
       "13": 1.9,
       "14": 1.9,
@@ -46806,8 +46811,8 @@
      "p_xc": 0.01,
      "agree": "agree",
      "models": {
-      "RRFS": 2.9,
-      "ECMWF": 2.3,
+      "RRFS": 3.1,
+      "ECMWF": 2.4,
       "ICON": 2.8
      },
      "n_members": 0,
@@ -46849,8 +46854,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "RRFS 2.9 \u00b7 ECMWF 2.3 \u00b7 ICON 2.8",
-       "q": 0.77
+       "sub": "RRFS 3.1 \u00b7 ECMWF 2.4 \u00b7 ICON 2.8",
+       "q": 0.74
       }
      ],
      "alt_source": "RRFS",
@@ -46864,7 +46869,7 @@
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 2.9,
+       "r": 3.1,
        "top": 11100.0,
        "w": 0.4,
        "wind": [
@@ -46907,7 +46912,7 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.3,
+       "r": 2.4,
        "top": 9800.0,
        "w": 0.9,
        "wind": [
@@ -47420,11 +47425,11 @@
      "hours": {
       "9": 1.1,
       "10": 1.3,
-      "11": 2.1,
+      "11": 2.2,
       "12": 2.7,
       "13": 3.0,
       "14": 3.0,
-      "15": 2.6,
+      "15": 2.3,
       "16": 1.4
      },
      "win": [
@@ -47652,7 +47657,7 @@
      "trend": -0.4
     },
     "blossom": {
-     "rating": 2.78,
+     "rating": 2.89,
      "label": "Thermal",
      "tags": [
       "offshore gradient -3.4 mb"
@@ -47660,14 +47665,14 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.78,
+     "base": 2.89,
      "adj": [],
      "base_parts": {
       "lv": 3.61,
       "steps": [
        [
         "climb",
-        -0.83
+        -0.72
        ]
       ]
      },
@@ -47675,7 +47680,7 @@
       "9": 1.0,
       "10": 1.4,
       "11": 1.6,
-      "12": 2.7,
+      "12": 2.9,
       "13": 3.0,
       "14": 2.9,
       "15": 2.2,
@@ -47740,12 +47745,12 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 3,000 ft",
-     "p_fly": 0.4,
-     "p_xc": 0.14,
+     "p_fly": 0.43,
+     "p_xc": 0.16,
      "agree": "mixed",
      "models": {
-      "RRFS": 2.7,
-      "GFS": 2.3,
+      "RRFS": 2.9,
+      "GFS": 2.5,
       "ECMWF": 3.3,
       "ICON": 2.9
      },
@@ -47788,8 +47793,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 2.7 \u00b7 GFS 2.3 \u00b7 ECMWF 3.3 \u00b7 ICON 2.9",
-       "q": 0.59
+       "sub": "RRFS 2.9 \u00b7 GFS 2.5 \u00b7 ECMWF 3.3 \u00b7 ICON 2.9",
+       "q": 0.67
       }
      ],
      "alt_source": "RRFS",
@@ -47800,7 +47805,7 @@
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 2.7,
+       "r": 2.9,
        "top": 3000.0,
        "w": 1.4,
        "wind": [
@@ -47818,7 +47823,7 @@
        "used": true
       },
       "GFS": {
-       "r": 2.3,
+       "r": 2.5,
        "top": 2700.0,
        "w": 1.2,
        "wind": [
@@ -47893,7 +47898,7 @@
       }
      },
      "was": 3.1,
-     "trend": -0.3
+     "trend": -0.2
     },
     "elsinore": {
      "rating": 2.21,
@@ -48376,7 +48381,7 @@
      "trend": -0.2
     },
     "otay": {
-     "rating": 2.62,
+     "rating": 2.66,
      "label": "Thermal",
      "tags": [
       "offshore gradient -3.4 mb"
@@ -48384,21 +48389,21 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.62,
+     "base": 2.66,
      "adj": [],
      "base_parts": {
       "lv": 3.15,
       "steps": [
        [
         "climb",
-        -0.53
+        -0.48
        ]
       ]
      },
      "hours": {
       "9": 1.0,
-      "10": 1.2,
-      "11": 2.1,
+      "10": 1.3,
+      "11": 2.3,
       "12": 2.8,
       "13": 2.7,
       "14": 2.0,
@@ -48464,13 +48469,13 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 2,700 ft",
-     "p_fly": 0.36,
-     "p_xc": 0.12,
+     "p_fly": 0.37,
+     "p_xc": 0.13,
      "agree": "mixed",
      "models": {
       "RRFS": 2.9,
-      "GFS": 2.4,
-      "ECMWF": 1.8,
+      "GFS": 2.6,
+      "ECMWF": 1.9,
       "ICON": 2.8
      },
      "n_members": 122,
@@ -48512,8 +48517,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 2.9 \u00b7 GFS 2.4 \u00b7 ECMWF 1.8 \u00b7 ICON 2.8",
-       "q": 0.56
+       "sub": "RRFS 2.9 \u00b7 GFS 2.6 \u00b7 ECMWF 1.9 \u00b7 ICON 2.8",
+       "q": 0.59
       }
      ],
      "alt_source": "RRFS",
@@ -48542,7 +48547,7 @@
        "used": true
       },
       "GFS": {
-       "r": 2.4,
+       "r": 2.6,
        "top": 2400.0,
        "w": 1.2,
        "wind": [
@@ -48563,7 +48568,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 1.8,
+       "r": 1.9,
        "top": 1900.0,
        "w": 1.6,
        "wind": [
@@ -48624,7 +48629,7 @@
       }
      },
      "was": 2.3,
-     "trend": 0.3
+     "trend": 0.4
     },
     "whalesv": {
      "rating": 2.09,
@@ -48653,8 +48658,8 @@
      },
      "hours": {
       "9": 1.2,
-      "10": 2.0,
-      "11": 2.8,
+      "10": 2.2,
+      "11": 3.0,
       "12": 3.4,
       "13": 3.6,
       "14": 3.1,
@@ -48799,7 +48804,7 @@
        "used": true
       },
       "GFS": {
-       "r": 2.5,
+       "r": 2.7,
        "top": 2500.0,
        "w": 1.1,
        "wind": [
@@ -48899,7 +48904,7 @@
       "11": 2.2,
       "12": 2.6,
       "13": 2.6,
-      "14": 2.5,
+      "14": 2.3,
       "15": 2.1,
       "16": 1.4
      },
@@ -49163,14 +49168,14 @@
       ]
      },
      "hours": {
-      "9": 2.0,
+      "9": 1.7,
       "10": 1.7,
       "11": 2.1,
       "12": 3.4,
       "13": 3.0,
       "14": 2.5,
       "15": 2.2,
-      "16": 1.6
+      "16": 1.4
      },
      "win": [
       11,
@@ -49397,13 +49402,13 @@
      "trend": -0.3
     },
     "santabarbara": {
-     "rating": 2.46,
+     "rating": 2.22,
      "label": "Marginal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.59,
+     "base": 2.35,
      "adj": [
       [
        "gusts 9 mph",
@@ -49412,17 +49417,31 @@
      ],
      "base_parts": {
       "lv": 2.59,
-      "steps": []
+      "steps": [
+       [
+        "climb",
+        -0.24,
+        [
+         [
+          "GFS",
+          [
+           261,
+           2
+          ]
+         ]
+        ]
+       ]
+      ]
      },
      "hours": {
       "9": 1.5,
-      "10": 1.9,
-      "11": 2.2,
-      "12": 2.6,
-      "13": 2.8,
+      "10": 1.6,
+      "11": 2.0,
+      "12": 2.3,
+      "13": 2.5,
       "14": 2.4,
-      "15": 2.1,
-      "16": 1.8
+      "15": 1.9,
+      "16": 1.5
      },
      "win": [
       11,
@@ -49483,14 +49502,14 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Skyport: venturi",
-     "p_fly": 0.32,
-     "p_xc": 0.1,
+     "p_fly": 0.27,
+     "p_xc": 0.08,
      "agree": "mixed",
      "models": {
-      "RRFS": 2.6,
-      "GFS": 3.1,
-      "ECMWF": 2.1,
-      "ICON": 2.7
+      "RRFS": 2.3,
+      "GFS": 2.8,
+      "ECMWF": 1.9,
+      "ICON": 2.4
      },
      "n_members": 0,
      "lead": "RRFS",
@@ -49531,8 +49550,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "RRFS 2.6 \u00b7 GFS 3.1 \u00b7 ECMWF 2.1 \u00b7 ICON 2.7",
-       "q": 0.59
+       "sub": "RRFS 2.3 \u00b7 GFS 2.8 \u00b7 ECMWF 1.9 \u00b7 ICON 2.4",
+       "q": 0.65
       }
      ],
      "alt_source": "RRFS",
@@ -49545,7 +49564,7 @@
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 2.6,
+       "r": 2.3,
        "top": 3800.0,
        "w": 1.2,
        "wind": [
@@ -49565,7 +49584,7 @@
        "used": true
       },
       "GFS": {
-       "r": 3.1,
+       "r": 2.8,
        "top": 4000.0,
        "w": 1.6,
        "wind": [
@@ -49586,7 +49605,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 2.1,
+       "r": 1.9,
        "top": 3400.0,
        "w": 1.2,
        "wind": [
@@ -49608,7 +49627,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.7,
+       "r": 2.4,
        "top": 3800.0,
        "w": 1.3,
        "wind": [
@@ -49633,11 +49652,11 @@
      "launches": [
       {
        "name": "Skyport",
-       "r": 2.46
+       "r": 2.22
       },
       {
        "name": "EJ Bowl",
-       "r": 2.44
+       "r": 2.21
       },
       {
        "name": "Ojai (Chief's Peak)",
@@ -49645,7 +49664,7 @@
       },
       {
        "name": "Nuthouse",
-       "r": 2.42
+       "r": 2.17
       }
      ],
      "cloud": {
@@ -49669,19 +49688,19 @@
       }
      },
      "was": 3.3,
-     "trend": -0.8
+     "trend": -1.1
     },
     "owens": {
      "rating": 1.0,
      "label": "No go",
      "tags": [
       "windy",
-      "models split: ICON flyable, GFS no-go"
+      "models split: RRFS/ICON flyable, GFS no-go"
      ],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.44,
+     "base": 2.61,
      "adj": [
       [
        "gusts 10 mph",
@@ -49693,7 +49712,7 @@
       ],
       [
        "wind at top of lift over 15 mph: no-go",
-       -0.2
+       -0.4
       ]
      ],
      "base_parts": {
@@ -49701,19 +49720,19 @@
       "steps": [
        [
         "climb",
-        -0.86
+        -0.69
        ]
       ]
      },
      "hours": {
       "9": 2.0,
       "10": 2.1,
-      "11": 2.1,
+      "11": 2.5,
       "12": 2.5,
       "13": 2.5,
       "14": 1.7,
-      "15": 2.4,
-      "16": 1.8
+      "15": 2.0,
+      "16": 1.6
      },
      "win": [
       10,
@@ -49778,8 +49797,8 @@
      "p_xc": 0.02,
      "agree": "agree",
      "models": {
-      "RRFS": 2.4,
-      "ECMWF": 2.3,
+      "RRFS": 2.7,
+      "ECMWF": 2.5,
       "ICON": 2.6
      },
      "n_members": 0,
@@ -49821,8 +49840,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "RRFS 2.4 \u00b7 ECMWF 2.3 \u00b7 ICON 2.6",
-       "q": 0.85
+       "sub": "RRFS 2.7 \u00b7 ECMWF 2.5 \u00b7 ICON 2.6",
+       "q": 0.93
       }
      ],
      "alt_source": "RRFS",
@@ -49837,9 +49856,9 @@
      "when": {},
      "diag": {
       "RRFS": {
-       "r": 2.4,
+       "r": 2.7,
        "top": 10900.0,
-       "w": 0.5,
+       "w": 0.4,
        "wind": [
         107,
         4,
@@ -49880,7 +49899,7 @@
        "used": false
       },
       "ECMWF": {
-       "r": 2.3,
+       "r": 2.5,
        "top": 10400.0,
        "w": 1.0,
        "wind": [
@@ -50298,13 +50317,13 @@
      "trend": 0.0
     },
     "lb": {
-     "rating": 2.28,
+     "rating": 2.25,
      "label": "Marginal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.31,
+     "base": 3.28,
      "adj": [
       [
        "gusts over 10 mph",
@@ -50324,7 +50343,7 @@
       "steps": [
        [
         "climb",
-        -0.54
+        -0.57
        ]
       ]
      },
@@ -50332,11 +50351,11 @@
       "9": 1.2,
       "10": 1.8,
       "11": 3.0,
-      "12": 3.3,
-      "13": 3.1,
-      "14": 3.0,
-      "15": 2.6,
-      "16": 1.8
+      "12": 3.2,
+      "13": 3.2,
+      "14": 3.2,
+      "15": 2.7,
+      "16": 1.9
      },
      "win": [
       11,
@@ -50403,7 +50422,7 @@
      "models": {
       "GFS": 3.1,
       "ECMWF": 3.2,
-      "ICON": 3.4
+      "ICON": 3.3
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -50441,8 +50460,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 3.1 \u00b7 ECMWF 3.2 \u00b7 ICON 3.4",
-       "q": 0.89
+       "sub": "GFS 3.1 \u00b7 ECMWF 3.2 \u00b7 ICON 3.3",
+       "q": 0.9
       }
      ],
      "alt_source": "models",
@@ -50493,9 +50512,9 @@
        "used": true
       },
       "ICON": {
-       "r": 3.4,
+       "r": 3.3,
        "top": 2600.0,
-       "w": 1.5,
+       "w": 1.6,
        "wind": [
         306,
         4,
@@ -50565,8 +50584,8 @@
       "11": 2.6,
       "12": 3.0,
       "13": 3.1,
-      "14": 2.7,
-      "15": 2.2,
+      "14": 3.0,
+      "15": 2.5,
       "16": 1.8
      },
      "win": [
@@ -51185,13 +51204,13 @@
      "trend": 0.2
     },
     "otay": {
-     "rating": 1.06,
+     "rating": 1.0,
      "label": "No go",
      "tags": [],
      "xc": false,
      "rain_p": 0.01,
      "good_glass": false,
-     "base": 2.56,
+     "base": 2.45,
      "adj": [
       [
        "gusts over 15 mph",
@@ -51203,7 +51222,7 @@
       "steps": [
        [
         "climb",
-        -0.6
+        -0.72
        ]
       ]
      },
@@ -51277,12 +51296,12 @@
      "glass_ft": null,
      "note": "over the back",
      "p_fly": 0.11,
-     "p_xc": 0.03,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
-      "GFS": 2.6,
+      "GFS": 2.4,
       "ECMWF": 2.5,
-      "ICON": 2.5
+      "ICON": 2.3
      },
      "n_members": 122,
      "lead": "ICON",
@@ -51320,8 +51339,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 2.6 \u00b7 ECMWF 2.5 \u00b7 ICON 2.5",
-       "q": 0.94
+       "sub": "GFS 2.4 \u00b7 ECMWF 2.5 \u00b7 ICON 2.3",
+       "q": 0.9
       }
      ],
      "alt_source": "models",
@@ -51336,7 +51355,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.6,
+       "r": 2.4,
        "top": 2500.0,
        "w": 1.1,
        "wind": [
@@ -51379,7 +51398,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.5,
+       "r": 2.3,
        "top": 2300.0,
        "w": 1.0,
        "wind": [
@@ -51418,7 +51437,7 @@
       }
      },
      "was": 1.2,
-     "trend": -0.1
+     "trend": -0.2
     },
     "whalesv": {
      "rating": 1.4,
@@ -51427,7 +51446,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.81,
+     "base": 2.68,
      "adj": [
       [
        "gusts over 12 mph",
@@ -51435,7 +51454,7 @@
       ],
       [
        "blown out on launch: too windy",
-       -0.3
+       -0.2
       ]
      ],
      "base_parts": {
@@ -51443,7 +51462,7 @@
       "steps": [
        [
         "climb",
-        -0.7
+        -0.82
        ]
       ]
      },
@@ -51520,9 +51539,9 @@
      "p_xc": 0.04,
      "agree": "agree",
      "models": {
-      "GFS": 2.7,
+      "GFS": 2.5,
       "ECMWF": 2.9,
-      "ICON": 2.9
+      "ICON": 2.6
      },
      "n_members": 122,
      "lead": "GFS",
@@ -51560,8 +51579,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 2.7 \u00b7 ECMWF 2.9 \u00b7 ICON 2.9",
-       "q": 0.95
+       "sub": "GFS 2.5 \u00b7 ECMWF 2.9 \u00b7 ICON 2.6",
+       "q": 0.85
       }
      ],
      "alt_source": "models",
@@ -51574,7 +51593,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.7,
+       "r": 2.5,
        "top": 2500.0,
        "w": 1.1,
        "wind": [
@@ -51616,7 +51635,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.9,
+       "r": 2.6,
        "top": 2700.0,
        "w": 1.1,
        "wind": [
@@ -51927,7 +51946,7 @@
      "hours": {
       "9": 1.0,
       "10": 1.0,
-      "11": 2.9,
+      "11": 3.3,
       "12": 3.2,
       "13": 3.0,
       "14": 2.8,
@@ -51997,7 +52016,7 @@
      "p_xc": 0.06,
      "agree": "agree",
      "models": {
-      "GFS": 3.0,
+      "GFS": 3.2,
       "ECMWF": 3.0,
       "ICON": 3.4
      },
@@ -52037,8 +52056,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 3.0 \u00b7 ECMWF 3.0 \u00b7 ICON 3.4",
-       "q": 0.83
+       "sub": "GFS 3.2 \u00b7 ECMWF 3.0 \u00b7 ICON 3.4",
+       "q": 0.84
       }
      ],
      "alt_source": "models",
@@ -52052,7 +52071,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.0,
+       "r": 3.2,
        "top": 4700.0,
        "w": 1.2,
        "wind": [
@@ -52132,7 +52151,7 @@
      "trend": -1.4
     },
     "santabarbara": {
-     "rating": 2.88,
+     "rating": 3.07,
      "label": "Thermal",
      "tags": [
       "models split: GFS flyable, ICON no-go"
@@ -52140,7 +52159,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.33,
+     "base": 3.52,
      "adj": [
       [
        "gusts over 10 mph",
@@ -52151,20 +52170,16 @@
       "lv": 2.76,
       "steps": [
        [
-        "climb",
-        -0.17
-       ],
-       [
         "models",
-        0.74
+        0.79
        ]
       ]
      },
      "hours": {
       "9": 1.2,
-      "10": 1.5,
+      "10": 1.8,
       "11": 2.2,
-      "12": 2.5,
+      "12": 2.8,
       "13": 2.4,
       "14": 2.6,
       "15": 2.0,
@@ -52229,11 +52244,11 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Skyport: thermals to 3,800 ft",
-     "p_fly": 0.37,
-     "p_xc": 0.14,
-     "agree": "mixed",
+     "p_fly": 0.41,
+     "p_xc": 0.17,
+     "agree": "split",
      "models": {
-      "GFS": 3.3,
+      "GFS": 3.5,
       "ECMWF": 1.9
      },
      "n_members": 0,
@@ -52271,9 +52286,9 @@
       },
       {
        "k": "Model agreement",
-       "v": "mixed",
-       "sub": "GFS 3.3 \u00b7 ECMWF 1.9",
-       "q": 0.41
+       "v": "split",
+       "sub": "GFS 3.5 \u00b7 ECMWF 1.9",
+       "q": 0.37
       }
      ],
      "alt_source": "models",
@@ -52286,7 +52301,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 3.3,
+       "r": 3.5,
        "top": 4300.0,
        "w": 1.8,
        "wind": [
@@ -52328,7 +52343,7 @@
        "used": true
       },
       "ICON": {
-       "r": 3.4,
+       "r": 3.6,
        "top": 4400.0,
        "w": 1.2,
        "wind": [
@@ -52352,11 +52367,11 @@
      "launches": [
       {
        "name": "Skyport",
-       "r": 2.88
+       "r": 3.07
       },
       {
        "name": "EJ Bowl",
-       "r": 2.72
+       "r": 2.92
       },
       {
        "name": "Ojai (Chief's Peak)",
@@ -52384,7 +52399,7 @@
       }
      },
      "was": 3.5,
-     "trend": -0.6
+     "trend": -0.4
     },
     "owens": {
      "rating": 1.0,
@@ -52422,7 +52437,7 @@
      "hours": {
       "9": 1.0,
       "10": 1.6,
-      "11": 1.4,
+      "11": 1.3,
       "12": 2.8,
       "13": 2.8,
       "14": 2.6,
@@ -52968,15 +52983,15 @@
      "trend": 0.0
     },
     "lb": {
-     "rating": 2.5,
+     "rating": 2.45,
      "label": "Marginal",
      "tags": [
-      "models split: GFS/ICON flyable, ECMWF no-go"
+      "models split: GFS flyable, ECMWF no-go"
      ],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.81,
+     "base": 2.75,
      "adj": [
       [
        "gusts over 10 mph",
@@ -52988,7 +53003,7 @@
       "steps": [
        [
         "climb",
-        -0.71
+        -0.77
        ]
       ]
      },
@@ -52996,11 +53011,11 @@
       "9": 1.1,
       "10": 1.9,
       "11": 2.4,
-      "12": 2.9,
+      "12": 2.8,
       "13": 2.9,
       "14": 2.8,
-      "15": 2.6,
-      "16": 2.0
+      "15": 2.4,
+      "16": 1.9
      },
      "win": [
       11,
@@ -53061,12 +53076,12 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 2,200 ft",
-     "p_fly": 0.27,
-     "p_xc": 0.1,
+     "p_fly": 0.26,
+     "p_xc": 0.09,
      "agree": "agree",
      "models": {
       "GFS": 3.0,
-      "ICON": 2.6
+      "ICON": 2.5
      },
      "n_members": 122,
      "lead": "GFS",
@@ -53104,8 +53119,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 3.0 \u00b7 ICON 2.6",
-       "q": 0.83
+       "sub": "GFS 3.0 \u00b7 ICON 2.5",
+       "q": 0.79
       }
      ],
      "alt_source": "models",
@@ -53134,7 +53149,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 1.6,
+       "r": 1.5,
        "top": 1200.0,
        "w": 1.0,
        "wind": [
@@ -53156,9 +53171,9 @@
        "used": false
       },
       "ICON": {
-       "r": 2.6,
+       "r": 2.5,
        "top": 2000.0,
-       "w": 1.3,
+       "w": 1.4,
        "wind": [
         288,
         5,
@@ -53225,7 +53240,7 @@
      "hours": {
       "9": 1.4,
       "10": 1.9,
-      "11": 2.3,
+      "11": 2.7,
       "12": 2.5,
       "13": 2.5,
       "14": 2.5,
@@ -53641,20 +53656,20 @@
      "trend": 0.3
     },
     "soboba": {
-     "rating": 2.43,
-     "label": "Marginal",
+     "rating": 2.54,
+     "label": "Thermal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.43,
+     "base": 2.54,
      "adj": [],
      "base_parts": {
       "lv": 3.12,
       "steps": [
        [
         "climb",
-        -0.69
+        -0.58
        ]
       ]
      },
@@ -53662,7 +53677,7 @@
       "9": 1.7,
       "10": 1.8,
       "11": 1.9,
-      "12": 2.3,
+      "12": 2.8,
       "13": 3.0,
       "14": 2.6,
       "15": 2.0,
@@ -53726,14 +53741,14 @@
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "weak thermals to 3,300 ft",
-     "p_fly": 0.26,
-     "p_xc": 0.09,
+     "note": "thermals to 3,300 ft",
+     "p_fly": 0.27,
+     "p_xc": 0.1,
      "agree": "agree",
      "models": {
-      "GFS": 2.3,
+      "GFS": 2.5,
       "ECMWF": 2.5,
-      "ICON": 2.4
+      "ICON": 2.6
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -53771,8 +53786,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 2.3 \u00b7 ECMWF 2.5 \u00b7 ICON 2.4",
-       "q": 0.91
+       "sub": "GFS 2.5 \u00b7 ECMWF 2.5 \u00b7 ICON 2.6",
+       "q": 0.96
       }
      ],
      "alt_source": "models",
@@ -53783,7 +53798,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.3,
+       "r": 2.5,
        "top": 3300.0,
        "w": 0.8,
        "wind": [
@@ -53821,7 +53836,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.4,
+       "r": 2.6,
        "top": 3500.0,
        "w": 1.3,
        "wind": [
@@ -53856,7 +53871,7 @@
       }
      },
      "was": 1.0,
-     "trend": 1.4
+     "trend": 1.5
     },
     "otay": {
      "rating": 1.4,
@@ -53865,7 +53880,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 1.82,
+     "base": 1.81,
      "adj": [
       [
        "over the back most of the window: no-go",
@@ -53877,7 +53892,7 @@
       "steps": [
        [
         "climb",
-        -0.43,
+        -0.44,
         [
          [
           "GFS",
@@ -53965,7 +53980,7 @@
      "models": {
       "GFS": 2.6,
       "ECMWF": 1.0,
-      "ICON": 1.8
+      "ICON": 1.7
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -54003,8 +54018,8 @@
       {
        "k": "Model agreement",
        "v": "split",
-       "sub": "GFS 2.6 \u00b7 ECMWF 1.0 \u00b7 ICON 1.8",
-       "q": 0.34
+       "sub": "GFS 2.6 \u00b7 ECMWF 1.0 \u00b7 ICON 1.7",
+       "q": 0.35
       }
      ],
      "alt_source": "models",
@@ -54059,7 +54074,7 @@
        "used": true
       },
       "ICON": {
-       "r": 1.8,
+       "r": 1.7,
        "top": 1900.0,
        "w": 0.9,
        "wind": [
@@ -54101,7 +54116,7 @@
      "trend": 0.3
     },
     "whalesv": {
-     "rating": 2.32,
+     "rating": 2.3,
      "label": "Marginal",
      "tags": [
       "models split: GFS flyable, ECMWF no-go"
@@ -54109,7 +54124,7 @@
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.76,
+     "base": 2.74,
      "adj": [
       [
        "over the back part of the time",
@@ -54121,7 +54136,7 @@
       "steps": [
        [
         "climb",
-        -0.95
+        -0.97
        ]
       ]
      },
@@ -54132,7 +54147,7 @@
       "12": 1.9,
       "13": 1.9,
       "14": 1.9,
-      "15": 1.8,
+      "15": 1.7,
       "16": 1.5
      },
      "win": [
@@ -54194,12 +54209,12 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 2,700 ft",
-     "p_fly": 0.25,
-     "p_xc": 0.09,
+     "p_fly": 0.24,
+     "p_xc": 0.08,
      "agree": "agree",
      "models": {
-      "GFS": 2.9,
-      "ICON": 2.7
+      "GFS": 2.8,
+      "ICON": 2.6
      },
      "n_members": 122,
      "lead": "GFS",
@@ -54237,8 +54252,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 2.9 \u00b7 ICON 2.7",
-       "q": 0.91
+       "sub": "GFS 2.8 \u00b7 ICON 2.6",
+       "q": 0.92
       }
      ],
      "alt_source": "models",
@@ -54249,7 +54264,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.9,
+       "r": 2.8,
        "top": 2700.0,
        "w": 1.5,
        "wind": [
@@ -54288,7 +54303,7 @@
        "used": false
       },
       "ICON": {
-       "r": 2.7,
+       "r": 2.6,
        "top": 2800.0,
        "w": 1.1,
        "wind": [
@@ -54328,20 +54343,20 @@
      "trend": 1.3
     },
     "lagunahorse": {
-     "rating": 2.02,
+     "rating": 2.11,
      "label": "Marginal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.02,
+     "base": 2.11,
      "adj": [],
      "base_parts": null,
      "hours": {
       "9": 1.0,
       "10": 1.2,
-      "11": 1.3,
-      "12": 2.3,
+      "11": 1.4,
+      "12": 2.5,
       "13": 2.5,
       "14": 2.4,
       "15": 1.2,
@@ -54406,12 +54421,12 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: low lid, 5,600 ft",
-     "p_fly": 0.21,
+     "p_fly": 0.22,
      "p_xc": 0.07,
      "agree": "agree",
      "models": {
-      "GFS": 1.8,
-      "ICON": 2.2
+      "GFS": 1.9,
+      "ICON": 2.3
      },
      "n_members": 122,
      "lead": "GFS",
@@ -54449,8 +54464,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "GFS 1.8 \u00b7 ICON 2.2",
-       "q": 0.84
+       "sub": "GFS 1.9 \u00b7 ICON 2.3",
+       "q": 0.86
       }
      ],
      "alt_source": "models",
@@ -54464,7 +54479,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 1.8,
+       "r": 1.9,
        "top": 5100.0,
        "w": 1.4,
        "wind": [
@@ -54507,7 +54522,7 @@
        "used": false
       },
       "ICON": {
-       "r": 2.2,
+       "r": 2.3,
        "top": 6100.0,
        "w": 1.6,
        "wind": [
@@ -54529,7 +54544,7 @@
      "launches": [
       {
        "name": "Horse",
-       "r": 2.02
+       "r": 2.11
       },
       {
        "name": "Laguna",
@@ -54553,7 +54568,7 @@
       }
      },
      "was": 1.1,
-     "trend": 0.9
+     "trend": 1.0
     },
     "marshall": {
      "rating": 4.42,
@@ -54581,8 +54596,8 @@
      },
      "hours": {
       "9": 2.1,
-      "10": 2.4,
-      "11": 3.4,
+      "10": 2.9,
+      "11": 3.9,
       "12": 3.9,
       "13": 4.0,
       "14": 3.9,
@@ -54723,7 +54738,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 3.1,
+       "r": 3.3,
        "top": 4900.0,
        "w": 1.5,
        "wind": [
@@ -54781,13 +54796,13 @@
      "trend": 0.5
     },
     "santabarbara": {
-     "rating": 2.74,
+     "rating": 2.57,
      "label": "Thermal",
      "tags": [],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 3.17,
+     "base": 3.0,
      "adj": [
       [
        "gusts over 10 mph",
@@ -54796,15 +54811,20 @@
      ],
      "base_parts": {
       "lv": 3.17,
-      "steps": []
+      "steps": [
+       [
+        "climb",
+        -0.16
+       ]
+      ]
      },
      "hours": {
       "9": 1.5,
       "10": 1.8,
       "11": 2.1,
-      "12": 2.6,
+      "12": 2.4,
       "13": 2.5,
-      "14": 2.5,
+      "14": 2.3,
       "15": 2.3,
       "16": 2.0
      },
@@ -54867,13 +54887,13 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Nuthouse: thermals to 3,400 ft",
-     "p_fly": 0.3,
-     "p_xc": 0.11,
-     "agree": "split",
+     "p_fly": 0.28,
+     "p_xc": 0.1,
+     "agree": "mixed",
      "models": {
-      "GFS": 2.4,
-      "ECMWF": 2.3,
-      "ICON": 3.9
+      "GFS": 2.3,
+      "ECMWF": 2.2,
+      "ICON": 3.7
      },
      "n_members": 0,
      "lead": "ECMWF",
@@ -54910,9 +54930,9 @@
       },
       {
        "k": "Model agreement",
-       "v": "split",
-       "sub": "GFS 2.4 \u00b7 ECMWF 2.3 \u00b7 ICON 3.9",
-       "q": 0.37
+       "v": "mixed",
+       "sub": "GFS 2.3 \u00b7 ECMWF 2.2 \u00b7 ICON 3.7",
+       "q": 0.41
       }
      ],
      "alt_source": "models",
@@ -54926,7 +54946,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.4,
+       "r": 2.3,
        "top": 3200.0,
        "w": 0.5,
        "wind": [
@@ -54947,7 +54967,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 2.3,
+       "r": 2.2,
        "top": 3400.0,
        "w": 1.1,
        "wind": [
@@ -54968,7 +54988,7 @@
        "used": true
       },
       "ICON": {
-       "r": 3.9,
+       "r": 3.7,
        "top": 4400.0,
        "w": 1.6,
        "wind": [
@@ -54996,7 +55016,7 @@
       },
       {
        "name": "EJ Bowl",
-       "r": 2.1
+       "r": 1.88
       },
       {
        "name": "Ojai (Chief's Peak)",
@@ -55004,7 +55024,7 @@
       },
       {
        "name": "Nuthouse",
-       "r": 2.74
+       "r": 2.57
       }
      ],
      "cloud": {
@@ -55024,7 +55044,7 @@
       }
      },
      "was": 3.5,
-     "trend": -0.8
+     "trend": -0.9
     },
     "owens": {
      "rating": 1.01,
@@ -55062,7 +55082,7 @@
       ]
      },
      "hours": {
-      "9": 1.8,
+      "9": 1.5,
       "10": 1.8,
       "11": 1.3,
       "12": 1.4,
@@ -55332,7 +55352,7 @@
    "best": "marshall",
    "best_main": "lb",
    "headline": "XC at Marshall",
-   "why": null,
+   "why": "Low inversion",
    "rain_p": 0.0,
    "cloud": {
     "okta": 0,
@@ -55616,7 +55636,7 @@
      }
     },
     "lb": {
-     "rating": 1.98,
+     "rating": 2.0,
      "label": "Marginal",
      "tags": [
       "models split: GFS flyable, ECMWF no-go"
@@ -55627,12 +55647,16 @@
      "base": 4.3,
      "adj": [
       [
-       "offshore 7 mph aloft",
-       -1.3
+       "offshore LAX-DAG -3.7 mb",
+       -1.0
       ],
       [
        "crosswind, up to 20\u00b0 outside the launch window",
        -1.0
+      ],
+      [
+       "over the back aloft: 2 at most",
+       -0.3
       ]
      ],
      "base_parts": {
@@ -55652,9 +55676,9 @@
       "9": 1.0,
       "10": 1.2,
       "11": 1.6,
-      "12": 2.2,
-      "13": 2.4,
-      "14": 2.4,
+      "12": 2.3,
+      "13": 2.5,
+      "14": 2.5,
       "15": 1.8,
       "16": 1.9
      },
@@ -55856,13 +55880,15 @@
      }
     },
     "blossom": {
-     "rating": 1.1,
+     "rating": 1.0,
      "label": "No go",
-     "tags": [],
+     "tags": [
+      "models split: ICON flyable, ECMWF no-go"
+     ],
      "xc": false,
      "rain_p": 0.02,
      "good_glass": false,
-     "base": 3.1,
+     "base": 2.61,
      "adj": [
       [
        "offshore LAX-DAG -3.7 mb",
@@ -55870,7 +55896,7 @@
       ],
       [
        "crosswind, up to 20\u00b0 outside the launch window",
-       -1.0
+       -0.6
       ]
      ],
      "base_parts": {
@@ -55878,7 +55904,7 @@
       "steps": [
        [
         "climb",
-        -0.82
+        -0.73
        ],
        [
         "weakclimb",
@@ -55892,20 +55918,16 @@
           ]
          ]
         ]
-       ],
-       [
-        "models",
-        0.58
        ]
       ]
      },
      "hours": {
       "9": 1.2,
-      "10": 1.5,
-      "11": 2.1,
-      "12": 2.3,
+      "10": 1.6,
+      "11": 2.3,
+      "12": 2.6,
       "13": 1.6,
-      "14": 1.4,
+      "14": 1.5,
       "15": 1.2,
       "16": 1.1
      },
@@ -55969,10 +55991,10 @@
      "glass_ft": null,
      "note": "not flyable",
      "p_fly": 0.15,
-     "p_xc": 0.05,
+     "p_xc": 0.04,
      "agree": "mixed",
      "models": {
-      "GFS": 1.9,
+      "GFS": 2.1,
       "ICON": 3.1
      },
      "n_members": 122,
@@ -56011,8 +56033,8 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "GFS 1.9 \u00b7 ICON 3.1",
-       "q": 0.54
+       "sub": "GFS 2.1 \u00b7 ICON 3.1",
+       "q": 0.61
       }
      ],
      "alt_source": "models",
@@ -56023,7 +56045,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 1.9,
+       "r": 2.1,
        "top": 2200.0,
        "w": 1.4,
        "wind": [
@@ -56041,7 +56063,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 2.2,
+       "r": 2.3,
        "top": 2700.0,
        "w": 1.2,
        "wind": [
@@ -56322,44 +56344,39 @@
      }
     },
     "soboba": {
-     "rating": 1.0,
-     "label": "No go",
+     "rating": 2.64,
+     "label": "Thermal",
      "tags": [
-      "offshore gradient -4.3 mb",
+      "offshore gradient -3.8 mb",
       "models split: GFS flyable, ECMWF/ICON no-go"
      ],
      "xc": false,
      "rain_p": 0.02,
      "good_glass": false,
-     "base": 1.95,
-     "adj": [
-      [
-       "over the back part of the time",
-       -0.3
-      ],
-      [
-       "crosswind, up to 20\u00b0 outside the launch window",
-       -0.6
-      ]
-     ],
+     "base": 2.64,
+     "adj": [],
      "base_parts": {
       "lv": 2.73,
       "steps": [
        [
         "climb",
-        -0.78
+        -0.67
+       ],
+       [
+        "models",
+        0.58
        ]
       ]
      },
      "hours": {
-      "9": 1.7,
-      "10": 1.7,
+      "9": 1.8,
+      "10": 1.8,
       "11": 1.8,
-      "12": 1.8,
-      "13": 2.0,
-      "14": 2.0,
-      "15": 1.0,
-      "16": 1.0
+      "12": 2.4,
+      "13": 2.9,
+      "14": 2.3,
+      "15": 1.4,
+      "16": 1.4
      },
      "win": [
       11,
@@ -56369,90 +56386,89 @@
      "hwind_m": null,
      "hwind_avg": {
       "9": [
-       146,
+       240,
+       0,
        2,
-       6,
-       3
+       2
       ],
       "10": [
-       314,
-       2,
-       6,
-       3
+       285,
+       1,
+       4,
+       2
       ],
       "11": [
-       319,
+       288,
        2,
-       5,
-       3
+       2,
+       2
       ],
       "12": [
-       343,
-       3,
-       5,
-       3
+       306,
+       2,
+       2,
+       2
       ],
       "13": [
-       8,
-       3,
-       5,
-       3
+       328,
+       2,
+       2,
+       2
       ],
       "14": [
-       26,
-       4,
-       8,
-       3
+       353,
+       2,
+       2,
+       2
       ],
       "15": [
-       41,
-       4,
-       8,
-       3
+       16,
+       2,
+       2,
+       2
       ],
       "16": [
-       48,
-       5,
-       10,
-       3
+       30,
+       3,
+       6,
+       2
       ]
      },
      "gwin": null,
      "glass_ft": null,
-     "note": "weak thermals",
-     "p_fly": 0.15,
-     "p_xc": 0.04,
+     "note": "thermals to 3,200 ft",
+     "p_fly": 0.25,
+     "p_xc": 0.1,
      "agree": "mixed",
      "models": {
-      "GFS": 2.5,
-      "ECMWF": 1.4,
-      "ICON": 2.3
+      "GFS": 2.6,
+      "ECMWF": 1.5
      },
      "n_members": 122,
-     "lead": "ECMWF",
-     "top_ft": 3900.0,
-     "base_ft": 8500.0,
-     "wstar": 1.2,
+     "lead": "GFS",
+     "top_ft": 3200.0,
+     "base_ft": 7300.0,
+     "wstar": 1.0,
      "sink": 1.1,
      "core": 1.4,
      "sunset": "4:46pm",
      "factors": [
       {
        "k": "Height",
-       "v": "~3,900 ft",
+       "v": "~3,200 ft",
        "sub": "global models",
-       "q": 0.66
+       "q": 0.52
       },
       {
        "k": "Wind 1 pm",
-       "v": "NNE 3g5",
-       "sub": "later NE 5g10",
-       "q": 0.6
+       "v": "WNW 2g2",
+       "sub": "later N 3g6",
+       "q": 1.0
       },
       {
        "k": "Wind aloft",
-       "v": "ENE 5 mph",
-       "sub": "at 3,200 ft",
+       "v": "NE 3 mph",
+       "sub": "at 4,500 ft",
        "q": 1.0
       },
       {
@@ -56464,21 +56480,19 @@
       {
        "k": "Model agreement",
        "v": "mixed",
-       "sub": "GFS 2.5 \u00b7 ECMWF 1.4 \u00b7 ICON 2.3",
-       "q": 0.53
+       "sub": "GFS 2.6 \u00b7 ECMWF 1.5",
+       "q": 0.54
       }
      ],
      "alt_source": "models",
      "ground_ft": 1519,
      "launch_ft": 2260,
      "style": "thermal",
-     "why": [
-      "weak"
-     ],
+     "why": [],
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.5,
+       "r": 2.6,
        "top": 3900.0,
        "w": 1.2,
        "wind": [
@@ -56496,7 +56510,7 @@
        "used": true
       },
       "ECMWF": {
-       "r": 1.4,
+       "r": 1.5,
        "top": 2400.0,
        "w": 0.8,
        "wind": [
@@ -56535,7 +56549,7 @@
         "windy",
         "gusty"
        ],
-       "used": true
+       "used": false
       }
      },
      "cloud": {
@@ -56562,11 +56576,11 @@
      "xc": false,
      "rain_p": 0.02,
      "good_glass": false,
-     "base": 1.61,
+     "base": 1.69,
      "adj": [
       [
        "gusts over 12 mph",
-       -0.6
+       -0.7
       ]
      ],
      "base_parts": {
@@ -56574,7 +56588,7 @@
       "steps": [
        [
         "climb",
-        -0.55,
+        -0.46,
         [
          [
           "GFS",
@@ -56660,7 +56674,7 @@
      "p_xc": 0.04,
      "agree": "split",
      "models": {
-      "GFS": 2.2,
+      "GFS": 2.4,
       "ECMWF": 1.0,
       "ICON": 3.0
      },
@@ -56700,7 +56714,7 @@
       {
        "k": "Model agreement",
        "v": "split",
-       "sub": "GFS 2.2 \u00b7 ECMWF 1.0 \u00b7 ICON 3.0",
+       "sub": "GFS 2.4 \u00b7 ECMWF 1.0 \u00b7 ICON 3.0",
        "q": 0.21
       }
      ],
@@ -56716,7 +56730,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.2,
+       "r": 2.4,
        "top": 2500.0,
        "w": 1.0,
        "wind": [
@@ -56806,11 +56820,11 @@
      "xc": false,
      "rain_p": 0.02,
      "good_glass": false,
-     "base": 1.65,
+     "base": 1.75,
      "adj": [
       [
        "offshore LAX-DAG -4.3 mb",
-       -0.6
+       -0.8
       ]
      ],
      "base_parts": {
@@ -56818,7 +56832,7 @@
       "steps": [
        [
         "climb",
-        -0.61,
+        -0.5,
         [
          [
           "GFS",
@@ -56837,8 +56851,8 @@
       "11": 1.0,
       "12": 1.0,
       "13": 1.0,
-      "14": 2.0,
-      "15": 1.7,
+      "14": 2.4,
+      "15": 2.0,
       "16": 1.0
      },
      "win": [
@@ -56904,14 +56918,14 @@
      "p_xc": 0.04,
      "agree": "split",
      "models": {
-      "GFS": 2.3,
+      "GFS": 2.5,
       "ECMWF": 1.0,
       "ICON": 3.2
      },
      "n_members": 122,
      "lead": "ECMWF",
      "top_ft": 2500.0,
-     "base_ft": 8800.0,
+     "base_ft": 8200.0,
      "wstar": 1.0,
      "sink": 1.1,
      "core": 1.4,
@@ -56944,7 +56958,7 @@
       {
        "k": "Model agreement",
        "v": "split",
-       "sub": "GFS 2.3 \u00b7 ECMWF 1.0 \u00b7 ICON 3.2",
+       "sub": "GFS 2.5 \u00b7 ECMWF 1.0 \u00b7 ICON 3.2",
        "q": 0.12
       }
      ],
@@ -56959,7 +56973,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.3,
+       "r": 2.5,
        "top": 2500.0,
        "w": 1.0,
        "wind": [
@@ -57047,8 +57061,13 @@
      "xc": false,
      "rain_p": 0.01,
      "good_glass": false,
-     "base": 1.43,
-     "adj": [],
+     "base": 1.46,
+     "adj": [
+      [
+       "gusts over 18 mph: too windy",
+       -0.1
+      ]
+     ],
      "base_parts": null,
      "hours": {
       "9": 1.0,
@@ -57164,7 +57183,7 @@
        "k": "Model agreement",
        "v": "mixed",
        "sub": "GFS 1.9 \u00b7 ECMWF 1.0 \u00b7 ICON 1.0",
-       "q": 0.66
+       "q": 0.63
       }
      ],
      "alt_source": "models",
@@ -57275,11 +57294,15 @@
      "xc": false,
      "rain_p": 0.01,
      "good_glass": false,
-     "base": 2.5,
+     "base": 2.67,
      "adj": [
       [
        "gusts over 15 mph",
        -1.5
+      ],
+      [
+       "offshore LAX-DAG -4.3 mb",
+       -0.2
       ]
      ],
      "base_parts": {
@@ -57287,7 +57310,7 @@
       "steps": [
        [
         "climb",
-        -0.86
+        -0.7
        ]
       ]
      },
@@ -57362,11 +57385,11 @@
      "note": "over the back",
      "p_fly": 0.15,
      "p_xc": 0.04,
-     "agree": "mixed",
+     "agree": "split",
      "models": {
-      "GFS": 2.7,
+      "GFS": 3.0,
       "ECMWF": 2.3,
-      "ICON": 3.2
+      "ICON": 3.8
      },
      "n_members": 122,
      "lead": "ECMWF",
@@ -57393,7 +57416,7 @@
        "k": "Wind aloft",
        "v": "NNE 8 mph",
        "sub": "at 4,800 ft",
-       "q": 1.0
+       "q": 0.2
       },
       {
        "k": "Rain & storms",
@@ -57403,9 +57426,9 @@
       },
       {
        "k": "Model agreement",
-       "v": "mixed",
-       "sub": "GFS 2.7 \u00b7 ECMWF 2.3 \u00b7 ICON 3.2",
-       "q": 0.64
+       "v": "split",
+       "sub": "GFS 3.0 \u00b7 ECMWF 2.3 \u00b7 ICON 3.8",
+       "q": 0.39
       }
      ],
      "alt_source": "models",
@@ -57420,7 +57443,7 @@
      "when": {},
      "diag": {
       "GFS": {
-       "r": 2.7,
+       "r": 3.0,
        "top": 4800.0,
        "w": 1.0,
        "wind": [
@@ -57463,7 +57486,7 @@
        "used": true
       },
       "ICON": {
-       "r": 3.2,
+       "r": 3.8,
        "top": 5600.0,
        "w": 1.2,
        "wind": [
@@ -57526,7 +57549,7 @@
       "11": 3.0,
       "12": 3.7,
       "13": 4.3,
-      "14": 3.9,
+      "14": 3.5,
       "15": 2.8,
       "16": 2.1
      },
@@ -57741,15 +57764,17 @@
     "owens": {
      "rating": 2.0,
      "label": "Marginal",
-     "tags": [],
+     "tags": [
+      "models split: ICON flyable, GFS no-go"
+     ],
      "xc": false,
      "rain_p": 0.0,
      "good_glass": false,
-     "base": 2.31,
+     "base": 2.38,
      "adj": [
       [
        "off season: 2 at most",
-       -0.3
+       -0.4
       ]
      ],
      "base_parts": {
@@ -57757,7 +57782,7 @@
       "steps": [
        [
         "climb",
-        -0.71
+        -0.63
        ]
       ]
      },
@@ -57766,8 +57791,8 @@
       "10": 2.0,
       "11": 2.1,
       "12": 2.5,
-      "13": 2.5,
-      "14": 2.5,
+      "13": 2.8,
+      "14": 2.8,
       "15": 2.5,
       "16": 2.4
      },
@@ -57835,7 +57860,7 @@
      "agree": "agree",
      "models": {
       "ECMWF": 2.2,
-      "ICON": 2.4
+      "ICON": 2.6
      },
      "n_members": 0,
      "lead": "ECMWF",
@@ -57873,8 +57898,8 @@
       {
        "k": "Model agreement",
        "v": "agree",
-       "sub": "ECMWF 2.2 \u00b7 ICON 2.4",
-       "q": 0.93
+       "sub": "ECMWF 2.2 \u00b7 ICON 2.6",
+       "q": 0.87
       }
      ],
      "alt_source": "models",
@@ -57927,7 +57952,7 @@
        "used": true
       },
       "ICON": {
-       "r": 2.4,
+       "r": 2.6,
        "top": 10000.0,
        "w": 1.0,
        "wind": [
@@ -57955,7 +57980,7 @@
       },
       {
        "name": "Paiute",
-       "r": 1.0
+       "r": 2.0
       },
       {
        "name": "Flynn's",
