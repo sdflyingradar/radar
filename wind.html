@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind now: the stations that show the free wind (experimental) – SD Flying Radar</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--ink:#111827;--muted:#667085;--line:#e5e7eb;--g:#2f9e58;--y:#e0a100;--r:#d6402f}
+*{box-sizing:border-box}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f3f4f6;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 12px 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+h1{font-size:19px;margin:0;letter-spacing:-.01em} h1 span{font-weight:400;color:var(--muted)}
+.back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)} @media(min-width:820px){.cols{grid-template-columns:330px minmax(0,1fr);align-items:start}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:0 2px 10px}
+.bar button{font:600 12px/1 inherit;font-family:inherit;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:9px 13px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 4px;border-top:1px solid #f0f2f5;white-space:nowrap} tr:first-child td{border-top:0}
+td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:right}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.st{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:4px 9px}
+.ar{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:5px}
+.leg{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:#475467;margin:10px 2px 0}
+#map svg{width:100%;height:auto;display:block;border-radius:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+#tip{min-height:1.5em;font-size:12.5px;color:#344054;margin:8px 2px 0}
+</style>
+</head><body><div class="wrap">
+<header><h1>Wind now <span>(experimental)</span></h1><a class="back" href="lab.html">← Lab</a></header>
+<div class="cols">
+  <div class="box"><div class="bar"><span id="when">Loading…</span><button type="button" id="again">Refresh</button></div>
+    <table id="sites"></table>
+    <div class="leg"><span><i class="dot" style="background:var(--g)"></i>light</span><span><i class="dot" style="background:var(--y)"></i>getting strong</span><span><i class="dot" style="background:var(--r)"></i>probably too windy</span></div>
+  </div>
+  <div class="box"><div id="map"></div><div id="tip">Tap a station for its gusts and age.</div></div>
+</div>
+<div class="note">Numbers on the map are the station's own reading in mph (last hour's mean), arrows fly with the wind. Colors use each station's own scale: 10 mph is a normal day at one station and a storm at another. The launch figures are the wind at launch height that usually goes with those readings: under 9 mph light, 9–12 getting strong, 12+ probably too windy (Torrey: 14 and 18). Very windy days can read low. The public feed runs about an hour behind.</div>
+</div>
+<script src="scripts/ui/basemap.js?v=202611121251"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), COL = { g: "#2f9e58", y: "#e0a100", r: "#d6402f", n: "#98a2b3" };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const lev = (v, k) => { const [a, b] = CFG.launches[k].lim; return v == null ? "n" : v >= b ? "r" : v >= a ? "y" : "g"; };
+  const CMP = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"], comp = (d) => CMP[Math.round(d / 22.5) % 16];
+  const mock = new URLSearchParams(location.search).has("mock"), STALE = 150;
+  let CFG, OBS = {}, sel = null;
+  /* station reading -> free wind at launch height, through the station's own table */
+  const scale = ([a, b], x) => { if (x <= a[0]) return b[0] * (a[0] ? x / a[0] : 1); for (let i = 1; i < a.length; i++) if (x <= a[i]) return a[i] > a[i - 1] ? b[i - 1] + (b[i] - b[i - 1]) * (x - a[i - 1]) / (a[i] - a[i - 1]) : b[i]; const n = a.length - 1; return b[n] * x / a[n]; };
+  const fromVec = (L) => { let u = 0, v = 0; L.forEach(([s, d]) => { u += s * Math.sin(d * Math.PI / 180); v += s * Math.cos(d * Math.PI / 180); }); return u || v ? (Math.atan2(u, v) * 180 / Math.PI + 360) % 360 : null; };
+  async function one(id) {
+    if (mock) { const h = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7); return { mph: 3 + h % 13, dir: 235 + h % 70, gust: 8 + h % 17, age: 40 + h % 40 }; }
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=6`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
+      const P = (await r.json()).features.map((f) => f.properties).filter((p) => p.windSpeed && p.windSpeed.value != null);
+      if (!P.length) return null;
+      const t0 = Date.parse(P[0].timestamp), L = P.filter((p) => t0 - Date.parse(p.timestamp) < 59 * 6e4), k = 0.621371;
+      const g = L.map((p) => p.windGust && p.windGust.value).filter((x) => x != null);
+      return { mph: L.reduce((a, p) => a + p.windSpeed.value, 0) / L.length * k, dir: fromVec(L.filter((p) => p.windDirection && p.windDirection.value != null && p.windSpeed.value > 0).map((p) => [p.windSpeed.value, p.windDirection.value])),
+        gust: g.length ? Math.max(...g) * k : null, age: Math.round((Date.now() - t0) / 6e4) };
+    } catch (e) { return null; } finally { clearTimeout(tm); }
+  }
+  const fresh = (id) => OBS[id] && OBS[id].age <= STALE;
+  function site(k) {
+    const E = [], D = [];
+    Object.entries(CFG.stations).forEach(([id, s]) => { if (s.q[k] && fresh(id)) { const o = OBS[id], e = scale(s.q[k], o.mph); E.push(e); if (o.dir != null) D.push([Math.min(o.mph, 15), o.dir]); } });
+    if (E.length < 2) return null;
+    E.sort((a, b) => a - b); const n = E.length, v = n % 2 ? E[(n - 1) / 2] : (E[n / 2 - 1] + E[n / 2]) / 2;
+    return { v, dir: fromVec(D), n };
+  }
+  function face(k, r) {   /* how the wind meets the launch */
+    if (r.dir == null || r.v < 4) return "light";
+    const [a, b] = CFG.launches[k].dir, w = ((b - a) + 360) % 360, off = (((r.dir - a) + 360) % 360) <= w ? 0 : Math.min((a - r.dir + 360) % 360, (r.dir - b + 360) % 360);
+    return off <= 5 ? "on launch" : off <= 60 ? "cross" : "over the back";
+  }
+  const arrow = (d, c, z = 13) => (d == null ? "" : `<svg class="ar" width="${z}" height="${z}" viewBox="-8 -8 16 16"><path d="M0 7L5.5-6L0-3L-5.5-6Z" fill="${c}" transform="rotate(${d.toFixed(0)})"/></svg>`);
+  function table() {
+    $("sites").innerHTML = Object.entries(CFG.launches).map(([k, l]) => {
+      const r = site(k); if (!r) return `<tr><td class="nm"><i class="dot" style="background:${COL.n}"></i>${esc(l.name)}</td><td class="v">–</td><td class="s">no reading</td></tr>`;
+      const f = face(k, r), c = lev(r.v, k), bad = f === "over the back" || c === "r" || (f === "cross" && c === "y"), col = bad ? COL.r : f === "cross" || c === "y" ? COL.y : COL.g;
+      const tx = f === "over the back" ? f : c === "r" ? "too windy" : f === "cross" ? "cross" : c === "y" ? "getting strong" : f;
+      return `<tr><td class="nm"><i class="dot" style="background:${col}"></i>${esc(l.name)}</td><td class="v">${arrow(r.dir, "#475467")}${r.dir == null ? "" : comp(r.dir)} ${Math.round(r.v)}</td><td class="s"><span class="st" style="color:${bad ? "#a92a1c" : col === COL.y ? "#7a5600" : "#1d6b3b"};background:${col}22">${tx}</span></td></tr>`;
+    }).join("");
+  }
+  function map() {
+    const W = Math.min(720, Math.max(360, $("map").clientWidth)), phone = W < 520, la0 = 32.50, la1 = 34.02, lo0 = -117.52, lo1 = -116.36, cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180);
+    const H = Math.round(W * (la1 - la0) / ((lo1 - lo0) * cl)), F = basemapFrame(lo0, lo1, cla, W, H), X = F.X, Y = F.Y, f = (v) => v.toFixed(1), o = [];
+    o.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the wind stations" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#eef2ee"/>`, basemapTiles(F, W, H), `<rect width="${W}" height="${H}" fill="#fff" opacity=".45" pointer-events="none"/>`);
+    const boxes = [], hit = (b) => b[0] < 2 || b[1] < 2 || b[0] + b[2] > W - 2 || b[1] + b[3] > H - 14 || boxes.some((q) => b[0] < q[0] + q[2] + 1 && b[0] + b[2] + 1 > q[0] && b[1] < q[1] + q[3] + 1 && b[1] + b[3] + 1 > q[1]);
+    const fs = phone ? 11 : 12.5, L = Object.values(CFG.launches).map((l) => ({ ...l, x: X(l.lon), y: Y(l.lat) }));
+    L.forEach((l) => boxes.push([l.x - 6, l.y - 7, 12, 12]));
+    L.forEach((l) => { const w = l.name.length * fs * .6; let b; for (const c of [[9, -8], [-w - 9, -8], [-w / 2, 8], [-w / 2, -24], [9, 6], [-w - 9, 6]]) { b = [l.x + c[0], l.y + c[1], w, 15]; if (!hit(b)) break; } boxes.push(b); l.b = b; });
+    const lines = [], pills = [];
+    const pw = phone ? 38 : 45, ph = phone ? 19 : 22;
+    Object.entries(CFG.stations).filter(([id]) => OBS[id]).sort((a, b) => b[1].lat - a[1].lat).forEach(([id, s]) => {
+      const x = X(s.lon), y = Y(s.lat), ob = OBS[id], old = !fresh(id), k = Object.keys(s.q)[0], c = old ? COL.n : COL[lev(scale(s.q[k], ob.mph), k)];
+      let b = null; for (const r of [0, 14, 22, 31, 42, 55]) { for (let a = 0; a < 16; a++) { const q = [x + Math.cos(a * Math.PI / 8) * r * 1.3 - pw / 2, y + Math.sin(a * Math.PI / 8) * r - ph / 2, pw, ph]; if (!hit(q)) { b = q; break; } if (!r) break; } if (b) break; }
+      b = b || [x - pw / 2, y - ph / 2, pw, ph]; boxes.push(b);
+      const cx = b[0] + pw / 2, cy = b[1] + ph / 2;
+      if (Math.hypot(cx - x, cy - y) > 9) lines.push(`<path d="M${f(x)} ${f(y)}L${f(cx)} ${f(cy)}" stroke="#475467" stroke-width="1"/><circle cx="${f(x)}" cy="${f(y)}" r="2.4" fill="#475467"/>`);
+      pills.push(`<g data-id="${id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.name)}, ${Math.round(ob.mph)} mph"><rect x="${f(b[0])}" y="${f(b[1])}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${c}" stroke="${sel === id ? "#111827" : "#fff"}" stroke-width="${sel === id ? 2.2 : 1.3}"/>${ob.dir == null ? "" : `<path d="M0 7L5.5-6L0-3L-5.5-6Z" fill="#fff" transform="translate(${f(b[0] + ph / 2 + 2)} ${f(cy)}) rotate(${ob.dir.toFixed(0)}) scale(.82)"/>`}<text x="${f(b[0] + pw - (phone ? 7 : 9))}" y="${f(cy + fs * .36)}" text-anchor="end" font-size="${fs + 1}" font-weight="700" fill="#fff">${Math.round(ob.mph)}</text></g>`);
+    });
+    o.push(lines.join(""));
+    L.forEach((l) => o.push(`<path d="M${f(l.x)} ${f(l.y - 7)}l6 11h-12z" fill="#5b21b6" stroke="#fff" stroke-width="1.4"/><text x="${f(l.b[0])}" y="${f(l.b[1] + 11.5)}" font-size="${fs}" font-weight="700" fill="#5b21b6" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(l.name)}</text>`));
+    o.push(pills.join(""), basemapAttr(H), "</svg>"); $("map").innerHTML = o.join("");
+  }
+  function tip() {
+    const s = CFG.stations[sel], b = OBS[sel]; if (!s || !b) return;
+    $("tip").innerHTML = `<b>${esc(s.name)}</b> (${s.ft.toLocaleString()} ft): ${b.dir == null ? "" : comp(b.dir) + " "}${Math.round(b.mph)} mph${b.gust ? `, gusts ${Math.round(b.gust)}` : ""} · ${b.age} min old`;
+  }
+  const pick = (e) => { const g = e.target.closest && e.target.closest("g[data-id]"); if (g) { sel = g.dataset.id; map(); tip(); } };
+  $("map").addEventListener("click", pick); $("map").addEventListener("keydown", (e) => { if (e.key === "Enter") pick(e); });
+  async function load() {
+    $("again").disabled = true; $("when").textContent = "Loading…";
+    try { CFG = CFG || await (await fetch("data/wind_stations.json")).json(); } catch (e) { $("when").textContent = "Couldn't load the station list."; $("again").disabled = false; return; }
+    const ids = Object.keys(CFG.stations), q = ids.slice(), got = {};
+    await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) { const id = q.shift(), r = await one(id); if (r) got[id] = r; } }));
+    if (Object.keys(got).length || !Object.keys(OBS).length) OBS = got;
+    const A = ids.filter(fresh).map((id) => OBS[id].age).sort((a, b) => a - b);
+    $("when").textContent = A.length ? `${A.length} of ${ids.length} stations · about ${A[A.length >> 1]} min old` : "No station readings right now. Try again in a minute.";
+    table(); map(); tip(); $("again").disabled = false;
+  }
+  $("again").addEventListener("click", load); let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => CFG && map(), 150); });
+  load();
+})();
+</script></body></html>
