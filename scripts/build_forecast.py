@@ -94,8 +94,6 @@ SHOWER_MM = 0.5                             # a run with less than this in the f
 SUN_STEP = [(0.6, 1.0), (0.45, 0.7), (0.3, 0.5), (0.2, 0.3)]
 WEATHER_MAX_STEP = 2.5                      # rain and cloud together never cost more than this
 CROSS_FREE_MPH, CROSS_FULL_MPH = 3.5, 6.0   # a cross wind that shows as 3 mph or less costs nothing
-CALIB_SITES = ("lb", "blossom", "elsinore", "owens")
-CORRIDOR_DBG = {}                  # per corridor point, midday: model ground and usable top (ft), for calibration
 
 
 
@@ -2251,10 +2249,6 @@ def corridor_heights(sites, det):
                     sc = score_hour(s, hr, i, DET_LEVELS, elev)
                 except Exception:
                     continue
-                if sc and int(t[11:13]) in (11, 12, 13, 14, 15):
-                    CORRIDOR_DBG.setdefault(t[:10], {}).setdefault(s["hp_name"], {}).setdefault(name, {})[int(t[11:13])] = \
-                        [round(elev * FT), round(sc["usable_show"] * FT)] + [
-                            round(x * FT) if x is not None else None for x in (sc.get("dbg") or [])]
                 if sc:
                     pts = (dst[t][3] if t in dst else []) + [(sc["usable_show"], s["hp_name"])]
                     best = dst[t] if t in dst and dst[t][0] >= sc["usable_show"] else (sc["usable_show"], sc["wstar"], s["hp_name"])
@@ -2964,18 +2958,9 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             drow["rain_p"] = round(sum(sd) / len(sd), 2) if sd else None
             out_days.append(drow)
 
-    # raw ingredients of the height calculation for a few sites, to calibrate against the usual soaring forecasts / flights
-    calib = {}
-    for dstr in [x["date"] for x in out_days][:3]:
-        for sid in CALIB_SITES:
-            for name, a in (days.get(dstr, {}).get(sid, {}).get("all") or {}).items():
-                if a.get("dbg") and name in HIRES + ("NAM",):
-                    calib.setdefault(dstr, {}).setdefault(sid, {})[name] = a["dbg"]
-
     return {
-        "generated": now_iso(), "sample": sample, "calib": calib,
+        "generated": now_iso(), "sample": sample,
         "rrfs_bias_ft": {k: round(v * FT) for k, v in bias.items()},
-        "calib_corridor": {k: CORRIDOR_DBG[k] for k in [x for x in sorted(CORRIDOR_DBG) if x >= out_days[0]["date"]][:3]} if out_days else {},
         "overview": week_overview(parents or sites, out_days, nws),
         "gradient": GRAD.get("obs") or None,
         "models": {k: v[0] for k, v in det.items() if v[0]},
@@ -3643,7 +3628,7 @@ def main(argv=None):
                 archive_raw(raw, Path(ap_).stem, ROOT / "data" / "archive" / "raw")
         except Exception as e:  # noqa: BLE001 - the raw copy must never cost a forecast
             log.append(f"raw inputs: archive failed ({e})")
-    Path(args.out).write_text(json.dumps(result, indent=1))
+    Path(args.out).write_text(json.dumps(result, separators=(",", ":")))
     if not args.sample and GRAD.get("models"):
         # the LAX-DAG chart on the sounding page: observed (past 3 days) and each model's corrected forecast, hourly UTC
         Path(ROOT / "data" / "gradient.json").write_text(json.dumps({
