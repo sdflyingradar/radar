@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T01:15+00:00",
+ "generated": "2026-12-22T01:18+00:00",
  "sample": false,
  "calib": {
   "2026-12-21": {
@@ -33861,31 +33861,31 @@
   "ICON ens": "icon_global"
  },
  "log": [
-  "HRRR: ok (ncep_hrrr_conus), surface heat flux (6812 values)",
-  "HRRR: ok (ncep_hrrr_conus), surface heat flux (2620 values)",
-  "RRFS: ok (ncep_rrfs_conus), surface heat flux (8684 values)",
-  "RRFS: ok (ncep_rrfs_conus), surface heat flux (3340 values)",
-  "GFS: ok (gfs_global), surface heat flux (13728 values)",
-  "GFS: ok (gfs_global), surface heat flux (5280 values)",
-  "ECMWF: ok (ecmwf_ifs025), surface heat flux (0 values)",
-  "ECMWF: ok (ecmwf_ifs025), surface heat flux (0 values)",
-  "ICON: ok (icon_global), surface heat flux (13364 values)",
-  "ICON: ok (icon_global), surface heat flux (5140 values)",
-  "ens GFS ens: using the last good run, fetched 11.0 h ago",
-  "ens ECMWF ens: using the last good run, fetched 11.0 h ago",
-  "ens ICON ens: using the last good run, fetched 10.9 h ago",
+  "HRRR: using the last good run, fetched 0.2 h ago",
+  "RRFS: using the last good run, fetched 0.2 h ago",
+  "GFS: using the last good run, fetched 0.1 h ago",
+  "ECMWF: using the last good run, fetched 0.1 h ago",
+  "ICON: using the last good run, fetched 0.1 h ago",
+  "ens GFS ens: using the last good run, fetched 11.1 h ago",
+  "ens ECMWF ens: using the last good run, fetched 11.1 h ago",
+  "ens ICON ens: using the last good run, fetched 11.0 h ago",
   "NWS AFD: ok",
+  "grad HRRR: using the last good run, fetched 0.1 h ago",
   "gradient HRRR: bias +2.0 mb over 72 h",
+  "grad RRFS: using the last good run, fetched 0.1 h ago",
   "gradient RRFS: bias -0.2 mb over 72 h",
+  "grad GFS: using the last good run, fetched 0.1 h ago",
   "gradient GFS: bias +1.4 mb over 72 h",
+  "grad ECMWF: using the last good run, fetched 0.1 h ago",
   "gradient ECMWF: bias +0.3 mb over 72 h",
+  "grad ICON: using the last good run, fetched 0.1 h ago",
   "gradient ICON: bias -0.6 mb over 72 h",
-  "clouds HRRR: ok (ncep_hrrr_conus)",
-  "clouds RRFS: ok (ncep_rrfs_conus)",
-  "clouds ECMWF: ok (ecmwf_ifs025)",
-  "clouds ICON: ok (icon_global)",
+  "clouds HRRR: using the last good run, fetched 0.1 h ago",
+  "clouds RRFS: using the last good run, fetched 0.1 h ago",
+  "clouds ECMWF: using the last good run, fetched 0.1 h ago",
+  "clouds ICON: using the last good run, fetched 0.1 h ago",
   "wind: GFS and ICON use ECMWF's winds where RRFS and ECMWF overlap",
-  "Open-Meteo: about 2324 weighted calls this run"
+  "Open-Meteo: about 0 weighted calls this run"
  ],
  "sources": [
   {
@@ -33896,7 +33896,372 @@
    "status": "ok",
    "run": "2026-12-21T23:00+00:00",
    "fetched": "2026-12-22T01:08+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "coords": [
+    [
+     32.89032,
+     -117.25186
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     33.07805,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.01491
+    ],
+    [
+     32.89787,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.22973
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.9667,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.95565
+    ],
+    [
+     32.914825,
+     -116.820044
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.7117,
+     -117.5342
+    ],
+    [
+     33.62981,
+     -117.26324
+    ],
+    [
+     33.53972,
+     -117.37144
+    ],
+    [
+     33.7,
+     -117.17
+    ],
+    [
+     33.78,
+     -117.23
+    ],
+    [
+     33.76,
+     -117.02
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.886,
+     -117.03548
+    ],
+    [
+     33.7586,
+     -116.88212
+    ],
+    [
+     33.73221,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -117.06724
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.6641,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.78708
+    ],
+    [
+     32.48392,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -117.0009
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.73549,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.77971
+    ],
+    [
+     32.55531,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.99369
+    ],
+    [
+     32.7747,
+     -116.477
+    ],
+    [
+     32.93396,
+     -116.48186
+    ],
+    [
+     32.85433,
+     -116.47943
+    ],
+    [
+     32.94442,
+     -116.47943
+    ],
+    [
+     32.76424,
+     -116.47943
+    ],
+    [
+     32.8919,
+     -116.4194
+    ],
+    [
+     33.0512,
+     -116.4792
+    ],
+    [
+     32.96088,
+     -116.571959
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.30008,
+     -117.30286
+    ],
+    [
+     34.14629,
+     -117.22583
+    ],
+    [
+     34.2271,
+     -117.2357
+    ],
+    [
+     34.20999,
+     -117.4118
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4944,
+     -119.7125
+    ],
+    [
+     34.4812,
+     -119.5758
+    ],
+    [
+     34.4797,
+     -119.4319
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.8183,
+     -118.043
+    ],
+    [
+     36.9767,
+     -118.1228
+    ],
+    [
+     36.5785,
+     -118.2923
+    ]
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "RRFS",
@@ -33906,7 +34271,372 @@
    "status": "ok",
    "run": "2026-12-21T18:00+00:00",
    "fetched": "2026-12-22T01:09+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "coords": [
+    [
+     32.89032,
+     -117.25186
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     33.07805,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.01491
+    ],
+    [
+     32.89787,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.22973
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.9667,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.95565
+    ],
+    [
+     32.914825,
+     -116.820044
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.7117,
+     -117.5342
+    ],
+    [
+     33.62981,
+     -117.26324
+    ],
+    [
+     33.53972,
+     -117.37144
+    ],
+    [
+     33.7,
+     -117.17
+    ],
+    [
+     33.78,
+     -117.23
+    ],
+    [
+     33.76,
+     -117.02
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.886,
+     -117.03548
+    ],
+    [
+     33.7586,
+     -116.88212
+    ],
+    [
+     33.73221,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -117.06724
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.6641,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.78708
+    ],
+    [
+     32.48392,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -117.0009
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.73549,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.77971
+    ],
+    [
+     32.55531,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.99369
+    ],
+    [
+     32.7747,
+     -116.477
+    ],
+    [
+     32.93396,
+     -116.48186
+    ],
+    [
+     32.85433,
+     -116.47943
+    ],
+    [
+     32.94442,
+     -116.47943
+    ],
+    [
+     32.76424,
+     -116.47943
+    ],
+    [
+     32.8919,
+     -116.4194
+    ],
+    [
+     33.0512,
+     -116.4792
+    ],
+    [
+     32.96088,
+     -116.571959
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.30008,
+     -117.30286
+    ],
+    [
+     34.14629,
+     -117.22583
+    ],
+    [
+     34.2271,
+     -117.2357
+    ],
+    [
+     34.20999,
+     -117.4118
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4944,
+     -119.7125
+    ],
+    [
+     34.4812,
+     -119.5758
+    ],
+    [
+     34.4797,
+     -119.4319
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.8183,
+     -118.043
+    ],
+    [
+     36.9767,
+     -118.1228
+    ],
+    [
+     36.5785,
+     -118.2923
+    ]
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "GFS",
@@ -33916,7 +34646,372 @@
    "status": "ok",
    "run": null,
    "fetched": "2026-12-22T01:11+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "coords": [
+    [
+     32.89032,
+     -117.25186
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     33.07805,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.01491
+    ],
+    [
+     32.89787,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.22973
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.9667,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.95565
+    ],
+    [
+     32.914825,
+     -116.820044
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.7117,
+     -117.5342
+    ],
+    [
+     33.62981,
+     -117.26324
+    ],
+    [
+     33.53972,
+     -117.37144
+    ],
+    [
+     33.7,
+     -117.17
+    ],
+    [
+     33.78,
+     -117.23
+    ],
+    [
+     33.76,
+     -117.02
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.886,
+     -117.03548
+    ],
+    [
+     33.7586,
+     -116.88212
+    ],
+    [
+     33.73221,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -117.06724
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.6641,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.78708
+    ],
+    [
+     32.48392,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -117.0009
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.73549,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.77971
+    ],
+    [
+     32.55531,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.99369
+    ],
+    [
+     32.7747,
+     -116.477
+    ],
+    [
+     32.93396,
+     -116.48186
+    ],
+    [
+     32.85433,
+     -116.47943
+    ],
+    [
+     32.94442,
+     -116.47943
+    ],
+    [
+     32.76424,
+     -116.47943
+    ],
+    [
+     32.8919,
+     -116.4194
+    ],
+    [
+     33.0512,
+     -116.4792
+    ],
+    [
+     32.96088,
+     -116.571959
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.30008,
+     -117.30286
+    ],
+    [
+     34.14629,
+     -117.22583
+    ],
+    [
+     34.2271,
+     -117.2357
+    ],
+    [
+     34.20999,
+     -117.4118
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4944,
+     -119.7125
+    ],
+    [
+     34.4812,
+     -119.5758
+    ],
+    [
+     34.4797,
+     -119.4319
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.8183,
+     -118.043
+    ],
+    [
+     36.9767,
+     -118.1228
+    ],
+    [
+     36.5785,
+     -118.2923
+    ]
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "ECMWF",
@@ -33926,7 +35021,372 @@
    "status": "ok",
    "run": "2026-12-21T12:00+00:00",
    "fetched": "2026-12-22T01:12+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "coords": [
+    [
+     32.89032,
+     -117.25186
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     33.07805,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.01491
+    ],
+    [
+     32.89787,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.22973
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.9667,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.95565
+    ],
+    [
+     32.914825,
+     -116.820044
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.7117,
+     -117.5342
+    ],
+    [
+     33.62981,
+     -117.26324
+    ],
+    [
+     33.53972,
+     -117.37144
+    ],
+    [
+     33.7,
+     -117.17
+    ],
+    [
+     33.78,
+     -117.23
+    ],
+    [
+     33.76,
+     -117.02
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.886,
+     -117.03548
+    ],
+    [
+     33.7586,
+     -116.88212
+    ],
+    [
+     33.73221,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -117.06724
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.6641,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.78708
+    ],
+    [
+     32.48392,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -117.0009
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.73549,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.77971
+    ],
+    [
+     32.55531,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.99369
+    ],
+    [
+     32.7747,
+     -116.477
+    ],
+    [
+     32.93396,
+     -116.48186
+    ],
+    [
+     32.85433,
+     -116.47943
+    ],
+    [
+     32.94442,
+     -116.47943
+    ],
+    [
+     32.76424,
+     -116.47943
+    ],
+    [
+     32.8919,
+     -116.4194
+    ],
+    [
+     33.0512,
+     -116.4792
+    ],
+    [
+     32.96088,
+     -116.571959
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.30008,
+     -117.30286
+    ],
+    [
+     34.14629,
+     -117.22583
+    ],
+    [
+     34.2271,
+     -117.2357
+    ],
+    [
+     34.20999,
+     -117.4118
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4944,
+     -119.7125
+    ],
+    [
+     34.4812,
+     -119.5758
+    ],
+    [
+     34.4797,
+     -119.4319
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.8183,
+     -118.043
+    ],
+    [
+     36.9767,
+     -118.1228
+    ],
+    [
+     36.5785,
+     -118.2923
+    ]
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "ICON",
@@ -33936,7 +35396,372 @@
    "status": "ok",
    "run": null,
    "fetched": "2026-12-22T01:13+00:00",
-   "url": "https://open-meteo.com/en/docs"
+   "url": "https://open-meteo.com/en/docs",
+   "ids": [
+    "torrey",
+    "lb",
+    "lb#h0",
+    "lb#h1",
+    "lb#h2",
+    "lb#h3",
+    "lb#h4",
+    "blossom",
+    "blossom#h0",
+    "blossom#h1",
+    "blossom#h2",
+    "blossom#h3",
+    "elsinore",
+    "elsinore#h0",
+    "elsinore#h1",
+    "elsinore#h2",
+    "elsinore#h3",
+    "elsinore#h4",
+    "elsinore#h5",
+    "elsinore#h6",
+    "soboba",
+    "soboba#h0",
+    "soboba#h1",
+    "soboba#h2",
+    "soboba#h3",
+    "soboba#h4",
+    "otay",
+    "otay#h0",
+    "otay#h1",
+    "otay#h2",
+    "otay#h3",
+    "otay#h4",
+    "whalesv",
+    "whalesv#h0",
+    "whalesv#h1",
+    "whalesv#h2",
+    "whalesv#h3",
+    "whalesv#h4",
+    "lagunahorse@0",
+    "lagunahorse@1",
+    "lagunahorse#h0",
+    "lagunahorse#h1",
+    "lagunahorse#h2",
+    "lagunahorse#h3",
+    "lagunahorse#h4",
+    "lagunahorse#h5",
+    "marshall",
+    "marshall#h0",
+    "marshall#h1",
+    "marshall#h2",
+    "marshall#h3",
+    "marshall#h4",
+    "santabarbara@0",
+    "santabarbara@1",
+    "santabarbara@2",
+    "santabarbara@3",
+    "santabarbara#h0",
+    "santabarbara#h1",
+    "santabarbara#h2",
+    "santabarbara#h3",
+    "santabarbara#h4",
+    "santabarbara#h5",
+    "santabarbara#h6",
+    "owens@0",
+    "owens@1",
+    "owens@2",
+    "owens#h0",
+    "owens#h1",
+    "owens#h2",
+    "owens#h3",
+    "owens#h4",
+    "owens#h5"
+   ],
+   "coords": [
+    [
+     32.89032,
+     -117.25186
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.12232
+    ],
+    [
+     33.07805,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.01491
+    ],
+    [
+     32.89787,
+     -117.12232
+    ],
+    [
+     32.98796,
+     -117.22973
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.84838
+    ],
+    [
+     32.9667,
+     -116.84838
+    ],
+    [
+     32.87661,
+     -116.95565
+    ],
+    [
+     32.914825,
+     -116.820044
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.62981,
+     -117.37144
+    ],
+    [
+     33.7117,
+     -117.5342
+    ],
+    [
+     33.62981,
+     -117.26324
+    ],
+    [
+     33.53972,
+     -117.37144
+    ],
+    [
+     33.7,
+     -117.17
+    ],
+    [
+     33.78,
+     -117.23
+    ],
+    [
+     33.76,
+     -117.02
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -116.9588
+    ],
+    [
+     33.886,
+     -117.03548
+    ],
+    [
+     33.7586,
+     -116.88212
+    ],
+    [
+     33.73221,
+     -116.9588
+    ],
+    [
+     33.8223,
+     -117.06724
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.89399
+    ],
+    [
+     32.6641,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -116.78708
+    ],
+    [
+     32.48392,
+     -116.89399
+    ],
+    [
+     32.57401,
+     -117.0009
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.8867
+    ],
+    [
+     32.73549,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.77971
+    ],
+    [
+     32.55531,
+     -116.8867
+    ],
+    [
+     32.6454,
+     -116.99369
+    ],
+    [
+     32.7747,
+     -116.477
+    ],
+    [
+     32.93396,
+     -116.48186
+    ],
+    [
+     32.85433,
+     -116.47943
+    ],
+    [
+     32.94442,
+     -116.47943
+    ],
+    [
+     32.76424,
+     -116.47943
+    ],
+    [
+     32.8919,
+     -116.4194
+    ],
+    [
+     33.0512,
+     -116.4792
+    ],
+    [
+     32.96088,
+     -116.571959
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.20999,
+     -117.30286
+    ],
+    [
+     34.30008,
+     -117.30286
+    ],
+    [
+     34.14629,
+     -117.22583
+    ],
+    [
+     34.2271,
+     -117.2357
+    ],
+    [
+     34.20999,
+     -117.4118
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4806,
+     -119.685
+    ],
+    [
+     34.494,
+     -119.703
+    ],
+    [
+     34.5023,
+     -119.169
+    ],
+    [
+     34.4855,
+     -119.2909
+    ],
+    [
+     34.4944,
+     -119.7125
+    ],
+    [
+     34.4812,
+     -119.5758
+    ],
+    [
+     34.4797,
+     -119.4319
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.4727,
+     -118.1149
+    ],
+    [
+     37.5215,
+     -118.295
+    ],
+    [
+     37.3884,
+     -118.295
+    ],
+    [
+     36.8183,
+     -118.043
+    ],
+    [
+     36.9767,
+     -118.1228
+    ],
+    [
+     36.5785,
+     -118.2923
+    ]
+   ],
+   "note": "cached, fetched 0 h ago"
   },
   {
    "name": "GFS ens",
@@ -35070,7 +36895,7 @@
    "id": "AFD SGX",
    "status": "ok",
    "run": "2026-12-22T00:09:00+00:00",
-   "fetched": "2026-12-22T01:15+00:00",
+   "fetched": "2026-12-22T01:18+00:00",
    "url": "https://forecast.weather.gov/product.php?site=SGX&issuedby=SGX&product=AFD"
   },
   {
@@ -35080,7 +36905,7 @@
    "id": "LAX-DAG",
    "status": "ok",
    "run": "2026-12-22T00:00Z",
-   "fetched": "2026-12-22T01:15+00:00",
+   "fetched": "2026-12-22T01:18+00:00",
    "url": "https://www.weather.gov/lox/LAXGRDNEW"
   },
   {
@@ -35090,7 +36915,7 @@
    "id": "cloud_cover_mid/high",
    "status": "ok",
    "run": null,
-   "fetched": "2026-12-22T01:15+00:00",
+   "fetched": "2026-12-22T01:18+00:00",
    "url": "https://open-meteo.com/en/docs"
   }
  ],
@@ -35879,8 +37704,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "blown out",
-     "p_fly": 0.02,
-     "p_xc": 0.0,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 2.1,
@@ -36169,8 +37994,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "blown out",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 2.2,
@@ -36444,8 +38269,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 1.0,
@@ -36732,8 +38557,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.01,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "HRRR": 2.7,
@@ -37017,8 +38842,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "rain or storms",
-     "p_fly": 0.31,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "HRRR": 2.2,
@@ -37308,8 +39133,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "blown out",
-     "p_fly": 0.02,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "HRRR": 2.2,
@@ -37581,8 +39406,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: rain or storms",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 1.0,
@@ -37891,8 +39716,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.12,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 3.0,
@@ -38173,8 +39998,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Skyport: over the back",
-     "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 4.9,
@@ -38482,8 +40307,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: strong wind aloft",
-     "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 3.6,
@@ -38511,7 +40336,7 @@
       {
        "k": "Wind 1 pm",
        "v": "N 9g12",
-       "sub": "later N 13g17",
+       "sub": "later N 13g17 \u00b7 over the back",
        "q": 0.4
       },
       {
@@ -39279,7 +41104,7 @@
      ],
      "glass_ft": 1050,
      "note": "",
-     "p_fly": 0.94,
+     "p_fly": 0.88,
      "p_xc": 0.64,
      "agree": "agree",
      "models": {
@@ -39561,8 +41386,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.06,
-     "p_xc": 0.0,
+     "p_fly": 0.09,
+     "p_xc": 0.02,
      "agree": "mixed",
      "models": {
       "HRRR": 3.2,
@@ -39826,8 +41651,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.01,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 1.0,
@@ -40116,8 +41941,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.33,
-     "p_xc": 0.14,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 3.3,
@@ -40404,8 +42229,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.06,
-     "p_xc": 0.0,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 3.5,
@@ -40684,8 +42509,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.29,
-     "p_xc": 0.23,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 3.6,
@@ -40953,8 +42778,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 1.0,
@@ -41249,8 +43074,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 5.0,
@@ -41535,8 +43360,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Skyport: over the back",
-     "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "HRRR": 3.8,
@@ -41835,8 +43660,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: over the back",
-     "p_fly": 1.0,
-     "p_xc": 0.0,
+     "p_fly": 0.06,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "HRRR": 3.4,
@@ -42582,8 +44407,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.03,
-     "p_xc": 0.03,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "RRFS": 4.8,
@@ -42849,8 +44674,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "RRFS": 3.6,
@@ -43101,8 +44926,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.17,
-     "p_xc": 0.0,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "RRFS": 1.0,
@@ -43361,8 +45186,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "not flyable",
-     "p_fly": 0.31,
-     "p_xc": 0.07,
+     "p_fly": 0.14,
+     "p_xc": 0.03,
      "agree": "mixed",
      "models": {
       "RRFS": 2.9,
@@ -43643,8 +45468,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.12,
-     "p_xc": 0.07,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "RRFS": 4.4,
@@ -43912,8 +45737,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.25,
-     "p_xc": 0.13,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "RRFS": 4.3,
@@ -44163,8 +45988,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "RRFS": 1.0,
@@ -44442,8 +46267,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "mixed",
      "models": {
       "RRFS": 3.7,
@@ -44700,8 +46525,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "EJ Bowl",
-     "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_fly": 0.81,
+     "p_xc": 0.52,
      "agree": "agree",
      "models": {
       "RRFS": 4.3,
@@ -44977,8 +46802,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: strong wind aloft",
-     "p_fly": 0.67,
-     "p_xc": 0.0,
+     "p_fly": 0.07,
+     "p_xc": 0.01,
      "agree": "agree",
      "models": {
       "RRFS": 2.9,
@@ -45661,8 +47486,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 2,100 ft",
-     "p_fly": 0.56,
-     "p_xc": 0.43,
+     "p_fly": 0.39,
+     "p_xc": 0.14,
      "agree": "agree",
      "models": {
       "RRFS": 2.7,
@@ -45915,8 +47740,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 3,000 ft",
-     "p_fly": 0.95,
-     "p_xc": 0.39,
+     "p_fly": 0.4,
+     "p_xc": 0.14,
      "agree": "mixed",
      "models": {
       "RRFS": 2.7,
@@ -46151,8 +47976,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 4,100 ft",
-     "p_fly": 0.41,
-     "p_xc": 0.1,
+     "p_fly": 0.27,
+     "p_xc": 0.08,
      "agree": "mixed",
      "models": {
       "RRFS": 2.6,
@@ -46395,8 +48220,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 3,100 ft",
-     "p_fly": 0.39,
-     "p_xc": 0.17,
+     "p_fly": 0.24,
+     "p_xc": 0.07,
      "agree": "agree",
      "models": {
       "RRFS": 2.3,
@@ -46639,8 +48464,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 2,700 ft",
-     "p_fly": 1.0,
-     "p_xc": 0.18,
+     "p_fly": 0.36,
+     "p_xc": 0.12,
      "agree": "mixed",
      "models": {
       "RRFS": 2.9,
@@ -46895,8 +48720,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 3,000 ft",
-     "p_fly": 0.39,
-     "p_xc": 0.26,
+     "p_fly": 0.24,
+     "p_xc": 0.07,
      "agree": "agree",
      "models": {
       "RRFS": 3.1,
@@ -47137,8 +48962,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: weak thermals to 5,900 ft",
-     "p_fly": 0.39,
-     "p_xc": 0.02,
+     "p_fly": 0.33,
+     "p_xc": 0.1,
      "agree": "mixed",
      "models": {
       "RRFS": 2.7,
@@ -47406,8 +49231,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 4,400 ft",
-     "p_fly": 1.0,
-     "p_xc": 0.04,
+     "p_fly": 0.44,
+     "p_xc": 0.16,
      "agree": "agree",
      "models": {
       "RRFS": 3.1,
@@ -47658,8 +49483,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Skyport: venturi",
-     "p_fly": 0.75,
-     "p_xc": 0.0,
+     "p_fly": 0.32,
+     "p_xc": 0.1,
      "agree": "mixed",
      "models": {
       "RRFS": 2.6,
@@ -47949,8 +49774,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: strong wind aloft",
-     "p_fly": 0.33,
-     "p_xc": 0.0,
+     "p_fly": 0.09,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "RRFS": 2.4,
@@ -48572,8 +50397,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.45,
-     "p_xc": 0.3,
+     "p_fly": 0.26,
+     "p_xc": 0.08,
      "agree": "agree",
      "models": {
       "GFS": 3.1,
@@ -48803,8 +50628,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 3,300 ft",
-     "p_fly": 0.34,
-     "p_xc": 0.04,
+     "p_fly": 0.19,
+     "p_xc": 0.05,
      "agree": "agree",
      "models": {
       "ECMWF": 3.3,
@@ -49014,8 +50839,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 3,600 ft",
-     "p_fly": 0.3,
-     "p_xc": 0.06,
+     "p_fly": 0.23,
+     "p_xc": 0.07,
      "agree": "agree",
      "models": {
       "GFS": 2.0,
@@ -49230,8 +51055,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "thermals to 3,400 ft",
-     "p_fly": 1.0,
-     "p_xc": 0.24,
+     "p_fly": 0.3,
+     "p_xc": 0.1,
      "agree": "agree",
      "models": {
       "GFS": 2.6,
@@ -49451,8 +51276,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.02,
-     "p_xc": 0.0,
+     "p_fly": 0.11,
+     "p_xc": 0.03,
      "agree": "agree",
      "models": {
       "GFS": 2.6,
@@ -49691,8 +51516,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.03,
-     "p_xc": 0.0,
+     "p_fly": 0.14,
+     "p_xc": 0.04,
      "agree": "agree",
      "models": {
       "GFS": 2.7,
@@ -49918,8 +51743,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: blown out",
-     "p_fly": 0.02,
-     "p_xc": 0.0,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "agree",
      "models": {
       "GFS": 1.5,
@@ -50168,7 +51993,7 @@
      "gwin": null,
      "glass_ft": null,
      "note": "gusty",
-     "p_fly": 0.19,
+     "p_fly": 0.21,
      "p_xc": 0.06,
      "agree": "agree",
      "models": {
@@ -50404,8 +52229,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Skyport: thermals to 3,800 ft",
-     "p_fly": 0.5,
-     "p_xc": 0.0,
+     "p_fly": 0.37,
+     "p_xc": 0.14,
      "agree": "mixed",
      "models": {
       "GFS": 3.3,
@@ -50663,8 +52488,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: strong wind aloft",
-     "p_fly": 0.67,
-     "p_xc": 0.0,
+     "p_fly": 0.11,
+     "p_xc": 0.02,
      "agree": "mixed",
      "models": {
       "GFS": 1.9,
@@ -51236,8 +53061,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 2,200 ft",
-     "p_fly": 0.41,
-     "p_xc": 0.26,
+     "p_fly": 0.27,
+     "p_xc": 0.1,
      "agree": "agree",
      "models": {
       "GFS": 3.0,
@@ -51466,8 +53291,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 3,200 ft",
-     "p_fly": 0.24,
-     "p_xc": 0.08,
+     "p_fly": 0.17,
+     "p_xc": 0.05,
      "agree": "agree",
      "models": {
       "GFS": 2.4,
@@ -51680,8 +53505,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.25,
-     "p_xc": 0.09,
+     "p_fly": 0.21,
+     "p_xc": 0.07,
      "agree": "agree",
      "models": {
       "GFS": 2.0,
@@ -51902,8 +53727,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals to 3,300 ft",
-     "p_fly": 0.35,
-     "p_xc": 0.2,
+     "p_fly": 0.26,
+     "p_xc": 0.09,
      "agree": "agree",
      "models": {
       "GFS": 2.3,
@@ -52134,8 +53959,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.14,
-     "p_xc": 0.0,
+     "p_fly": 0.15,
+     "p_xc": 0.04,
      "agree": "split",
      "models": {
       "GFS": 2.6,
@@ -52581,8 +54406,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: low lid, 5,600 ft",
-     "p_fly": 0.08,
-     "p_xc": 0.02,
+     "p_fly": 0.21,
+     "p_xc": 0.07,
      "agree": "agree",
      "models": {
       "GFS": 1.8,
@@ -52823,8 +54648,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "",
-     "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_fly": 0.55,
+     "p_xc": 0.32,
      "agree": "mixed",
      "models": {
       "GFS": 3.2,
@@ -53042,8 +54867,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Nuthouse: thermals to 3,400 ft",
-     "p_fly": 0.33,
-     "p_xc": 0.33,
+     "p_fly": 0.3,
+     "p_xc": 0.11,
      "agree": "split",
      "models": {
       "GFS": 2.4,
@@ -53305,8 +55130,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: strong wind aloft",
-     "p_fly": 0.67,
-     "p_xc": 0.0,
+     "p_fly": 0.13,
+     "p_xc": 0.03,
      "agree": "split",
      "models": {
       "GFS": 1.0,
@@ -53892,8 +55717,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "cross-N",
-     "p_fly": 0.25,
-     "p_xc": 0.13,
+     "p_fly": 0.2,
+     "p_xc": 0.07,
      "agree": "mixed",
      "models": {
       "GFS": 2.9,
@@ -54143,8 +55968,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "not flyable",
-     "p_fly": 0.08,
-     "p_xc": 0.0,
+     "p_fly": 0.15,
+     "p_xc": 0.05,
      "agree": "mixed",
      "models": {
       "GFS": 1.9,
@@ -54356,8 +56181,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.01,
-     "p_xc": 0.0,
+     "p_fly": 0.18,
+     "p_xc": 0.06,
      "agree": "agree",
      "models": {
       "GFS": 1.7,
@@ -54595,8 +56420,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "weak thermals",
-     "p_fly": 0.02,
-     "p_xc": 0.0,
+     "p_fly": 0.15,
+     "p_xc": 0.04,
      "agree": "mixed",
      "models": {
       "GFS": 2.5,
@@ -54831,8 +56656,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.07,
-     "p_xc": 0.01,
+     "p_fly": 0.15,
+     "p_xc": 0.04,
      "agree": "split",
      "models": {
       "GFS": 2.2,
@@ -55075,8 +56900,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "low lid, 2,500 ft",
-     "p_fly": 0.02,
-     "p_xc": 0.01,
+     "p_fly": 0.15,
+     "p_xc": 0.04,
      "agree": "split",
      "models": {
       "GFS": 2.3,
@@ -55294,8 +57119,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Horse: over the back",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.17,
+     "p_xc": 0.05,
      "agree": "mixed",
      "models": {
       "GFS": 1.9,
@@ -55535,8 +57360,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "over the back",
-     "p_fly": 0.02,
-     "p_xc": 0.0,
+     "p_fly": 0.15,
+     "p_xc": 0.04,
      "agree": "mixed",
      "models": {
       "GFS": 2.7,
@@ -55764,8 +57589,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Nuthouse",
-     "p_fly": 1.0,
-     "p_xc": 1.0,
+     "p_fly": 0.36,
+     "p_xc": 0.19,
      "agree": "agree",
      "models": {
       "GFS": 3.7,
@@ -56005,8 +57830,8 @@
      "gwin": null,
      "glass_ft": null,
      "note": "Walt's Point: weak thermals",
-     "p_fly": 0.0,
-     "p_xc": 0.0,
+     "p_fly": 0.2,
+     "p_xc": 0.07,
      "agree": "agree",
      "models": {
       "ECMWF": 2.2,
