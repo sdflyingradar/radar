@@ -58,7 +58,7 @@
 <rect x="52" y="790.0" width="548" height="6.7" fill="#3b6fd8" fill-opacity="0.12"/>
 <rect x="52" y="233.5" width="548" height="60.7" fill="#3b6fd8" fill-opacity="0.12"/>
 <rect x="52" y="155.9" width="548" height="33.7" fill="#3b6fd8" fill-opacity="0.12"/>
-<polygon clip-path="url(#c0)" points="513.8,800.1 511.2,794.7 508.2,796.1 495.4,796.7 497.1,800.1" fill="#e07b00" fill-opacity="0.2"/>
+<polygon clip-path="url(#c0)" points="513.8,800.1 511.2,794.7 508.2,796.1 494.2,796.7 495.9,800.1" fill="#e07b00" fill-opacity="0.2"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="480.3,800.1 478.7,796.7"/>
 <circle cx="478.7" cy="796.7" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="540.1,800.1 388.6,483.7"/>
@@ -70,9 +70,9 @@
 <circle cx="400.3" cy="539.2" r="3.6" fill="#fff" stroke="#0000ff" stroke-width="1.8"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#00c400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="422.1,800.1 439.4,799.2 426.4,790.8 420.0,758.5 407.0,691.0 400.6,656.5 394.1,623.7 380.1,556.2 371.5,516.4 360.7,503.8 348.9,488.7 292.8,421.2 242.2,358.8 247.6,353.7 268.1,336.2 214.2,295.1 178.7,286.5 24.6,248.4 -53.0,234.0 -51.9,219.0 -48.7,190.0 -167.2,162.5 -165.0,157.4 -165.0,151.5 -168.2,84.0"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ff0000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="508.3,800.1 491.1,799.2 512.6,790.8 498.6,758.5 469.5,691.0 454.4,656.5 439.4,623.7 408.1,556.2 389.8,516.4 385.5,503.8 381.2,488.7 359.6,421.2 339.2,358.8 338.1,353.7 332.7,336.2 321.9,295.1 325.2,286.5 337.0,248.4 356.4,234.0 354.3,219.0 349.9,190.0 360.7,162.5 362.9,157.4 360.7,151.5 335.9,84.0"/>
-<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="504.8,800.1 503.2,796.7"/>
-<circle cx="503.2" cy="796.7" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
-<text x="504.8" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">54</text>
+<polyline clip-path="url(#c0)" fill="none" stroke="#e07b00" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" points="506.0,800.1 504.4,796.7"/>
+<circle cx="504.4" cy="796.7" r="4.6" fill="#e07b00" stroke="#fff" stroke-width="1.8"/>
+<text x="506.0" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">54</text>
 <text x="480.3" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">50</text>
 <text x="540.1" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">60</text>
 <text x="570.1" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">65</text>
