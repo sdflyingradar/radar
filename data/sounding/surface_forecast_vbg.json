@@ -1,18 +1,19 @@
 {
-  "day": "2026-12-21",
-  "label": "Dec 21",
-  "median_f": 54.6,
-  "p10_f": 53.0,
-  "p90_f": 55.8,
-  "hrrr_f": 52.7,
-  "members": 71,
+  "day": "2026-12-22",
+  "label": "today",
+  "median_f": 56.8,
+  "p10_f": 56.1,
+  "p90_f": 57.7,
+  "hrrr_f": 55.7,
+  "members": 122,
   "models": [
     "GFS ens (31)",
+    "ECMWF ens (51)",
     "ICON ens (40)"
   ],
   "lat": 34.75,
   "lon": -120.57,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-12-22T13:09Z"
+  "fetched": "2026-12-22T19:51Z"
 }
