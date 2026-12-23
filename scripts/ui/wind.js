@@ -145,6 +145,36 @@
   }
   const pick = (e) => { const g = e.target.closest && e.target.closest("g[data-id]"); if (g) { sel = g.dataset.id; map(); tip(); trend(true); } };
   $("wmap").addEventListener("click", pick); $("wmap").addEventListener("keydown", (e) => { if (e.key === "Enter") pick(e); });
+  /* lab (live.html?lab): did an offshore morning at Little Black go calm or turn west? Hourly wind of the four stations around
+     the launch. In 2026, 21 mornings were offshore; it went calm (under 4 mph) on 9 of them and turned west after 7 of those 9. */
+  const LAB = /[?&]lab\b/.test(location.search), LB = ["HF004", "BMRSD", "WRBSD", "RPQSD"];
+  if (LAB && document.getElementById("back")) { $("back").href = "lab.html"; $("back").textContent = "← Lab"; }
+  const la = (t, o) => new Date(t).toLocaleString("en-US", { timeZone: "America/Los_Angeles", ...o }), hourOf = (t) => +la(t, { hour: "numeric", hourCycle: "h23" });
+  async function switching() {
+    const el = $("switch"), now = Date.now(); el.hidden = true;
+    if (hourOf(now) < 10 || hourOf(now) > 17) return;
+    const day = la(now, { dateStyle: "short" }), H = {};
+    await Promise.all(LB.map(async (id) => {
+      try {
+        const r = await fetch(`https://api.weather.gov/stations/${id}/observations?start=${new Date(now - 10 * 36e5).toISOString().slice(0, 19)}Z&limit=120`, { headers: { Accept: "application/geo+json" } });
+        if (!r.ok) return;
+        for (const { properties: p } of (await r.json()).features) {
+          const t = Date.parse(p.timestamp), s = p.windSpeed && p.windSpeed.value, d = p.windDirection && p.windDirection.value;
+          if (s == null || (d == null && s > 0) || la(t, { dateStyle: "short" }) !== day) continue;
+          const h = hourOf(t), a = (d || 0) * Math.PI / 180, q = H[h] = H[h] || { u: 0, v: 0, n: 0, ids: new Set() }; q.u += s * .621371 * Math.sin(a); q.v += s * .621371 * Math.cos(a); q.n++; q.ids.add(id);
+        }
+      } catch (e) { /* that station is left out */ }
+    }));
+    const W = {}; for (const [h, q] of Object.entries(H)) if (q.ids.size >= 2) W[h] = { v: Math.hypot(q.u, q.v) / q.n, d: (Math.atan2(q.u, q.v) * 180 / Math.PI + 360) % 360 };
+    const off = (w) => w && w.d >= 10 && w.d <= 150 && w.v >= 3, west = (w) => w && w.d >= 200 && w.d <= 330 && w.v >= 3, hh = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+    el.dataset.w = JSON.stringify(W);
+    if ([9, 10, 11].filter((h) => off(W[h])).length < 2) return;
+    const last = Math.max(...Object.keys(W).map(Number)), sw = Object.keys(W).map(Number).find((h) => h >= 11 && west(W[h]) && (!W[h + 1] || west(W[h + 1])));
+    if (sw != null && west(W[last])) { el.className = "done"; el.innerHTML = `<b>Little Black switched</b> to west around ${hh(sw)}, after an offshore morning.`; }
+    else if (last >= 10 && W[last].v < 4) { let c = last; while (W[c - 1] && W[c - 1].v < 4) c--; el.className = ""; el.innerHTML = `<b>Little Black may be switching:</b> calm since about ${hh(c)}, after an offshore morning.`; }
+    else return;
+    el.hidden = false;
+  }
   async function load() {
     $("again").disabled = true; $("when").textContent = "loading wind…";
     try { CFG = CFG || await (await fetch("data/wind_stations.json", { cache: "no-cache" })).json(); } catch (e) { $("when").textContent = "Couldn't load the station list."; $("again").disabled = false; return; }
@@ -153,7 +183,7 @@
     if (Object.keys(got).length || !Object.keys(OBS).length) OBS = got;
     const open = ids.filter((id) => !CFG.stations[id].note && !spare(id)), A = ids.filter(fresh).map((id) => OBS[id].age).sort((a, b) => a - b);
     $("when").textContent = A.length ? `wind ${A[A.length >> 1]} min old` : "No station readings right now. Try again in a minute.";
-    $("wn").textContent = open.filter(fresh).length || open.length; table(); map(); tip(); trend(); $("again").disabled = false;
+    $("wn").textContent = open.filter(fresh).length || open.length; table(); map(); tip(); trend(); $("again").disabled = false; if (LAB) switching();
   }
   $("again").addEventListener("click", load); let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (CFG) { map(); trend(); } }, 150); });
   load(); setInterval(() => { if (!document.hidden) load(); }, 10 * 60e3);

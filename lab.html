@@ -989,6 +989,25 @@ html.pview-on body > *:not(#pview) { display: none !important; }
 <style>/* very small phones: tighter chips, so none runs out of its card */
 @media (max-width: 345px) { html body .srow .rx.rx.rx { letter-spacing: 0 !important; font-size: 9px !important; } }</style>
 <style>
+/* one row on top, four buttons of the same width: Weather, Sounding, Live, LAX-DAG */
+html body #assets { display: flex !important; gap: 6px; margin: -10px 0 4px !important; }
+html body #assets .asset { flex: 1 1 0; width: auto; min-width: 0; box-sizing: border-box; gap: 6px; padding: 4px 7px 4px 4px; }
+html body #assets .asset.wx { font: inherit; line-height: 1.1; color: #26303a; margin: 0; text-align: left; cursor: pointer; }
+html body #assets .asset > span { min-width: 0; }
+html body #assets .asset svg { width: 24px !important; height: 24px !important; }
+html body #assets .asset b, html body #assets .asset small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #assets .asset b { font-size: .74rem; } html body #assets .asset small { font-size: .66rem; }
+/* phones: the four share the width, so icon on top and the words under it, nothing cut off */
+@media (max-width: 560px) {
+  html body #assets { gap: 4px; }
+  html body #assets .asset { flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 5px 2px 4px; }
+  html body #assets .asset.wx { text-align: center; padding: 5px 2px 4px; }
+  html body #assets .asset > span { width: 100%; }
+  html body #assets .asset svg { width: 24px !important; height: 24px !important; }
+  html body #assets .asset b { font-size: .72rem; } html body #assets .asset small { font-size: .64rem; }
+}
+</style>
+<style>
 /* ===== LAB bar ===== */
 #labbar { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px;
   padding: 4px; border-radius: 999px; background: #1f2937; box-shadow: 0 6px 20px -6px rgba(0,0,0,.45); font: 600 .74rem/1 system-ui, sans-serif; }
@@ -1006,24 +1025,6 @@ html.pview-on body > *:not(#pview) { display: none !important; }
 .lbw td { padding: 4px 4px; border-top: 1px solid #eef0f3; } .lbw td.up { color: #1f9d55; text-align: right; } .lbw td.dn { color: #d8402f; text-align: right; }
 .lbx { margin-top: 12px; border: 0; background: #f2f4f7; border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
 
-/* lab: one row on top, four buttons of the same width: Weather, Sounding, Lapse, LAX-DAG */
-html body #assets { display: flex !important; gap: 6px; margin: -10px 0 4px !important; }
-html body #assets .asset { flex: 1 1 0; width: auto; min-width: 0; box-sizing: border-box; gap: 6px; padding: 4px 7px 4px 4px; }
-html body #assets .asset.wx { font: inherit; line-height: 1.1; color: #26303a; margin: 0; text-align: left; cursor: pointer; }
-html body #assets .asset > span { min-width: 0; }
-html body #assets .asset svg { width: 24px !important; height: 24px !important; }
-html body #assets .asset b, html body #assets .asset small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body #assets .asset b { font-size: .74rem; } html body #assets .asset small { font-size: .66rem; }
-/* phones: the four share the width, so icon on top and the words under it, nothing cut off */
-@media (max-width: 560px) {
-  html body #assets { gap: 4px; }
-  html body #assets .asset { flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 5px 2px 4px; }
-  html body #assets .asset.wx { text-align: center; padding: 5px 2px 4px; }
-  html body #assets .asset > span { width: 100%; }
-  html body #assets .asset svg { width: 24px !important; height: 24px !important; }
-  html body #assets .asset b { font-size: .72rem; } html body #assets .asset small { font-size: .64rem; }
-}
-}
 #labbar { max-width: calc(100vw - 16px); }
 #labbar .lt { font-style: normal; color: #94a3b8; font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 12px; }
 
@@ -1310,7 +1311,7 @@ function render(data) {
       <path d="M14 14 L14 6.6" stroke="${ndl}" stroke-width="1.7" stroke-linecap="round" transform="rotate(${ang} 14 14)"/><circle cx="14" cy="14" r="1.8" fill="${ndl}"/>
       <text x="14" y="21.6" text-anchor="middle" font-size="4" font-weight="700" fill="#9b7356" font-family="system-ui,sans-serif">mb</text></svg>`;
     row.innerHTML = `<a class="asset" href="sounding.html" title="Latest weather balloon from Miramar: thermal tops, cloudbase, inversions">${BAL}<span><b>Sounding</b><small id="as-snd">balloon</small></span></a>`
-      + `<a class="asset" href="live.html" title="Live lapse rate and wind from stations (lab)"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e8f1f8"/><path d="M7 22 L9.2 16.5" stroke="#d8402f" stroke-width="2.4" stroke-linecap="round"/><path d="M9.2 16.5 L10 11.5" stroke="#e6cb2e" stroke-width="2.4" stroke-linecap="round"/><path d="M10 11.5 L13.5 6" stroke="#2f7fcf" stroke-width="2.4" stroke-linecap="round"/><path d="M0 6.5 L5 -5.5 L0 -2.6 L-5 -5.5 Z" transform="translate(18.6 16.4) rotate(-105)" fill="#2f9e58" stroke="#fff" stroke-width="1"/></svg><span><b>Live</b><small>lapse, wind</small></span></a>`
+      + `<a class="asset" href="live.html" title="Live lapse rate and wind from stations"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e8f1f8"/><path d="M7 22 L9.2 16.5" stroke="#d8402f" stroke-width="2.4" stroke-linecap="round"/><path d="M9.2 16.5 L10 11.5" stroke="#e6cb2e" stroke-width="2.4" stroke-linecap="round"/><path d="M10 11.5 L13.5 6" stroke="#2f7fcf" stroke-width="2.4" stroke-linecap="round"/><path d="M0 6.5 L5 -5.5 L0 -2.6 L-5 -5.5 Z" transform="translate(18.6 16.4) rotate(-105)" fill="#2f9e58" stroke="#fff" stroke-width="1"/></svg><span><b>Live</b><small>lapse, wind</small></span></a>`
       + `<a class="asset" href="lax-dag.html" title="LAX minus Barstow-Daggett pressure: the Santa Ana measure, observed and by model">${PRS}<span><b>LAX–DAG</b><small class="${gcls.trim()}">${g != null ? `${g > 0 ? "+" : ""}${g.toFixed(1).replace("-", "−")} mb` : "gradient"}</small></span></a>`;
     fetch(`data/sounding/nkx_latest.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => {
       const fh = j.forecast_high && j.forecast_high.thermal_tops;
@@ -2080,8 +2081,8 @@ document.addEventListener("click", (e) => {
   const bar = document.createElement("div");
   bar.id = "labbar";
   /* what the lab tries besides scoring rules (keep this list current) */
-  const TRYING = ["Wind now", "Lapse", "one-row buttons"];
-  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html">Live ›</a>`;
+  const TRYING = ["switching note on the Live page"];
+  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html?lab">Live ›</a>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);
