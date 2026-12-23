@@ -67,7 +67,7 @@
     L.forEach((l) => { const w = l.sensor ? 0 : l.name.length * fs * .6; let b; for (const c of [[9, -8], [-w - 9, -8], [-w / 2, 8], [-w / 2, -24], [9, 6], [-w - 9, 6]]) { b = [l.x + c[0], l.y + c[1], w, 15]; if (!hit(b)) break; } if (w) boxes.push(b); l.b = b; });
     const lines = [], pills = [];
     const ph = phone ? 32 : 38;
-    Object.entries(CFG.stations).filter(([id]) => OBS[id] && !spare(id)).sort((a, b) => !!b[1].sensor - !!a[1].sensor || b[1].lat - a[1].lat).forEach(([id, s]) => {
+    Object.entries(CFG.stations).filter(([id]) => OBS[id] && !spare(id)).sort((a, b) => (b[1].first || 0) - (a[1].first || 0) || b[1].lat - a[1].lat).forEach(([id, s]) => {
       const x = X(s.lon), y = Y(s.lat), ob = OBS[id], old = !fresh(id), val = old ? "–" : say(ob), pw = pillWidth(s.short || s.name, val, phone);
       let b = null; for (const r of [0, 20, 30, 40, 52, 66, 82]) { for (let a = 0; a < 16; a++) { const q = [x + Math.cos(a * Math.PI / 8) * r * 1.3 - pw / 2, y + Math.sin(a * Math.PI / 8) * r - ph / 2, pw, ph]; if (!hit(q)) { b = q; break; } if (!r) break; } if (b) break; }
       b = b || [x - pw / 2, y - ph / 2, pw, ph]; boxes.push(b);
