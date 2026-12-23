@@ -33,7 +33,8 @@
     return off <= 5 ? "on launch" : off <= 60 ? "cross" : "over the back";
   }
   const arrow = (d, c, z = 13) => (d == null ? "" : `<svg class="ar" width="${z}" height="${z}" viewBox="-8 -8 16 16"><path d="M0 7L5.5-6L0-3L-5.5-6Z" fill="${c}" transform="rotate(${d.toFixed(0)})"/></svg>`);
-  function table() {
+  function table() {   /* the launches as a list, where a page has room for it */
+    if (!$("sites")) return;
     $("sites").innerHTML = Object.entries(CFG.launches).map(([k, l]) => {
       const r = site(k); if (!r) return `<tr><td class="nm"><i class="dot" style="background:${COL.n}"></i>${esc(l.name)}</td><td class="v">–</td><td class="s">no reading</td></tr>`;
       const f = face(k, r), c = lev(r, k), bad = f === "over the back" || c === "r" || (f === "cross" && c === "y"), col = bad ? COL.r : f === "cross" || c === "y" ? COL.y : COL.g;
@@ -67,11 +68,14 @@
       const box = L.map((l) => [l.x - 6, l.y - 7, 12, 12]), lab = {}, tag = {}, far = {}; let cost = 0;
       const hit = (b) => b[0] < 2 || b[1] < 2 || b[0] + b[2] > W - 2 || b[1] + b[3] > H - 17 || box.some((q) => b[0] < q[0] + q[2] + 3 && b[0] + b[2] + 3 > q[0] && b[1] < q[1] + q[3] + 3 && b[1] + b[3] + 3 > q[1]);
       for (const l of L) {
-        const S = SIDE.map((s, i) => [i === 0 ? l.x + 9 : i === 1 ? l.x - 9 - l.w : l.x - l.w / 2, l.y + s[1], l.w, 15, s[2]]).filter((q) => !(q[0] < 2 || q[0] + q[2] > W - 2)), k = n ? Math.floor(rnd() * rnd() * S.length) : 0;
+        const S = SIDE.map((s, i) => [i === 0 ? l.x + 9 : i === 1 ? l.x - 9 - l.w : l.x - l.w / 2, l.y + s[1], l.w, 15, s[2]]).filter((q) => !(q[0] < 2 || q[0] + q[2] > W - 2)), k = l.name_left ? 1 : n ? Math.floor(rnd() * rnd() * S.length) : 0;
         const q = [...S.slice(k), ...S.slice(0, k)].find((c) => !hit(c)) || S[0]; if (hit(q)) cost += 200;
         lab[l.name] = q; cost += q[4]; box.push(q);
       }
+      /* Little Black: its name on the left of the triangle, the towers' tag always on the right */
+      for (const p of P) if (p.s.pin_right) { const l = L.find((q) => q.ref.includes(p.id)), b = [l.x + 10, l.y - ph / 2 - 1, p.w, ph]; if (hit(b)) cost += 500; tag[p.id] = b; far[p.id] = 0; box.push(b); }
       for (const p of n ? P.map((p) => [rnd(), p]).sort((a, b) => a[0] - b[0]).map((a) => a[1]) : P) {
+        if (tag[p.id]) continue;
         let b = null, g = 1e9;
         for (const [dx, dy] of OFF) { const c = Math.hypot(Math.max(0, Math.abs(dx) - p.w / 2), Math.max(0, Math.abs(dy) - ph / 2)) * 4 + Math.hypot(dx / 2, dy) / 2; if (c >= g) continue; const q = [p.x + dx - p.w / 2, p.y + dy - ph / 2, p.w, ph]; if (!hit(q)) { g = c; b = q; } }
         if (!b) { b = [Math.max(2, Math.min(W - p.w - 2, p.x - p.w / 2)), p.y - ph / 2, p.w, ph]; g = 300; }
