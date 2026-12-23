@@ -7,3 +7,8 @@ data/wind_stations.json; the launch limits `lim` are added by hand). Paths point
 - `driftall.py`: wind from circling in 2026 flights, the only measured free wind. Over 37 flown hours HRRR at that height reads 1.9 mph low; over 12 hours the club's Little Black sensor is within 1.8 mph (0.7 high).
 - `spread.py`: each station on onshore and offshore hours separately.
 - `windmap2.py`: writes `data/wind_stations.json`. Yardstick is the club launch sensor at Little Black and Horse, HRRR elsewhere; separate onshore/offshore tables.
+
+## Third version (Dec 23): exposed stations only, raw readings, no model
+- `exposed.py`: windy against neighbours, low gust factor. `venturi.py`: drops stations accelerated in one wind regime or whose direction is off or locked.
+- Dropped for that: Banning Pass stations, Otay Mountain, Harrison Park, El Cap club sensor (direction ~60 deg off the area).
+- The tables of `windmap.py` / `windmap2.py` are no longer used.
