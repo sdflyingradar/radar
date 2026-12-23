@@ -18,7 +18,7 @@ h1{font-size:19px;margin:0;letter-spacing:-.01em} h1 span{font-weight:400;color:
 .bar button{font:600 12px/1 inherit;font-family:inherit;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:9px 13px;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:7px 4px;border-top:1px solid #f0f2f5;white-space:nowrap} tr:first-child td{border-top:0}
-td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:right}
+td.nm{font-weight:650} td.nm sup{color:#5b21b6;font-size:8px;margin-left:3px;vertical-align:6px} td.v{font-variant-numeric:tabular-nums} td.s{text-align:right}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .st{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:4px 9px}
 .ar{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:5px}
@@ -34,9 +34,9 @@ td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:r
     <table id="sites"></table>
     <div class="leg"><span><i class="dot" style="background:var(--g)"></i>light</span><span><i class="dot" style="background:var(--y)"></i>getting strong</span><span><i class="dot" style="background:var(--r)"></i>probably too windy</span></div>
   </div>
-  <div class="box"><div id="map"></div><div id="tip">Tap a station for its gusts and age.</div></div>
+  <div class="box"><div id="map"></div><div id="tip">Tap a station for its own reading, gusts and age.</div></div>
 </div>
-<div class="note">Numbers on the map are the station's own reading in mph (last hour's mean), arrows fly with the wind. Colors use each station's own scale: 10 mph is a normal day at one station and a storm at another. The launch figures are the wind at launch height that usually goes with those readings: under 9 mph light, 9–12 getting strong, 12+ probably too windy (Torrey: 14 and 18). Very windy days can read low. The public feed runs about an hour behind.</div>
+<div class="note">Numbers are the free wind in mph that usually goes with each station's reading, so a sheltered station and an exposed one can be compared. <b style="color:#5b21b6">Purple ring ●</b>: the station's own reading, at launch (Little Black, El Cap) or on a ridge (Boucher Hill). Under 9 light, 9–12 getting strong, 12+ probably too windy (Little Black 10 and 15, Torrey 14 and 18). Readings are 20–60 minutes old. Launch sensors: <a href="https://www.sdhgpa.com/socal-wx-dash-board.html">SDHGPA</a> / <a href="https://holfuy.com/en/weather/834">Holfuy</a>, via the National Weather Service.</div>
 </div>
 <script src="scripts/ui/basemap.js?v=202611121251"></script>
 <script>
@@ -57,19 +57,26 @@ td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:r
       const r = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=6`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
       const P = (await r.json()).features.map((f) => f.properties).filter((p) => p.windSpeed && p.windSpeed.value != null);
       if (!P.length) return null;
-      const t0 = Date.parse(P[0].timestamp), L = P.filter((p) => t0 - Date.parse(p.timestamp) < 59 * 6e4), k = 0.621371;
+      const t0 = Date.parse(P[0].timestamp), L = P.filter((p) => t0 - Date.parse(p.timestamp) < (CFG.stations[id].own ? 29 : 59) * 6e4), k = 0.621371;
       const g = L.map((p) => p.windGust && p.windGust.value).filter((x) => x != null);
       return { mph: L.reduce((a, p) => a + p.windSpeed.value, 0) / L.length * k, dir: fromVec(L.filter((p) => p.windDirection && p.windDirection.value != null && p.windSpeed.value > 0).map((p) => [p.windSpeed.value, p.windDirection.value])),
         gust: g.length ? Math.max(...g) * k : null, age: Math.round((Date.now() - t0) / 6e4) };
     } catch (e) { return null; } finally { clearTimeout(tm); }
   }
+  /* each launch has two tables per station: onshore and offshore hours, because sheltered valleys go calm in an east wind */
+  const EAST = {}, isEast = (d) => d != null && d >= 20 && d <= 140, tab = (s, k) => (EAST[k] ? s.q[k].off || s.q[k].on : s.q[k].on || s.q[k].off);
+  const own = (k) => Object.keys(CFG.stations).find((id) => CFG.stations[id].own === k && fresh(id));
+  const free = (id) => { const s = CFG.stations[id], k = Object.keys(s.q)[0]; return k ? scale(tab(s, k), OBS[id].mph) : OBS[id].mph; };
+  const level = (id) => { const s = CFG.stations[id], k = Object.keys(s.q)[0] || (CFG.launches[s.own] ? s.own : "lb"); return lev(free(id), k); };
   const fresh = (id) => OBS[id] && OBS[id].age <= STALE;
   function site(k) {
-    const E = [], D = [];
-    Object.entries(CFG.stations).forEach(([id, s]) => { if (s.q[k] && fresh(id)) { const o = OBS[id], e = scale(s.q[k], o.mph); E.push(e); if (o.dir != null) D.push([Math.min(o.mph, 15), o.dir]); } });
-    if (E.length < 2) return null;
-    E.sort((a, b) => a - b); const n = E.length, v = n % 2 ? E[(n - 1) / 2] : (E[n / 2 - 1] + E[n / 2]) / 2;
-    return { v, dir: fromVec(D), n };
+    const S = Object.entries(CFG.stations).filter(([id, s]) => s.q[k] && !s.fill && fresh(id)), me = own(k);
+    const dir = fromVec(S.filter(([id]) => OBS[id].dir != null).map(([id]) => [Math.min(OBS[id].mph, 15), OBS[id].dir]));
+    EAST[k] = isEast(me && OBS[me].dir != null ? OBS[me].dir : dir);
+    if (me) return { v: OBS[me].mph, dir: OBS[me].dir, own: 1 };
+    if (S.length < 2) return null;
+    const E = S.map(([id, s]) => scale(tab(s, k), OBS[id].mph)).sort((a, b) => a - b), n = E.length;
+    return { v: n % 2 ? E[(n - 1) / 2] : (E[n / 2 - 1] + E[n / 2]) / 2, dir, n };
   }
   function face(k, r) {   /* how the wind meets the launch */
     if (r.dir == null || r.v < 4) return "light";
@@ -82,7 +89,7 @@ td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:r
       const r = site(k); if (!r) return `<tr><td class="nm"><i class="dot" style="background:${COL.n}"></i>${esc(l.name)}</td><td class="v">–</td><td class="s">no reading</td></tr>`;
       const f = face(k, r), c = lev(r.v, k), bad = f === "over the back" || c === "r" || (f === "cross" && c === "y"), col = bad ? COL.r : f === "cross" || c === "y" ? COL.y : COL.g;
       const tx = f === "over the back" ? f : c === "r" ? "too windy" : f === "cross" ? "cross" : c === "y" ? "getting strong" : f;
-      return `<tr><td class="nm"><i class="dot" style="background:${col}"></i>${esc(l.name)}</td><td class="v">${arrow(r.dir, "#475467")}${r.dir == null ? "" : comp(r.dir)} ${Math.round(r.v)}</td><td class="s"><span class="st" style="color:${bad ? "#a92a1c" : col === COL.y ? "#7a5600" : "#1d6b3b"};background:${col}22">${tx}</span></td></tr>`;
+      return `<tr><td class="nm"><i class="dot" style="background:${col}"></i>${esc(l.name)}${r.own ? '<sup title="measured at launch">●</sup>' : ""}</td><td class="v">${arrow(r.dir, "#475467")}${r.dir == null ? "" : comp(r.dir)} ${Math.round(r.v)}</td><td class="s"><span class="st" style="color:${bad ? "#a92a1c" : col === COL.y ? "#7a5600" : "#1d6b3b"};background:${col}22">${tx}</span></td></tr>`;
     }).join("");
   }
   function map() {
@@ -95,13 +102,13 @@ td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:r
     L.forEach((l) => { const w = l.name.length * fs * .6; let b; for (const c of [[9, -8], [-w - 9, -8], [-w / 2, 8], [-w / 2, -24], [9, 6], [-w - 9, 6]]) { b = [l.x + c[0], l.y + c[1], w, 15]; if (!hit(b)) break; } boxes.push(b); l.b = b; });
     const lines = [], pills = [];
     const pw = phone ? 38 : 45, ph = phone ? 19 : 22;
-    Object.entries(CFG.stations).filter(([id]) => OBS[id]).sort((a, b) => b[1].lat - a[1].lat).forEach(([id, s]) => {
-      const x = X(s.lon), y = Y(s.lat), ob = OBS[id], old = !fresh(id), k = Object.keys(s.q)[0], c = old ? COL.n : COL[lev(scale(s.q[k], ob.mph), k)];
+    Object.entries(CFG.stations).filter(([id]) => OBS[id]).sort((a, b) => !!b[1].own - !!a[1].own || b[1].lat - a[1].lat).forEach(([id, s]) => {
+      const x = X(s.lon), y = Y(s.lat), ob = OBS[id], old = !fresh(id), val = old ? "–" : Math.round(free(id)), c = old ? COL.n : COL[level(id)], ring = sel === id ? "#111827" : s.own ? "#5b21b6" : "#fff";
       let b = null; for (const r of [0, 14, 22, 31, 42, 55]) { for (let a = 0; a < 16; a++) { const q = [x + Math.cos(a * Math.PI / 8) * r * 1.3 - pw / 2, y + Math.sin(a * Math.PI / 8) * r - ph / 2, pw, ph]; if (!hit(q)) { b = q; break; } if (!r) break; } if (b) break; }
       b = b || [x - pw / 2, y - ph / 2, pw, ph]; boxes.push(b);
       const cx = b[0] + pw / 2, cy = b[1] + ph / 2;
       if (Math.hypot(cx - x, cy - y) > 9) lines.push(`<path d="M${f(x)} ${f(y)}L${f(cx)} ${f(cy)}" stroke="#475467" stroke-width="1"/><circle cx="${f(x)}" cy="${f(y)}" r="2.4" fill="#475467"/>`);
-      pills.push(`<g data-id="${id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.name)}, ${Math.round(ob.mph)} mph"><rect x="${f(b[0])}" y="${f(b[1])}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${c}" stroke="${sel === id ? "#111827" : "#fff"}" stroke-width="${sel === id ? 2.2 : 1.3}"/>${ob.dir == null ? "" : `<path d="M0 7L5.5-6L0-3L-5.5-6Z" fill="#fff" transform="translate(${f(b[0] + ph / 2 + 2)} ${f(cy)}) rotate(${ob.dir.toFixed(0)}) scale(.82)"/>`}<text x="${f(b[0] + pw - (phone ? 7 : 9))}" y="${f(cy + fs * .36)}" text-anchor="end" font-size="${fs + 1}" font-weight="700" fill="#fff">${Math.round(ob.mph)}</text></g>`);
+      pills.push(`<g data-id="${id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.name)}, ${val} mph"><rect x="${f(b[0])}" y="${f(b[1])}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${c}" stroke="${ring}" stroke-width="${sel === id || s.own ? 2.4 : 1.3}"/>${ob.dir == null ? "" : `<path d="M0 7L5.5-6L0-3L-5.5-6Z" fill="#fff" transform="translate(${f(b[0] + ph / 2 + 2)} ${f(cy)}) rotate(${ob.dir.toFixed(0)}) scale(.82)"/>`}<text x="${f(b[0] + pw - (phone ? 7 : 9))}" y="${f(cy + fs * .36)}" text-anchor="end" font-size="${fs + 1}" font-weight="700" fill="#fff">${val}</text></g>`);
     });
     o.push(lines.join(""));
     L.forEach((l) => o.push(`<path d="M${f(l.x)} ${f(l.y - 7)}l6 11h-12z" fill="#5b21b6" stroke="#fff" stroke-width="1.4"/><text x="${f(l.b[0])}" y="${f(l.b[1] + 11.5)}" font-size="${fs}" font-weight="700" fill="#5b21b6" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(l.name)}</text>`));
@@ -109,7 +116,7 @@ td.nm{font-weight:650} td.v{font-variant-numeric:tabular-nums} td.s{text-align:r
   }
   function tip() {
     const s = CFG.stations[sel], b = OBS[sel]; if (!s || !b) return;
-    $("tip").innerHTML = `<b>${esc(s.name)}</b> (${s.ft.toLocaleString()} ft): ${b.dir == null ? "" : comp(b.dir) + " "}${Math.round(b.mph)} mph${b.gust ? `, gusts ${Math.round(b.gust)}` : ""} · ${b.age} min old`;
+    $("tip").innerHTML = `<b>${esc(s.name)}</b> (${s.ft.toLocaleString()} ft): ${s.own ? "" : "reads "}${b.dir == null ? "" : comp(b.dir) + " "}${Math.round(b.mph)}${s.own ? "" : ` → free wind about ${Math.round(free(sel))}`} mph${b.gust ? `, gusts ${Math.round(b.gust)}` : ""} · ${b.age} min old`;
   }
   const pick = (e) => { const g = e.target.closest && e.target.closest("g[data-id]"); if (g) { sel = g.dataset.id; map(); tip(); } };
   $("map").addEventListener("click", pick); $("map").addEventListener("keydown", (e) => { if (e.key === "Enter") pick(e); });

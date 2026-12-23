@@ -2,3 +2,8 @@ How the stations on wind.html were chosen (Dec 2026). Run in order: windtest (mo
 against the free wind), windpick (ranking per launch), windfinal (live ones, four per launch), windmap (held-out test, writes
 data/wind_stations.json; the launch limits `lim` are added by hand). Paths point at the workspace: `wd` = branch
 `wind-data`, `hist` = branch `history`, `live.txt` = output of the "Wind stations live check" workflow.
+
+## Second version (Dec 23)
+- `driftall.py`: wind from circling in 2026 flights, the only measured free wind. Over 37 flown hours HRRR at that height reads 1.9 mph low; over 12 hours the club's Little Black sensor is within 1.8 mph (0.7 high).
+- `spread.py`: each station on onshore and offshore hours separately.
+- `windmap2.py`: writes `data/wind_stations.json`. Yardstick is the club launch sensor at Little Black and Horse, HRRR elsewhere; separate onshore/offshore tables.
