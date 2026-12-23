@@ -1528,7 +1528,7 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
     [/over the back aloft/, "over back aloft"], [/off season/, "off season"], [/NW to N aloft/, "NW–N"], [/^offshore .*no-go/, "offshore aloft"], [/^offshore .*2 at most/, "offshore"], [/^offshore /, "light offshore"],
     [/^under \d+ mph most of the day/, "too light"], [/^below [\d,]+ ft/, "low tops"], [/breeze into launch/, "light or cross"]];
   const seen = new Set(out.map((x) => x.replace(/<i[^>]*>.*?<\/i>/g, "").replace(/<[^>]+>/g, "").trim().toLowerCase()));
-  adj.filter(([t]) => !/^too windy earlier/.test(t)).filter(([t]) => full || !/edge of the launch window/.test(t)).filter(([t]) => !(full ? /rain|sun/ : /rain|sun|4 at most$/).test(t) || /outside the launch window|blown|calm|season/.test(t)).forEach(([t]) => {
+  adj.filter(([t]) => !/^(too windy|windy or offshore) earlier/.test(t)).filter(([t]) => full || !/edge of the launch window/.test(t)).filter(([t]) => !(full ? /rain|sun/ : /rain|sun|4 at most$/).test(t) || /outside the launch window|blown|calm|season/.test(t)).forEach(([t]) => {
     // a chip says what's wrong, never how the score works (no ": 3 at most")
     const s = (SHORT.find(([re]) => re.test(t)) || [null, t.replace(/: (\d at most|no-go|too windy)$/, "")])[1];
     if (seen.has(s.toLowerCase())) return;
@@ -1600,7 +1600,7 @@ const CHIP_TIPS = [
   [/not calm/, "Owens needs almost no wind"],
   [/off season/, "Outside the site's season: 2 at most"],
   [/soaring/, "Soaring: a fairly steady wind straight onto the slope holds you up without thermals (a decent site-flying day)"],
-  [/^from (\d|noon)/, "Windy before"],
+  [/^from (\d|noon)/, "Windy or offshore before"],
   [/glass-off/, "Glass-off: after a strong afternoon, a smooth evening breeze straight in before sunset"],
   [/no switch/, "Elsinore: no west switch in the forecast"],
   [/late switch/, "Elsinore: the west switch comes late (after 4 pm)"],
