@@ -18,12 +18,12 @@ h1{font-size:19px;margin:0;letter-spacing:-.01em} h1 span{font-weight:400;color:
 .bar button{font:600 12px/1 inherit;font-family:inherit;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:9px 13px;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:7px 4px;border-top:1px solid #f0f2f5;white-space:nowrap} tr:first-child td{border-top:0}
-td.nm{font-weight:650} td.nm small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin:1px 0 0 19px} td.v{font-variant-numeric:tabular-nums} td.s{text-align:right}
+td.nm{font-weight:650} td.nm small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin:1px 0 0 19px} td.v b.w{font-size:17px;font-weight:700;letter-spacing:-.01em} td.v b.w i{font-style:normal;font-size:13px;font-weight:600;color:#475467;margin-left:1px} td.v{font-variant-numeric:tabular-nums} td.s{text-align:right}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .st{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:4px 9px}
 .ar{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:5px}
 .leg{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:#475467;margin:10px 2px 0}
-#map svg{width:100%;height:auto;display:block;border-radius:10px}
+#map image{filter:grayscale(.55)} #map svg{width:100%;height:auto;display:block;border-radius:10px}
 .note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
 #tip{min-height:1.5em;font-size:12.5px;color:#344054;margin:8px 2px 0}
 </style>
@@ -34,7 +34,7 @@ td.nm{font-weight:650} td.nm small{display:block;font-weight:400;font-size:11.5p
     <table id="sites"></table>
     <div class="leg"><span><i class="dot" style="background:var(--g)"></i>light</span><span><i class="dot" style="background:var(--y)"></i>getting strong</span><span><i class="dot" style="background:var(--r)"></i>probably too windy</span></div>
   </div>
-  <div class="box"><div id="map"></div><div id="tip">Tap a station for its name and age.</div></div>
+  <div class="box"><div id="map"></div><div id="tip">Tap a station for its height and age.</div></div>
 </div>
 <div class="note">Measured steady wind g gusts in mph, last half hour, from exposed stations only. Yellow from 9g18, red from 12g25 (Little Black 10 and 15 steady, Torrey 14g22 and 18g27). Launch sensor: <a href="https://www.sdhgpa.com/socal-wx-dash-board.html">SDHGPA</a> / <a href="https://holfuy.com/en/weather/834">Holfuy</a>, via the National Weather Service.</div>
 </div>
@@ -77,29 +77,45 @@ td.nm{font-weight:650} td.nm small{display:block;font-weight:400;font-size:11.5p
       const r = site(k); if (!r) return `<tr><td class="nm"><i class="dot" style="background:${COL.n}"></i>${esc(l.name)}</td><td class="v">–</td><td class="s">no reading</td></tr>`;
       const f = face(k, r), c = lev(r, k), bad = f === "over the back" || c === "r" || (f === "cross" && c === "y"), col = bad ? COL.r : f === "cross" || c === "y" ? COL.y : COL.g;
       const tx = f === "over the back" ? f : c === "r" ? "too windy" : f === "cross" ? "cross" : c === "y" ? "getting strong" : f;
-      return `<tr><td class="nm"><i class="dot" style="background:${col}"></i>${esc(l.name)}<small>${esc(CFG.stations[r.id].name)}</small></td><td class="v">${arrow(r.dir, "#475467")}${r.dir == null ? "" : comp(r.dir)} ${say(r)}</td><td class="s"><span class="st" style="color:${bad ? "#a92a1c" : col === COL.y ? "#7a5600" : "#1d6b3b"};background:${col}22">${tx}</span></td></tr>`;
+      return `<tr><td class="nm"><i class="dot" style="background:${col}"></i>${esc(l.name)}<small>${esc(CFG.stations[r.id].name)}</small></td><td class="v">${arrow(r.dir, "#475467")}${r.dir == null ? "" : comp(r.dir)} <b class="w">${say(r).replace(/g(.*)/, "<i>g$1</i>")}</b></td><td class="s"><span class="st" style="color:${bad ? "#a92a1c" : col === COL.y ? "#7a5600" : "#1d6b3b"};background:${col}22">${tx}</span></td></tr>`;
     }).join("");
   }
+  const STYLE = new URLSearchParams(location.search).get("style") || "a";
+  const spare = (id) => { const k = home(id); return k && CFG.launches[k].ref.indexOf(id) > 0 && fresh(CFG.launches[k].ref[0]); };   /* a backup shows only when the first station is silent */
+  const cv = document.createElement("canvas").getContext("2d"), wide = (t, px, wt) => { cv.font = `${wt} ${px}px Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif`; return cv.measureText(t).width; };
+  const pillWidth = (nm, val, phone) => { const [m, g] = val.split("g"); return Math.ceil((phone ? 32 : 39) + Math.max(wide(nm, phone ? 9.5 : 11, 600), wide(m, phone ? 16 : 19, 750) + (g ? wide("g" + g, phone ? 11.5 : 13.5, 650) + 1 : 0))); };
+  function pill(id, s, o, val, old, [x, y], w, h, phone) {
+    const L = old ? "n" : lev(o, home(id)), on = sel === id, f = (v) => v.toFixed(1), c = COL[L], nm = esc(s.short || s.name);
+    const n1 = phone ? 9.5 : 11, n2 = phone ? 16 : 19, n3 = phone ? 11.5 : 13.5, bw = phone ? 19 : 23, [m, g] = val.split("g");
+    const T = { a: { bg: "#fff", nm: "#667085", v: "#0f172a", g: "#475467" }, b: { bg: c, nm: "#fff", v: "#fff", g: "#fff" }, c: { bg: "#0f172a", nm: "#a8b3c4", v: "#fff", g: { g: "#6ee7a0", y: "#ffd24a", r: "#ff8a7a", n: "#cbd5e1" }[L] } }[STYLE];
+    const ac = STYLE === "a" ? (L === "y" ? "#3d2c00" : "#fff") : STYLE === "b" ? "#fff" : T.g, tx = x + bw + (phone ? 5 : 6);
+    return `<g data-id="${id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.name)}, ${val} mph" filter="url(#sh)"><rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="8" fill="${T.bg}"/>`
+      + (STYLE === "a" ? `<path d="M${f(x + 8)} ${f(y)}h${bw - 8}v${h}h${8 - bw}a8 8 0 0 1-8-8v${16 - h}a8 8 0 0 1 8-8z" fill="${c}"/>` : "")
+      + (o.dir == null || old ? "" : `<path d="M0 7.5L5.5-6L0-3L-5.5-6Z" fill="${ac}" transform="translate(${f(x + bw / 2 + (STYLE === "a" ? 0 : 2))} ${f(y + h / 2)}) rotate(${o.dir.toFixed(0)}) scale(${phone ? 1 : 1.2})"/>`)
+      + `<text x="${f(tx)}" y="${f(y + (phone ? 11.5 : 14))}" font-size="${n1}" font-weight="600" fill="${T.nm}">${nm}</text>`
+      + `<text x="${f(tx)}" y="${f(y + h - (phone ? 5.5 : 6.5))}" font-size="${n2}" font-weight="750" letter-spacing="-.3" fill="${T.v}">${m}${g ? `<tspan font-size="${n3}" font-weight="650" fill="${T.g}" dx="1">g${g}</tspan>` : ""}</text>`
+      + `<rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="8" fill="none" stroke="${on ? "#111827" : STYLE === "a" ? "#cfd6df" : "#fff"}" stroke-width="${on ? 2.2 : 1}"/></g>`;
+  }
   function map() {
-    const W = Math.min(720, Math.max(360, $("map").clientWidth)), phone = W < 520, la0 = 32.50, la1 = 34.02, lo0 = -117.52, lo1 = -116.36, cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180);
+    const W = Math.min(720, Math.max(360, $("map").clientWidth)), phone = W < 520, la0 = 32.40, la1 = 34.02, lo0 = -117.52, lo1 = -116.36, cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180);
     const H = Math.round(W * (la1 - la0) / ((lo1 - lo0) * cl)), F = basemapFrame(lo0, lo1, cla, W, H), X = F.X, Y = F.Y, f = (v) => v.toFixed(1), o = [];
-    o.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the wind stations" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#eef2ee"/>`, basemapTiles(F, W, H), `<rect width="${W}" height="${H}" fill="#fff" opacity=".45" pointer-events="none"/>`);
-    const boxes = [], hit = (b) => b[0] < 2 || b[1] < 2 || b[0] + b[2] > W - 2 || b[1] + b[3] > H - 14 || boxes.some((q) => b[0] < q[0] + q[2] + 1 && b[0] + b[2] + 1 > q[0] && b[1] < q[1] + q[3] + 1 && b[1] + b[3] + 1 > q[1]);
-    const fs = phone ? 11 : 12.5, L = Object.values(CFG.launches).map((l) => ({ ...l, x: X(l.lon), y: Y(l.lat) }));
+    o.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the wind stations" style="font-variant-numeric:tabular-nums" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#0f172a" flood-opacity=".28"/></filter></defs><rect width="${W}" height="${H}" fill="#eef2ee"/>`, basemapTiles(F, W, H), `<rect width="${W}" height="${H}" fill="#f6f8fa" opacity=".62" pointer-events="none"/>`);
+    const boxes = [], hit = (b) => b[0] < 2 || b[1] < 2 || b[0] + b[2] > W - 2 || b[1] + b[3] > H - 17 || boxes.some((q) => b[0] < q[0] + q[2] + 3 && b[0] + b[2] + 3 > q[0] && b[1] < q[1] + q[3] + 3 && b[1] + b[3] + 3 > q[1]);
+    const fs = phone ? 11 : 12.5, L = Object.values(CFG.launches).map((l) => ({ ...l, x: X(l.lon), y: Y(l.lat), sensor: l.ref.some((id) => CFG.stations[id].sensor && OBS[id]) }));
     L.forEach((l) => boxes.push([l.x - 6, l.y - 7, 12, 12]));
-    L.forEach((l) => { const w = l.name.length * fs * .6; let b; for (const c of [[9, -8], [-w - 9, -8], [-w / 2, 8], [-w / 2, -24], [9, 6], [-w - 9, 6]]) { b = [l.x + c[0], l.y + c[1], w, 15]; if (!hit(b)) break; } boxes.push(b); l.b = b; });
+    L.forEach((l) => { const w = l.sensor ? 0 : l.name.length * fs * .6; let b; for (const c of [[9, -8], [-w - 9, -8], [-w / 2, 8], [-w / 2, -24], [9, 6], [-w - 9, 6]]) { b = [l.x + c[0], l.y + c[1], w, 15]; if (!hit(b)) break; } if (w) boxes.push(b); l.b = b; });
     const lines = [], pills = [];
-    const pw = phone ? 63 : 74, ph = phone ? 19 : 22;
-    Object.entries(CFG.stations).filter(([id]) => OBS[id]).sort((a, b) => !!b[1].sensor - !!a[1].sensor || b[1].lat - a[1].lat).forEach(([id, s]) => {
-      const x = X(s.lon), y = Y(s.lat), ob = OBS[id], old = !fresh(id), val = old ? "–" : say(ob), c = old ? COL.n : COL[lev(ob, home(id))], ring = sel === id ? "#111827" : "#fff";
-      let b = null; for (const r of [0, 14, 22, 31, 42, 55]) { for (let a = 0; a < 16; a++) { const q = [x + Math.cos(a * Math.PI / 8) * r * 1.3 - pw / 2, y + Math.sin(a * Math.PI / 8) * r - ph / 2, pw, ph]; if (!hit(q)) { b = q; break; } if (!r) break; } if (b) break; }
+    const ph = phone ? 32 : 38;
+    Object.entries(CFG.stations).filter(([id]) => OBS[id] && !spare(id)).sort((a, b) => !!b[1].sensor - !!a[1].sensor || b[1].lat - a[1].lat).forEach(([id, s]) => {
+      const x = X(s.lon), y = Y(s.lat), ob = OBS[id], old = !fresh(id), val = old ? "–" : say(ob), pw = pillWidth(s.short || s.name, val, phone);
+      let b = null; for (const r of [0, 20, 30, 40, 52, 66, 82]) { for (let a = 0; a < 16; a++) { const q = [x + Math.cos(a * Math.PI / 8) * r * 1.3 - pw / 2, y + Math.sin(a * Math.PI / 8) * r - ph / 2, pw, ph]; if (!hit(q)) { b = q; break; } if (!r) break; } if (b) break; }
       b = b || [x - pw / 2, y - ph / 2, pw, ph]; boxes.push(b);
       const cx = b[0] + pw / 2, cy = b[1] + ph / 2;
       if (Math.hypot(cx - x, cy - y) > 9) lines.push(`<path d="M${f(x)} ${f(y)}L${f(cx)} ${f(cy)}" stroke="#475467" stroke-width="1"/><circle cx="${f(x)}" cy="${f(y)}" r="2.4" fill="#475467"/>`);
-      pills.push(`<g data-id="${id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.name)}, ${val} mph"><rect x="${f(b[0])}" y="${f(b[1])}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${c}" stroke="${ring}" stroke-width="${sel === id ? 2.4 : 1.3}"/>${ob.dir == null ? "" : `<path d="M0 7L5.5-6L0-3L-5.5-6Z" fill="#fff" transform="translate(${f(b[0] + ph / 2 + 2)} ${f(cy)}) rotate(${ob.dir.toFixed(0)}) scale(.82)"/>`}<text x="${f(b[0] + pw - (phone ? 7 : 9))}" y="${f(cy + fs * .36)}" text-anchor="end" font-size="${fs + 1}" font-weight="700" fill="#fff">${val}</text></g>`);
+      pills.push(pill(id, s, ob, val, old, b, pw, ph, phone));
     });
     o.push(lines.join(""));
-    L.forEach((l) => o.push(`<path d="M${f(l.x)} ${f(l.y - 7)}l6 11h-12z" fill="#5b21b6" stroke="#fff" stroke-width="1.4"/><text x="${f(l.b[0])}" y="${f(l.b[1] + 11.5)}" font-size="${fs}" font-weight="700" fill="#5b21b6" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(l.name)}</text>`));
+    L.forEach((l) => o.push(`<path d="M${f(l.x)} ${f(l.y - 7)}l6 11h-12z" fill="#5b21b6" stroke="#fff" stroke-width="1.4"/><text x="${f(l.b[0])}" y="${f(l.b[1] + 11.5)}" font-size="${fs}" font-weight="700" fill="#5b21b6" stroke="#fff" stroke-width="3" paint-order="stroke">${l.sensor ? "" : esc(l.name)}</text>`));
     o.push(pills.join(""), basemapAttr(H), "</svg>"); $("map").innerHTML = o.join("");
   }
   function tip() {
@@ -110,7 +126,7 @@ td.nm{font-weight:650} td.nm small{display:block;font-weight:400;font-size:11.5p
   $("map").addEventListener("click", pick); $("map").addEventListener("keydown", (e) => { if (e.key === "Enter") pick(e); });
   async function load() {
     $("again").disabled = true; $("when").textContent = "Loading…";
-    try { CFG = CFG || await (await fetch("data/wind_stations.json")).json(); } catch (e) { $("when").textContent = "Couldn't load the station list."; $("again").disabled = false; return; }
+    try { CFG = CFG || await (await fetch("data/wind_stations.json", { cache: "no-cache" })).json(); } catch (e) { $("when").textContent = "Couldn't load the station list."; $("again").disabled = false; return; }
     const ids = Object.keys(CFG.stations), q = ids.slice(), got = {};
     await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) { const id = q.shift(), r = await one(id); if (r) got[id] = r; } }));
     if (Object.keys(got).length || !Object.keys(OBS).length) OBS = got;

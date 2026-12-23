@@ -11,4 +11,5 @@ data/wind_stations.json; the launch limits `lim` are added by hand). Paths point
 ## Third version (Dec 23): exposed stations only, raw readings, no model
 - `exposed.py`: windy against neighbours, low gust factor. `venturi.py`: drops stations accelerated in one wind regime or whose direction is off or locked.
 - Dropped for that: Banning Pass stations, Otay Mountain, Harrison Park, El Cap club sensor (direction ~60 deg off the area).
+- Crestwood dropped later (its direction matched none of four Horse hours).
 - The tables of `windmap.py` / `windmap2.py` are no longer used.
