@@ -13,3 +13,4 @@ data/wind_stations.json; the launch limits `lim` are added by hand). Paths point
 - Dropped for that: Banning Pass stations, Otay Mountain, Harrison Park, El Cap club sensor (direction ~60 deg off the area).
 - Crestwood dropped later (its direction matched none of four Horse hours).
 - The tables of `windmap.py` / `windmap2.py` are no longer used.
+- Dec 23, later (`palomar.py`): Boucher Hill out (east-wind ratio 1.6 x west, direction 24-29 deg off), Poomacha in (1.74 / 2.30, 2-6 deg off, gust factor 1.84). Added Fruitvale for Valley Center and Miramar (KNKX; hourly).
