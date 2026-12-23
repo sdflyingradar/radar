@@ -15,3 +15,4 @@ data/wind_stations.json; the launch limits `lim` are added by hand). Paths point
 - The tables of `windmap.py` / `windmap2.py` are no longer used.
 - Dec 23, later (`palomar.py`): Boucher Hill out (east-wind ratio 1.6 x west, direction 24-29 deg off), Poomacha in (1.74 / 2.30, 2-6 deg off, gust factor 1.84). Added Fruitvale for Valley Center and Miramar (KNKX; hourly).
 - Dec 23 (`viejas_blossom.py`): Viejas in (1.35 / 1.42, no sign of a venturi), Ramona airport in for Simon Open Space (1.69 / 1.99, 8 km apart), Blossom Valley shown by request though partly sheltered (1.07 / 0.69). El Cap club sensor stays out (59 / 28 deg off).
+- Dec 23 (`inland_warner.py`): Lake Mathews 881SE (1.47 / 1.75), Lakeview by Perris 265SE (1.30 / 1.87), French Valley airport KF70 (1.35 / 1.48) and Warners WARSD (1.68 / 1.89) in. Better but too late in the live feed (2-3 h): Lake Skinner and Lake Mathews RAWS, March ARB. The station named Warner Springs is only average (0.88 / 1.03).

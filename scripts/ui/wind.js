@@ -4,6 +4,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   /* 0 light, 1 getting strong, 2 too windy: by the steady wind or the gusts, whichever is worse */
   const lev = (o, k) => { const l = CFG.launches[k] || { lim: [9, 12], gust: [18, 25] }, n = (v, [a, b]) => (v == null ? 0 : (v = Math.round(v)) >= b ? 2 : v >= a ? 1 : 0); return "gyr"[Math.max(n(o.mph, l.lim), n(o.gust, l.gust))]; };
+  /* one continuous colour for the strength alone, the same for every station: the steady wind, or the gusts when they are out of proportion */
+  const RAMP = [[0, 150, 205, 165], [5, 58, 163, 92], [8.5, 160, 178, 44], [11, 229, 170, 12], [14, 230, 122, 30], [17.5, 214, 64, 47], [23, 163, 25, 91], [32, 88, 28, 135]];
+  const shade = (o) => { const e = Math.max(o.mph, (o.gust || 0) / 1.8); let i = RAMP.findIndex((q) => q[0] > e); if (i < 0) return RAMP[RAMP.length - 1].slice(1); i = Math.max(1, i); const a = RAMP[i - 1], b = RAMP[i], w = (e - a[0]) / (b[0] - a[0]); return [1, 2, 3].map((k) => Math.round(a[k] + (b[k] - a[k]) * w)); };
   const say = (o) => `${Math.round(o.mph)}${o.gust && Math.round(o.gust) > Math.round(o.mph) ? `g${Math.round(o.gust)}` : ""}`;
   const home = (id) => Object.keys(CFG.launches).find((k) => CFG.launches[k].ref.includes(id));
   const CMP = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"], comp = (d) => CMP[Math.round(d / 22.5) % 16];
@@ -47,10 +50,10 @@
   const cv = document.createElement("canvas").getContext("2d"), wide = (t, px, wt) => { cv.font = `${wt} ${px}px Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif`; return cv.measureText(t).width; };
   const pillWidth = (nm, val, phone) => { const [m, g] = val.split("g"); return Math.ceil((phone ? 27 : 39) + Math.max(wide(nm, phone ? 9 : 11, 600), wide(m, phone ? 15 : 19, 750) + (g ? wide("g" + g, phone ? 11 : 13.5, 650) + 1 : 0))); };
   function pill(id, s, o, val, old, [x, y], w, h, phone) {
-    const L = old ? "n" : lev(o, home(id)), on = sel === id, f = (v) => v.toFixed(1), c = COL[L], nm = esc(s.short || s.name);
+    const L = old ? "n" : lev(o, home(id)), rgb = old ? [152, 162, 179] : shade(o), on = sel === id, f = (v) => v.toFixed(1), c = `rgb(${rgb})`, nm = esc(s.short || s.name);
     const n1 = phone ? 9 : 11, n2 = phone ? 15 : 19, n3 = phone ? 11 : 13.5, bw = phone ? 16 : 23, [m, g] = val.split("g");
     const T = { a: { bg: "#fff", nm: "#667085", v: "#0f172a", g: "#475467" }, b: { bg: c, nm: "#fff", v: "#fff", g: "#fff" }, c: { bg: "#0f172a", nm: "#a8b3c4", v: "#fff", g: { g: "#6ee7a0", y: "#ffd24a", r: "#ff8a7a", n: "#cbd5e1" }[L] } }[STYLE];
-    const ac = STYLE === "a" ? (L === "y" ? "#3d2c00" : "#fff") : STYLE === "b" ? "#fff" : T.g, tx = x + bw + (phone ? 4 : 6);
+    const ac = STYLE === "a" ? (rgb[0] * .3 + rgb[1] * .59 + rgb[2] * .11 > 148 ? "#2b2a12" : "#fff") : STYLE === "b" ? "#fff" : T.g, tx = x + bw + (phone ? 4 : 6);
     return `<g data-id="${id}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(s.name)}, ${val} mph" filter="url(#sh)"><rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="8" fill="${T.bg}"/>`
       + (STYLE === "a" ? `<path d="M${f(x + 8)} ${f(y)}h${bw - 8}v${h}h${8 - bw}a8 8 0 0 1-8-8v${16 - h}a8 8 0 0 1 8-8z" fill="${c}"/>` : "")
       + (o.dir == null || old ? "" : `<path d="M0 7.5L5.5-6L0-3L-5.5-6Z" fill="${ac}" transform="translate(${f(x + bw / 2 + (STYLE === "a" ? 0 : 2))} ${f(y + h / 2)}) rotate(${o.dir.toFixed(0)}) scale(${phone ? .92 : 1.2})"/>`)
