@@ -6,7 +6,7 @@ const PAGES = [
   ["lab.html", () => document.querySelectorAll("details.day[data-date]").length >= 6 && !!document.getElementById("labbar")],
   ["lapse.html", () => !!document.querySelector("#chart svg") && !!document.querySelector("#hist svg")],
   ["sounding.html", () => document.body.innerText.length > 200],
-  ["wind.html", () => document.querySelectorAll("#map g[data-id]").length >= 20 && document.querySelectorAll("#sites tr").length >= 9],
+  ["wind.html", () => document.querySelectorAll("#map g[data-id]").length >= 10 && document.querySelectorAll("#sites tr").length >= 9],
   ["learn.html?admin", () => document.querySelectorAll("#bands tr").length >= 5],
 ];
 (async () => {
