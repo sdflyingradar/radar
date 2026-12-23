@@ -986,6 +986,8 @@ html.pview-on body > *:not(#pview) { display: none !important; }
 <script src="scripts/ui/stats.js?v=202611191636" defer></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
 <script src="scripts/ui/statsview.js?v=202612041953" defer></script>
+<style>/* very small phones: tighter chips, so none runs out of its card */
+@media (max-width: 345px) { html body .srow .rx.rx.rx { letter-spacing: 0 !important; font-size: 9px !important; } }</style>
 <style>
 /* ===== LAB bar ===== */
 #labbar { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 4px;
@@ -1519,8 +1521,8 @@ document.addEventListener("toggle", (e) => {
   try { sessionStorage.setItem("radar-open", JSON.stringify([...openDays])); } catch (err) {}
 }, true);
 /* second level: what made the site's number, in one line, plus the weather pills that hold for this site */
-const WHY_TXT = { offshore: "offshore flow aloft", otb: "over the back", toocross: "too cross", cross: "cross wind", windy: "blown out", strong: "strong on launch", gusty: "gusty",
-  lid: "low lid", weak: "weak thermals", aloft: "strong wind aloft", light: "too light", aloftdir: "wrong flow aloft" };
+const WHY_TXT = { offshore: "offshore aloft", otb: "over the back", toocross: "too cross", cross: "cross wind", windy: "blown out", strong: "strong on launch", gusty: "gusty",
+  lid: "low lid", weak: "weak thermals", aloft: "strong wind aloft", light: "too light", aloftdir: "wrong wind aloft" };
 const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 /* "SSW 4g12" -> an arrow pointing where the wind blows (like a wind map) and the speed */
 function windHtml(v, unit) {
@@ -1563,11 +1565,13 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
     .forEach((k) => out.push(`<span class="rx">${ico(k === "lid" || k === "weak" ? "lid" : k === "windy" || k === "gusty" ? "windy" : "warn")}${esc(WHY_TXT[k])}${when[k] ? ` <span class="dv">${esc(when[k])}</span>` : ""}</span>`));
   /* deductions as short chips (the full wording and the points stay in the detail view); the ones that only
      cap a 5 at 4 don't get a chip */
-  const SHORT = [[/^crosswind, up to 20° outside/, "cross wind"], [/from behind, 20°\+ outside/, "wrong direction"],
+  const SHORT = [[/^Santa Ana/, "Santa Ana"], [/over the back most/, "mostly over back"], [/over the back part/, "partly over back"], [/blown out part/, "partly blown out"],
+    [/strong on launch part/, "partly strong"], [/edge of the launch window/, "slightly cross"], [/^gusts \d+ mph/, "light gusts"], [/^a 5 needs a clean/, "not clean"],
+    [/more than 45° off/, "wrong direction"], [/^wind 20.45° off/, "cross wind"], [/^crosswind, up to 20° outside/, "cross wind"], [/from behind, 20°\+ outside/, "wrong direction"],
     [/gusts over 18/, "too windy"], [/gusts over 15/, "strong"], [/gusts over 12/, "gusty"], [/gusts over 10/, "windy"], [/^strong wind/, "strong"], [/top of lift over \d+ mph: (no-go|too windy)/, "too windy aloft"],
     [/top of lift over/, "strong wind aloft"], [/blown out/, "blown out"], [/not calm/, "not calm"],
-    [/over the back aloft/, "over the back aloft"], [/off season/, "off season"], [/NW to N aloft/, "NW–N"], [/^offshore .*no-go/, "offshore flow aloft"], [/^offshore .*2 at most/, "offshore"], [/^offshore /, "light offshore"],
-    [/^under \d+ mph most of the day/, "too light"], [/^below [\d,]+ ft/, "low tops"], [/breeze into launch/, "light or cross on launch"]];
+    [/over the back aloft/, "over back aloft"], [/off season/, "off season"], [/NW to N aloft/, "NW–N"], [/^offshore .*no-go/, "offshore aloft"], [/^offshore .*2 at most/, "offshore"], [/^offshore /, "light offshore"],
+    [/^under \d+ mph most of the day/, "too light"], [/^below [\d,]+ ft/, "low tops"], [/breeze into launch/, "light or cross"]];
   const seen = new Set(out.map((x) => x.replace(/<i[^>]*>.*?<\/i>/g, "").replace(/<[^>]+>/g, "").trim().toLowerCase()));
   adj.filter(([t]) => !/^too windy earlier/.test(t)).filter(([t]) => full || !/edge of the launch window/.test(t)).filter(([t]) => !(full ? /rain|sun/ : /rain|sun|4 at most$/).test(t) || /outside the launch window|blown|calm|season/.test(t)).forEach(([t]) => {
     // a chip says what's wrong, never how the score works (no ": 3 at most")
@@ -1593,8 +1597,8 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
     const t = x.replace(/<[^>]+>/g, " ").toLowerCase();
     if (/no launch window/.test(t)) return 4;
     if ((/glass-off|switch|soaring/.test(t) && !/no switch/.test(t)) || /^\s*from (\d|noon)/.test(t)) return 0;
-    if (/ strong|rx strong/.test(x.slice(0, 30)) || /too windy|blown out|wrong direction|no switch|offshore/.test(t)) return 3;
-    if (/cross wind|too cross|nw|gusty|aloft|not calm|off season|over the back/.test(t)) return 2;
+    if (/ strong|rx strong/.test(x.slice(0, 30)) || /too windy|blown out|wrong direction|no switch|offshore|santa ana|mostly over back/.test(t)) return 3;
+    if (/cross wind|too cross|nw|gusty|aloft|not calm|off season|over (the )?back/.test(t)) return 2;
     return 1;
   };
   out.sort((a, b) => rank(a) - rank(b));
@@ -1609,21 +1613,30 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
 }
 const CHIP_TIPS = [
   [/% rain/, "Share of model runs with rain at the site"],
-  [/offshore flow aloft/, "East (offshore) wind of 6 mph or more below about 4,000 ft through most of the window: no-go"],
+  [/offshore aloft/, "East (offshore) wind of 6 mph or more below about 4,000 ft through most of the window: no-go"],
   [/^offshore$/, "Offshore: east wind 4+ mph in the flying layer, or LAX–DAG −4 mb or lower, most of the window: 2 at most"],
   [/^light offshore$/, "Light offshore: east wind 3+ mph in the flying layer, or LAX–DAG −3 mb or lower, most of the window: −1"],
   [/cloud/, "Mid/high cloud cover: it takes sun and thermals away"],
-  [/over the back aloft/, "Wind at the top of lift from behind the launch, 10 mph+, through most of the window: 2 at most"],
-  [/over the back/, "Wind from behind the launch in part of the window"],
+  [/^Santa Ana/i, "Strong offshore pressure and east wind: no-go"],
+  [/over back aloft/, "Wind at the top of lift from behind the launch, 10 mph+, through most of the window: 2 at most"],
+  [/mostly over back/, "Wind from behind the launch most of the window"],
+  [/over (the )?back/, "Wind from behind the launch in part of the window"],
+  [/slightly cross/, "Wind at the edge of the launch directions"],
+  [/light or cross/, "A 5 needs a breeze straight into launch"],
+  [/light gusts/, "Gusts of 9–10 mph on launch"],
+  [/^not clean$/, "Good, but not clean enough for a 5"],
+  [/partly strong/, "Launch wind above the site's range part of the time"],
+  [/partly blown out/, "Too much wind on launch part of the time"],
   [/too cross/, "Wind too far across the cliffs to soar in part of the window"],
   [/^cross wind/, "Launch wind 20-45° off the launch direction"],
   [/wrong direction/, "Launch wind more than 45° off: 2 at most"],
   [/^gusty/, "Gusts over 12 mph on launch"],
   [/too windy aloft/, "Wind at the top of lift too strong for this site"],
   [/too windy|blown out/, "Too much wind on launch"],
+  [/^strong$/, "Strong wind or gusts over 15 mph on launch"],
   [/^windy$/, "Sustained wind through the window: 10 mph+ on launch or 13 mph+ at the top of lift"],
   [/strong wind aloft/, "Wind at the top of lift over 15 mph: −0.5, over 20 mph: −1"],
-  [/wrong flow aloft/, "Wind aloft from a direction that kills this site"],
+  [/wrong wind aloft/, "Wind aloft from a direction that kills this site"],
   [/weak thermals/, "Weak climbs (thermal strength under 1 m/s)"],
   [/low lid/, "Lift tops out only a little above launch"],
   [/too light/, "Too little wind to soar"],
