@@ -1395,6 +1395,26 @@ def region_pm_climb(site_id, date_s):
     return max(v) if v else None
 
 
+# Windy early, calmer later: the window above ignores the wind, so a windy late morning could sink a good afternoon
+# (Little Black, Dec 22, 2026: "no go" at 8 am, flown from 1:45 pm). The day is also scored with the window 1 and 2 hours
+# later (up to 2 hours before sunset); a later one that is worth LATE_GAIN more because the wind eased rates the day, with a
+# "from 1pm" chip. Never on offshore days (nor with LAX-DAG at GRAD_STEP or below): a Santa Ana that eases is not a reason
+# to go. A day that was a no-go for wind earlier is a site-fly day at most (LATE_MAX): the wind may not ease on time.
+LATE_GAIN, LATE_MAX = 0.5, 3.4
+LATE_WIND = re.compile(r"gust|strong|wind at top of lift|crosswind|blown out|wind from behind|over the back (part|most)|edge of the launch")
+LATE_NEVER = re.compile(r"offshore|Santa Ana|over the back aloft|rain through")
+LATE = {}            # (site id, date) -> hours later, for the pass being scored
+LATE_CAP = set()     # those that were a no-go in the usual window
+LATE_SEEN = {}       # (site id, date) -> (rating, deductions, window) of that pass
+
+
+def late_window(site, date_s, w0, w1, sunset_h):
+    k = LATE.get((site["id"], date_s), LATE.get("all", 0))
+    if not k or site["kind"] == "ridge" or site.get("style") == "switch" or w1 + k > math.floor(sunset_h) - 1:
+        return w0, w1
+    return w0 + k, w1 + k
+
+
 def assess_day(site, hr, idxs, levels, elev_m, sunset_h, core_ok=True):
     """Rate one day for one model run on the 1-5 scale (see 'style' in sites.json)."""
     late = [(h, i) for h, i in idxs if h + 0.5 > sunset_h and h <= 18]   # after sunset: only the wind, for the ridge table
@@ -1441,6 +1461,8 @@ def assess_day(site, hr, idxs, levels, elev_m, sunset_h, core_ok=True):
     ridge = site["kind"] == "ridge"
     style = site.get("style") or ("ridge" if ridge else site["kind"] if site["kind"] == "convergence" else "thermal")
     w0, w1 = pick_window(site, hours, sunset_h)
+    if LATE and hr.get("time") and idxs:
+        w0, w1 = late_window(site, str(hr["time"][idxs[0][1]])[:10], w0, w1, sunset_h)
     win = [(h, sc) for h, sc in hours if w0 <= h <= w1]
     rating, best_h, peak = 1.0, None, None
     xc_now = False
@@ -2405,6 +2427,44 @@ def ecmwf_wind_for_globals(det, log):
 
 
 def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, cdata=None):
+    """Score every day; then, where the wind eases later, with the later window (see LATE_GAIN)."""
+    args = dict(sample=sample, sources=sources, parents=parents, cdata=cdata)
+    seen = []
+    for k in (0, 1, 2):
+        LATE.clear(); LATE_SEEN.clear()
+        if k:
+            LATE["all"] = k
+        res = _build(sites, det, ens, nws, list(log) if k else log, **args)
+        if not k:
+            first = res
+        seen.append(dict(LATE_SEEN))
+    LATE.clear(); LATE_SEEN.clear(); LATE_CAP.clear()
+    for key, (r0, adj0, win0) in seen[0].items():
+        labs = [a for a, v in adj0 if v < 0]
+        gd = [(m.get("daily") or {}).get(key[1]) for m in (GRAD.get("models") or {}).values()]
+        gd = [x for x in gd if x is not None]
+        if gd and median(gd) <= GRAD_STEP[0]:
+            continue
+        if not any(LATE_WIND.search(a) for a in labs) or any(LATE_NEVER.search(a) for a in labs):
+            continue
+        best, bk = r0 + LATE_GAIN, 0
+        for k in (1, 2):
+            r, adj, win = seen[k].get(key, (0, [], win0))
+            if win != win0 and r >= 2.5 and r >= best + (0.05 if bk else 0) and not any(LATE_NEVER.search(a) for a, v in adj if v < 0):
+                best, bk = r, k
+        if bk:
+            LATE[key] = bk
+            if r0 < 1.6:
+                LATE_CAP.add(key)
+    if not LATE:
+        return first
+    log.append("later window (wind eases): " + ", ".join(f"{a} {b} +{k} h" for (a, b), k in sorted(LATE.items())))
+    out = _build(sites, det, ens, nws, list(log), **args)
+    LATE.clear(); LATE_CAP.clear()
+    return out
+
+
+def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, cdata=None):
     global RRFS_LEAD_W
     days = {}
     det = ecmwf_wind_for_globals(det, log)
@@ -2687,6 +2747,8 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             drift = bool(D) and sum(model_weight(k, D) for k, a in D.items() if a.get("xc_block")) / tot_w >= 0.5
             if drift and not wet and xb.get("nick"):
                 r0 = rating; rating = max(1.0, rating - xb["nick"]); note_adj("awkward drift", r0)
+            if (s["id"], dstr) in LATE_CAP:
+                caps.append((LATE_MAX, "too windy earlier: 3 at most"))
             # the caps come last, after every deduction, so "2 at most" really means 2 (lowest cap first)
             for cap_v, cap_l in sorted(caps, key=lambda c: c[0]):
                 if rating > cap_v:
@@ -2744,6 +2806,10 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
             # which needs the wind)
             if not ridge and D and blend({k: a.get("breezy_share", 0.0) for k, a in D.items()}) >= 0.6:
                 tags.append("windy")
+            win_ = (lead.get("win") if lead else None) or s.get("window")
+            LATE_SEEN[(s["id"], dstr)] = (rating, list(adj), tuple(win_ or ()))
+            if LATE.get((s["id"], dstr)) and win_:
+                tags.append("from " + ("noon" if win_[0] == 12 else fmt_h(win_[0])))
             if grad_warn:
                 tags.append(grad_warn)
             if rain_later:

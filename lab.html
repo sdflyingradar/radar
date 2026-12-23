@@ -1569,7 +1569,7 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
     [/over the back aloft/, "over the back aloft"], [/off season/, "off season"], [/NW to N aloft/, "NW–N"], [/^offshore .*no-go/, "offshore flow aloft"], [/^offshore .*2 at most/, "offshore"], [/^offshore /, "light offshore"],
     [/^under \d+ mph most of the day/, "too light"], [/^below [\d,]+ ft/, "low tops"], [/breeze into launch/, "light or cross on launch"]];
   const seen = new Set(out.map((x) => x.replace(/<i[^>]*>.*?<\/i>/g, "").replace(/<[^>]+>/g, "").trim().toLowerCase()));
-  adj.filter(([t]) => full || !/edge of the launch window/.test(t)).filter(([t]) => !(full ? /rain|sun/ : /rain|sun|4 at most$/).test(t) || /outside the launch window|blown|calm|season/.test(t)).forEach(([t]) => {
+  adj.filter(([t]) => !/^too windy earlier/.test(t)).filter(([t]) => full || !/edge of the launch window/.test(t)).filter(([t]) => !(full ? /rain|sun/ : /rain|sun|4 at most$/).test(t) || /outside the launch window|blown|calm|season/.test(t)).forEach(([t]) => {
     // a chip says what's wrong, never how the score works (no ": 3 at most")
     const s = (SHORT.find(([re]) => re.test(t)) || [null, t.replace(/: (\d at most|no-go|too windy)$/, "")])[1];
     if (seen.has(s.toLowerCase())) return;
@@ -1579,6 +1579,8 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
   /* good news and Elsinore's switch: glass-off when a decent one is expected, the switch time (or no switch) */
   if ((c.tags || []).includes("windy") && ![...seen].some((x) => /too windy|blown out|strong wind aloft/.test(x)))
     out.push(`<span class="rx">${ico("windy")}windy</span>`);
+  /* windy early, calmer later: the hour the rated window starts */
+  (c.tags || []).filter((t) => /^from (\d|noon)/.test(t)).forEach((t) => out.push(`<span class="rx">${ico("windy")}${esc(t)}</span>`));
   /* a strong offshore gradient whose east wind doesn't reach the site: a warning, no points */
   (c.tags || []).filter((t) => t === "rain later").forEach(() => out.push(`<span class="rx" title="rain is expected after the flying window (no points off)">${ico("rain")}rain later</span>`));
   (c.tags || []).filter((t) => /^offshore gradient/.test(t)).forEach((t) => out.push(`<span class="rx" title="${esc(t)}: offshore flow, not reaching the site (no points off)">${ico("warn")}offshore gradient</span>`));
@@ -1590,7 +1592,7 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
   const rank = (x) => {
     const t = x.replace(/<[^>]+>/g, " ").toLowerCase();
     if (/no launch window/.test(t)) return 4;
-    if (/glass-off|switch|soaring/.test(t) && !/no switch/.test(t)) return 0;
+    if ((/glass-off|switch|soaring/.test(t) && !/no switch/.test(t)) || /^\s*from (\d|noon)/.test(t)) return 0;
     if (/ strong|rx strong/.test(x.slice(0, 30)) || /too windy|blown out|wrong direction|no switch|offshore/.test(t)) return 3;
     if (/cross wind|too cross|nw|gusty|aloft|not calm|off season|over the back/.test(t)) return 2;
     return 1;
@@ -1630,6 +1632,7 @@ const CHIP_TIPS = [
   [/not calm/, "Owens needs almost no wind"],
   [/off season/, "Outside the site's season: 2 at most"],
   [/soaring/, "Soaring: a fairly steady wind straight onto the slope holds you up without thermals (a decent site-flying day)"],
+  [/^from (\d|noon)/, "Too windy earlier: the score is for the hours from then on"],
   [/glass-off/, "Glass-off: after a strong afternoon, a smooth evening breeze straight in before sunset"],
   [/no switch/, "Elsinore: no west switch in the forecast"],
   [/late switch/, "Elsinore: the west switch comes late (after 4 pm)"],
