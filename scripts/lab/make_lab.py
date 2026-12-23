@@ -23,11 +23,14 @@ LAPSE_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="1
               '<path d="M13.5 12 L18.5 6" stroke="#2f7fcf" stroke-width="2.6" stroke-linecap="round"/>'
               '<g fill="#fff" stroke="#111827" stroke-width="1.2"><circle cx="9" cy="22" r="1.8"/><circle cx="12" cy="17" r="1.8"/>'
               '<circle cx="13.5" cy="12" r="1.8"/><circle cx="18.5" cy="6" r="1.8"/></g></svg>')
+WIND_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e6f4ea"/>'
+             '<path d="M14 23 L20.5 6.5 L14 10.5 L7.5 6.5 Z" transform="rotate(75 14 14)" fill="#2f9e58" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>')
 # the live lapse-rate page, between Sounding and LAX-DAG
 sub('''</small></span></a>`
       + `<a class="asset" href="lax-dag.html"''',
     '''</small></span></a>`
       + `<a class="asset" href="lapse.html" title="Live lapse rate from weather stations at different heights (lab)">''' + LAPSE_ICON + '''<span><b>Lapse</b><small>live</small></span></a>`
+      + `<a class="asset" href="wind.html" title="Wind measured now at the exposed stations (lab)">''' + WIND_ICON + '''<span><b>Live wind</b><small>stations</small></span></a>`
       + `<a class="asset" href="lax-dag.html"''')
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)
