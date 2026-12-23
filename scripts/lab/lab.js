@@ -5,7 +5,7 @@
   bar.id = "labbar";
   /* what the lab tries besides scoring rules (keep this list current) */
   const TRYING = ["Wind now", "Lapse", "one-row buttons"];
-  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="wind.html">Live wind ›</a>`;
+  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html">Live ›</a>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);

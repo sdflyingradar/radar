@@ -17,20 +17,14 @@ sub("</head>", "<style>\n" + lab_css + "\n</style>\n</head>")
 # the lab's own scores (lab.yml writes data/lab/forecast.json when the 'lab' branch's rules differ); ?live shows live
 sub("return fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })",
     "return fetch(`data/lab/state.json?t=${Date.now()}`, { cache: \"no-store\" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((st) => fetch(`data/${st.lab && !/[?&]live/.test(location.search) ? \"lab/\" : \"\"}forecast.json?t=${Date.now()}`, { cache: \"no-store\" }))")
-LAPSE_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#eef2f6"/>'
-              '<path d="M9 22 L12 17" stroke="#d8402f" stroke-width="2.6" stroke-linecap="round"/>'
-              '<path d="M12 17 L13.5 12" stroke="#e6cb2e" stroke-width="2.6" stroke-linecap="round"/>'
-              '<path d="M13.5 12 L18.5 6" stroke="#2f7fcf" stroke-width="2.6" stroke-linecap="round"/>'
-              '<g fill="#fff" stroke="#111827" stroke-width="1.2"><circle cx="9" cy="22" r="1.8"/><circle cx="12" cy="17" r="1.8"/>'
-              '<circle cx="13.5" cy="12" r="1.8"/><circle cx="18.5" cy="6" r="1.8"/></g></svg>')
-WIND_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e6f4ea"/>'
-             '<path d="M14 23 L20.5 6.5 L14 10.5 L7.5 6.5 Z" transform="rotate(75 14 14)" fill="#2f9e58" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>')
-# the live lapse-rate page, between Sounding and LAX-DAG
+LIVE_ICON = ('<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e8f1f8"/>'
+             '<path d="M7 22 L9.2 16.5" stroke="#d8402f" stroke-width="2.4" stroke-linecap="round"/><path d="M9.2 16.5 L10 11.5" stroke="#e6cb2e" stroke-width="2.4" stroke-linecap="round"/><path d="M10 11.5 L13.5 6" stroke="#2f7fcf" stroke-width="2.4" stroke-linecap="round"/>'
+             '<path d="M0 6.5 L5 -5.5 L0 -2.6 L-5 -5.5 Z" transform="translate(18.6 16.4) rotate(-105)" fill="#2f9e58" stroke="#fff" stroke-width="1"/></svg>')
+# the live page (lapse and wind), between Sounding and LAX-DAG
 sub('''</small></span></a>`
       + `<a class="asset" href="lax-dag.html"''',
     '''</small></span></a>`
-      + `<a class="asset" href="lapse.html" title="Live lapse rate from weather stations at different heights (lab)">''' + LAPSE_ICON + '''<span><b>Lapse</b><small>live</small></span></a>`
-      + `<a class="asset" href="wind.html" title="Wind measured now at the exposed stations (lab)">''' + WIND_ICON + '''<span><b>Live wind</b><small>stations</small></span></a>`
+      + `<a class="asset" href="live.html" title="Live lapse rate and wind from stations (lab)">''' + LIVE_ICON + '''<span><b>Live</b><small>lapse, wind</small></span></a>`
       + `<a class="asset" href="lax-dag.html"''')
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)

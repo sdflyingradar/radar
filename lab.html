@@ -1310,8 +1310,7 @@ function render(data) {
       <path d="M14 14 L14 6.6" stroke="${ndl}" stroke-width="1.7" stroke-linecap="round" transform="rotate(${ang} 14 14)"/><circle cx="14" cy="14" r="1.8" fill="${ndl}"/>
       <text x="14" y="21.6" text-anchor="middle" font-size="4" font-weight="700" fill="#9b7356" font-family="system-ui,sans-serif">mb</text></svg>`;
     row.innerHTML = `<a class="asset" href="sounding.html" title="Latest weather balloon from Miramar: thermal tops, cloudbase, inversions">${BAL}<span><b>Sounding</b><small id="as-snd">balloon</small></span></a>`
-      + `<a class="asset" href="lapse.html" title="Live lapse rate from weather stations at different heights (lab)"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#eef2f6"/><path d="M9 22 L12 17" stroke="#d8402f" stroke-width="2.6" stroke-linecap="round"/><path d="M12 17 L13.5 12" stroke="#e6cb2e" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 12 L18.5 6" stroke="#2f7fcf" stroke-width="2.6" stroke-linecap="round"/><g fill="#fff" stroke="#111827" stroke-width="1.2"><circle cx="9" cy="22" r="1.8"/><circle cx="12" cy="17" r="1.8"/><circle cx="13.5" cy="12" r="1.8"/><circle cx="18.5" cy="6" r="1.8"/></g></svg><span><b>Lapse</b><small>live</small></span></a>`
-      + `<a class="asset" href="wind.html" title="Wind measured now at the exposed stations (lab)"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e6f4ea"/><path d="M14 23 L20.5 6.5 L14 10.5 L7.5 6.5 Z" transform="rotate(75 14 14)" fill="#2f9e58" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span><b>Live wind</b><small>stations</small></span></a>`
+      + `<a class="asset" href="live.html" title="Live lapse rate and wind from stations (lab)"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="#e8f1f8"/><path d="M7 22 L9.2 16.5" stroke="#d8402f" stroke-width="2.4" stroke-linecap="round"/><path d="M9.2 16.5 L10 11.5" stroke="#e6cb2e" stroke-width="2.4" stroke-linecap="round"/><path d="M10 11.5 L13.5 6" stroke="#2f7fcf" stroke-width="2.4" stroke-linecap="round"/><path d="M0 6.5 L5 -5.5 L0 -2.6 L-5 -5.5 Z" transform="translate(18.6 16.4) rotate(-105)" fill="#2f9e58" stroke="#fff" stroke-width="1"/></svg><span><b>Live</b><small>lapse, wind</small></span></a>`
       + `<a class="asset" href="lax-dag.html" title="LAX minus Barstow-Daggett pressure: the Santa Ana measure, observed and by model">${PRS}<span><b>LAX–DAG</b><small class="${gcls.trim()}">${g != null ? `${g > 0 ? "+" : ""}${g.toFixed(1).replace("-", "−")} mb` : "gradient"}</small></span></a>`;
     fetch(`data/sounding/nkx_latest.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).then((j) => {
       const fh = j.forecast_high && j.forecast_high.thermal_tops;
@@ -2082,7 +2081,7 @@ document.addEventListener("click", (e) => {
   bar.id = "labbar";
   /* what the lab tries besides scoring rules (keep this list current) */
   const TRYING = ["Wind now", "Lapse", "one-row buttons"];
-  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="wind.html">Live wind ›</a>`;
+  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html">Live ›</a>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);

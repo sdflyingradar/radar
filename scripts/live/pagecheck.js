@@ -6,7 +6,7 @@ const PAGES = [
   ["lab.html", () => document.querySelectorAll("details.day[data-date]").length >= 6 && !!document.getElementById("labbar")],
   ["lapse.html", () => !!document.querySelector("#chart svg") && !!document.querySelector("#hist svg")],
   ["sounding.html", () => document.body.innerText.length > 200],
-  ["wind.html", () => document.querySelectorAll("#map g[data-id]").length >= 10 && document.querySelectorAll("#sites tr").length >= 9],
+  ["live.html", () => !!document.querySelector("#hist svg") && /\d/.test(document.querySelector("#big b").textContent) && document.querySelectorAll("#wmap g[data-id]").length >= 10 && document.querySelectorAll("#sites tr").length >= 9],
   ["learn.html?admin", () => document.querySelectorAll("#bands tr").length >= 5],
 ];
 (async () => {
@@ -22,7 +22,7 @@ const PAGES = [
       p.on("response", (r) => { if (r.status() >= 400 && new URL(r.url()).host === host) why.push(r.status() + " " + r.url()); });
       await p.goto(base + path, { waitUntil: "load", timeout: 60000 }).catch((e) => why.push("did not load: " + e.message));
       await p.waitForFunction(ok, null, { timeout: 45000 }).catch(() => why.push("content missing"));
-      if (path === "wind.html") console.log((await p.innerText("#when").catch(() => "")) + " | " + (await p.innerText("#sites").catch(() => "")).replace(/\s+/g, " "));
+      if (path === "live.html") console.log((await p.innerText("#big").catch(() => "")).replace(/\n/g, " ") + " | " + (await p.innerText("#verdict").catch(() => "")).replace(/\n/g, " ") + " | " + (await p.innerText(".bar span").catch(() => "")) + " | " + (await p.innerText("#sites").catch(() => "")).replace(/\s+/g, " "));
       await p.close();
       if (!why.length) break;
     }

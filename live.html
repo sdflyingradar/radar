@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live: lapse and wind (experimental) – SD Flying Radar</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--ink:#111827;--muted:#667085;--line:#e5e7eb;--g:#2f9e58;--y:#e0a100;--r:#d6402f}
+*{box-sizing:border-box}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f3f4f6;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 12px 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+h1{font-size:19px;margin:0;letter-spacing:-.01em} h1 span{font-weight:400;color:var(--muted)}
+.back{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.cols{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.cols{grid-template-columns:372px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start;gap:12px}.mapc{grid-column:2;grid-row:1/4}.launch{grid-column:1}}
+h2{font-size:12.5px;font-weight:700;margin:0 2px 6px}
+.now{display:flex;align-items:center;gap:14px}
+.big{flex:none;text-align:center;min-width:116px;padding:9px 10px;border-radius:10px;color:#fff}
+.big b{display:block;font-size:29px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .big .tr{font-size:17px;margin-left:4px;vertical-align:4px}
+.big small{display:block;font-size:10.5px;font-weight:600;margin-top:3px} .big i{display:block;font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+#verdict b{display:block;font-size:23px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums} #verdict small{display:block;font-size:12px;color:#475467;margin-top:3px;line-height:1.35}
+.tiny{font-size:11.5px;color:var(--muted);line-height:1.45;margin:8px 2px 0} .tiny a{color:#344054;font-weight:600}
+.days{display:block;color:inherit;text-decoration:none;padding:8px 10px 6px} #hist{min-height:104px;font-size:12px;color:var(--muted)} #hist svg{width:100%;height:auto;display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:-4px 2px 8px}
+.bar button{font:600 12px/1 inherit;font-family:inherit;color:#344054;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:9px 13px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 4px;border-top:1px solid #f0f2f5;white-space:nowrap} tr:first-child td{border-top:0}
+td.nm{font-weight:650} td.nm small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin:1px 0 0 19px} td.v b.w{font-size:17px;font-weight:700;letter-spacing:-.01em} td.v b.w i{font-style:normal;font-size:13px;font-weight:600;color:#475467;margin-left:1px} td.v b.w i.old{color:#8a94a6} td.v{font-variant-numeric:tabular-nums} td.s{text-align:right}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.st{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:4px 9px}
+.ar{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:5px}
+.leg{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;color:#475467;margin:10px 2px 0}
+#wmap image{filter:grayscale(.55)} #wmap svg{width:100%;height:auto;display:block;border-radius:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+#tip{min-height:1.5em;font-size:12.5px;color:#344054;margin:8px 2px 0}
+</style>
+</head><body><div class="wrap" id="live">
+<header><h1>Live <span>(experimental)</span></h1><a class="back" href="lab.html">← Lab</a></header>
+<div class="bar"><span><span id="tage"></span><span id="when">loading wind…</span></span><button type="button" id="again">Refresh</button></div>
+<div class="cols">
+  <div class="box">
+    <div class="now"><div class="big" id="big" style="background:#98a2b3"><b>–</b><small>°C / 1,000 ft</small><i>loading</i></div><div id="verdict"><b>…</b><small>thermals reach now</small></div></div>
+    <div class="tiny">700–5,600 ft lapse from <span id="ln">about 70</span> <a href="lapse.html#stations">corrected</a> stations</div>
+  </div>
+  <a class="box days" href="lapse.html" aria-label="Lapse rate over the last 7 days, open the full lapse page"><h2>Lapse, last 7 days</h2><div id="hist"></div></a>
+  <div class="box mapc"><h2>Wind now, mph</h2><div id="wmap"></div><div id="tip">Tap a station for its height and age.</div>
+    <div class="tiny"><span id="wn">14</span> exposed stations, sheltered and venturi spots left out. Raw readings: steady g gusts, lighter gusts are older.</div></div>
+  <div class="box launch"><h2>At the launches</h2><table id="sites"></table>
+    <div class="leg"><span><i class="dot" style="background:var(--g)"></i>light</span><span><i class="dot" style="background:var(--y)"></i>getting strong</span><span><i class="dot" style="background:var(--r)"></i>probably too windy</span></div>
+    <div class="tiny">Yellow from 9g18, red from 12g25 (Little Black 10 and 15 steady, Torrey 14g22 and 18g27). Launch sensor: <a href="https://www.sdhgpa.com/socal-wx-dash-board.html">SDHGPA</a> / <a href="https://holfuy.com/en/weather/834">Holfuy</a>, via the National Weather Service.</div></div>
+</div>
+</div>
+<script src="scripts/ui/basemap.js?v=202611121251"></script>
+<script src="scripts/ui/wind.js?v=202612231200"></script>
+<script src="scripts/ui/lapse.js?v=202612231200"></script>
+</body></html>
