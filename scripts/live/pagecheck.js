@@ -22,6 +22,11 @@ const PAGES = [
       p.on("response", (r) => { if (r.status() >= 400 && new URL(r.url()).host === host) why.push(r.status() + " " + r.url()); });
       await p.goto(base + path, { waitUntil: "load", timeout: 60000 }).catch((e) => why.push("did not load: " + e.message));
       await p.waitForFunction(ok, null, { timeout: 45000 }).catch(() => why.push("content missing"));
+      if (path === "live.html") {   /* tap a station: its 3-day chart must come up */
+        await p.$eval("#wmap g[data-id=HF004]", (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))).catch(() => {});
+        const ok3 = await p.waitForSelector("#trend svg", { timeout: 25000 }).then(() => true).catch(() => false);
+        console.log("3-day chart " + (ok3 ? "ok, gust points " + (await p.$$eval("#trend circle", (c) => c.length)) : "MISSING: " + (await p.innerText("#trend").catch(() => ""))));
+      }
       if (path === "live.html") console.log((await p.innerText("#big").catch(() => "")).replace(/\n/g, " ") + " | " + (await p.innerText("#verdict").catch(() => "")).replace(/\n/g, " ") + " | " + (await p.innerText(".bar span").catch(() => "")) + " | " + (await p.innerText("#sites").catch(() => "")).replace(/\s+/g, " "));
       await p.close();
       if (!why.length) break;

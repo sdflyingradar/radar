@@ -14,3 +14,4 @@ data/wind_stations.json; the launch limits `lim` are added by hand). Paths point
 - Crestwood dropped later (its direction matched none of four Horse hours).
 - The tables of `windmap.py` / `windmap2.py` are no longer used.
 - Dec 23, later (`palomar.py`): Boucher Hill out (east-wind ratio 1.6 x west, direction 24-29 deg off), Poomacha in (1.74 / 2.30, 2-6 deg off, gust factor 1.84). Added Fruitvale for Valley Center and Miramar (KNKX; hourly).
+- Dec 23 (`viejas_blossom.py`): Viejas in (1.35 / 1.42, no sign of a venturi), Ramona airport in for Simon Open Space (1.69 / 1.99, 8 km apart), Blossom Valley shown by request though partly sheltered (1.07 / 0.69). El Cap club sensor stays out (59 / 28 deg off).
