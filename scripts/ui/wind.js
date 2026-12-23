@@ -14,12 +14,12 @@
     if (mock) { const h = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7); return { mph: 3 + h % 13, dir: 235 + h % 70, gust: 8 + h % 17, age: 40 + h % 40 }; }
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=14`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
+      const r = await fetch(`https://api.weather.gov/stations/${id}/observations?limit=24`, { signal: ctl.signal, headers: { Accept: "application/geo+json" } });
       const P = (await r.json()).features.map((f) => f.properties).filter((p) => p.windSpeed && p.windSpeed.value != null);
       if (!P.length) return null;
       const t0 = Date.parse(P[0].timestamp), L = P.filter((p) => t0 - Date.parse(p.timestamp) < 29 * 6e4), k = 0.621371;
-      /* the feed drops all gusts for about half of every hour: then the last ones measured (up to 80 min back) stand in */
-      const G = P.filter((p) => p.windGust && p.windGust.value != null && t0 - Date.parse(p.timestamp) < 80 * 6e4), now = G.filter((p) => t0 - Date.parse(p.timestamp) < 29 * 6e4);
+      /* the feed withholds or later deletes most gusts, about one an hour survives: then the last ones measured (up to 2 h back) stand in */
+      const G = P.filter((p) => p.windGust && p.windGust.value != null && t0 - Date.parse(p.timestamp) < 120 * 6e4), now = G.filter((p) => t0 - Date.parse(p.timestamp) < 29 * 6e4);
       const g = now.length ? now : G.filter((p) => Date.parse(G[0].timestamp) - Date.parse(p.timestamp) < 29 * 6e4);
       return { mph: L.reduce((a, p) => a + p.windSpeed.value, 0) / L.length * k, dir: fromVec(L.filter((p) => p.windDirection && p.windDirection.value != null && p.windSpeed.value > 0).map((p) => [p.windSpeed.value, p.windDirection.value])),
         gust: g.length ? Math.max(...g.map((p) => p.windGust.value)) * k : null, gAge: !now.length && g.length ? Math.round((Date.now() - Date.parse(g[0].timestamp)) / 6e4) : 0, age: Math.round((Date.now() - t0) / 6e4) };
