@@ -3,27 +3,27 @@
   "name": "San Diego / Miramar",
   "lat": 32.85,
   "lon": -117.12,
-  "obs": "2026-12-22T12:00Z",
+  "obs": "2026-12-23T12:00Z",
   "file": "stations/NKX_latest.txt",
-  "levels": 3701,
+  "levels": 3630,
   "v": 2
  },
  "VBG": {
   "name": "Vandenberg",
   "lat": 34.75,
   "lon": -120.57,
-  "obs": "2026-12-22T12:00Z",
+  "obs": "2026-12-19T12:00Z",
   "file": "stations/VBG_latest.txt",
-  "levels": 172,
+  "levels": 150,
   "v": 2
  },
  "VEF": {
   "name": "Las Vegas",
   "lat": 36.05,
   "lon": -115.18,
-  "obs": "2026-12-22T12:00Z",
+  "obs": "2026-12-23T12:00Z",
   "file": "stations/VEF_latest.txt",
-  "levels": 2871,
+  "levels": 6131,
   "v": 2
  },
  "EDW": {
