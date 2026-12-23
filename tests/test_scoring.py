@@ -99,6 +99,21 @@ class FreezeToday(unittest.TestCase):
             self.assertTrue(bf.archive_today(late, Path(tmp) / "archive"))
             self.assertEqual(json.loads((Path(tmp) / "archive" / "index.json").read_text())["dates"], ["2026-10-27"])
 
+    def test_page_freezes_at_4pm(self):
+        import tempfile
+        tz, at = bf._tz(), lambda h, m=0: bf.datetime(2026, 10, 27, h, m, tzinfo=bf._tz())
+        mk = lambda gen, x: {"generated": gen, "days": [{"date": "2026-10-27", "sites": {}, "x": x}, {"date": "2026-10-28", "sites": {}, "x": x}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "f.json"
+            f.write_text(json.dumps(mk("2026-10-27T21:10+00:00", "2pm")))
+            r = mk("2026-10-27T22:50+00:00", "3:50pm")
+            self.assertIsNone(bf.freeze_today(r, f, now=at(15, 50), hour=bf.PAGE_FREEZE))      # before 4 pm: still updating
+            for gen, h in (("2026-10-28T00:10+00:00", 17), ("2026-10-28T03:50+00:00", 20)):       # both evening runs
+                r = mk(gen, "evening")
+                bf.freeze_today(r, f, now=at(h, 10), hour=bf.PAGE_FREEZE)
+                self.assertEqual([d["x"] for d in r["days"]], ["2pm", "evening"])                  # only today is kept
+                f.write_text(json.dumps(r))
+
     def test_morning_final_is_replaced(self):
         import tempfile
         tz = bf._tz()

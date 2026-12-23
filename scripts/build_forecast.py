@@ -3420,21 +3420,22 @@ def add_clouds(result, parents, cdata):
 
 # ---------------------------------------------------------------- today's final forecast, and the archive
 FREEZE_FROM = 12           # today's final forecast is the last one made from noon on ...
-FREEZE_HOUR = 15           # ... and before 3 pm (usually the 1-2 pm run); from 3 pm on today stops updating
+FREEZE_HOUR = 15           # ... and before 3 pm (usually the 1-2 pm run): what the archive keeps
+PAGE_FREEZE = 16           # on the page today stops updating at 4 pm (the 2 pm run stays; the evening runs are for the days ahead)
 
 
 def _local(iso):
     return datetime.fromisoformat(iso).astimezone(_tz())
 
 
-def freeze_today(result, prev_path, now=None):
-    """From FREEZE_HOUR on, today's day is no longer re-forecast: keep the last one made between
-    FREEZE_FROM and FREEZE_HOUR. If no run landed in that window (GitHub skips scheduled runs at
+def freeze_today(result, prev_path, now=None, hour=FREEZE_HOUR):
+    """From `hour` on, today's day is no longer re-forecast: keep the last one made between
+    FREEZE_FROM and `hour`. If no run landed in that window (GitHub skips scheduled runs at
     times), the first run after it is the final one. A final from before noon is never kept."""
     now = (now or utcnow()).astimezone(_tz())
     days = result.get("days") or []
     today = now.date().isoformat()
-    if not days or days[0]["date"] != today or now.hour < FREEZE_HOUR:
+    if not days or days[0]["date"] != today or now.hour < hour:
         return None
     try:
         prev = json.loads(Path(prev_path).read_text())
@@ -3444,15 +3445,15 @@ def freeze_today(result, prev_path, now=None):
     pg = _local(prev["generated"]) if prev.get("generated") else None
     if pd and pd.get("frozen_at") and _local(pd["frozen_at"]).hour >= FREEZE_FROM:
         days[0] = pd
-    elif pd and not pd.get("frozen_at") and pg and pg.date().isoformat() == today and FREEZE_FROM <= pg.hour < FREEZE_HOUR:
+    elif pd and not pd.get("frozen_at") and pg and pg.date().isoformat() == today and FREEZE_FROM <= pg.hour < hour:
         days[0] = dict(pd, frozen_at=prev["generated"])
-    else:                                    # nothing made between noon and 3 pm: freeze this run
+    else:                                    # nothing made in that window: freeze this run
         days[0]["frozen_at"] = result.get("generated")
     return days[0]["frozen_at"]
 
 
 def archive_midday(result, folder, now=None):
-    """Today keeps updating on the page; the archive keeps its midday read: every run from noon to 3 pm
+    """Today keeps updating on the page until PAGE_FREEZE; the archive keeps its midday read: every run from noon to 3 pm
     overwrites today's archive copy, and if none ran in that window the first run after it is kept.
     Before noon nothing is archived."""
     now = (now or utcnow()).astimezone(_tz())
@@ -3687,6 +3688,8 @@ def main(argv=None):
         print(f"lab: wrote {args.out}")
         return
     if not args.sample:
+        if freeze_today(result, args.out, hour=PAGE_FREEZE):
+            result["overview"] = week_overview(parents, result["days"], nws)
         add_trend(result, ROOT / "data" / "trend.json")
         ap_ = archive_midday(result, ROOT / "data" / "archive")      # today keeps updating; the archive gets the midday read
         try:
