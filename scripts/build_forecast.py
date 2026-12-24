@@ -1398,20 +1398,44 @@ def region_pm_climb(site_id, date_s):
 # Windy early, calmer later: the window above ignores the wind, so a windy late morning could sink a good afternoon
 # (Little Black, Dec 22, 2026: "no go" at 8 am, flown from 1:45 pm). The day is also scored with the window 1 and 2 hours
 # later (up to 2 hours before sunset); a later one that is worth LATE_GAIN more because the wind eased rates the day, with a
-# "from 1pm" chip. Never on offshore days (nor with LAX-DAG at GRAD_STEP or below): a Santa Ana that eases is not a reason
+# "from 1pm" chip. Offshore days have their own, stricter rule below: a Santa Ana that eases is not a reason
 # to go. A day that was a no-go for wind earlier is a site-fly day at most (LATE_MAX): the wind may not ease on time.
+# Weak offshore days that turn (Little Black, Dec 23, 2026: NE 8 mph until 1 pm, N 6 after): the later window may count too,
+# up to 3 hours later (then at least 2 hours long), when no offshore or over-the-back cost is left in it. Never with the
+# gradient at a real Santa Ana (GRAD_STEP[1], -4 mb), and a site-fly day at most (LATE_MAX).
 LATE_GAIN, LATE_MAX = 0.5, 3.4
+LATE_TURN = True
 LATE_WIND = re.compile(r"gust|strong|wind at top of lift|crosswind|blown out|wind from behind|over the back (part|most)|edge of the launch")
 LATE_NEVER = re.compile(r"offshore|Santa Ana|over the back aloft|rain through")
 LATE = {}            # (site id, date) -> hours later, for the pass being scored
+LATE_ONE = set()     # those where weak east wind is left in the later window: its costs count once
+# The same weak east flow can cost three times (offshore aloft, over the back, crosswind). In a later window that turned, up
+# to about 9 mph of it aloft (EAST_WEAK points), only the largest of the three counts, and the day is EAST_MAX at most.
+EAST_COST = re.compile(r"^offshore|over the back part|^crosswind|edge of the launch")
+EAST_WEAK, EAST_MAX = 1.75, 3.0
 LATE_CAP = set()     # those that were a no-go in the usual window
 LATE_SEEN = {}       # (site id, date) -> (rating, deductions, window) of that pass
 
 
+def east_once(adj):
+    """(points back, the costs to keep) when only the largest cost of one weak east flow counts; None: too strong for that."""
+    if any(v < 0 and (LATE_NEVER.search(a) and not a.startswith("offshore") or re.search(r"no-go|most of the window|wind from behind|over the back aloft", a)
+                      or (a.startswith("offshore") and v < -EAST_WEAK)) for a, v in adj):
+        return None
+    east = sorted((v for a, v in adj if v < 0 and EAST_COST.search(a)))
+    if not east:
+        return 0.0, list(adj)
+    top = next(x for x in adj if x[1] == east[0] and EAST_COST.search(x[0]))
+    return -sum(east[1:]), [x for x in adj if x is top or not (x[1] < 0 and EAST_COST.search(x[0]))]
+
+
 def late_window(site, date_s, w0, w1, sunset_h):
     k = LATE.get((site["id"], date_s), LATE.get("all", 0))
-    if not k or site["kind"] == "ridge" or site.get("style") == "switch" or w1 + k > math.floor(sunset_h) - 1:
+    if not k or site["kind"] == "ridge" or site.get("style") == "switch":
         return w0, w1
+    end = math.floor(sunset_h) - 1
+    if w1 + k > end:
+        return (w0 + k, end) if k == 3 and end - (w0 + k) >= 1 else (w0, w1)
     return w0 + k, w1 + k
 
 
@@ -2430,7 +2454,7 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
     """Score every day; then, where the wind eases later, with the later window (see LATE_GAIN)."""
     args = dict(sample=sample, sources=sources, parents=parents, cdata=cdata)
     seen = []
-    for k in (0, 1, 2):
+    for k in (0, 1, 2, 3) if LATE_TURN else (0, 1, 2):
         LATE.clear(); LATE_SEEN.clear()
         if k:
             LATE["all"] = k
@@ -2438,29 +2462,43 @@ def build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, c
         if not k:
             first = res
         seen.append(dict(LATE_SEEN))
-    LATE.clear(); LATE_SEEN.clear(); LATE_CAP.clear()
+    LATE.clear(); LATE_SEEN.clear(); LATE_CAP.clear(); LATE_ONE.clear()
     for key, (r0, adj0, win0) in seen[0].items():
         labs = [a for a, v in adj0 if v < 0]
         gd = [(m.get("daily") or {}).get(key[1]) for m in (GRAD.get("models") or {}).values()]
         gd = [x for x in gd if x is not None]
-        if gd and median(gd) <= GRAD_STEP[0]:
+        grad = median(gd) if gd else None
+        never = any(LATE_NEVER.search(a) for a in labs)
+        turns = (LATE_TURN and any(a.startswith("offshore") for a in labs) and not any(re.search(r"Santa Ana|rain through|over the back aloft", a) for a in labs)
+                 and (grad is None or grad > GRAD_STEP[1]))
+        if not turns and (never or (grad is not None and grad <= GRAD_STEP[0]) or not any(LATE_WIND.search(a) for a in labs)):
             continue
-        if not any(LATE_WIND.search(a) for a in labs) or any(LATE_NEVER.search(a) for a in labs):
-            continue
-        best, bk = r0 + LATE_GAIN, 0
-        for k in (1, 2):
+        best, bk, bone = r0 + LATE_GAIN, 0, False
+        for k in (1, 2, 3) if turns else (1, 2):
             r, adj, win = seen[k].get(key, (0, [], win0))
-            if win != win0 and r >= 2.5 and r >= best + (0.05 if bk else 0) and not any(LATE_NEVER.search(a) for a, v in adj if v < 0):
-                best, bk = r, k
+            left = [a for a, v in adj if v < 0]
+            one = False
+            if turns:
+                got = east_once(adj)
+                if got is None:
+                    continue
+                one = any(EAST_COST.search(a) for a in left)
+                r = min(r + got[0], EAST_MAX if one else LATE_MAX)
+            elif any(LATE_NEVER.search(a) for a in left):
+                continue
+            if win != win0 and r >= 2.5 and r >= best + (0.05 if bk else 0):
+                best, bk, bone = r, k, one
         if bk:
             LATE[key] = bk
-            if r0 < 1.6:
+            if r0 < 1.6 or turns:
                 LATE_CAP.add(key)
+            if bone:
+                LATE_ONE.add(key)
     if not LATE:
         return first
     log.append("later window (wind eases): " + ", ".join(f"{a} {b} +{k} h" for (a, b), k in sorted(LATE.items())))
     out = _build(sites, det, ens, nws, list(log), **args)
-    LATE.clear(); LATE_CAP.clear()
+    LATE.clear(); LATE_CAP.clear(); LATE_ONE.clear()
     return out
 
 
@@ -2747,8 +2785,12 @@ def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, 
             drift = bool(D) and sum(model_weight(k, D) for k, a in D.items() if a.get("xc_block")) / tot_w >= 0.5
             if drift and not wet and xb.get("nick"):
                 r0 = rating; rating = max(1.0, rating - xb["nick"]); note_adj("awkward drift", r0)
+            if (s["id"], dstr) in LATE_ONE:
+                got = east_once(adj)
+                if got:
+                    rating += got[0]; adj[:] = got[1]
             if (s["id"], dstr) in LATE_CAP:
-                caps.append((LATE_MAX, "too windy earlier: 3 at most"))
+                caps.append((EAST_MAX if (s["id"], dstr) in LATE_ONE else LATE_MAX, "windy or offshore earlier: site fly at most"))
             # the caps come last, after every deduction, so "2 at most" really means 2 (lowest cap first)
             for cap_v, cap_l in sorted(caps, key=lambda c: c[0]):
                 if rating > cap_v:

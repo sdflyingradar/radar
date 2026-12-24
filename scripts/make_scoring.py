@@ -136,7 +136,7 @@ GROUPS = [("Site", ["Type", "Launch", "Faces", "LZ", "Hours"]),
           ("Height of usable lift (MSL)", ["3 Site fly", "4 XC", "5 Great XC", "Height points"]),
           ("Special", ["Glass-off", "Special", "XC blocked"])]
 RULES = [("Start", "height of usable lift on the site's scale × climb (ridge: ridge wind); wind is judged once per day below"),
-         ("Hours", "best 3 hours between 10 am and glass-off (height and climbs pick them); 1–2 hours later when the wind eases (\"from 1pm\")"),
+         ("Hours", "best 3 hours between 10 am and glass-off (height and climbs pick them); 1–2 hours later when the wind eases (\"from 1pm\"), up to 3 when a weak offshore morning turns (east costs once, 3.0–3.4 at most)"),
          ("Rain", "30% of runs wet −0.5 · 45% −1 · 60% −1.5 · showers −1 at most · real rain −2 at most · all window: no-go · only in the site's window; later rain: a warning"),
          ("Cloud", "mid/high cloud over half the sky: sun lost 20% −0.3 · 30% −0.5 · 45% −0.7 · 60%+ −1"),
          ("Soaring", "steady 9–14 mph onto the slope, dry, best 2 h 10–4: 2.8 at least (graded 6–9 and 14–18; less with gusts 4+ over)"),

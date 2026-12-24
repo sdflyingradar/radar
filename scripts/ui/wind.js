@@ -166,7 +166,7 @@
       } catch (e) { /* that station is left out */ }
     }));
     const W = {}; for (const [h, q] of Object.entries(H)) if (q.ids.size >= 2) W[h] = { v: Math.hypot(q.u, q.v) / q.n, d: (Math.atan2(q.u, q.v) * 180 / Math.PI + 360) % 360 };
-    const off = (w) => w && w.d >= 10 && w.d <= 150 && w.v >= 3, west = (w) => w && w.d >= 200 && w.d <= 330 && w.v >= 3, hh = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+    const off = (w) => w && w.d >= 10 && w.d <= 150 && w.v >= 3, west = (w) => w && w.d >= 200 && w.d <= 330 && w.v >= 4, hh = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
     el.dataset.w = JSON.stringify(W);
     if ([9, 10, 11].filter((h) => off(W[h])).length < 2) return;
     const last = Math.max(...Object.keys(W).map(Number)), sw = Object.keys(W).map(Number).find((h) => h >= 11 && west(W[h]) && (!W[h + 1] || west(W[h + 1])));
