@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-24T00:02Z",
+ "generated": "2026-12-24T00:17Z",
  "week": {
-  "visits": 801,
-  "events": 620
+  "visits": 805,
+  "events": 623
  },
  "month": {
-  "visits": 3615,
-  "events": 2865
+  "visits": 3619,
+  "events": 2868
  },
  "daily": [
   {
@@ -127,11 +127,11 @@
   },
   {
    "day": "2026-12-23",
-   "n": 86
+   "n": 90
   }
  ],
  "today": {
-  "visits": 86
+  "visits": 90
  },
  "pages": [
   {
@@ -175,7 +175,7 @@
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 568,
+   "count": 569,
    "event": true,
    "days": {
     "2026-11-24": 10,
@@ -207,7 +207,7 @@
     "2026-12-20": 15,
     "2026-12-21": 27,
     "2026-12-22": 18,
-    "2026-12-23": 14
+    "2026-12-23": 15
    }
   },
   {
@@ -251,7 +251,7 @@
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 427,
+   "count": 428,
    "event": true,
    "days": {
     "2026-11-24": 12,
@@ -283,13 +283,13 @@
     "2026-12-20": 11,
     "2026-12-21": 18,
     "2026-12-22": 15,
-    "2026-12-23": 7
+    "2026-12-23": 8
    }
   },
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 302,
+   "count": 303,
    "event": true,
    "days": {
     "2026-11-24": 3,
@@ -321,7 +321,7 @@
     "2026-12-20": 11,
     "2026-12-21": 13,
     "2026-12-22": 9,
-    "2026-12-23": 9
+    "2026-12-23": 10
    }
   },
   {
@@ -610,6 +610,15 @@
    }
   },
   {
+   "path": "/radar/live.html",
+   "title": "Live: lapse and wind (experimental) \u2013 SD Flying Radar",
+   "count": 1,
+   "event": false,
+   "days": {
+    "2026-12-23": 1
+   }
+  },
+  {
    "path": "/radar/lax-dag.html",
    "title": "LAX\u2013DAG Gradient \u2013 SoCal Flying Radar",
    "count": 1,
@@ -643,7 +652,7 @@
   },
   {
    "name": "sdflyingradar.github.io/radar/lab.html",
-   "count": 10
+   "count": 14
   },
   {
    "name": "Google",
