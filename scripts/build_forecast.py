@@ -1876,6 +1876,9 @@ def _vec_mean(pairs):
 # The standard SoCal offshore measure: sea-level pressure at LAX minus Barstow-Daggett (mb). Negative = higher
 # pressure inland, air pushed offshore. Roughly: -2 weak, -4 a real Santa Ana, -6 strong.
 GRAD_PTS = (("LAX", 33.9382, -118.3866), ("DAG", 34.8536, -116.7865))
+# A Santa Ana with this little wind at 850 hPa (~5,000 ft, 6-11 am, knots) is a switch day: on all 13 such days of 2026 the
+# stations around Little Black had west wind by the afternoon (4 after an offshore morning); with more, 10 of 27 stayed offshore.
+SWITCH_850, SWITCH_GRAD = 10.0, -6.0
 GRAD_SA, GRAD_WEAK = -4.0, -2.0          # alone a Santa Ana / with some offshore 850 hPa flow
 # offshore sites (offshore_nogo): light offshore through the window costs before the no-go. East wind in the flying
 # layer of 3+ mph, or LAX-DAG of -3 mb or less: -1; 4+ mph, or -4 mb or less: 2 at most; 6+ mph: no-go
@@ -2125,6 +2128,8 @@ def classify_days(F):
         elif (sa and not sa_next and onshore15(d) and shift(d, 1) in F) or (
                 sa_prev and not sa and not onshore15(shift(d, -1))):
             t = "Switch day"
+        elif sa and g(d, "s850") is not None and g(d, "s850") <= SWITCH_850 and (g(d, "grad") is None or g(d, "grad") > SWITCH_GRAD):
+            t = "Switch day"                     # a weak Santa Ana: calm at 5,000 ft, so the sea breeze can win
         elif sa:
             t = "Santa Ana"
         else:

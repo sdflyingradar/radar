@@ -395,7 +395,7 @@
   }
 
   /* ---- render ---- */
-  const LIVE = !!document.getElementById("live"), NIL = {};   /* live.html shows only the number, the thermal top and a slim days chart; what it leaves out is drawn into nothing */
+  const LIVE = !!document.getElementById("live"), EMB = document.documentElement.classList.contains("embed"), NIL = {};   /* live.html shows only the number, the thermal top and a slim days chart; what it leaves out is drawn into nothing */
   const $ = (id) => document.getElementById(id) || (NIL[id] = NIL[id] || document.createElement("div"));
   if (Object.keys(P).length < 2) $("tabs").style.display = "none";
   $("tabs").innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" title="${esc(p.name)}">${esc(p.short || p.name)}</button>`).join("");
@@ -441,7 +441,7 @@
     if (lr != null) { const c = lrc(lr); bg.style.background = c[3]; bg.innerHTML = `<b>${lr.toFixed(1)}${arrow ? `<span class="tr" title="last hour: ${trend}">${arrow}</span>` : ""}</b><small>°C / 1,000 ft${LIVE ? "" : " · 700–5,600 ft"}</small><i>${c[4]}${trend ? ` · ${trend}` : ""}</i>`; }
     else { bg.style.background = "#98a2b3"; bg.innerHTML = `<b>–</b><small>°C per 1,000 ft</small><i>too few</i>`; }
     const tTxt = v.top == null ? "–" : v.none ? "no climb yet" : `${v.atLeast ? "≥ " : "~"}${r100(v.top)} ft`;
-    $("verdict").innerHTML = `<b>${tTxt}</b><small>thermals reach now${v.lid ? ` · lid ${r100(v.lid.a.h)}–${r100(v.lid.b.h)} ft` : ""}${v.f && v.f.top ? ` · radar forecast ${r100(v.f.top)} ft` : ""}</small>`;
+    $("verdict").innerHTML = `<b>${tTxt}</b><small>thermals reach now${v.lid && !EMB ? ` · lid ${r100(v.lid.a.h)}–${r100(v.lid.b.h)} ft` : ""}${v.f && v.f.top ? ` · radar ${EMB ? "" : "forecast "}${r100(v.f.top)} ft` : ""}</small>`;
     const curC = lr == null ? null : lrc(lr);
     $("scale").innerHTML = LR.map((r) => `<div class="${curC && curC[2] === r[2] ? "on" : ""}" style="background:${r[3]}"><b>${r[4]}</b>${r[0] < -50 ? "below 0" : r[1] > 50 ? `${r[0]}+` : `${r[0]}–${r[1]}`}</div>`).join("");
     $("chip").hidden = true;
@@ -455,7 +455,7 @@
       bg.innerHTML = `<b>${lr.toFixed(1)}<span class="tr" title="last hour: ${tw}">${ar}</span></b><small>°C / 1,000 ft${LIVE ? "" : " · 700–5,600 ft"}</small><i>${c[4]} · ${tw}</i>`;
     });
     const newest = Math.max(...ids.map((id) => (obs[id] && obs[id].time) || 0));
-    if (newest) $("tage").textContent = `Temperatures ${Math.max(0, Math.round((now - med(fresh.map((id) => obs[id].time))) / 6e4))} min, `;
+    if (newest) $("tage").textContent = `${EMB ? "Temps" : "Temperatures"} ${Math.max(0, Math.round((now - med(fresh.map((id) => obs[id].time))) / 6e4))}${EMB ? "" : " min"}, `;
     $("asof").textContent = `${got} of ${ids.length} checked stations, corrected for time of day · ${(prof.dropped || []).length} left out (grey) · newest ${new Date(newest).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })}${mock ? " · test data" : ""}`;
   }
   Promise.all([
@@ -494,7 +494,7 @@
     const dkMax = (P) => { const D = {}; for (const [t, v] of P) { const h = lh(t); if (h < 9 || h > 17) continue; const dk = dkey(t); if (!D[dk] || v > D[dk][1]) D[dk] = [t, v]; } return Object.values(D); };
     /* live.html: the last 7 days in one slim strip, as wide as the page */
     const slim = () => {
-      const t1 = Date.now(), t0 = t1 - WEEK, P = pts.filter(([t]) => t >= t0 && t <= t1), W = Math.max(300, el.clientWidth), Hh = 104, L = 16, R = 6, T = 14, B = 16, y0 = -1, y1 = 3.5, f = (v) => v.toFixed(1);
+      const t1 = Date.now(), t0 = t1 - WEEK, P = pts.filter(([t]) => t >= t0 && t <= t1), W = Math.max(EMB ? 200 : 300, el.clientWidth), Hh = EMB ? 64 : 104, L = 16, R = 6, T = 14, B = EMB ? 13 : 16, y0 = -1, y1 = 3.5, f = (v) => v.toFixed(1);
       const X = (t) => L + (t - t0) / WEEK * (W - L - R), Y = (v) => T + (y1 - Math.max(y0, Math.min(y1, v))) / (y1 - y0) * (Hh - T - B);
       let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Lapse rate over the last 7 days, with each day's highest value">`, d = "", prev = null;
       for (const r of LR) { const a = Math.max(y0, r[0]), b = Math.min(y1, r[1]); if (b > a) s += `<rect x="${L}" y="${f(Y(b))}" width="${W - L - R}" height="${f(Y(a) - Y(b))}" fill="${r[3]}" opacity=".15"/>`; }

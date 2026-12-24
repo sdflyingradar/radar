@@ -357,6 +357,18 @@ class LaxDagGradient(unittest.TestCase):
         self.assertNotIn(out["2026-11-08"], ("Santa Ana",))
 
 
+class TestSwitchDay(unittest.TestCase):
+    def day(self, s850, grad):
+        base = {"rain": 0, "t850": 5, "rh": 20, "d850": 45, "s700": 10, "d700": 300, "sfc15": (6, 60)}
+        F = {f"2026-12-{d}": dict(base, s850=s850, grad=grad) for d in ("21", "22", "23", "24", "25")}
+        return bf.classify_days(F)["2026-12-23"]
+
+    def test_weak_santa_ana_is_a_switch_day(self):
+        self.assertEqual(self.day(7, -3.0), "Switch day")
+        self.assertEqual(self.day(20, -3.0), "Santa Ana")
+        self.assertEqual(self.day(7, -7.0), "Santa Ana")
+
+
 if __name__ == "__main__":
     unittest.main()
 

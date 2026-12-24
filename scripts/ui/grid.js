@@ -255,7 +255,7 @@
   build();
 })();
 
-/* Sounding, LAX–DAG (and Lapse in the lab) open as a popup over the radar in the same style as the weather popup: a white card
+/* Sounding, Live and LAX–DAG open as a popup over the radar in the same style as the weather popup: a white card
    hanging from its button with a notch, the page inside (loaded with ?embed, no header) at its full height, the
    overlay scrolls. Back, the X, Escape or a tap outside close it. Miramar / Edwards switch inside the popup. */
 (function () {
@@ -269,19 +269,21 @@
   window.addEventListener("popstate", () => { if (ov) close(true); });
   document.addEventListener("keydown", (e) => { if (ov && e.key === "Escape") close(); });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest('#assets a.asset[href="sounding.html"], #assets a.asset[href="lax-dag.html"], #assets a.asset[href="lapse.html"]');
+    const a = e.target.closest && e.target.closest('#assets a.asset[href="sounding.html"], #assets a.asset[href="lax-dag.html"], #assets a.asset[href="live.html"]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     const href = a.getAttribute("href"), title = (a.querySelector("b") || {}).textContent || "", ic = a.querySelector("svg");
     ov = document.createElement("div");
     ov.id = "wxpop";
-    ov.className = "pgp";
+    /* Live fits the screen without scrolling: the page gets the height that is left (vh) and sizes its map to it */
+    const fitH = href === "live.html" ? Math.max(480, Math.round(innerHeight - 16 - 58)) : 0;
+    ov.className = fitH ? "pgp pgfit" : "pgp";
     ov.innerHTML = `<div class="wxp-card" role="dialog" aria-label="${title}"><div class="wxp-hd">${ic ? ic.outerHTML : ""}<b>${title}</b>`
       + `<button type="button" class="wxp-x" aria-label="Close">${X}</button></div>`
-      + `<iframe src="${href}?embed=1&t=${Date.now()}" title="${title}" scrolling="no"></iframe></div>`;
+      + `<iframe src="${href}?embed=1${fitH ? `&vh=${fitH}` : ""}&t=${Date.now()}" title="${title}" scrolling="no"></iframe></div>`;
     document.body.appendChild(ov);
     const r = a.getBoundingClientRect();
-    if (r.bottom > 0 && r.bottom < innerHeight * 0.5) {
+    if (!fitH && r.bottom > 0 && r.bottom < innerHeight * 0.5) {
       ov.style.paddingTop = `${Math.round(r.bottom + 12)}px`;
       const card = ov.querySelector(".wxp-card"), cr = card.getBoundingClientRect();
       card.style.setProperty("--nx", `${Math.max(16, Math.round(r.left + r.width / 2 - cr.left))}px`);

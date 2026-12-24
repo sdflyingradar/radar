@@ -6,7 +6,7 @@ const PAGES = [
   ["lab.html", () => document.querySelectorAll("details.day[data-date]").length >= 6 && !!document.getElementById("labbar")],
   ["lapse.html", () => !!document.querySelector("#chart svg") && !!document.querySelector("#hist svg")],
   ["sounding.html", () => document.body.innerText.length > 200],
-  ["live.html?lab", () => !!document.querySelector("#hist svg") && /\d/.test(document.querySelector("#big b").textContent) && document.querySelectorAll("#wmap g[data-id]").length >= 10],
+  ["live.html", () => !!document.querySelector("#hist svg") && /\d/.test(document.querySelector("#big b").textContent) && document.querySelectorAll("#wmap g[data-id]").length >= 10],
   ["learn.html?admin", () => document.querySelectorAll("#bands tr").length >= 5],
 ];
 (async () => {
@@ -25,7 +25,6 @@ const PAGES = [
       if (path.startsWith("live.html")) {   /* tap a station: its 3-day chart must come up */
         await p.$eval("#wmap g[data-id=HF004]", (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))).catch(() => {});
         const ok3 = await p.waitForSelector("#trend svg", { timeout: 25000 }).then(() => true).catch(() => false);
-        await p.waitForTimeout(4000); console.log("switch note: " + (await p.$eval("#switch", (e) => (e.hidden ? "none" : e.textContent) + " " + (e.dataset.w || "")).catch(() => "?")));
         console.log("3-day chart " + (ok3 ? "ok, gust points " + (await p.$$eval("#trend circle", (c) => c.length)) : "MISSING: " + (await p.innerText("#trend").catch(() => ""))));
       }
       if (path.startsWith("live.html")) console.log((await p.innerText("#big").catch(() => "")).replace(/\n/g, " ") + " | " + (await p.innerText("#verdict").catch(() => "")).replace(/\n/g, " ") + " | " + (await p.innerText(".bar span").catch(() => "")) + " | " + (await p.$$eval("#wmap g[data-id]", (g) => g.map((x) => x.textContent).join(", ")).catch(() => "")).replace(/\s+/g, " "));

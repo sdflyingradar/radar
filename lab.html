@@ -981,7 +981,7 @@ html.pview-on body > *:not(#pview) { display: none !important; }
 #pview .pvbar .howbtn { position: static; cursor: pointer; font: inherit; }
 #pview iframe { width: 400px; flex: 1; border: 0; border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 6px 30px rgba(20,30,40,.18); }
 </style>
-<link rel="stylesheet" href="scripts/ui/grid.css?v=202612031116">
+<link rel="stylesheet" href="scripts/ui/grid.css?v=202612231700">
 <link rel="stylesheet" href="scripts/ui/first.css?v=202612021729">
 <script src="scripts/ui/stats.js?v=202611191636" defer></script>
 <script src="scripts/ui/install.js?v=202611210153" defer></script>
@@ -2045,7 +2045,7 @@ document.addEventListener("click", (e) => {
 </script>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
 <script src="scripts/ui/sched.js?v=202612141451"></script>
-<script src="scripts/ui/grid.js?v=202611300051"></script>
+<script src="scripts/ui/grid.js?v=202612231700"></script>
 <script src="scripts/ui/first.js?v=202611082340"></script>
 <script>
 /* computer: "Phone view" shows the radar as on a phone (the same page in a phone-wide frame, so the phone layout is
@@ -2081,8 +2081,8 @@ document.addEventListener("click", (e) => {
   const bar = document.createElement("div");
   bar.id = "labbar";
   /* what the lab tries besides scoring rules (keep this list current) */
-  const TRYING = ["switching note on Live"];
-  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html?lab">Live ›</a>`;
+  const TRYING = [];
+  bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html">Live ›</a>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const live = /[?&]live/.test(location.search);

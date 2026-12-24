@@ -48,7 +48,7 @@
   const STYLE = new URLSearchParams(location.search).get("style") || "a";
   const spare = (id) => { const k = home(id); return k && CFG.launches[k].ref.indexOf(id) > 0 && fresh(CFG.launches[k].ref[0]); };   /* a backup shows only when the first station is silent */
   const cv = document.createElement("canvas").getContext("2d"), wide = (t, px, wt) => { cv.font = `${wt} ${px}px Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif`; return cv.measureText(t).width; };
-  const pillWidth = (nm, val, phone) => { const [m, g] = val.split("g"); return Math.ceil((phone ? 27 : 39) + Math.max(wide(nm, phone ? 9 : 11, 600), wide(m, phone ? 15 : 19, 750) + (g ? wide("g" + g, phone ? 11 : 13.5, 650) + 1 : 0))); };
+  const pillWidth = (nm, val, phone) => { const [m, g] = val.split("g"); return Math.ceil((phone ? 30 : 42) + Math.max(wide(nm, phone ? 9 : 11, 600), wide(m, phone ? 15 : 19, 750) + (g ? wide("g" + g, phone ? 11 : 13.5, 650) + 1 : 0))); };
   function pill(id, s, o, val, old, [x, y], w, h, phone) {
     const L = old ? "n" : lev(o, home(id)), rgb = old ? [152, 162, 179] : shade(o), on = sel === id, f = (v) => v.toFixed(1), c = `rgb(${rgb})`, nm = esc(s.short || s.name);
     const n1 = phone ? 9 : 11, n2 = phone ? 15 : 19, n3 = phone ? 11 : 13.5, bw = phone ? 16 : 23, [m, g] = val.split("g");
@@ -89,9 +89,15 @@
     }
     return best;
   }
+  const EMBED = document.documentElement.classList.contains("embed"), VH = +new URLSearchParams(location.search).get("vh") || 0;
   function map() {
-    const W = Math.min(720, Math.max(360, $("wmap").clientWidth)), phone = W < 520, la0 = 32.40, la1 = 34.02, lo0 = -117.52, lo1 = -116.36, cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180);
-    const H = Math.round(W * (la1 - la0) / ((lo1 - lo0) * cl)), F = basemapFrame(lo0, lo1, cla, W, H), X = F.X, Y = F.Y, f = (v) => v.toFixed(1), o = [];
+    const Wn = $("wmap").clientWidth, W0 = Math.min(720, Math.max(360, Wn)), phone = W0 < 520, la0 = 32.40, la1 = 34.02; let W = W0, lo0 = -117.52, lo1 = -116.36; const cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180);
+    const H = Math.round(W * (la1 - la0) / ((lo1 - lo0) * cl));
+    if (EMBED) {   /* the popup: as tall as the screen leaves room for; the width that gains shows more sea and desert */
+      const box = $("wmap").closest(".box").getBoundingClientRect(), m = $("wmap").getBoundingClientRect(), room = VH - m.top - (box.bottom - m.bottom) - 2, full = H * Wn / W;
+      if (VH && room < full) { const w1 = Math.round(H * Wn / Math.max(280, room)), more = (lo1 - lo0) * (w1 / W - 1) / 2; W = w1; lo0 -= more; lo1 += more; }
+    }
+    const F = basemapFrame(lo0, lo1, cla, W, H), X = F.X, Y = F.Y, f = (v) => v.toFixed(1), o = [];
     o.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the wind stations" style="font-variant-numeric:tabular-nums" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#0f172a" flood-opacity=".28"/></filter></defs><rect width="${W}" height="${H}" fill="#eef2ee"/>`, basemapTiles(F, W, H), `<rect width="${W}" height="${H}" fill="#f6f8fa" opacity=".62" pointer-events="none"/>`);
     const pillsOut = [];
     const fs = phone ? 11 : 12.5, ph = phone ? 29 : 38, P = Object.entries(CFG.stations).filter(([id]) => OBS[id] && !spare(id)).map(([id, s]) => { const old = !fresh(id), val = old ? "–" : say(OBS[id]); return { id, s, old, val, x: X(s.lon), y: Y(s.lat), w: pillWidth(s.short || s.name, val, phone) }; });
@@ -104,7 +110,7 @@
   }
   function tip() {
     const s = CFG.stations[sel], b = OBS[sel]; if (!s || !b) return;
-    $("tip").innerHTML = `<b>${esc(s.sensor ? CFG.launches[home(sel)].name + " " + s.name : s.name)}</b> (${s.ft.toLocaleString()} ft): ${b.dir == null ? "" : comp(b.dir) + " "}${say(b)} mph · ${b.age} min old${b.gAge ? `, gusts ${b.gAge}` : ""}${s.note ? ` · ${s.note}` : ""}`;
+    $("tip").innerHTML = EMBED ? `${esc(s.name)}, ${s.ft.toLocaleString()} ft · ${b.age} min old` : `<b>${esc(s.sensor ? CFG.launches[home(sel)].name + " " + s.name : s.name)}</b> (${s.ft.toLocaleString()} ft): ${b.dir == null ? "" : comp(b.dir) + " "}${say(b)} mph · ${b.age} min old${b.gAge ? `, gusts ${b.gAge}` : ""}${s.note ? ` · ${s.note}` : ""}`;
   }
   /* the tapped station's last 3 days: steady wind (half-hour means) and the gusts the feed still has */
   const PAST = {};
@@ -122,7 +128,7 @@
   }
   async function trend(go) {
     const id = sel, el = $("trend"); if (!id) return;
-    if (el.dataset.id !== id) el.innerHTML = `<div class="tiny">Loading the last 3 days…</div>`;
+    if (el.dataset.id !== id) { el.innerHTML = `<div class="tiny">Loading the last 3 days…</div>`; seat(); }
     let F; try { F = await past(id); } catch (e) { if (sel === id) { el.innerHTML = `<div class="tiny">The last 3 days aren't available right now.</div>`; el.dataset.id = ""; } return; }
     if (sel !== id) return;
     const bin = {}; F.forEach(([t, m, g, d]) => { const b = bin[Math.floor(t / 18e5)] = bin[Math.floor(t / 18e5)] || { m: [], g: [], v: [] }; if (m != null) b.m.push(m); if (g != null) b.g.push(g); if (m && d != null) b.v.push([m, d]); });
@@ -140,41 +146,15 @@
     s += `<path d="${line("g", 2.6 * 36e5)}" fill="none" stroke="#e8833a" stroke-width="1.1" stroke-linejoin="round" opacity=".75"/>` + B.filter((q) => q.g != null).map((q) => `<circle cx="${f(x(q.t))}" cy="${f(y(q.g))}" r="1.5" fill="#e8833a"/>`).join("");
     s += `<path d="${line("m", 2.6 * 36e5)}" fill="none" stroke="#1f4e8c" stroke-width="1.8" stroke-linejoin="round"/>`;
     let last = -1e9; B.forEach((q) => { if (q.d == null || q.m < 2 || q.t - last < 3.9 * 36e5 || x(q.t) < l + 4) return; last = q.t; s += `<path d="M0 5L3.8-4L0-2L-3.8-4Z" fill="#667085" transform="translate(${f(x(q.t))} ${H - 22}) rotate(${q.d.toFixed(0)})"/>`; });
-    el.innerHTML = `<div class="tk"><b>Last 3 days, mph</b><span><i style="background:#1f4e8c"></i>steady</span><span><i style="background:#e8833a"></i>gusts, if reported</span></div>${s}</svg>`; el.dataset.id = id;
-    if (go) { const q = el.getBoundingClientRect(); if (q.bottom > innerHeight) el.scrollIntoView({ block: "end", behavior: "smooth" }); }
+    el.innerHTML = `<div class="tk"><b>Last 3 days, mph</b><span><i style="background:#1f4e8c"></i>steady</span><span><i style="background:#e8833a"></i>gusts, if reported</span></div>${s}</svg><button type="button" class="x" aria-label="Close">×</button>`; el.dataset.id = id; seat();
+    if (go && !EMBED) { const q = el.getBoundingClientRect(); if (q.bottom > innerHeight) el.scrollIntoView({ block: "end", behavior: "smooth" }); }
   }
-  const pick = (e) => { const g = e.target.closest && e.target.closest("g[data-id]"); if (g) { sel = g.dataset.id; map(); tip(); trend(true); } };
+  const shut = () => { sel = null; $("trend").innerHTML = ""; $("trend").dataset.id = ""; $("tip").textContent = "Tap a station for its last 3 days"; map(); };
+  $("trend").addEventListener("click", (e) => { if (e.target.closest(".x")) shut(); });
+  /* in the popup the 3-day chart lies over the map, on the half away from the station */
+  const seat = () => { if (!EMBED || !sel) return; const g = $("wmap").querySelector(`g[data-id="${sel}"]`), m = $("wmap"), el = $("trend"); if (!g) return; const low = g.getBoundingClientRect().top - m.getBoundingClientRect().top > m.offsetHeight / 2; el.style.top = low ? `${m.offsetTop + 5}px` : "auto"; el.style.bottom = low ? "auto" : `${m.parentElement.offsetHeight - m.offsetTop - m.offsetHeight + 5}px`; };
+  const pick = (e) => { const g = e.target.closest && e.target.closest("g[data-id]"); if (g && !(EMBED && g.dataset.id === sel)) { sel = g.dataset.id; map(); tip(); trend(true); } else if (EMBED && sel) shut(); };
   $("wmap").addEventListener("click", pick); $("wmap").addEventListener("keydown", (e) => { if (e.key === "Enter") pick(e); });
-  /* lab (live.html?lab): did an offshore morning at Little Black go calm or turn west? Hourly wind of the four stations around
-     the launch. In 2026, 21 mornings were offshore; it went calm (under 4 mph) on 9 of them and turned west after 7 of those 9. */
-  const LAB = /[?&]lab\b/.test(location.search), LB = ["HF004", "BMRSD", "WRBSD", "RPQSD"];
-  if (LAB && document.getElementById("back")) { $("back").href = "lab.html"; $("back").textContent = "← Lab"; }
-  const la = (t, o) => new Date(t).toLocaleString("en-US", { timeZone: "America/Los_Angeles", ...o }), hourOf = (t) => +la(t, { hour: "numeric", hourCycle: "h23" });
-  async function switching() {
-    const el = $("switch"), now = Date.now(); el.hidden = true;
-    if (hourOf(now) < 10 || hourOf(now) > 17) return;
-    const day = la(now, { dateStyle: "short" }), H = {};
-    await Promise.all(LB.map(async (id) => {
-      try {
-        const r = await fetch(`https://api.weather.gov/stations/${id}/observations?start=${new Date(now - 10 * 36e5).toISOString().slice(0, 19)}Z&limit=120`, { headers: { Accept: "application/geo+json" } });
-        if (!r.ok) return;
-        for (const { properties: p } of (await r.json()).features) {
-          const t = Date.parse(p.timestamp), s = p.windSpeed && p.windSpeed.value, d = p.windDirection && p.windDirection.value;
-          if (s == null || (d == null && s > 0) || la(t, { dateStyle: "short" }) !== day) continue;
-          const h = hourOf(t), a = (d || 0) * Math.PI / 180, q = H[h] = H[h] || { u: 0, v: 0, n: 0, ids: new Set() }; q.u += s * .621371 * Math.sin(a); q.v += s * .621371 * Math.cos(a); q.n++; q.ids.add(id);
-        }
-      } catch (e) { /* that station is left out */ }
-    }));
-    const W = {}; for (const [h, q] of Object.entries(H)) if (q.ids.size >= 2) W[h] = { v: Math.hypot(q.u, q.v) / q.n, d: (Math.atan2(q.u, q.v) * 180 / Math.PI + 360) % 360 };
-    const off = (w) => w && w.d >= 10 && w.d <= 150 && w.v >= 3, west = (w) => w && w.d >= 200 && w.d <= 330 && w.v >= 4, hh = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
-    el.dataset.w = JSON.stringify(W);
-    if ([9, 10, 11].filter((h) => off(W[h])).length < 2) return;
-    const last = Math.max(...Object.keys(W).map(Number)), sw = Object.keys(W).map(Number).find((h) => h >= 11 && west(W[h]) && (!W[h + 1] || west(W[h + 1])));
-    if (sw != null && west(W[last])) { el.className = "done"; el.innerHTML = `<b>Little Black switched</b> to west around ${hh(sw)}, after an offshore morning.`; }
-    else if (last >= 10 && W[last].v < 4) { let c = last; while (W[c - 1] && W[c - 1].v < 4) c--; el.className = ""; el.innerHTML = `<b>Little Black may be switching:</b> calm since about ${hh(c)}, after an offshore morning.`; }
-    else return;
-    el.hidden = false;
-  }
   async function load() {
     $("again").disabled = true; $("when").textContent = "loading wind…";
     try { CFG = CFG || await (await fetch("data/wind_stations.json", { cache: "no-cache" })).json(); } catch (e) { $("when").textContent = "Couldn't load the station list."; $("again").disabled = false; return; }
@@ -183,7 +163,7 @@
     if (Object.keys(got).length || !Object.keys(OBS).length) OBS = got;
     const open = ids.filter((id) => !CFG.stations[id].note && !spare(id)), A = ids.filter(fresh).map((id) => OBS[id].age).sort((a, b) => a - b);
     $("when").textContent = A.length ? `wind ${A[A.length >> 1]} min old` : "No station readings right now. Try again in a minute.";
-    $("wn").textContent = open.filter(fresh).length || open.length; table(); map(); tip(); trend(); $("again").disabled = false; if (LAB) switching();
+    $("wn").textContent = open.filter(fresh).length || open.length; table(); map(); tip(); trend(); $("again").disabled = false;
   }
   $("again").addEventListener("click", load); let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (CFG) { map(); trend(); } }, 150); });
   load(); setInterval(() => { if (!document.hidden) load(); }, 10 * 60e3);
