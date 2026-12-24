@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-23T23:30Z",
+ "generated": "2026-12-24T00:02Z",
  "week": {
-  "visits": 917,
-  "events": 711
+  "visits": 801,
+  "events": 620
  },
  "month": {
-  "visits": 3817,
-  "events": 3016
+  "visits": 3615,
+  "events": 2865
  },
  "daily": [
   {
    "day": "2026-11-24",
-   "n": 241
+   "n": 89
   },
   {
    "day": "2026-11-25",
@@ -127,21 +127,20 @@
   },
   {
    "day": "2026-12-23",
-   "n": 85
+   "n": 86
   }
  ],
  "today": {
-  "visits": 85
+  "visits": 86
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 731,
+   "count": 691,
    "event": true,
    "days": {
-    "2026-11-23": 10,
-    "2026-11-24": 44,
+    "2026-11-24": 14,
     "2026-11-25": 32,
     "2026-11-26": 19,
     "2026-11-27": 28,
@@ -176,11 +175,10 @@
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 601,
+   "count": 568,
    "event": true,
    "days": {
-    "2026-11-23": 7,
-    "2026-11-24": 36,
+    "2026-11-24": 10,
     "2026-11-25": 27,
     "2026-11-26": 13,
     "2026-11-27": 22,
@@ -215,11 +213,10 @@
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 542,
+   "count": 505,
    "event": false,
    "days": {
-    "2026-11-23": 10,
-    "2026-11-24": 40,
+    "2026-11-24": 13,
     "2026-11-25": 28,
     "2026-11-26": 16,
     "2026-11-27": 20,
@@ -254,11 +251,10 @@
   {
    "path": "stay-30s",
    "title": "Stayed 30 s+",
-   "count": 453,
+   "count": 427,
    "event": true,
    "days": {
-    "2026-11-23": 7,
-    "2026-11-24": 31,
+    "2026-11-24": 12,
     "2026-11-25": 21,
     "2026-11-26": 11,
     "2026-11-27": 13,
@@ -293,10 +289,10 @@
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 308,
+   "count": 302,
    "event": true,
    "days": {
-    "2026-11-24": 9,
+    "2026-11-24": 3,
     "2026-11-25": 7,
     "2026-11-26": 8,
     "2026-11-27": 8,
@@ -331,11 +327,10 @@
   {
    "path": "do-site",
    "title": "Opened a site",
-   "count": 303,
+   "count": 287,
    "event": true,
    "days": {
-    "2026-11-23": 3,
-    "2026-11-24": 21,
+    "2026-11-24": 8,
     "2026-11-25": 14,
     "2026-11-26": 7,
     "2026-11-27": 7,
@@ -370,11 +365,10 @@
   {
    "path": "stay-1m",
    "title": "Stayed 1 min+",
-   "count": 262,
+   "count": 246,
    "event": true,
    "days": {
-    "2026-11-23": 5,
-    "2026-11-24": 21,
+    "2026-11-24": 10,
     "2026-11-25": 15,
     "2026-11-26": 6,
     "2026-11-27": 8,
@@ -409,11 +403,10 @@
   {
    "path": "do-day",
    "title": "Looked at another day",
-   "count": 237,
+   "count": 229,
    "event": true,
    "days": {
-    "2026-11-23": 3,
-    "2026-11-24": 15,
+    "2026-11-24": 9,
     "2026-11-25": 14,
     "2026-11-26": 6,
     "2026-11-27": 10,
@@ -442,17 +435,16 @@
     "2026-12-20": 5,
     "2026-12-21": 5,
     "2026-12-22": 6,
-    "2026-12-23": 4
+    "2026-12-23": 5
    }
   },
   {
    "path": "/radar/index.html",
    "title": "SD Flying Radar",
-   "count": 204,
+   "count": 197,
    "event": false,
    "days": {
-    "2026-11-23": 2,
-    "2026-11-24": 7,
+    "2026-11-24": 2,
     "2026-11-25": 5,
     "2026-11-26": 3,
     "2026-11-27": 7,
@@ -487,10 +479,10 @@
   {
    "path": "stay-3m",
    "title": "Stayed 3 min+",
-   "count": 68,
+   "count": 65,
    "event": true,
    "days": {
-    "2026-11-24": 9,
+    "2026-11-24": 6,
     "2026-11-25": 2,
     "2026-11-26": 1,
     "2026-11-27": 1,
@@ -522,11 +514,10 @@
   {
    "path": "do-skygram",
    "title": "Used the SkyGram",
-   "count": 43,
+   "count": 41,
    "event": true,
    "days": {
-    "2026-11-23": 1,
-    "2026-11-24": 3,
+    "2026-11-24": 2,
     "2026-11-25": 2,
     "2026-11-26": 2,
     "2026-11-27": 4,
@@ -550,11 +541,9 @@
   {
    "path": "/radar/how.html",
    "title": "How SD Flying Radar Works",
-   "count": 33,
+   "count": 27,
    "event": false,
    "days": {
-    "2026-11-23": 2,
-    "2026-11-24": 4,
     "2026-11-25": 2,
     "2026-11-26": 2,
     "2026-11-28": 1,
@@ -576,10 +565,9 @@
   {
    "path": "/radar/regions.html",
    "title": "Regions \u2013 SoCal Flying Radar",
-   "count": 16,
+   "count": 15,
    "event": false,
    "days": {
-    "2026-11-24": 1,
     "2026-11-25": 1,
     "2026-11-30": 2,
     "2026-12-02": 1,
@@ -622,16 +610,6 @@
    }
   },
   {
-   "path": "install",
-   "title": "Added to home screen",
-   "count": 2,
-   "event": true,
-   "days": {
-    "2026-11-23": 1,
-    "2026-12-16": 1
-   }
-  },
-  {
    "path": "/radar/lax-dag.html",
    "title": "LAX\u2013DAG Gradient \u2013 SoCal Flying Radar",
    "count": 1,
@@ -639,20 +617,29 @@
    "days": {
     "2026-12-12": 1
    }
+  },
+  {
+   "path": "install",
+   "title": "Added to home screen",
+   "count": 1,
+   "event": true,
+   "days": {
+    "2026-12-16": 1
+   }
   }
  ],
  "refs": [
   {
    "name": "(direct)",
-   "count": 3735
+   "count": 3562
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
-   "count": 204
+   "count": 182
   },
   {
    "name": "sdflyingradar.github.io/radar",
-   "count": 28
+   "count": 26
   },
   {
    "name": "sdflyingradar.github.io/radar/lab.html",
@@ -678,7 +665,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3398
+   "count": 3281
   },
   {
    "name": "Tablet",
@@ -686,7 +673,7 @@
   },
   {
    "name": "Computer",
-   "count": 590
+   "count": 552
   },
   {
    "name": "Large computer screen",
@@ -696,15 +683,15 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 2010
+   "count": 1958
   },
   {
    "name": "Android",
-   "count": 1404
+   "count": 1339
   },
   {
    "name": "macOS",
-   "count": 599
+   "count": 563
   },
   {
    "name": "Windows",
@@ -712,29 +699,29 @@
   },
   {
    "name": "Linux",
-   "count": 13
+   "count": 11
   }
  ],
  "locations": [
   {
    "name": "United States",
-   "count": 3942
+   "count": 3822
   },
   {
    "name": "Germany",
-   "count": 175
+   "count": 147
   },
   {
    "name": "Croatia",
-   "count": 31
+   "count": 28
   },
   {
    "name": "Mexico",
-   "count": 11
+   "count": 9
   },
   {
    "name": "United Kingdom",
-   "count": 8
+   "count": 6
   },
   {
    "name": "Fiji",
