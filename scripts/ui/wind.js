@@ -91,13 +91,15 @@
   }
   const EMBED = document.documentElement.classList.contains("embed"), VH = +new URLSearchParams(location.search).get("vh") || 0;
   function map() {
-    const Wn = $("wmap").clientWidth, W0 = Math.min(720, Math.max(360, Wn)), phone = W0 < 520, la0 = 32.40, la1 = 34.02; let W = W0, lo0 = -117.52, lo1 = -116.36; const cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180);
-    const H = Math.round(W * (la1 - la0) / ((lo1 - lo0) * cl));
-    if (EMBED) {   /* the popup: as tall as the screen leaves room for; the width that gains shows more sea and desert */
-      const box = $("wmap").closest(".box").getBoundingClientRect(), m = $("wmap").getBoundingClientRect(), room = VH - m.top - (box.bottom - m.bottom) - 2, full = H * Wn / W;
-      if (VH && room < full) { const w1 = Math.round(H * Wn / Math.max(280, room)), more = (lo1 - lo0) * (w1 / W - 1) / 2; W = w1; lo0 -= more; lo1 += more; }
-    }
-    const F = basemapFrame(lo0, lo1, cla, W, H), X = F.X, Y = F.Y, f = (v) => v.toFixed(1), o = [];
+    const Wn = $("wmap").clientWidth, la0 = 32.40, la1 = 34.02, cla = (la0 + la1) / 2, cl = Math.cos(cla * Math.PI / 180); let lo0 = -117.52, lo1 = -116.36;
+    const tall = (la1 - la0) / ((lo1 - lo0) * cl);
+    /* the height there is for the map: in the popup what the screen leaves, on a wide page about a screen; the width that gains shows more sea and desert */
+    const box = $("wmap").closest(".box").getBoundingClientRect(), m = $("wmap").getBoundingClientRect();
+    const room = EMBED && VH ? Math.max(280, VH - m.top - (box.bottom - m.bottom) - 2) : Wn > 620 ? Math.max(560, Math.min(820, innerHeight - 90)) : 1e9;
+    const W0 = Math.round(Math.max(360, Math.min(720, Wn, Wn > 620 ? room / tall / .88 : 720))), phone = W0 < 520, H = Math.round(W0 * tall);
+    let W = W0; if (room < H * Wn / W0) { W = Math.round(H * Wn / room); const more = (lo1 - lo0) * (W / W0 - 1) / 2; lo0 -= more; lo1 += more; }
+    const f = (v) => v.toFixed(1), o = [];
+    const F = basemapFrame(lo0, lo1, cla, W, H), X = F.X, Y = F.Y;
     o.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the wind stations" style="font-variant-numeric:tabular-nums" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#0f172a" flood-opacity=".28"/></filter></defs><rect width="${W}" height="${H}" fill="#eef2ee"/>`, basemapTiles(F, W, H), `<rect width="${W}" height="${H}" fill="#f6f8fa" opacity=".62" pointer-events="none"/>`);
     const pillsOut = [];
     const fs = phone ? 11 : 12.5, ph = phone ? 29 : 38, P = Object.entries(CFG.stations).filter(([id]) => OBS[id] && !spare(id)).map(([id, s]) => { const old = !fresh(id), val = old ? "–" : say(OBS[id]); return { id, s, old, val, x: X(s.lon), y: Y(s.lat), w: pillWidth(s.short || s.name, val, phone) }; });

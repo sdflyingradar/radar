@@ -494,13 +494,13 @@
     const dkMax = (P) => { const D = {}; for (const [t, v] of P) { const h = lh(t); if (h < 9 || h > 17) continue; const dk = dkey(t); if (!D[dk] || v > D[dk][1]) D[dk] = [t, v]; } return Object.values(D); };
     /* live.html: the last 7 days in one slim strip, as wide as the page */
     const slim = () => {
-      const t1 = Date.now(), t0 = t1 - WEEK, P = pts.filter(([t]) => t >= t0 && t <= t1), W = Math.max(EMB ? 200 : 300, el.clientWidth), Hh = EMB ? 64 : 104, L = 16, R = 6, T = 14, B = EMB ? 13 : 16, y0 = -1, y1 = 3.5, f = (v) => v.toFixed(1);
+      const t1 = Date.now(), t0 = t1 - WEEK, P = pts.filter(([t]) => t >= t0 && t <= t1), W = Math.max(EMB ? 200 : 300, el.clientWidth), Hh = EMB ? (el.clientWidth > 450 ? 88 : 64) : 104, L = 16, R = 6, T = 14, B = EMB ? 13 : 16, y0 = -1, y1 = 3.5, f = (v) => v.toFixed(1);
       const X = (t) => L + (t - t0) / WEEK * (W - L - R), Y = (v) => T + (y1 - Math.max(y0, Math.min(y1, v))) / (y1 - y0) * (Hh - T - B);
       let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Lapse rate over the last 7 days, with each day's highest value">`, d = "", prev = null;
       for (const r of LR) { const a = Math.max(y0, r[0]), b = Math.min(y1, r[1]); if (b > a) s += `<rect x="${L}" y="${f(Y(b))}" width="${W - L - R}" height="${f(Y(a) - Y(b))}" fill="${r[3]}" opacity=".15"/>`; }
       for (let t = t0 - (t0 % 36e5) + 36e5; t <= t1; t += 36e5) { const h = lh(t);
         if (h === 0) s += `<path d="M${f(X(t))} ${T}V${Hh - B}" stroke="#c5ccd6" stroke-width=".7"/>`;
-        if (h === 12 && X(t) < W - 46) s += `<text x="${f(X(t))}" y="${Hh - 4}" font-size="10.5" text-anchor="middle" fill="#667085">${new Date(t).toLocaleDateString("en-US", { timeZone: TZ, weekday: "short" })}</text>`; }
+        if (h === 12 && X(t) < W - 56) s += `<text x="${f(X(t))}" y="${Hh - 4}" font-size="10.5" text-anchor="middle" fill="#667085">${new Date(t).toLocaleDateString("en-US", { timeZone: TZ, weekday: "short" })}</text>`; }
       s += `<text x="${W - R}" y="${Hh - 4}" font-size="10.5" font-weight="700" text-anchor="end" fill="#344054">Today</text>`;
       for (const v of [0, 1, 2, 3]) s += `<text x="${L - 4}" y="${f(Y(v) + 3.2)}" font-size="9" text-anchor="end" fill="#98a2b3">${v}</text>`;
       for (const [t, v] of P) { d += `${prev && t - prev < 3 * 36e5 ? "L" : "M"}${f(X(t))} ${f(Y(v))}`; prev = t; }
