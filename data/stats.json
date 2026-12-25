@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-25T06:57Z",
+ "generated": "2026-12-25T11:10Z",
+ "week": {
+  "visits": 818,
+  "events": 634
+ },
  "month": {
-  "visits": 3559,
+  "visits": 3560,
   "events": 2818
  },
  "daily": [
-  {
-   "day": "2026-11-25",
-   "n": 38
-  },
   {
    "day": "2026-11-26",
    "n": 94
@@ -123,11 +123,15 @@
   },
   {
    "day": "2026-12-24",
-   "n": 119
+   "n": 120
+  },
+  {
+   "day": "2026-12-25",
+   "n": 0
   }
  ],
  "today": {
-  "visits": 119
+  "visits": 0
  },
  "pages": [
   {
@@ -594,13 +598,14 @@
   {
    "path": "/radar/lapse.html",
    "title": "Live lapse rate \u2013 SD Flying Radar \u00b7 lab",
-   "count": 7,
+   "count": 8,
    "event": false,
    "days": {
     "2026-11-29": 1,
     "2026-12-19": 1,
     "2026-12-21": 2,
-    "2026-12-23": 3
+    "2026-12-23": 3,
+    "2026-12-24": 1
    }
   },
   {
@@ -650,7 +655,7 @@
   },
   {
    "name": "sdflyingradar.github.io/radar/live.html",
-   "count": 15
+   "count": 16
   },
   {
    "name": "Google",
@@ -668,7 +673,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3251
+   "count": 3292
   },
   {
    "name": "Tablet",
@@ -686,11 +691,11 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1959
+   "count": 1972
   },
   {
    "name": "Android",
-   "count": 1306
+   "count": 1334
   },
   {
    "name": "macOS",
@@ -708,7 +713,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3770
+   "count": 3811
   },
   {
    "name": "Germany",
