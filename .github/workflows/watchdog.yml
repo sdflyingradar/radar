@@ -36,10 +36,10 @@ jobs:
           now = d.datetime.now(d.timezone.utc)
           LA, UTC = ZoneInfo("America/Los_Angeles"), d.timezone.utc
           # the radar's slots, in San Diego time all year: 5:50 am and 5 pm full (the global models too), the others
-          # HRRR + RRFS only ("light": the global models and ensembles from the last full run). ~9,000 of Open-Meteo's
-          # 10,000 weighted calls a day (a full run ~2,350, a light one ~725)
-          RADAR = [(3, 0), (5, 50), (7, 30), (9, 0), (11, 30), (14, 0), (17, 0), (20, 30)]
-          NIGHT = {(3, 0), (7, 30), (9, 0), (11, 30), (14, 0), (20, 30)}     # the light runs
+          # HRRR, and RRFS when it has a new run ("light": the global models and ensembles from the last full run). ~9,400 of Open-Meteo's
+          # 10,000 weighted calls a day (SkyGram included; a full run ~3,200, a light one ~440, or ~880 with a new RRFS run)
+          RADAR = [(5, 50), (7, 30), (9, 0), (10, 0), (11, 30), (14, 0), (17, 0), (20, 30)]
+          NIGHT = {(7, 30), (9, 0), (10, 0), (11, 30), (14, 0), (20, 30)}     # the light runs
           # (workflow, data file, slots as (hour, minute), their time zone, the light slots)
           jobs = [("forecast.yml", "data/forecast.json", RADAR, LA, NIGHT),
                   # the SkyGram is built by the forecast update; region.yml (on its own) only when that step failed

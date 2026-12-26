@@ -5,7 +5,7 @@
 (function () {
   const RUNS = {
     // one update builds the radar and the SkyGram from the same model run
-    forecast: { label: "Radar", col: "#26303a", log: "forecast", local: ["03:00", "05:50", "07:30", "09:00", "11:30", "14:00", "17:00", "20:30"], big: ["05:50", "17:00"] },
+    forecast: { label: "Radar", col: "#26303a", log: "forecast", local: ["05:50", "07:30", "09:00", "10:00", "11:30", "14:00", "17:00", "20:30"], big: ["05:50", "17:00"] },
     balloon: { label: "Balloon", col: "#e07a0c", log: "balloon", utc: ["13:05", "13:45", "01:05", "01:45"] },
   };
   const TZ = "America/Los_Angeles";

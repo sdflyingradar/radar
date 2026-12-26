@@ -392,6 +392,53 @@ class TestLapseLog(unittest.TestCase):
             self.assertIsNone(bf.save_lapse_log(det, [{"id": "lb"}], Path(d), now.replace(day=27, hour=5)))
 
 
+class TestRunReuse(unittest.TestCase):
+    """RRFS is fetched again only when a new run is out."""
+    def setUp(self):
+        import tempfile
+        from datetime import datetime, timezone
+        self.keep = (bf.CACHE_DIR, bf.http_json, bf._NOW, bf._fetch_model)
+        self.tmp = tempfile.TemporaryDirectory()
+        bf.CACHE_DIR, bf._NOW = Path(self.tmp.name), datetime(2026, 12, 26, 18, 0, tzinfo=timezone.utc)   # 10 am
+        bf._META.clear()
+        self.fetches = []
+        bf._fetch_model = lambda kind, name, ids, sites, log: (self.fetches.append(name), ("m", [{"hourly": {}} for _ in sites],
+                                                               {"fetched": bf.now_iso()}))[1]
+
+    def tearDown(self):
+        bf.CACHE_DIR, bf.http_json, bf._NOW, bf._fetch_model = self.keep
+        bf._META.clear()
+        self.tmp.cleanup()
+
+    def _run(self, name, fetched, avail):
+        from datetime import datetime
+        sites = [{"id": "a", "lat": 1, "lon": 2}, {"id": "b", "lat": 3, "lon": 4}]
+        bf.cache_save(name, "m", [{"hourly": {"x": 1}}] * 2, {"fetched": fetched, "ids": ["a", "b"]})
+        bf.http_json = lambda url, tries=3, timeout=90: {"last_run_availability_time": datetime.fromisoformat(avail).timestamp()}
+        self.fetches.clear()
+        bf._META.clear()
+        bf.fetch_model("det", name, ["m"], sites, [])
+        return len(self.fetches)
+
+    def test_reuse(self):
+        early, late = "2026-12-26T12:00+00:00", "2026-12-26T16:30+00:00"
+        got = "2026-12-26T14:10+00:00"
+        self.assertEqual(self._run("RRFS", got, early), 0)                          # nothing newer: kept
+        self.assertEqual(self._run("RRFS", got, late), 1)                           # a new run: fetched
+        self.assertEqual(self._run("RRFS", got, "2026-12-26T14:05+00:00"), 1)       # out only 5 min before: not trusted
+        self.assertEqual(self._run("RRFS", "2026-12-26T04:50+00:00", "2026-12-26T01:00+00:00"), 1)   # yesterday's fetch
+        self.assertEqual(self._run("HRRR", got, early), 1)                          # HRRR: always
+
+    def test_no_metadata_means_fetch(self):
+        self._run("RRFS", "2026-12-26T14:10+00:00", "2026-12-26T12:00+00:00")
+        bf._META.clear()
+
+        def broken(*a, **k):
+            raise OSError("down")
+        bf.http_json = broken
+        self.assertFalse(bf.run_unchanged("m", "2026-12-26T14:10+00:00"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

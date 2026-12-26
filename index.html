@@ -1251,7 +1251,7 @@ function render(data) {
   $("#procAt").textContent = `processed ${fmtWhen(data.generated)}`;
   const ageH = (Date.now() - new Date(data.generated)) / 3600000, warn = [];
   if (data.sample) warn.push("This page shows <b>sample data</b> to demonstrate the layout. Real forecasts appear after the GitHub Action runs.");
-  if (ageH > 8) warn.push(`The forecast is <b>${Math.round(ageH)} hours old</b>. The scheduled update may have failed.`);
+  if (ageH > 11) warn.push(`The forecast is <b>${Math.round(ageH)} hours old</b>. The scheduled update may have failed.`);
   const failed = src.filter((s) => s.status === "failed");
   $("#warn").innerHTML = warn.length ? `<div class="banner">${warn.map((w) => `<span>${w}</span>`).join("")}</div>` : "";
   /* minor source hiccups go to the bottom of the page, not the top */
@@ -2030,7 +2030,7 @@ document.addEventListener("click", (e) => {
 })();
 </script>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
-<script src="scripts/ui/sched.js?v=202612261100"></script>
+<script src="scripts/ui/sched.js?v=202612261135"></script>
 <script src="scripts/ui/grid.js?v=202612231700"></script>
 <script src="scripts/ui/first.js?v=202611082340"></script>
 <script>

@@ -56,7 +56,7 @@ MODEL_DAYS = {"HRRR": 3, "RRFS": 4}          # forecast days asked for (HRRR run
 # RESCORE=1: score again from the stored model runs, without asking Open-Meteo for anything (a rule or text change)
 RESCORE = os.environ.get("RESCORE") == "1"
 LAB = os.environ.get("LAB") == "1"    # the lab's scores (lab.yml): only --out is written, no trend, archive or history
-REUSE_H = float(os.environ.get("REUSE_H", 5.5))         # global models: fetch again only when older than this (the 2:30 am run: 99)
+REUSE_H = float(os.environ.get("REUSE_H", 5.5))         # global models: fetch again only when older than this (light runs: 99)
 SLOW_PARENTS = {"santabarbara", "owens"}      # trip areas: their high-res data too is refreshed only every REUSE_H
 ENS_REUSE_H = float(os.environ.get("ENS_REUSE_H", 11.5))  # ensembles (each member counts, so they are the costly part): twice a day
 OPTIONAL_MODELS = {"RRFS"}           # not listed as "failed" while Open-Meteo doesn't offer it yet
@@ -369,6 +369,25 @@ def model_run_time(kind, mid):
         return None
 
 
+RUN_REUSE = {"RRFS"}     # new runs come only every 6 hours: fetched again only when there is one (HRRR has one every hour)
+_META = {}
+
+
+def run_unchanged(mid, fetched):
+    """True when nothing newer than what was fetched at `fetched` (ISO time) is out: the model's latest run was
+    complete at least 10 minutes before that fetch, and the fetch was today (a new day needs its own days ahead).
+    Any doubt (no metadata, odd times) is False: fetch."""
+    try:
+        f = datetime.fromisoformat(fetched)
+        if f.astimezone(_tz()).date() != utcnow().astimezone(_tz()).date():
+            return False
+        if mid not in _META:
+            _META[mid] = http_json(f"https://api.open-meteo.com/data/{mid}/static/meta.json", tries=1)
+        return f.timestamp() >= _META[mid]["last_run_availability_time"] + 600
+    except Exception:  # noqa: BLE001
+        return False
+
+
 _NOW = None        # a fixed clock for re-scoring an archived run (scripts/rescore.py); None = the real time
 
 
@@ -446,6 +465,13 @@ def fetch_model(kind, name, ids, sites, log):
         if fresh:
             return fresh
     slow = [k for k, s in enumerate(sites) if s.get("parent") in SLOW_PARENTS] if kind == "det" else []
+    if name in RUN_REUSE and kind == "det":    # the same run as last time: nothing to fetch (unless the trips are due)
+        c = cache_load(key, [], max_h=24)
+        if c and run_unchanged(c[0], c[2]["fetched"]) and (not slow or cache_load(f"{name} trips", [], max_h=REUSE_H)):
+            c = _for_sites(c, sites, log, key)
+            if c:
+                log.append(f"{name}: no newer run, keeping the one fetched {c[2]['fetched'][11:16]}Z")
+                return c
     if slow:
         res = _fetch_split(kind, name, ids, sites, slow, log)
     else:
@@ -3376,6 +3402,12 @@ def fetch_clouds(parents, log):
             fresh = cache_load(f"clouds {name}", log, max_h=72 if RESCORE else REUSE_H)
             if fresh:
                 out[name] = fresh[1]
+                continue
+        elif name in RUN_REUSE:
+            c = cache_load(f"clouds {name}", [], max_h=24)
+            if c and run_unchanged(mid, c[2]["fetched"]):
+                out[name] = c[1]
+                log.append(f"clouds {name}: no newer run, kept")
                 continue
         try:
             data = http_json(om_url("https://api.open-meteo.com/v1/forecast", pts, mid,

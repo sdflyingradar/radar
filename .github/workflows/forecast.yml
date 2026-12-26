@@ -2,7 +2,7 @@ name: Update forecast
 
 on:
   # no GitHub schedule: it fired 1-2 hours late and fetched slots a second time. The Cloudflare timer starts the
-  # watchdog just after each slot (San Diego time: 5:50 am and 5 pm full; 3, 7:30, 9, 11:30 am, 2 and 8:30 pm light),
+  # watchdog just after each slot (San Diego time: 5:50 am and 5 pm full; 7:30, 9, 10, 11:30 am, 2 and 8:30 pm light),
   # and the watchdog's own schedule (every 20 min) is the backup if that timer ever stops.
   workflow_dispatch:          # "Run workflow" button on the Actions tab (and the watchdog)
     inputs:
@@ -66,7 +66,7 @@ jobs:
           restore-keys: om-
       - name: Build forecast
         run: |
-          # the 2:30 am run only refreshes HRRR / RRFS; the global models and ensembles come from the last run
+          # a light run only refreshes HRRR / RRFS; the global models and ensembles come from the last run
           if [ "${{ github.event.schedule }}" = "30 10 * * *" ] || [ "${{ inputs.light }}" = "true" ]; then export REUSE_H=99 ENS_REUSE_H=99; fi
           if [ "${{ inputs.rescore }}" = "true" ]; then export RESCORE=1; fi   # no Open-Meteo calls at all
           python -u scripts/build_forecast.py

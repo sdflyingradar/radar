@@ -14,6 +14,9 @@ import time
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import build_forecast as BF  # noqa: E402 - the call counter and the "no newer run" check
+
 TZ = "America/Los_Angeles"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "region")
 UA = "socal-flying-radar region panel (github actions)"
@@ -185,6 +188,9 @@ HOURS = range(7, 20)
 OVER_LIMIT = [False]     # Open-Meteo's daily (or hourly) limit hit: no more asking this run
 
 
+OM_USED = [0.0]     # Open-Meteo weighted calls of this build, counted like the radar's
+
+
 def http_json(url, tries=3):
     if OVER_LIMIT[0] and "open-meteo.com" in url:
         raise RuntimeError("Open-Meteo limit reached earlier this run")
@@ -193,7 +199,9 @@ def http_json(url, tries=3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=90) as r:
-                return json.loads(r.read().decode())
+                out = json.loads(r.read().decode())
+            OM_USED[0] += BF.om_weight(url)
+            return out
         except urllib.error.HTTPError as e:
             last = e
             if e.code == 429:
@@ -254,7 +262,8 @@ def shared_runs(name):
                 c = json.load(fh)
             info = c.get("info") or {}
             age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(info["fetched"])).total_seconds() / 3600
-            if age_h > SHARED_MAX_H.get(name, REUSE_H) or not info.get("coords"):
+            same = name in BF.RUN_REUSE and BF.run_unchanged(c["mid"], info["fetched"])   # RRFS: kept until a new run is out
+            if (age_h > SHARED_MAX_H.get(name, REUSE_H) and not same) or not info.get("coords"):
                 continue
             for (la, lo), d in zip(info["coords"], c["data"]):
                 if d and (d.get("hourly") or {}).get("temperature_2m"):
@@ -797,7 +806,8 @@ def main():
             try:
                 with open(cpath) as f:
                     c = json.load(f)
-                if c.get("key") == key and time.time() - c["t"] < REUSE_H * 3600:
+                if c.get("key") == key and (time.time() - c["t"] < REUSE_H * 3600 if reuse != "run" else BF.run_unchanged(
+                        c["mid"], dt.datetime.fromtimestamp(c["t"], dt.timezone.utc).isoformat())):
                     print(f"{name}/{tag}: reused ({(time.time() - c['t']) / 3600:.1f} h old)")
                     return c["data"], c["mid"]
             except Exception:  # noqa: BLE001
@@ -818,7 +828,7 @@ def main():
         key = lambda p: (round(p[1], 4), round(p[2], 4))
         own_f = [p for p in fast if key(p) not in sh]
         own_s = [p for p in slow if key(p) not in sh]
-        df, mid1 = get(name, ids, days, own_f, "fast", name in GLOBAL)
+        df, mid1 = get(name, ids, days, own_f, "fast", name in GLOBAL or ("run" if name in BF.RUN_REUSE else False))
         ds, mid2 = get(name, ids, days, own_s, "slow", True)
         if df is None or ds is None:
             print(f"{name}: no data")
@@ -852,7 +862,8 @@ def main():
         print("no region data")
         return 1
     with open(os.path.join(OUT, "regions.json"), "w") as f:
-        json.dump({"generated": gen, "models": models_used, "source": "https://open-meteo.com", "regions": regs}, f, separators=(",", ":"))
+        print(f"Open-Meteo: about {OM_USED[0]:.0f} weighted calls for the SkyGram")
+        json.dump({"generated": gen, "om_calls": round(OM_USED[0]), "models": models_used, "source": "https://open-meteo.com", "regions": regs}, f, separators=(",", ":"))
     return 0
 
 
