@@ -8,34 +8,29 @@
   "cloudbase_ft_msl": 17000,
   "trigger_temp_f": 84,
   "forecast_high": {
-    "day": "2026-12-24",
-    "label": "Dec 24",
-    "median_f": 44.8,
-    "p10_f": 43.8,
-    "p90_f": 46.8,
-    "hrrr_f": 46.3,
-    "members": 122,
+    "day": "2026-12-25",
+    "label": "today",
+    "median_f": 49.4,
+    "p10_f": 48.7,
+    "p90_f": 50.4,
+    "hrrr_f": 50.1,
+    "members": 71,
     "models": [
       "GFS ens (31)",
-      "ECMWF ens (51)",
       "ICON ens (40)"
     ],
     "lat": 36.05,
     "lon": -115.18,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-25T19:15Z",
+    "fetched": "2026-12-26T01:10Z",
     "thermal_tops": {
-      "median_ft": 3400,
-      "low_ft": 3100,
-      "high_ft": 3700
+      "median_ft": 4100,
+      "low_ft": 4000,
+      "high_ft": 4300
     }
   },
   "thermal_tops_ft": [
-    {
-      "surface_f": 35,
-      "top_ft": 2300
-    },
     {
       "surface_f": 40,
       "top_ft": 2500
@@ -51,6 +46,10 @@
     {
       "surface_f": 55,
       "top_ft": 6100
+    },
+    {
+      "surface_f": 60,
+      "top_ft": 6400
     }
   ]
 }
