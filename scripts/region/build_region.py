@@ -262,7 +262,7 @@ def shared_runs(name):
                 c = json.load(fh)
             info = c.get("info") or {}
             age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(info["fetched"])).total_seconds() / 3600
-            same = name in BF.RUN_REUSE and BF.run_unchanged(c["mid"], info["fetched"])   # RRFS: kept until a new run is out
+            same = name in BF.RUN_REUSE and BF.held_since(name, info["fetched"])   # RRFS: the radar keeps it until a new run is out
             if (age_h > SHARED_MAX_H.get(name, REUSE_H) and not same) or not info.get("coords"):
                 continue
             for (la, lo), d in zip(info["coords"], c["data"]):
@@ -806,8 +806,8 @@ def main():
             try:
                 with open(cpath) as f:
                     c = json.load(f)
-                if c.get("key") == key and (time.time() - c["t"] < REUSE_H * 3600 if reuse != "run" else BF.run_unchanged(
-                        c["mid"], dt.datetime.fromtimestamp(c["t"], dt.timezone.utc).isoformat())):
+                if c.get("key") == key and (time.time() - c["t"] < REUSE_H * 3600 if reuse != "run" else BF.held_since(
+                        name, dt.datetime.fromtimestamp(c["t"], dt.timezone.utc).isoformat())):
                     print(f"{name}/{tag}: reused ({(time.time() - c['t']) / 3600:.1f} h old)")
                     return c["data"], c["mid"]
             except Exception:  # noqa: BLE001

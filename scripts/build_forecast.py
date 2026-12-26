@@ -370,20 +370,35 @@ def model_run_time(kind, mid):
 
 
 RUN_REUSE = {"RRFS"}     # new runs come only every 6 hours: fetched again only when there is one (HRRR has one every hour)
-_META = {}
+PROBE_VARS = ["temperature_2m", "temperature_850hPa", "wind_speed_850hPa"]
 
 
-def run_unchanged(mid, fetched):
-    """True when nothing newer than what was fetched at `fetched` (ISO time) is out: the model's latest run was
-    complete at least 10 minutes before that fetch, and the fetch was today (a new day needs its own days ahead).
-    Any doubt (no metadata, odd times) is False: fetch."""
+def _today(iso):
+    return datetime.fromisoformat(iso).astimezone(_tz()).date() == utcnow().astimezone(_tz()).date()
+
+
+def same_run(name, mid, data, info, sites):
+    """True when Open-Meteo still serves the run we hold: one small request (1 call) for the first site, every hour
+    the same as in our copy. (Its metadata page is often missing for RRFS.) Only for a copy fetched today, since a new
+    day needs its own days ahead. Any doubt is False: fetch."""
     try:
-        f = datetime.fromisoformat(fetched)
-        if f.astimezone(_tz()).date() != utcnow().astimezone(_tz()).date():
+        if not _today(info["fetched"]):
             return False
-        if mid not in _META:
-            _META[mid] = http_json(f"https://api.open-meteo.com/data/{mid}/static/meta.json", tries=1)
-        return f.timestamp() >= _META[mid]["last_run_availability_time"] + 600
+        d = http_json(om_url("https://api.open-meteo.com/v1/forecast", [sites[0]], mid, PROBE_VARS, past_days=3,
+                             days=MODEL_DAYS.get(name)), tries=1)
+        new = (d[0] if isinstance(d, list) else d)["hourly"]
+        old = data[info["ids"].index(sites[0]["id"])]["hourly"]
+        return any(x is not None for x in new[PROBE_VARS[0]]) and all(new[k] == old[k] for k in ["time"] + PROBE_VARS)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def held_since(name, fetched):
+    """For data fetched after the model itself (cloud, the SkyGram's own points): True when `fetched` is not older
+    than the radar's copy of the model, which is only replaced when a new run is out, and both are from today."""
+    c = cache_load(name, [], max_h=24)
+    try:
+        return bool(c) and _today(c[2]["fetched"]) and datetime.fromisoformat(fetched) >= datetime.fromisoformat(c[2]["fetched"])
     except Exception:  # noqa: BLE001
         return False
 
@@ -467,7 +482,7 @@ def fetch_model(kind, name, ids, sites, log):
     slow = [k for k, s in enumerate(sites) if s.get("parent") in SLOW_PARENTS] if kind == "det" else []
     if name in RUN_REUSE and kind == "det":    # the same run as last time: nothing to fetch (unless the trips are due)
         c = cache_load(key, [], max_h=24)
-        if c and run_unchanged(c[0], c[2]["fetched"]) and (not slow or cache_load(f"{name} trips", [], max_h=REUSE_H)):
+        if c and (not slow or cache_load(f"{name} trips", [], max_h=REUSE_H)) and same_run(name, *c, sites):
             c = _for_sites(c, sites, log, key)
             if c:
                 log.append(f"{name}: no newer run, keeping the one fetched {c[2]['fetched'][11:16]}Z")
@@ -3405,7 +3420,7 @@ def fetch_clouds(parents, log):
                 continue
         elif name in RUN_REUSE:
             c = cache_load(f"clouds {name}", [], max_h=24)
-            if c and run_unchanged(mid, c[2]["fetched"]):
+            if c and held_since(name, c[2]["fetched"]):
                 out[name] = c[1]
                 log.append(f"clouds {name}: no newer run, kept")
                 continue
