@@ -3650,6 +3650,71 @@ def save_model_log(result, folder, now=None):
     return path
 
 
+LAPSE_LOG_COLS = ["run_date", "model", "run", "site", "hour", "lapse", "t_700ft", "t_5600ft"]
+
+
+def layer_lapse(H, i, lo=700 / FT, hi=5600 / FT):
+    """(lapse in C per 1,000 ft, temperature at the bottom, at the top) of the 700-5,600 ft layer at hour i: a straight
+    line through the model's levels, the way the lapse page does it with the stations. None without enough levels."""
+    pts = []
+    for L in DET_LEVELS:
+        z = (H.get(f"geopotential_height_{L}hPa") or [])[i:i + 1]
+        t = (H.get(f"temperature_{L}hPa") or [])[i:i + 1]
+        if z and t and z[0] is not None and t[0] is not None:
+            pts.append((z[0], t[0]))
+    pts.sort()
+    if len(pts) < 4 or pts[0][0] > lo + 100 or pts[-1][0] < hi:
+        return None
+
+    def at(z):
+        if z <= pts[0][0]:
+            return pts[0][1]
+        for (z0, t0), (z1, t1) in zip(pts, pts[1:]):
+            if z0 <= z <= z1:
+                return t0 + (t1 - t0) * (z - z0) / ((z1 - z0) or 1)
+    zs = [lo + (hi - lo) * k / 30 for k in range(31)]
+    ts = [at(z) for z in zs]
+    mz, mt = sum(zs) / 31, sum(ts) / 31
+    slope = sum((z - mz) * (t - mt) for z, t in zip(zs, ts)) / sum((z - mz) ** 2 for z in zs)
+    return round(-slope * 1000 / FT, 2), round(ts[0], 1), round(ts[-1], 1)
+
+
+def save_lapse_log(det, sites, folder, now=None):
+    """Once a day, from the first run after SNAPSHOT_HOUR: the lapse rate each model forecasts for today, 9 am - 5 pm,
+    at Torrey and Little Black, in data/modellog/lapse-<YYYY-MM>.csv. To be held against the lapse stations and the
+    aircraft later: do the stations tell on which days a morning forecast was off? Not used in any score."""
+    now = now or utcnow().astimezone(_tz())
+    if now.hour < SNAPSHOT_HOUR:
+        return None
+    folder.mkdir(parents=True, exist_ok=True)
+    path, day = folder / f"lapse-{now.strftime('%Y-%m')}.csv", now.date().isoformat()
+    if path.exists() and any(ln.startswith(day + ",") for ln in path.read_text().splitlines()):
+        return None
+    ix = {s["id"]: k for k, s in enumerate(sites) if s["id"] in ("torrey", "lb")}
+    rows = []
+    for m, v in det.items():
+        resp, meta = v[1], (v[2] if len(v) > 2 and isinstance(v[2], dict) else {})
+        for sid, k in ix.items():
+            if not resp or k >= len(resp) or not resp[k]:
+                continue
+            H, off = resp[k]["hourly"], timedelta(seconds=resp[k].get("utc_offset_seconds") or 0)
+            for i, t in enumerate(H["time"]):
+                lt = (datetime.fromisoformat(t).replace(tzinfo=timezone.utc) - off).astimezone(_tz())
+                if lt.date() == now.date() and 9 <= lt.hour <= 17:
+                    r = layer_lapse(H, i)
+                    if r:
+                        rows.append([day, m, meta.get("run") or "", sid, lt.hour, *r])
+    if not rows:
+        return None
+    new = not path.exists()
+    with path.open("a", newline="") as f:
+        wr = csv.writer(f)
+        if new:
+            wr.writerow(LAPSE_LOG_COLS)
+        wr.writerows(rows)
+    return path
+
+
 def save_snapshot(result, folder, now=None):
     """Write data/history/<date>.json once per day (the first run from SNAPSHOT_HOUR on) and keep an index."""
     now = now or utcnow().astimezone(_tz())
@@ -3764,6 +3829,10 @@ def main(argv=None):
             save_model_log(result, ROOT / "data" / "modellog")
         except Exception as e:                       # the log must never cost a forecast
             log.append(f"model log: failed ({e})")
+        try:
+            save_lapse_log(det, sites, ROOT / "data" / "modellog")
+        except Exception as e:  # noqa: BLE001
+            log.append(f"lapse log: failed ({e})")
     print("\n".join(log))
     print(f"wrote {args.out}: {len(result['days'])} days")
 

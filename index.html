@@ -1214,7 +1214,18 @@ function dayLabel(dstr) {
 
 let BY;
 
+/* Santa Barbara is shown as one area: the row and the opened day used to name different launches, so none is named */
+const ONE_AREA = new Set(["santabarbara"]);
+function dropLaunchNames(data) {
+  (data.days || []).forEach((d) => ONE_AREA.forEach((id) => {
+    const c = (d.sites || {})[id];
+    if (!c || !c.launch_name) return;
+    if (c.note && c.note.startsWith(c.launch_name)) c.note = c.note.slice(c.launch_name.length).replace(/^:\s*/, "");
+    delete c.launch_name; delete c.launches;
+  }));
+}
 function render(data) {
+  dropLaunchNames(data);
   const SITES = data.sites;
   BY = Object.fromEntries(SITES.map((s) => [s.id, s]));
   const main = SITES.filter((s) => s.tier === "main");
@@ -1750,8 +1761,9 @@ function thermPanel(d, s, c) {
     const has = (k) => DAYKEY[k] && DAYKEY[k].sites && DAYKEY[k].sites[s.id];
     const lab = (k) => (has(k) ? dayLabel(DAYKEY[k].date).short : "");
     const nav = `<div class="tnav"><button type="button" class="tnb" data-jump="${i - 1}" data-sid="${s.id}"${has(i - 1) ? "" : " disabled"}>‹ ${esc(lab(i - 1))}</button><span class="tmid"><label class="dtsw sm" title="SkyGram: thermals, wind at every height, inversions and cumulus in one picture (off: the climb grid); stays on this device"><input type="checkbox" class="dtx"${PANEL !== panelSVG ? " checked" : ""}><i></i>SkyGram</label></span><button type="button" class="tnb" data-jump="${i + 1}" data-sid="${s.id}"${has(i + 1) ? "" : " disabled"}>${esc(lab(i + 1))} ›</button></div>`;
-    const ttl = `<div class="tttl"><span class="tnd">${esc(dayLabel(d.date).short)} · ${esc(r.name)}</span></div>`;
-    return `<div class="therm">${ttl}${PANEL({ generated: REGIONS_D.generated, region: r.name, days: r.days, marks: r.marks, floor_ft: r.floor_ft, compact: true, win: c.style === "ridge" ? null : c.win, gwin: c.gwin, verdict: c.hours }, di)   /* glass-off band off for now: add gft: c.glass_ft to show it */}${nav}</div>`;
+    const one = ONE_AREA.has(s.id), rname = one ? siteName(s) : r.name, marks = one ? (r.marks || []).map((m) => ({ ...m, name: "" })) : r.marks;   // one area: heights without launch names
+    const ttl = `<div class="tttl"><span class="tnd">${esc(dayLabel(d.date).short)} · ${esc(rname)}</span></div>`;
+    return `<div class="therm">${ttl}${PANEL({ generated: REGIONS_D.generated, region: rname, days: r.days, marks, floor_ft: r.floor_ft, compact: true, win: c.style === "ridge" ? null : c.win, gwin: c.gwin, verdict: c.hours }, di)   /* glass-off band off for now: add gft: c.glass_ft to show it */}${nav}</div>`;
   } catch (e) { return ""; }
 }
 

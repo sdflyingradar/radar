@@ -369,6 +369,29 @@ class TestSwitchDay(unittest.TestCase):
         self.assertEqual(self.day(7, -7.0), "Santa Ana")
 
 
+class TestLapseLog(unittest.TestCase):
+    def _resp(self, per_1000ft):
+        H = {"time": [f"2026-12-26T{h:02d}:00" for h in range(24)]}
+        for L, z in zip(bf.DET_LEVELS, (100, 320, 540, 770, 1000, 1480, 2000, 3080, 4300, 5700)):
+            H[f"geopotential_height_{L}hPa"] = [z] * 24
+            H[f"temperature_{L}hPa"] = [20 - per_1000ft * z * bf.FT / 1000] * 24
+        return {"hourly": H, "utc_offset_seconds": -28800}
+
+    def test_lapse_and_once_a_day(self):
+        import tempfile
+        from pathlib import Path
+        from datetime import datetime
+        det = {"HRRR": ("x", [self._resp(2.5)], {"run": "r"}), "RRFS": ("x", None, None)}
+        with tempfile.TemporaryDirectory() as d:
+            now = datetime(2026, 12, 26, 7, 40, tzinfo=bf._tz())
+            p = bf.save_lapse_log(det, [{"id": "lb"}], Path(d), now)
+            rows = p.read_text().splitlines()
+            self.assertEqual(len(rows), 1 + 9)                      # 9 am - 5 pm, HRRR only
+            self.assertTrue(rows[1].startswith("2026-12-26,HRRR,r,lb,9,2.5,"), rows[1])
+            self.assertIsNone(bf.save_lapse_log(det, [{"id": "lb"}], Path(d), now))
+            self.assertIsNone(bf.save_lapse_log(det, [{"id": "lb"}], Path(d), now.replace(day=27, hour=5)))
+
+
 if __name__ == "__main__":
     unittest.main()
 
