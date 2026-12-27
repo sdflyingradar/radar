@@ -10,7 +10,7 @@
   "forecast_high": {
     "day": "2026-12-26",
     "label": "today",
-    "median_f": 51.5,
+    "median_f": 51.4,
     "p10_f": 50.3,
     "p90_f": 52.5,
     "hrrr_f": 53.7,
@@ -24,7 +24,7 @@
     "lon": -115.18,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-27T01:09Z",
+    "fetched": "2026-12-27T07:06Z",
     "thermal_tops": {
       "median_ft": 3700,
       "low_ft": 3600,
