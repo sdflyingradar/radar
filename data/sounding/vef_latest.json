@@ -10,24 +10,25 @@
   "forecast_high": {
     "day": "2026-12-28",
     "label": "today",
-    "median_f": 54.1,
-    "p10_f": 52.5,
-    "p90_f": 56,
-    "hrrr_f": 56.8,
-    "members": 71,
+    "median_f": 53,
+    "p10_f": 51.8,
+    "p90_f": 55.4,
+    "hrrr_f": 55.9,
+    "members": 122,
     "models": [
       "GFS ens (31)",
+      "ECMWF ens (51)",
       "ICON ens (40)"
     ],
     "lat": 36.05,
     "lon": -115.18,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-28T23:29Z",
+    "fetched": "2026-12-28T23:49Z",
     "thermal_tops": {
-      "median_ft": 2900,
+      "median_ft": 2600,
       "low_ft": 2600,
-      "high_ft": 3400
+      "high_ft": 3200
     }
   },
   "thermal_tops_ft": [
