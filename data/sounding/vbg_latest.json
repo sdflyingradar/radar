@@ -13,7 +13,7 @@
     "median_f": 63.9,
     "p10_f": 62.4,
     "p90_f": 65.1,
-    "hrrr_f": null,
+    "hrrr_f": 63,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,7 +24,7 @@
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-28T21:08Z",
+    "fetched": "2026-12-28T21:28Z",
     "thermal_tops": {
       "median_ft": 1100,
       "low_ft": 700,
