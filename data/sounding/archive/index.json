@@ -1,6 +1,11 @@
 {
  "VBG": [
   {
+   "t": "2026-12-28T00Z",
+   "txt": "archive/VBG_20261228_00Z.txt",
+   "track": "archive/VBG_20261228_00Z_track.csv"
+  },
+  {
    "t": "2026-12-27T12Z",
    "txt": "archive/VBG_20261227_12Z.txt",
    "track": "archive/VBG_20261227_12Z_track.csv"
@@ -461,6 +466,11 @@
   }
  ],
  "VEF": [
+  {
+   "t": "2026-12-28T12Z",
+   "txt": "archive/VEF_20261228_12Z.txt",
+   "track": "archive/VEF_20261228_12Z_track.csv"
+  },
   {
    "t": "2026-12-27T12Z",
    "txt": "archive/VEF_20261227_12Z.txt",

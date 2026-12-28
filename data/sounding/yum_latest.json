@@ -7,31 +7,20 @@
   "surface_dewpoint_f": 22,
   "cloudbase_ft_msl": 17500,
   "trigger_temp_f": 89,
-  "forecast_high": {
-    "day": "2026-12-11",
-    "label": "Dec 11",
-    "median_f": 72.6,
-    "p10_f": 71.1,
-    "p90_f": 74,
-    "hrrr_f": 73.8,
-    "members": 122,
-    "models": [
-      "GFS ens (31)",
-      "ECMWF ens (51)",
-      "ICON ens (40)"
-    ],
-    "lat": 32.87,
-    "lon": -114.33,
-    "window": "10:00-17:00 local",
-    "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-15T01:07Z",
-    "thermal_tops": {
-      "median_ft": 7600,
-      "low_ft": 7100,
-      "high_ft": 8000
-    }
-  },
+  "forecast_high": null,
   "thermal_tops_ft": [
+    {
+      "surface_f": 50,
+      "top_ft": 2800
+    },
+    {
+      "surface_f": 55,
+      "top_ft": 2800
+    },
+    {
+      "surface_f": 60,
+      "top_ft": 3600
+    },
     {
       "surface_f": 65,
       "top_ft": 5200
@@ -43,10 +32,6 @@
     {
       "surface_f": 75,
       "top_ft": 8400
-    },
-    {
-      "surface_f": 80,
-      "top_ft": 10000
     }
   ]
 }
