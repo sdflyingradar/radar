@@ -39,9 +39,9 @@
   "name": "Yuma Proving Ground",
   "lat": 32.86,
   "lon": -114.4,
-  "obs": "2026-12-11T17:00Z",
+  "obs": "2026-12-17T17:00Z",
   "file": "stations/YUM_latest.txt",
-  "levels": 71,
+  "levels": 105,
   "v": 2
  }
 }
