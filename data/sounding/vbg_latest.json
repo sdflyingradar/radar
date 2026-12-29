@@ -11,24 +11,23 @@
     "day": "2026-12-28",
     "label": "Dec 28",
     "median_f": 63.9,
-    "p10_f": 62.4,
-    "p90_f": 64.9,
+    "p10_f": 62,
+    "p90_f": 65.7,
     "hrrr_f": 64.2,
-    "members": 122,
+    "members": 71,
     "models": [
       "GFS ens (31)",
-      "ECMWF ens (51)",
       "ICON ens (40)"
     ],
     "lat": 34.75,
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2026-12-29T13:48Z",
+    "fetched": "2026-12-29T14:08Z",
     "thermal_tops": {
       "median_ft": 400,
       "low_ft": 400,
-      "high_ft": 900
+      "high_ft": 1400
     }
   },
   "thermal_tops_ft": [
@@ -39,6 +38,10 @@
     {
       "surface_f": 70,
       "top_ft": 3500
+    },
+    {
+      "surface_f": 75,
+      "top_ft": 4400
     }
   ]
 }
