@@ -2,7 +2,7 @@
 <rect width="800" height="880" fill="#fff"/>
 <defs><clipPath id="c0"><rect x="52" y="84" width="548" height="742"/></clipPath></defs>
 <text x="52" y="24" font-size="16" font-weight="700" fill="#111827">VBG sounding<tspan dx="8" font-size="12.5" font-weight="500" fill="#6b7280">12Z (4 am PST) · 28 Dec 2026</tspan></text>
-<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Dec 28: high 64°F <tspan font-weight="500">(62–65)</tspan> → thermals ~1,100 ft <tspan font-weight="500">(700–1,400)</tspan></text>
+<text x="790" y="24" text-anchor="end" font-size="13" font-weight="700" fill="#e07b00">Dec 28: high 64°F <tspan font-weight="500">(62–66)</tspan> → thermals ~1,100 ft <tspan font-weight="500">(700–1,600)</tspan></text>
 <path d="M52 45h16" stroke="#ff0000" stroke-width="2.4" stroke-linecap="round"/><text x="74" y="49" fill="#111827">Temperature</text>
 <path d="M151.3 45h16" stroke="#00c400" stroke-width="2.4" stroke-linecap="round"/><text x="173.3" y="49" fill="#111827">Dew point</text>
 <path d="M238 45h16" stroke="#0000ff" stroke-width="2.4" stroke-linecap="round"/><text x="260" y="49" fill="#111827">Cloudbase</text>
@@ -53,13 +53,15 @@
 <text x="13" y="455.0" transform="rotate(-90 13 455.0)" text-anchor="middle">Altitude MSL (ft)</text>
 <rect x="52" y="789.1" width="548" height="15.9" fill="#3b6fd8" fill-opacity="0.12"/>
 <rect x="52" y="669.8" width="548" height="18.5" fill="#3b6fd8" fill-opacity="0.12"/>
-<polygon clip-path="url(#c0)" points="529.0,805.0 503.6,752.0 503.8,753.0 504.0,754.1 504.2,755.1 504.4,756.2 504.6,757.3 504.7,758.3 504.9,759.4 505.1,760.4 505.3,761.5 505.4,762.6 505.6,763.6 505.8,764.7 506.0,765.7 506.2,766.8 506.3,767.9 506.5,768.9 506.7,770.0 506.9,771.0 507.1,772.1 507.2,773.2 507.4,774.2 507.6,775.3 507.8,776.3 508.0,777.4 508.1,778.5 508.3,779.5 508.5,780.6 508.7,781.6 508.8,782.7 509.0,783.8 509.2,784.8 509.4,785.9 509.6,786.9 509.7,788.0 509.9,789.1 509.9,789.6 517.2,805.0" fill="#e07b00" fill-opacity="0.2"/>
+<polygon clip-path="url(#c0)" points="532.8,805.0 501.5,739.8 501.8,740.8 502.0,741.9 502.1,742.9 502.3,744.0 502.5,745.1 502.7,746.1 502.9,747.2 503.0,748.2 503.2,749.3 503.4,750.4 503.6,751.4 503.8,752.5 503.9,753.5 504.1,754.6 504.3,755.7 504.5,756.7 504.6,757.8 504.8,758.8 505.0,759.9 505.2,761.0 505.4,762.0 505.5,763.1 505.7,764.1 505.9,765.2 506.1,766.3 506.3,767.3 506.4,768.4 506.6,769.4 506.8,770.5 507.0,771.6 507.1,772.6 507.3,773.7 507.5,774.7 507.7,775.8 507.9,776.9 508.0,777.9 508.2,779.0 508.4,780.0 508.6,781.1 508.8,782.2 508.9,783.2 509.1,784.3 509.3,785.3 509.5,786.4 509.7,787.5 509.8,788.5 509.9,789.6 508.5,790.6 515.4,805.0" fill="#e07b00" fill-opacity="0.2"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="482.4,805.0 480.9,801.8"/>
 <circle cx="480.9" cy="801.8" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="505.9,805.0 501.9,796.5"/>
 <circle cx="501.9" cy="796.5" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="553.0,805.0 494.8,683.6"/>
 <circle cx="494.8" cy="683.6" r="2.8" fill="#ffa500"/>
+<polyline clip-path="url(#c0)" fill="none" stroke="#ffa500" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9" points="576.5,805.0 478.7,600.9"/>
+<circle cx="478.7" cy="600.9" r="2.8" fill="#ffa500"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="425.9,805.0 377.0,221.9"/>
 <polyline clip-path="url(#c0)" fill="none" stroke="#0000ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" points="52.0,221.9 600.0,221.9"/>
 <circle cx="377.0" cy="221.9" r="3.6" fill="#fff" stroke="#0000ff" stroke-width="1.8"/>
@@ -70,6 +72,7 @@
 <text x="524.3" y="840" text-anchor="middle" font-size="12" font-weight="800" fill="#e07b00">64</text>
 <text x="482.4" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">55</text>
 <text x="553.0" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">70</text>
+<text x="576.5" y="840" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d08a00">75</text>
 <path d="M600 221.9L605 221.9" stroke="#0000ff" stroke-width="1.2"/>
 <rect x="605" y="214.4" width="61.2" height="15" rx="3.5" fill="#0000ff"/>
 <text x="635.6" y="225.7" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CB 11.4k</text>
