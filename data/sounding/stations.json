@@ -12,18 +12,18 @@
   "name": "Vandenberg",
   "lat": 34.75,
   "lon": -120.57,
-  "obs": "2026-12-28T12:00Z",
+  "obs": "2026-12-28T00:00Z",
   "file": "stations/VBG_latest.txt",
-  "levels": 96,
+  "levels": 125,
   "v": 2
  },
  "VEF": {
   "name": "Las Vegas",
   "lat": 36.05,
   "lon": -115.18,
-  "obs": "2026-12-28T12:00Z",
+  "obs": "2026-12-29T12:00Z",
   "file": "stations/VEF_latest.txt",
-  "levels": 6521,
+  "levels": 6426,
   "v": 2
  },
  "EDW": {
