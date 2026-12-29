@@ -256,6 +256,21 @@ function panel2SVG(data, di = 0) {
     }
   }
   o.push(...gl);
+  // the site's flying window and glass-off (site cards), as on the classic chart: dashed outlines over their hours;
+  // on short winter days they run into each other, then one outline covers both
+  {
+    const span = (w) => (w && w.length === 2 ? [w[0], w[1] + 1] : null);   // [10, 12] = 10:00-13:00
+    const fw = span(data.win), gw = span(data.gwin);
+    const wins = fw && gw && gw[0] <= fw[1] ? [[Math.min(fw[0], gw[0]), Math.max(fw[1], gw[1]), 'flying window → glass-off', '#c26a24']]
+      : [fw && [...fw, 'flying window', '#c26a24'], gw && [...gw, 'glass-off', '#7c5cc4']].filter(Boolean);
+    wins.forEach(([t0, t1, lab, col]) => {
+      const ks = hrs.map((h, k) => (h >= t0 && h < t1 ? k : -1)).filter((k) => k >= 0);
+      if (!ks.length) return;
+      const x0 = X(ks[0]), x1 = X(ks[ks.length - 1]) + cw;
+      o.push(`<rect x="${f(x0)}" y="${f(yG)}" width="${f(x1 - x0)}" height="${f(gh)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="2 4" rx="3" opacity=".8"/>`);
+      o.push(`<text x="${f((x0 + x1) / 2)}" y="${f(yG + 13 * fs)}" text-anchor="middle" font-size="${f(11.5 * fs)}" font-weight="600" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${lab}</text>`);
+    });
+  }
   // site heights
   for (const m of marks) {
     if (m.ft < zmin || m.ft > zmax) continue;
