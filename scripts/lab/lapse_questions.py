@@ -3,8 +3,10 @@
    Over all heights it hides (r 0.0) because inland stations are also higher (r 0.81) and height lowers the correction.
 2. Summer spread: inversions > 1 C below 1,800 m in 92-95 % of midday SAN climbs Jun-Aug (16-27 % Dec-Jan); easterly at 4-7k ft
    only 10-25 % (Nov-Jan 45-57 %). Low stations' summer corrections rest on the few climbs without an inversion.
-3. Midday lapse 700-5,600 ft against SAN aircraft, 350 days: stations r 0.85, typical spread 0.74; HRRR r 0.96, 0.45. NOT a fair forecast
-   test: this HRRR profile is the hourly analysis, which already takes in aircraft data. 4. Big disagreement flags a bad HRRR day only weakly.
+3. Midday lapse 700-5,600 ft against SAN aircraft, 350 days (daily means, HRRR at LB): stations r 0.85, typical spread 0.74; HRRR r 0.98, 0.34.
+   NOT a fair forecast test: this HRRR profile is the hourly analysis, which already takes in aircraft data.
+4. A big disagreement says nothing about a bad HRRR day: it is the stations that are off (HRRR closer on 97 % of the most different days).
+   Corrected Dec 28: the first version read the archive's local hours as UTC (r 0.96, 0.45, "flags weakly").
 """
 import json,glob,gzip,math,os,numpy as np
 from collections import defaultdict
@@ -64,7 +66,7 @@ for f in sorted(glob.glob("hist/hrrr/2026/*.json.gz")):
     for site in("torrey","lb"):
         H=d["data"][d["points"].index(site)]["hourly"]
         for i,t in enumerate(H["time"]):
-            lt=pac(datetime.fromisoformat(t))
+            lt=datetime.fromisoformat(t)   # the HRRR archive is in local time already
             if not 11<=lt.hour<=15: continue
             L=[(H[f"geopotential_height_{p}hPa"][i],H[f"temperature_{p}hPa"][i]) for p in(1000,975,950,925,900,875,850,800,700)]
             L=[(a,b) for a,b in L if a is not None and b is not None]
