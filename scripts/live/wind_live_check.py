@@ -18,7 +18,7 @@ def one(s):
             age = lambda p: round((datetime.now(timezone.utc) - datetime.fromisoformat(p["timestamp"])).total_seconds() / 60)
             step = age(P[-1]) - age(P[0])
             mph = lambda p, k: None if (p.get(k) or {}).get("value") is None else round(p[k]["value"] * .621371)
-            print("RAW", s, " ".join(f"{p['timestamp'][11:16]}={mph(p, 'windSpeed')}g{mph(p, 'windGust')}" for p in P))
+            print("RAW (UTC)", s, " ".join(f"{p['timestamp'][11:16]}={mph(p, 'windSpeed')}g{mph(p, 'windGust')}" for p in P))
             return s, "ok" if W else "no wind", age(W[0]) if W else None, round(step / max(1, len(P) - 1)), len(W), sum((p.get("windGust") or {}).get("value") is not None for p in P)
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__} {str(e)[:50]}"; time.sleep(3)
