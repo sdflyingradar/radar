@@ -626,3 +626,11 @@ class TestRainChip(unittest.TestCase):
         self.assertEqual(got(bf.tag_rain(fc(0.1, ["rain from 2pm"]), R)), ["rain from 4pm"])      # replaced, not doubled
         self.assertEqual(got(bf.tag_rain(fc(0.5, ["rain from 2pm"]), R)), [])                     # has its own rain chip
         self.assertEqual(got(bf.tag_rain(fc(0.1, ["rain from 2pm"]), [])), [])
+
+
+class TestScatteredRain(unittest.TestCase):
+    def test_floor(self):
+        self.assertAlmostEqual(bf.rain_last(4.0, 1.0), 3.0)      # room enough: the full points
+        self.assertAlmostEqual(bf.rain_last(2.1, 1.0), 1.6)      # stops at Marginal
+        self.assertAlmostEqual(bf.rain_last(1.6, 0.5), 1.6)
+        self.assertAlmostEqual(bf.rain_last(1.2, 0.5), 1.2)      # red for other reasons stays red, rain adds nothing

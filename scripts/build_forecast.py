@@ -92,6 +92,7 @@ SHOWER_MM = 0.5                             # a run with less than this in the f
 # cloud costs by the sunshine lost in the flying window, at most 1: thermals still work under thin or broken
 # cloud; it is the rain that kills a day
 SUN_STEP = [(0.6, 1.0), (0.45, 0.7), (0.3, 0.5), (0.2, 0.3)]
+SCATTERED_P, RAIN_FLOOR = 0.45, 1.6         # scattered showers (under 45% of the runs, no real rain) don't make a day red by themselves
 WEATHER_MAX_STEP = 2.5                      # rain and cloud together never cost more than this
 CROSS_FREE_MPH, CROSS_FULL_MPH = 3.5, 6.0   # a cross wind that shows as 3 mph or less costs nothing
 
@@ -2476,6 +2477,12 @@ def weather_steps(rating, shower_p, nws_rain, cloud, rain_ok=False, ridge=False,
     return max(1.0, rating - min(step + cstep, WEATHER_MAX_STEP)), cstep
 
 
+def rain_last(rating, step):
+    """Scattered showers, taken off after every other deduction: down to Marginal (RAIN_FLOOR) at most. A day the other
+    rules already have below that stays where it is."""
+    return max(min(rating, RAIN_FLOOR), rating - step)
+
+
 def cloud_mix(site, cdata, dstr, hrs=None):
     """Mid/high cover and sun lost at a site and day (in the hours hrs = [first, last] when given), weighted like
     the cloud pill (None without data)."""
@@ -2682,7 +2689,7 @@ def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, 
             wet_by = {k: v.get("wet_f", 0.0) for k, v in D.items()}
             wet_f = blend(wet_by) if wet_by else (median([a.get("wet_f", 0.0) for a in cell["ens"]]) if cell["ens"] else 0.0)
             wet = wet_f >= WET_FRAC[0]                   # a wet day: rock bottom
-            cstep, cl = 0.0, None
+            cstep, cl, rain_due = 0.0, None, 0.0
             # ridge soaring shrugs off showers and cloud (land when a cell comes), but a thermal day at a ridge site
             # needs sun and dry air like anywhere else (set before the rain check: the ridge rules below read it)
             ridge_site = s.get("kind") == "ridge" or s.get("style") == "ridge"
@@ -2698,13 +2705,19 @@ def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, 
                 wins = [tuple(a["win"]) for a in D.values() if a.get("win")]
                 cl = cloud_mix(psite, cdata, dstr, max(set(wins), key=wins.count) if wins else s.get("window"))
                 r0 = rating
-                rating, cstep = weather_steps(rating, shower_p, dstr in nws_days, cl,
+                dry_ok = s.get("rain") == "true" and not thermal_day
+                scattered = (shower_p < SCATTERED_P and heavy_p < REAL_RAIN_P and wet_f < WET_FRAC[1]
+                             and not dry_ok and not (ridge_site and not thermal_day))
+                if scattered:                            # its points come off last (rain_last, before the caps)
+                    rain_due = 5.0 - weather_steps(5.0, shower_p, dstr in nws_days, None)[0]
+                p_, n_ = (0.0, False) if scattered else (shower_p, dstr in nws_days)
+                rating, cstep = weather_steps(rating, p_, n_, cl,
                                               rain_ok=s.get("rain") == "true" and not thermal_day,
                                               ridge=ridge_site and not thermal_day, heavy_p=heavy_p)
                 # split the drop that really happened (it stops at 1) between rain and cloud, in proportion
                 drop = r0 - rating
                 if drop >= 0.05:
-                    planned_rain = max(0.0, min(WEATHER_MAX_STEP, (r0 - weather_steps(r0, shower_p, dstr in nws_days, None,
+                    planned_rain = max(0.0, min(WEATHER_MAX_STEP, (r0 - weather_steps(r0, p_, n_, None,
                                                                                      rain_ok=s.get("rain") == "true" and not thermal_day,
                                                                                      ridge=ridge_site and not thermal_day, heavy_p=heavy_p)[0])))
                     planned = planned_rain + cstep
@@ -2868,6 +2881,9 @@ def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, 
                     rating += got[0]; adj[:] = got[1]
             if (s["id"], dstr) in LATE_CAP:
                 caps.append((EAST_MAX if (s["id"], dstr) in LATE_ONE else LATE_MAX, "windy or offshore earlier: site fly at most"))
+            if rain_due > 0:
+                r0 = rating; rating = rain_last(rating, min(rain_due, WEATHER_MAX_STEP - cstep))
+                note_adj("chance of rain" + (" + NWS" if dstr in nws_days else ""), r0)
             # the caps come last, after every deduction, so "2 at most" really means 2 (lowest cap first)
             for cap_v, cap_l in sorted(caps, key=lambda c: c[0]):
                 if rating > cap_v:
