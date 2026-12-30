@@ -256,13 +256,13 @@ function panel2SVG(data, di = 0) {
     }
   }
   o.push(...gl);
-  // the site's flying window and glass-off (site cards), as on the classic chart: dashed outlines over their hours;
+  // the site's best window and glass-off (site cards), as on the classic chart: dashed outlines over their hours;
   // on short winter days they run into each other, then one outline covers both
   {
     const span = (w) => (w && w.length === 2 ? [w[0], w[1] + 1] : null);   // [10, 12] = 10:00-13:00
     const fw = span(data.win), gw = span(data.gwin);
-    const wins = fw && gw && gw[0] <= fw[1] ? [[Math.min(fw[0], gw[0]), Math.max(fw[1], gw[1]), 'flying window → glass-off', '#c26a24']]
-      : [fw && [...fw, 'flying window', '#c26a24'], gw && [...gw, 'glass-off', '#7c5cc4']].filter(Boolean);
+    const wins = fw && gw && gw[0] <= fw[1] ? [[Math.min(fw[0], gw[0]), Math.max(fw[1], gw[1]), 'best window → glass-off', '#c26a24']]
+      : [fw && [...fw, 'best window', '#c26a24'], gw && [...gw, 'glass-off', '#7c5cc4']].filter(Boolean);
     wins.forEach(([t0, t1, lab, col]) => {
       const ks = hrs.map((h, k) => (h >= t0 && h < t1 ? k : -1)).filter((k) => k >= 0);
       if (!ks.length) return;

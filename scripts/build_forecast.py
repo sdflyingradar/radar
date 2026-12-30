@@ -1430,6 +1430,40 @@ def region_climb(site_id, date_s, hour):
     return _REGION_HR.get((rid, date_s, int(hour))) if rid else None
 
 
+RAIN_DRAWN_MM = 0.2      # an hour with this much rain gets a rain symbol in the SkyGram (p2weather in panel2.js)
+RAIN_CHART_H = (8, 19)   # the hours the chart on a site card shows
+
+
+def rain_from(hours, win):
+    """The hour the rain starts that the SkyGram draws after the flying window (None: dry after it). Rain that already
+    runs at the end of the window counts from where it began, but not from before the window."""
+    wet = {int(h) for h, x in (hours or {}).items()
+           if (x.get("rain_mm") or 0) >= RAIN_DRAWN_MM and RAIN_CHART_H[0] <= int(h) <= RAIN_CHART_H[1]}
+    after = sorted(h for h in wet if h > win[1])
+    if not after:
+        return None
+    h = after[0]
+    while h - 1 in wet and h - 1 >= win[0]:
+        h -= 1
+    return h
+
+
+def tag_rain(result, regions):
+    """The "rain from 4pm" warning (no points): only when the site's SkyGram shows rain after its flying window, so chip and
+    chart always agree. Run again by build_region.py once the new SkyGram is there. Not next to a chance-of-rain chip."""
+    by = {r["id"]: {d["date"]: d.get("hours") for d in r.get("days") or []} for r in regions or []}
+    for d in result.get("days") or []:
+        for sid, c in (d.get("sites") or {}).items():
+            tags = [t for t in c.get("tags") or [] if not re.match(r"rain (later|from )", t)]
+            win = c.get("win") or []
+            if len(win) == 2 and (c.get("rain_p") or 0) < 0.3:
+                h = rain_from(by.get({"torrey": "coast"}.get(sid, SITE_REGION.get(sid)), {}).get(d["date"]), win)
+                if h is not None:
+                    tags.append("rain from " + ("noon" if h == 12 else fmt_h(h)))
+            c["tags"] = tags
+    return result
+
+
 def region_pm_climb(site_id, date_s):
     """Strongest climb in the site's region chart between noon and 3 pm on that date (None when not there)."""
     v = [c for c in (region_climb(site_id, date_s, h) for h in (12, 13, 14)) if c is not None]
@@ -2644,9 +2678,6 @@ def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, 
             fly_pr = lambda a: a["pr_sw"] if a.get("pr_sw") is not None else a.get("pr_fly", a["pr"])
             shower_p = sum(1 for a in runs_all if fly_pr(a) >= SHOWER_MM) / len(runs_all)
             heavy_p = sum(1 for a in runs_all if fly_pr(a) >= REAL_RAIN_MM) / len(runs_all)
-            # rain after the window (a late front): a warning, no points
-            later_p = sum(1 for a in runs_all if (a.get("pr_after") or 0) >= SHOWER_MM) / len(runs_all)
-            rain_later = (later_p >= NWS_MIN_P or dstr in nws_days) and shower_p < NWS_MIN_P
             # the rating only counts rain that lasts through the flying window, weighted like the rating
             wet_by = {k: v.get("wet_f", 0.0) for k, v in D.items()}
             wet_f = blend(wet_by) if wet_by else (median([a.get("wet_f", 0.0) for a in cell["ens"]]) if cell["ens"] else 0.0)
@@ -2900,8 +2931,6 @@ def _build(sites, det, ens, nws, log, sample=False, sources=None, parents=None, 
                 tags.append("from " + ("noon" if win_[0] == 12 else fmt_h(win_[0])))
             if grad_warn:
                 tags.append(grad_warn)
-            if rain_later:
-                tags.append("rain later")
             # a warning only (no points): on days without HRRR, when the models that share the say split (one sees
             # a flyable day, another a no-go), the card says so. (On HRRR days the globals' coarse winds run
             # strong at most sites, so their no-gos there aren't shown.)
@@ -3856,6 +3885,10 @@ def main(argv=None):
                 archive_raw(raw, Path(ap_).stem, ROOT / "data" / "archive" / "raw")
         except Exception as e:  # noqa: BLE001 - the raw copy must never cost a forecast
             log.append(f"raw inputs: archive failed ({e})")
+    try:        # with the SkyGram on hand; build_region.py does it again with the new one
+        tag_rain(result, json.loads((ROOT / "data" / "region" / "regions.json").read_text()).get("regions"))
+    except Exception as e:  # noqa: BLE001
+        log.append(f"rain chip: failed ({e})")
     Path(args.out).write_text(json.dumps(result, separators=(",", ":")))
     if not args.sample and GRAD.get("models"):
         # the LAX-DAG chart on the sounding page: observed (past 3 days) and each model's corrected forecast, hourly UTC

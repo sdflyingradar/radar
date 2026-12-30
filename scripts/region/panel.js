@@ -147,13 +147,13 @@ function panelSVG(data, di = 0) {
       o.push(`<text x="${f(X(k) + cw / 2)}" y="${y + rh / 2 + 4.5}" text-anchor="middle" font-size="12.5" fill="${v >= 4 ? '#fff' : INK}">${v.toFixed(1)}</text>`);
     });
   });
-  // the site's flying window and glass-off (radar card): dashed outlines behind the grid; on short winter days
+  // the site's best window and glass-off (radar card): dashed outlines behind the grid; on short winter days
   // they run into each other, then one outline covers both
   const span = w => (w && w.length === 2 ? [w[0], w[1] + 1] : null);   // [10, 12] = 10:00-13:00
   let wins = [];
   const fw = span(data.win), gw = span(data.gwin);
-  if (fw && gw && gw[0] <= fw[1]) wins = [[Math.min(fw[0], gw[0]), Math.max(fw[1], gw[1]), 'flying window → glass-off', '#c26a24']];
-  else wins = [fw && [fw[0], fw[1], 'flying window', '#c26a24'], gw && [gw[0], gw[1], 'glass-off', '#7c5cc4']].filter(Boolean);
+  if (fw && gw && gw[0] <= fw[1]) wins = [[Math.min(fw[0], gw[0]), Math.max(fw[1], gw[1]), 'best window → glass-off', '#c26a24']];
+  else wins = [fw && [fw[0], fw[1], 'best window', '#c26a24'], gw && [gw[0], gw[1], 'glass-off', '#7c5cc4']].filter(Boolean);
   wins.forEach(([t0, t1, lab, col]) => {
     const ks = cols.map((c, k) => (c.t >= t0 && c.t < t1 ? k : -1)).filter(k => k >= 0);
     if (!ks.length) return;

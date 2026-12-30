@@ -864,6 +864,14 @@ def main():
     with open(os.path.join(OUT, "regions.json"), "w") as f:
         print(f"Open-Meteo: about {OM_USED[0]:.0f} weighted calls for the SkyGram")
         json.dump({"generated": gen, "om_calls": round(OM_USED[0]), "models": models_used, "source": "https://open-meteo.com", "regions": regs}, f, separators=(",", ":"))
+    try:        # the radar's "rain from 4pm" chips, from the SkyGram just made
+        fp = os.path.join(OUT, "..", "forecast.json")
+        with open(fp) as fh:
+            fc = BF.tag_rain(json.load(fh), regs)
+        with open(fp, "w") as fh:
+            json.dump(fc, fh, separators=(",", ":"))
+    except Exception as e:  # noqa: BLE001
+        print(f"rain chips: left as they were ({e})")
     return 0
 
 

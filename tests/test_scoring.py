@@ -606,3 +606,23 @@ class OffshoreNoGo(unittest.TestCase):
     def test_blossom_read_at_launch(self):
         site = self._site("blossom")
         self.assertEqual(site["model_ground_ft"], site["launch_ft"])     # top landing: models asked for launch height
+
+
+class TestRainChip(unittest.TestCase):
+    def test_from(self):
+        H = lambda *wet: {str(h): {"rain_mm": 0.4 if h in wet else 0.0} for h in range(6, 21)}
+        self.assertEqual(bf.rain_from(H(16, 17), [11, 13]), 16)
+        self.assertEqual(bf.rain_from(H(13, 14, 15), [11, 13]), 13)       # already running at the end of the window
+        self.assertIsNone(bf.rain_from(H(8, 9, 10), [11, 13]))            # rain before the window is not "later"
+        self.assertIsNone(bf.rain_from(H(20), [11, 13]))                  # after the chart ends
+        self.assertIsNone(bf.rain_from(None, [11, 13]))
+
+    def test_tag(self):
+        H = {str(h): {"rain_mm": 0.4 if h >= 16 else 0.0} for h in range(8, 20)}
+        R = [{"id": "north", "days": [{"date": "d", "hours": H}]}]
+        fc = lambda p, tags: {"days": [{"date": "d", "sites": {"lb": {"win": [11, 13], "rain_p": p, "tags": tags}}}]}
+        got = lambda x: x["days"][0]["sites"]["lb"]["tags"]
+        self.assertEqual(got(bf.tag_rain(fc(0.1, ["windy", "rain later"]), R)), ["windy", "rain from 4pm"])
+        self.assertEqual(got(bf.tag_rain(fc(0.1, ["rain from 2pm"]), R)), ["rain from 4pm"])      # replaced, not doubled
+        self.assertEqual(got(bf.tag_rain(fc(0.5, ["rain from 2pm"]), R)), [])                     # has its own rain chip
+        self.assertEqual(got(bf.tag_rain(fc(0.1, ["rain from 2pm"]), [])), [])

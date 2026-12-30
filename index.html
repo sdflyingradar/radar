@@ -621,7 +621,7 @@ header.top { position: relative; }
 .disclaimer h2 { font-size: .82rem; font-weight: 700; margin: 0; color: #2b1d14; }
 .disclaimer p { margin: 0; }
 
-/* site card: mini hour strip, 9 am to 6 pm, the flying window outlined */
+/* site card: mini hour strip, 9 am to 6 pm, the best window outlined */
 .srow .mstrip { grid-column: 1 / -1; display: flex; align-items: center; gap: 5px; max-width: 300px; margin-top: 2px; }
 .srow .mstrip b { font-size: .55rem; font-weight: 600; color: var(--muted); line-height: 1; flex: 0 0 auto; }
 .srow .mstrip .mcells { flex: 1 1 auto; display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
@@ -1075,8 +1075,8 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Site details" hidden></div>
 <script id="seed" type="application/json"></script>
-<script src="scripts/region/panel.js?v=202611221133"></script>
-<script src="scripts/region/panel2.js?v=202612291450"></script>
+<script src="scripts/region/panel.js?v=202612292045"></script>
+<script src="scripts/region/panel2.js?v=202612292045"></script>
 <script>
 (() => {
 "use strict";
@@ -1572,7 +1572,7 @@ function sitePills(c, full) {   // full: the opened site shows every warning, no
   /* windy early, calmer later: the hour the rated window starts */
   (c.tags || []).filter((t) => /^from (\d|noon)/.test(t)).forEach((t) => out.push(`<span class="rx">${ico("windy")}${esc(t)}</span>`));
   /* a strong offshore gradient whose east wind doesn't reach the site: a warning, no points */
-  (c.tags || []).filter((t) => t === "rain later").forEach(() => out.push(`<span class="rx" title="rain is expected after the flying window (no points off)">${ico("rain")}rain later</span>`));
+  (c.tags || []).filter((t) => /^rain from /.test(t)).forEach((t) => out.push(`<span class="rx" title="the SkyGram shows rain after the best window (no points off)">${ico("rain")}${esc(t)}</span>`));
   (c.tags || []).filter((t) => /^offshore gradient/.test(t)).forEach((t) => out.push(`<span class="rx" title="${esc(t)}: offshore flow, not reaching the site (no points off)">${ico("warn")}offshore gradient</span>`));
   (c.tags || []).filter((t) => /^models split/.test(t)).forEach((t) => out.push(`<span class="rx" title="${esc(t)} (no points off)">${ico("warn")}models disagree</span>`));
   (c.tags || []).filter((t) => t === "soaring").forEach(() => out.push(`<span class="rx">${ico("soar")}soaring</span>`));
@@ -1800,7 +1800,7 @@ function detail(d, s, inline) {
       const g = w[2] != null && w[2] > w[1] ? w[2] : null;
       const cls = w[1] >= 20 || (g || 0) >= 20 ? " hi" : w[1] < 4 ? " lo" : "";
       return `<span class="hw${cls}" title="${w[1]}${g ? "g" + g : ""} mph${w[3] ? ` · average of ${w[3]} model${w[3] > 1 ? "s" : ""}` : ""}">${w[0] != null ? `<i style="transform:rotate(${(w[0] + 180) % 360}deg)"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 0.5 L9.2 11 L5 8.4 L0.8 11 Z"/></svg></i>` : "<i></i>"}<b>${w[1]}<small>${g ? `g${g}` : ""}</small></b></span>`;
-    }).join("") : ""}${[[win, "wbr", "flying window: the 3 hours with the best height of lift, then thermal strength"], [c.gwin || [], "wbr glass", "glass-off: still working in the last 3 hours before sunset"]].map(([w, cl, tt]) => w.length === 2 && w[1] - w[0] < 7 ? `<span class="${cl}" title="${tt}" style="grid-column:${Math.max(1, w[0] - 8)} / ${Math.min(11, w[1] - 7)}"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M1 1 Q1 5 8 5 L44 5 Q50 5 50 9.5 Q50 5 56 5 L92 5 Q99 5 99 1"/></svg></span>` : "").join("")}${Array.from({ length: 10 }, (_, k) => 9 + k).map((h) => `<span class="hl">${h === 9 ? "9 am" : h === 18 ? "6 pm" : h > 12 ? h - 12 : h}</span>`).join("")}</div>` : "";
+    }).join("") : ""}${[[win, "wbr", "best window: the 3 hours with the best height of lift, then thermal strength"], [c.gwin || [], "wbr glass", "glass-off: still working in the last 3 hours before sunset"]].map(([w, cl, tt]) => w.length === 2 && w[1] - w[0] < 7 ? `<span class="${cl}" title="${tt}" style="grid-column:${Math.max(1, w[0] - 8)} / ${Math.min(11, w[1] - 7)}"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M1 1 Q1 5 8 5 L44 5 Q50 5 50 9.5 Q50 5 56 5 L92 5 Q99 5 99 1"/></svg></span>` : "").join("")}${Array.from({ length: 10 }, (_, k) => 9 + k).map((h) => `<span class="hl">${h === 9 ? "9 am" : h === 18 ? "6 pm" : h > 12 ? h - 12 : h}</span>`).join("")}</div>` : "";
   const barRow = (k, x, v, sub0, xs, sub = String(sub0 || "").replace(/\s*·?\s*best 4 readings over \d+ points/, "").replace(/^\s*·\s*/, "")) => `<div class="factor">
       <span class="fk">${esc(k)}</span>
       <span class="fbar">${(xs || [x]).map((q) => `<i style="width:${Math.max(3, Math.round(q * 100))}%;background:${barCol(q)}${xs && xs.length > 1 ? ";opacity:.55" : ""}"></i>`).join("")}</span>
