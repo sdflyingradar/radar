@@ -1,10 +1,10 @@
 {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "label": "today",
-  "median_f": 61.7,
-  "p10_f": 59.7,
-  "p90_f": 63.3,
-  "hrrr_f": 61.1,
+  "median_f": 60.1,
+  "p10_f": 57.8,
+  "p90_f": 62.0,
+  "hrrr_f": 60.3,
   "members": 122,
   "models": [
     "GFS ens (31)",
@@ -15,5 +15,5 @@
   "lon": -120.57,
   "window": "10:00-17:00 local",
   "source": "https://open-meteo.com/en/docs/ensemble-api",
-  "fetched": "2026-12-31T07:57Z"
+  "fetched": "2026-12-31T13:51Z"
 }
