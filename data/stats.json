@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T07:20Z",
+ "generated": "2026-12-31T14:22Z",
  "week": {
   "visits": 632,
   "events": 502
@@ -9,10 +9,6 @@
   "events": 2771
  },
  "daily": [
-  {
-   "day": "2026-12-01",
-   "n": 32
-  },
   {
    "day": "2026-12-02",
    "n": 135
@@ -128,10 +124,14 @@
   {
    "day": "2026-12-30",
    "n": 64
+  },
+  {
+   "day": "2026-12-31",
+   "n": 0
   }
  ],
  "today": {
-  "visits": 64
+  "visits": 0
  },
  "pages": [
   {
@@ -670,7 +670,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3068
+   "count": 3079
   },
   {
    "name": "Tablet",
@@ -678,7 +678,7 @@
   },
   {
    "name": "Computer",
-   "count": 386
+   "count": 387
   },
   {
    "name": "Large computer screen",
@@ -688,15 +688,15 @@
  "systems": [
   {
    "name": "iOS",
-   "count": 1855
+   "count": 1862
   },
   {
    "name": "Android",
-   "count": 1214
+   "count": 1218
   },
   {
    "name": "macOS",
-   "count": 440
+   "count": 441
   },
   {
    "name": "Windows",
@@ -710,7 +710,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3582
+   "count": 3594
   },
   {
    "name": "Croatia",
