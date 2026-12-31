@@ -23,7 +23,7 @@ jobs:
           sparse-checkout: |
             data/forecast.json
             data/region/regions.json
-            data/sounding/nkx_latest.json
+            data/sounding/checked.json
           sparse-checkout-cone-mode: false
       - name: Start missing runs
         env:
@@ -44,7 +44,8 @@ jobs:
           jobs = [("forecast.yml", "data/forecast.json", RADAR, LA, NIGHT),
                   # the SkyGram is built by the forecast update; region.yml (on its own) only when that step failed
                   ("region.yml", "data/region/regions.json", RADAR, LA, NIGHT),
-                  ("sounding.yml", "data/sounding/nkx_latest.json", [(13, 5), (1, 5)], UTC, None)]
+                  # 4 looks a day whether or not a balloon was found: :45 for the new flight, :05 for one posted late
+                  ("sounding.yml", "data/sounding/checked.json", [(13, 5), (13, 45), (1, 5), (1, 45)], UTC, None)]
           def gen(path):
               try:
                   j = json.load(open(path))

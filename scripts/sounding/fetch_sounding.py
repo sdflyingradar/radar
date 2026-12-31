@@ -150,6 +150,16 @@ def fetch_surface_forecast(lat=LAT, lon=LON, fname="surface_forecast.json", stn=
     now = dt.datetime.now(ZoneInfo(TZ))
     day = flight_day(stn) or (now.date() if now.hour < 14 else now.date() + dt.timedelta(days=1))
     d = day.isoformat()
+    # a past day's high no longer changes: fetch it once, and not at all beyond the 7 past days the source serves
+    if day < now.date():
+        try:
+            with open(os.path.join(OUT, fname)) as f:
+                have = json.load(f).get("day") == d
+        except Exception:  # noqa: BLE001
+            have = False
+        if have or (now.date() - day).days > 7:
+            print(f"forecast {stn}: old balloon ({d}), nothing to fetch")
+            return 0
     members, models, hrrr = [], [], None
     for name, ids in ENS.items():
         for mid in ids:
@@ -197,6 +207,9 @@ def fetch_surface_forecast(lat=LAT, lon=LON, fname="surface_forecast.json", stn=
 
 if __name__ == "__main__":
     rc = main()
+    # when we last looked, found or not: the watchdog reads this, so a balloon that never flew isn't retried all day
+    with open(os.path.join(OUT, "checked.json"), "w") as f:
+        json.dump({"fetched": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}, f)
     try:
         fetch_surface_forecast()
         for la, lo, fn, st in ((34.90, -117.92, "surface_forecast_edw.json", "edw"), (34.75, -120.57, "surface_forecast_vbg.json", "vbg"),
