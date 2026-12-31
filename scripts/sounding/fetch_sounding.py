@@ -205,19 +205,24 @@ def fetch_surface_forecast(lat=LAT, lon=LON, fname="surface_forecast.json", stn=
     return 0
 
 
+def highs():
+    """The forecast high for the day of each balloon shown. Runs after the new balloons are in and rendered
+    (flight_day reads the rendered title), else a new flight would get the previous flight's day."""
+    for la, lo, fn, st in ((LAT, LON, "surface_forecast.json", "nkx"),
+                           (34.90, -117.92, "surface_forecast_edw.json", "edw"), (34.75, -120.57, "surface_forecast_vbg.json", "vbg"),
+                           (32.87, -114.33, "surface_forecast_yum.json", "yum"), (36.05, -115.18, "surface_forecast_vef.json", "vef")):
+        try:
+            fetch_surface_forecast(la, lo, fn, st)
+        except Exception as e:  # noqa: BLE001  (the forecast is optional)
+            print(fn, "failed:", e)
+
+
 if __name__ == "__main__":
+    if "--highs" in sys.argv:
+        highs()
+        sys.exit(0)
     rc = main()
     # when we last looked, found or not: the watchdog reads this, so a balloon that never flew isn't retried all day
     with open(os.path.join(OUT, "checked.json"), "w") as f:
         json.dump({"fetched": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}, f)
-    try:
-        fetch_surface_forecast()
-        for la, lo, fn, st in ((34.90, -117.92, "surface_forecast_edw.json", "edw"), (34.75, -120.57, "surface_forecast_vbg.json", "vbg"),
-                               (32.87, -114.33, "surface_forecast_yum.json", "yum"), (36.05, -115.18, "surface_forecast_vef.json", "vef")):
-            try:
-                fetch_surface_forecast(la, lo, fn, st)      # the other balloon pages
-            except Exception as e:  # noqa: BLE001
-                print(fn, "failed:", e)
-    except Exception as e:  # noqa: BLE001  (forecast is optional)
-        print("forecast failed:", e)
     sys.exit(rc)

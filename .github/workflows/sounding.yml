@@ -35,6 +35,9 @@ jobs:
         run: python -u scripts/sounding/archive_index.py
       - name: Render plot
         run: node scripts/sounding/render_sounding.js
+      - name: Forecast high for each balloon's own day, then draw it in
+        continue-on-error: true
+        run: python -u scripts/sounding/fetch_sounding.py --highs && node scripts/sounding/render_sounding.js
       - name: Commit data
         run: |
           git config user.name "forecast-bot"
