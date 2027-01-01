@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T11:50Z",
+ "generated": "2027-01-01T14:22Z",
  "week": {
   "visits": 565,
   "events": 444
@@ -671,62 +671,7 @@
    "count": 7
   }
  ],
- "sizes": [
-  {
-   "name": "Phone",
-   "count": 3062
-  },
-  {
-   "name": "Tablet",
-   "count": 40
-  },
-  {
-   "name": "Computer",
-   "count": 368
-  },
-  {
-   "name": "Large computer screen",
-   "count": 156
-  }
- ],
- "systems": [
-  {
-   "name": "iOS",
-   "count": 1849
-  },
-  {
-   "name": "Android",
-   "count": 1214
-  },
-  {
-   "name": "macOS",
-   "count": 423
-  },
-  {
-   "name": "Windows",
-   "count": 135
-  },
-  {
-   "name": "Linux",
-   "count": 5
-  }
- ],
- "locations": [
-  {
-   "name": "United States",
-   "count": 3578
-  },
-  {
-   "name": "Croatia",
-   "count": 25
-  },
-  {
-   "name": "New Zealand",
-   "count": 14
-  },
-  {
-   "name": "Mexico",
-   "count": 9
-  }
- ]
+ "sizes": [],
+ "systems": [],
+ "locations": []
 }
