@@ -1,12 +1,12 @@
 {
- "generated": "2027-01-01T20:29Z",
+ "generated": "2027-01-01T22:10Z",
  "week": {
-  "visits": 596,
-  "events": 469
+  "visits": 599,
+  "events": 471
  },
  "month": {
-  "visits": 3490,
-  "events": 2754
+  "visits": 3493,
+  "events": 2756
  },
  "daily": [
   {
@@ -127,17 +127,17 @@
   },
   {
    "day": "2027-01-01",
-   "n": 34
+   "n": 37
   }
  ],
  "today": {
-  "visits": 34
+  "visits": 37
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 673,
+   "count": 674,
    "event": true,
    "days": {
     "2026-12-02": 11,
@@ -170,7 +170,7 @@
     "2026-12-29": 15,
     "2026-12-30": 13,
     "2026-12-31": 11,
-    "2027-01-01": 7
+    "2027-01-01": 8
    }
   },
   {
@@ -215,7 +215,7 @@
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 469,
+   "count": 470,
    "event": false,
    "days": {
     "2026-12-02": 9,
@@ -248,7 +248,7 @@
     "2026-12-29": 10,
     "2026-12-30": 7,
     "2026-12-31": 7,
-    "2027-01-01": 3
+    "2027-01-01": 4
    }
   },
   {
@@ -293,7 +293,7 @@
   {
    "path": "app-open",
    "title": "Opened from home screen",
-   "count": 325,
+   "count": 326,
    "event": true,
    "days": {
     "2026-12-02": 5,
@@ -326,7 +326,7 @@
     "2026-12-29": 8,
     "2026-12-30": 9,
     "2026-12-31": 6,
-    "2027-01-01": 4
+    "2027-01-01": 5
    }
   },
   {
@@ -646,7 +646,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3325
+   "count": 3328
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -680,7 +680,7 @@
  "sizes": [
   {
    "name": "Phone",
-   "count": 3093
+   "count": 3096
   },
   {
    "name": "Tablet",
@@ -702,7 +702,7 @@
   },
   {
    "name": "Android",
-   "count": 1214
+   "count": 1217
   },
   {
    "name": "macOS",
@@ -720,7 +720,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3609
+   "count": 3612
   },
   {
    "name": "Croatia",
