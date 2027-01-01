@@ -1,12 +1,12 @@
 {
- "generated": "2027-01-01T14:22Z",
+ "generated": "2027-01-01T15:49Z",
  "week": {
-  "visits": 565,
-  "events": 444
+  "visits": 567,
+  "events": 445
  },
  "month": {
-  "visits": 3459,
-  "events": 2729
+  "visits": 3461,
+  "events": 2730
  },
  "daily": [
   {
@@ -127,17 +127,17 @@
   },
   {
    "day": "2027-01-01",
-   "n": 3
+   "n": 5
   }
  ],
  "today": {
-  "visits": 3
+  "visits": 5
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 667,
+   "count": 668,
    "event": true,
    "days": {
     "2026-12-02": 11,
@@ -170,7 +170,7 @@
     "2026-12-29": 15,
     "2026-12-30": 13,
     "2026-12-31": 11,
-    "2027-01-01": 1
+    "2027-01-01": 2
    }
   },
   {
@@ -214,7 +214,7 @@
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 466,
+   "count": 467,
    "event": false,
    "days": {
     "2026-12-02": 9,
@@ -246,7 +246,8 @@
     "2026-12-28": 11,
     "2026-12-29": 10,
     "2026-12-30": 7,
-    "2026-12-31": 7
+    "2026-12-31": 7,
+    "2027-01-01": 1
    }
   },
   {
@@ -640,7 +641,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3294
+   "count": 3296
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -671,7 +672,62 @@
    "count": 7
   }
  ],
- "sizes": [],
- "systems": [],
- "locations": []
+ "sizes": [
+  {
+   "name": "Phone",
+   "count": 3064
+  },
+  {
+   "name": "Tablet",
+   "count": 40
+  },
+  {
+   "name": "Computer",
+   "count": 368
+  },
+  {
+   "name": "Large computer screen",
+   "count": 156
+  }
+ ],
+ "systems": [
+  {
+   "name": "iOS",
+   "count": 1851
+  },
+  {
+   "name": "Android",
+   "count": 1214
+  },
+  {
+   "name": "macOS",
+   "count": 423
+  },
+  {
+   "name": "Windows",
+   "count": 135
+  },
+  {
+   "name": "Linux",
+   "count": 5
+  }
+ ],
+ "locations": [
+  {
+   "name": "United States",
+   "count": 3580
+  },
+  {
+   "name": "Croatia",
+   "count": 25
+  },
+  {
+   "name": "New Zealand",
+   "count": 14
+  },
+  {
+   "name": "Mexico",
+   "count": 9
+  }
+ ]
 }
