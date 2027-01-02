@@ -10,9 +10,9 @@
   "forecast_high": {
     "day": "2027-01-01",
     "label": "today",
-    "median_f": 57,
-    "p10_f": 55.4,
-    "p90_f": 59,
+    "median_f": 56.6,
+    "p10_f": 54.6,
+    "p90_f": 58.6,
     "hrrr_f": 56.4,
     "members": 122,
     "models": [
@@ -24,10 +24,10 @@
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2027-01-02T01:47Z",
+    "fetched": "2027-01-02T07:44Z",
     "thermal_tops": {
-      "median_ft": 800,
-      "low_ft": 500,
+      "median_ft": 700,
+      "low_ft": 400,
       "high_ft": 900
     }
   },
