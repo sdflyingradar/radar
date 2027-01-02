@@ -1,19 +1,19 @@
 {
-  "title": "nkx_1200Z_01_Jan_2027",
-  "source": "https://www.spc.noaa.gov/exper/soundings/27010112_OBS/NKX.txt",
-  "fetched": "2027-01-02T07:40Z",
-  "surface_ft": 449,
-  "surface_temp_f": 61,
-  "surface_dewpoint_f": 55,
-  "cloudbase_ft_msl": 3000,
-  "trigger_temp_f": 66,
+  "title": "nkx_0000Z_02_Jan_2027",
+  "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2027-01-02%2000:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
+  "fetched": "2027-01-02T13:07Z",
+  "surface_ft": 440,
+  "surface_temp_f": 55,
+  "surface_dewpoint_f": 54,
+  "cloudbase_ft_msl": 1100,
+  "trigger_temp_f": 57,
   "forecast_high": {
-    "day": "2027-01-01",
+    "day": "2027-01-02",
     "label": "today",
-    "median_f": 62.8,
-    "p10_f": 61.3,
-    "p90_f": 64.7,
-    "hrrr_f": 65.3,
+    "median_f": 59.8,
+    "p10_f": 58.7,
+    "p90_f": 60.9,
+    "hrrr_f": 58.6,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,29 +24,33 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2027-01-02T07:44Z",
+    "fetched": "2027-01-02T13:08Z",
     "thermal_tops": {
-      "median_ft": 500,
-      "low_ft": 500,
-      "high_ft": 1400
+      "median_ft": 1700,
+      "low_ft": 900,
+      "high_ft": 2400
     }
   },
   "thermal_tops_ft": [
+    {
+      "surface_f": 50,
+      "top_ft": 500
+    },
     {
       "surface_f": 55,
       "top_ft": 500
     },
     {
       "surface_f": 60,
-      "top_ft": 500
+      "top_ft": 2000
     },
     {
       "surface_f": 65,
-      "top_ft": 1800
+      "top_ft": 4300
     },
     {
       "surface_f": 70,
-      "top_ft": 3800
+      "top_ft": 6900
     }
   ]
 }
