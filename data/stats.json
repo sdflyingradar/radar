@@ -1,12 +1,12 @@
 {
- "generated": "2027-01-02T08:31Z",
+ "generated": "2027-01-02T14:22Z",
  "week": {
-  "visits": 515,
-  "events": 403
+  "visits": 518,
+  "events": 405
  },
  "month": {
-  "visits": 3371,
-  "events": 2662
+  "visits": 3374,
+  "events": 2664
  },
  "daily": [
   {
@@ -127,17 +127,17 @@
   },
   {
    "day": "2027-01-02",
-   "n": 0
+   "n": 3
   }
  ],
  "today": {
-  "visits": 0
+  "visits": 3
  },
  "pages": [
   {
    "path": "stay-start",
    "title": "Timed visit",
-   "count": 650,
+   "count": 651,
    "event": true,
    "days": {
     "2026-12-03": 7,
@@ -169,13 +169,14 @@
     "2026-12-29": 15,
     "2026-12-30": 13,
     "2026-12-31": 11,
-    "2027-01-01": 16
+    "2027-01-01": 16,
+    "2027-01-02": 1
    }
   },
   {
    "path": "stay-15s",
    "title": "Stayed 15 s+",
-   "count": 532,
+   "count": 533,
    "event": true,
    "days": {
     "2026-12-03": 7,
@@ -207,13 +208,14 @@
     "2026-12-29": 9,
     "2026-12-30": 10,
     "2026-12-31": 9,
-    "2027-01-01": 10
+    "2027-01-01": 10,
+    "2027-01-02": 1
    }
   },
   {
    "path": "/radar",
    "title": "SD Flying Radar",
-   "count": 454,
+   "count": 455,
    "event": false,
    "days": {
     "2026-12-03": 5,
@@ -245,7 +247,8 @@
     "2026-12-29": 10,
     "2026-12-30": 7,
     "2026-12-31": 7,
-    "2027-01-01": 12
+    "2027-01-01": 12,
+    "2027-01-02": 1
    }
   },
   {
@@ -633,7 +636,7 @@
  "refs": [
   {
    "name": "(direct)",
-   "count": 3268
+   "count": 3271
   },
   {
    "name": "sdflyingradar.github.io/radar/how.html",
@@ -675,7 +678,7 @@
   },
   {
    "name": "Computer",
-   "count": 353
+   "count": 356
   },
   {
    "name": "Large computer screen",
@@ -693,7 +696,7 @@
   },
   {
    "name": "macOS",
-   "count": 408
+   "count": 411
   },
   {
    "name": "Windows",
@@ -707,7 +710,7 @@
  "locations": [
   {
    "name": "United States",
-   "count": 3586
+   "count": 3589
   },
   {
    "name": "Croatia",
