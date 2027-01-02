@@ -1,7 +1,7 @@
 {
   "title": "nkx_1200Z_01_Jan_2027",
   "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2027-01-01%2012:00:00&id=72293&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2027-01-01T20:44Z",
+  "fetched": "2027-01-02T01:08Z",
   "surface_ft": 440,
   "surface_temp_f": 61,
   "surface_dewpoint_f": 55,
@@ -10,10 +10,10 @@
   "forecast_high": {
     "day": "2027-01-01",
     "label": "today",
-    "median_f": 62.1,
-    "p10_f": 60.1,
-    "p90_f": 63.8,
-    "hrrr_f": 65.2,
+    "median_f": 62.5,
+    "p10_f": 60,
+    "p90_f": 64.5,
+    "hrrr_f": 65.3,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,7 +24,7 @@
     "lon": -117.12,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2027-01-01T20:44Z",
+    "fetched": "2027-01-02T01:08Z",
     "thermal_tops": {
       "median_ft": 500,
       "low_ft": 500,
