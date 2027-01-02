@@ -1,5 +1,5 @@
-/* "Days like this": the flown days whose weather at this site was closest to the day shown, in a popup: a short list of
-   flights, their tracks on a map and the height over the day. Data: data/days/<site>.json and data/days/tracks/
+/* "Days like this", a button on the day card: for each site worth flying that day (best score first), the flown days with
+   the closest weather, in a popup: a short list of flights, their tracks on a map and the height over the day. Data: data/days/<site>.json and data/days/tracks/
    (scripts/history/days_like.py). To add flights, run that script's build step again with more IGC files. */
 (function (root) {
   const uv = (dir, sp) => (dir == null || sp == null ? [0, 0] : [-sp * Math.sin(dir * Math.PI / 180), -sp * Math.cos(dir * Math.PI / 180)]);
@@ -37,10 +37,11 @@
   /* the 5 best flights: the closest days first, one flight (the longest) per day, a second one only to fill up to 3 */
   const MIN = 30, MAX = 5;
   function find(t, days, ridge) {
-    const D = days.filter((x) => x.date !== t.date).map((x) => ({ ...x, like: alike(t, x, ridge) })).filter((x) => x.like >= MIN).sort((a, b) => b.like - a.like);
-    const P = D.map((x) => ({ x, fl: [...x.fl].sort((a, b) => b.h - a.h) })), out = P.slice(0, MAX).map((p) => ({ ...p.fl[0], date: p.x.date, like: p.x.like, day: p.x }));
-    for (const p of P) { if (out.length >= 3) break; if (p.fl[1]) out.push({ ...p.fl[1], date: p.x.date, like: p.x.like, day: p.x }); }
-    return out.sort((a, b) => b.like - a.like);
+    const D = days.map((x) => ({ ...x, like: x.date === t.date ? 100 : alike(t, x, ridge), same: x.date === t.date })).filter((x) => x.like >= MIN).sort((a, b) => b.like - a.like);
+    const P = D.map((x) => ({ x, fl: [...x.fl].sort((a, b) => b.h - a.h) })), out = P.slice(0, MAX).map((p) => ({ ...p.fl[0], date: p.x.date, like: p.x.like, same: p.x.same }));
+    for (const p of P) { if (out.length >= 3) break; if (p.fl[1]) out.push({ ...p.fl[1], date: p.x.date, like: p.x.like, same: p.x.same }); }
+    const far = (f) => (f.km >= 10 ? 1000 + f.km : f.h);                // the XC flights by distance, then the local ones by airtime
+    return out.sort((a, b) => far(b) - far(a));
   }
   root.DaysLike = { alike, today, find, isRidge, MIN };
   if (typeof document === "undefined") return;
@@ -63,22 +64,35 @@
   window.addEventListener("popstate", () => close(true));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-  async function open(ask) {
-    const { d, s, hours, name, launch } = ask;
+  async function open({ d, sites, hours }) {
     ov = document.createElement("div"); ov.id = "dlpop";
-    ov.innerHTML = `<div class="dlp-card" role="dialog" aria-label="Days like this"><div class="dlp-hd"><b>Days like ${new Date(d.date + "T12:00").toLocaleDateString("en-US", { weekday: "long" })}</b><span>${name}</span><button type="button" class="dlp-x" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M2.5 2.5 L11.5 11.5 M11.5 2.5 L2.5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-      <div class="dlp-b"><div class="dlp-l"><p class="dlp-n">Looking…</p></div><div class="dlp-r"><div class="dlp-m"></div><div class="dlp-a"></div></div></div></div>`;
+    const day = new Date(d.date + "T12:00"), old = Date.now() - day > 7 * 864e5 || d.frozen_at && Date.now() - day > 864e5;
+    ov.innerHTML = `<div class="dlp-card" role="dialog" aria-label="Days like this"><div class="dlp-hd"><b>Days like ${day.toLocaleDateString("en-US", old ? { month: "short", day: "numeric" } : { weekday: "long" })}</b><button type="button" class="dlp-x" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M2.5 2.5 L11.5 11.5 M11.5 2.5 L2.5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div class="dlp-tabs" role="tablist">${sites.map((s, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="false"><i style="background:${s.col}"></i>${s.name} <span>${s.rating.toFixed(1)}</span></button>`).join("")}</div>
+      <div class="dlp-b"></div></div>`;
     document.body.appendChild(ov); document.documentElement.style.overflow = "hidden"; history.pushState({ dl: 1 }, "");
-    ov.addEventListener("click", (e) => { if (e.target === ov || e.target.closest(".dlp-x")) close(); });
-    const me = ov, list = ov.querySelector(".dlp-l"), right = ov.querySelector(".dlp-r");
+    ov.addEventListener("click", (e) => {
+      if (e.target === ov || e.target.closest(".dlp-x")) { close(); return; }
+      const t = e.target.closest("[data-t]"); if (t) show(d, sites[+t.dataset.t], hours);
+    });
+    show(d, sites[0], hours);
+  }
+  async function show(d, s, hours) {
+    if (map) { map.remove(); map = null; }
+    ov.querySelectorAll("[data-t]").forEach((b) => b.setAttribute("aria-selected", String(b.textContent.startsWith(s.name + " "))));
+    const me = document.createElement("div"); me.className = "dlp-b";
+    me.innerHTML = `<div class="dlp-l"><p class="dlp-n">Looking…</p></div><div class="dlp-r"><div class="dlp-m"></div><div class="dlp-a"></div></div>`;
+    ov.querySelector(".dlp-b").replaceWith(me);
+    const gone = () => !me.isConnected;
+    const list = me.querySelector(".dlp-l"), right = me.querySelector(".dlp-r");
     try {
-      const t = today(d.date, d.sites[s.id], hours, launch), F = t ? find(t, (await once(`data/days/${s.id}.json`)).days, isRidge(s.id)) : [];
-      if (ov !== me) return;
+      const t = today(d.date, d.sites[s.id], hours(s.id, d.date), d.sites[s.id].launch_ft || 0), F = t ? find(t, (await once(`data/days/${s.id}.json`)).days, isRidge(s.id)) : [];
+      if (gone()) return;
       if (!F.length) { list.innerHTML = `<p class="dlp-n">No flight on file from a day like this yet.</p>`; right.remove(); return; }
-      list.innerHTML = F.map((f, i) => `<button type="button" class="dlp-f" data-i="${i}" style="--c:${COL[i]}"><span class="dlp-s"><b>${f.like}</b>%</span><span class="dlp-t"><b>${dateL(f.date)}</b>
+      list.innerHTML = F.map((f, i) => `<button type="button" class="dlp-f" data-i="${i}" style="--c:${COL[i]}"><span class="dlp-s">${f.same ? "<em>that day</em>" : `<b>${f.like}</b>%`}</span><span class="dlp-t"><b>${dateL(f.date)}</b>
         <i>${f.off.replace(/^(\d+):(\d+)$/, (_, h, m) => clock(h * 3600 + m * 60))} · ${dur(f.h)}${f.km >= 10 ? ` · ${Math.round(f.km)} km` : ""}</i></span><span class="dlp-h"><b>${ft(f.max)}</b> ft</span></button>`).join("");
       const [L, ...T] = await Promise.all([leaflet(), ...F.map((f) => once(`data/days/tracks/${f.id}.json`).then(unpack))]);
-      if (ov !== me) return;
+      if (gone()) return;
       map = L.map(right.querySelector(".dlp-m"), { zoomControl: false, attributionControl: true, preferCanvas: false, zoomSnap: .25 });
       map.fitBounds(L.latLngBounds(T[0].map((q) => q.ll)), { padding: [22, 22], maxZoom: 15 });      // layers need a view first
       map.attributionControl.setPrefix(false);
@@ -119,17 +133,23 @@
       alt.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" || e.buttons) near(e); });
       list.addEventListener("click", (e) => { const b = e.target.closest(".dlp-f"); if (b) pick(+b.dataset.i); });
       pick(0);
-    } catch (e) { console.error(e); if (ov === me) { list.insertAdjacentHTML("beforeend", `<p class="dlp-n">The flights didn't load. Close this and try again.</p>`); } }
+    } catch (e) { console.error(e); if (!gone()) { list.insertAdjacentHTML("beforeend", `<p class="dlp-n">The flights didn't load. Close this and try again.</p>`); } }
   }
 
-  /* the button: on site-days scored 2.5 or better, at sites with flights on file */
-  const ASK = {}; let HAVE = [];
-  get("data/days/sites.json").then((j) => { HAVE = j; }).catch(() => {});
-  root.daysLikeButton = (d, s, o) => {
-    const c = d.sites[s.id];
-    if (!c || !(c.rating >= 2.45) || !HAVE.includes(s.id)) return "";
-    const key = `${d.date}|${s.id}`; ASK[key] = { d, s, ...o };
-    return `<div class="dsec dlk"><button type="button" class="dl-b" data-dl="${key}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2a4.8 4.8 0 1 1-4.5 3.1M3 3v3.5h3.5M8 5.3V8l2 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Days like this</button></div>`;
+  /* the button: on days with a site scored 2.5 or better; the popup has every site from 2.0 with flights on file */
+  const ASK = {}, GOOD = 2.45, SHOW = 1.95; let HAVE = null;
+  const fits = (k) => { const a = ASK[k].all.filter((x) => HAVE.includes(x.id)); return a.length && a[0].rating >= GOOD ? a : null; };
+  get("data/days/sites.json").then((j) => { HAVE = j; document.querySelectorAll(".dl-b").forEach((b) => { b.hidden = !fits(b.dataset.dl); }); }).catch(() => {});
+  /* sites: [{ id, name, rating, col }] of the day; hours(id, date): that day's SkyGram hours, if there are any */
+  root.daysLikeButton = (d, sites, hours) => {
+    const all = sites.filter((x) => x.rating >= SHOW).sort((a, b) => b.rating - a.rating);
+    ASK[d.date] = { d, all, hours };
+    return `<button type="button" class="dl-b" data-dl="${d.date}"${HAVE && fits(d.date) ? "" : " hidden"}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2a4.8 4.8 0 1 1-4.5 3.1M3 3v3.5h3.5M8 5.3V8l2 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Days like this</button>`;
   };
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".dl-b"); if (b && !ov) open(ASK[b.dataset.dl]); });
+  /* before the card's own handler, so the tap doesn't also open or close the day */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".dl-b"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const a = ASK[b.dataset.dl]; if (!ov) open({ ...a, sites: fits(b.dataset.dl) });
+  }, true);
 })(typeof window === "undefined" ? globalThis : window);

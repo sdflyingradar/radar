@@ -17,9 +17,10 @@ sub("</head>", "<style>\n" + lab_css + "\n</style>\n</head>")
 # the lab's own scores (lab.yml writes data/lab/forecast.json when the 'lab' branch's rules differ); ?live shows live
 sub("return fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })",
     "return fetch(`data/lab/state.json?t=${Date.now()}`, { cache: \"no-store\" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((st) => fetch(`data/${st.lab && !/[?&]live/.test(location.search) ? \"lab/\" : \"\"}forecast.json?t=${Date.now()}`, { cache: \"no-store\" }))")
-# lab only: the "Days like this" button at the end of every opened site-day
-sub("    ${agreeF ? `<div class=\"dsec lg-agree\">", "    ${window.daysLikeButton ? window.daysLikeButton(d, s, { name: esc(siteName(s)), launch: c.launch_ft || 0, hours: (((REGIONS_D && REGIONS_D.regions || []).find((x) => x.id === SITE_REGION[s.id]) || {}).days || []).filter((x) => x.date === d.date).map((x) => x.hours)[0] }) : \"\"}\n    ${agreeF ? `<div class=\"dsec lg-agree\">")
-sub('<script src="scripts/ui/sched.js', '<script src="scripts/ui/dayslike.js?v=202701020000"></script>\n<script src="scripts/ui/sched.js')
+# lab only: the "Days like this" button on the day cards (forecast and archive)
+sub('<span class="sum">${daySummary(d, big, other)}${watchPill(d)}</span>',
+    '<span class="sum">${daySummary(d, big, other)}${watchPill(d)}</span>${window.daysLikeButton ? window.daysLikeButton(d, everySite.filter((s) => d.sites[s.id] && d.sites[s.id].rating != null).map((s) => ({ id: s.id, name: siteName(s), rating: d.sites[s.id].rating, col: qv(d.sites[s.id].rating) })), (id, date) => (((((REGIONS_D || {}).regions || []).find((x) => x.id === SITE_REGION[id]) || {}).days || []).find((x) => x.date === date) || {}).hours) : ""}')
+sub('<script src="scripts/ui/sched.js', '<script src="scripts/ui/dayslike.js?v=202701020100"></script>\n<script src="scripts/ui/sched.js')
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)
 print("lab.html written")
