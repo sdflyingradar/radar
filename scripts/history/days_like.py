@@ -122,10 +122,14 @@ def build(work, *igc):
             e = D.setdefault(r["date"], {"date": r["date"], "rating": round(c["rating"], 1), "top": g.get("top"), "w": g.get("w"),
                                          "wind": w, "prof": pr, "wet": g.get("wet") or 0, "fl": []})
             fid = f"{s}-{r['date']}-{len(e['fl']) + 1}"
-            tj = json.dumps(track(str(p)), separators=(",", ":"))
+            tr = track(str(p))
+            z, top = 0, 0
+            for v in tr["d"][3::4]:
+                z += v; top = max(top, z)
+            tj = json.dumps(tr, separators=(",", ":"))
             (out / "tracks" / f"{fid}.json").write_text(tj)
             total += len(tj)
-            e["fl"].append({"id": fid, "off": r["takeoff_local"], "h": r["hours"], "max": r["near_max_ft"], "gain": r["near_max_ft"] - (r["launch_ft"] or 0),
+            e["fl"].append({"id": fid, "off": r["takeoff_local"], "h": r["hours"], "max": top, "gain": r["near_max_ft"] - (r["launch_ft"] or 0),
                             "km": r["max_dist_km"], "climb": r["climb_best"], "launch_ft": r["launch_ft"]})
         if D:
             (out / f"{s}.json").write_text(json.dumps({"days": [D[k] for k in sorted(D)]}, separators=(",", ":")))

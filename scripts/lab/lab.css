@@ -43,6 +43,7 @@ details.day > summary.hd .dl-b { justify-self: start; align-self: flex-start; mi
 .dlp-tabs { display: flex; gap: 6px; padding: 0 12px 10px; overflow-x: auto; flex: 0 0 auto; scrollbar-width: none; }
 .dlp-tabs button { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-height: 34px; padding: 0 13px 0 10px; border: 1px solid #d5dae1; border-radius: 999px; background: #fff; font: 600 .82rem/1 system-ui, sans-serif; }
 .dlp-tabs button i { width: 9px; height: 9px; border-radius: 50%; } .dlp-tabs button span { font-weight: 500; color: #667085; } .dlp-tabs button[aria-selected="true"] { background: #1f2937; color: #fff; border-color: #1f2937; } .dlp-tabs button[aria-selected="true"] span { color: #cbd5e1; }
+.dlp-s { text-align: center; border-radius: 7px; padding: 4px 0; } .dlp-s.hi { background: #dcf3e6; } .dlp-s.md { background: #fdf0cd; } .dlp-s.lo { background: #fbdcd8; }
 .dlp-s em { font-style: normal; font-weight: 650; color: #138a63; line-height: 1.1; display: block; }
 @media (max-width: 720px) {
   #dlpop { padding: max(6px, env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom)); } .dlp-card { height: 100%; }

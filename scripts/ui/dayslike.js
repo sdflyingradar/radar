@@ -35,15 +35,15 @@
     return { date, rating: c.rating, top: mean((g) => g.top), w: mean((g) => g.w), wind: [...vec(M.map((g) => g.wind)), mean((g) => g.wind[2])], prof, wet: mean((g) => g.wet) };
   }
   /* the 5 best flights: the closest days first, one flight (the longest) per day, a second one only to fill up to 3 */
-  const MIN = 30, MAX = 5;
+  const MAX = 5;
   function find(t, days, ridge) {
-    const D = days.map((x) => ({ ...x, like: x.date === t.date ? 100 : alike(t, x, ridge), same: x.date === t.date })).filter((x) => x.like >= MIN).sort((a, b) => b.like - a.like);
+    const D = days.map((x) => ({ ...x, like: x.date === t.date ? 100 : alike(t, x, ridge), same: x.date === t.date })).sort((a, b) => b.like - a.like);
     const P = D.map((x) => ({ x, fl: [...x.fl].sort((a, b) => b.h - a.h) })), out = P.slice(0, MAX).map((p) => ({ ...p.fl[0], date: p.x.date, like: p.x.like, same: p.x.same }));
     for (const p of P) { if (out.length >= 3) break; if (p.fl[1]) out.push({ ...p.fl[1], date: p.x.date, like: p.x.like, same: p.x.same }); }
     const far = (f) => (f.km >= 10 ? 1000 + f.km : f.h);                // the XC flights by distance, then the local ones by airtime
     return out.sort((a, b) => far(b) - far(a));
   }
-  root.DaysLike = { alike, today, find, isRidge, MIN };
+  root.DaysLike = { alike, today, find, isRidge };
   if (typeof document === "undefined") return;
 
   const COL = ["#1d6fd8", "#e2570c", "#138a63", "#a13aa0", "#a37a00"];
@@ -89,7 +89,7 @@
       const t = today(d.date, d.sites[s.id], hours(s.id, d.date), d.sites[s.id].launch_ft || 0), F = t ? find(t, (await once(`data/days/${s.id}.json`)).days, isRidge(s.id)) : [];
       if (gone()) return;
       if (!F.length) { list.innerHTML = `<p class="dlp-n">No flight on file from a day like this yet.</p>`; right.remove(); return; }
-      list.innerHTML = F.map((f, i) => `<button type="button" class="dlp-f" data-i="${i}" style="--c:${COL[i]}"><span class="dlp-s">${f.same ? "<em>that day</em>" : `<b>${f.like}</b>%`}</span><span class="dlp-t"><b>${dateL(f.date)}</b>
+      list.innerHTML = F.map((f, i) => `<button type="button" class="dlp-f" data-i="${i}" style="--c:${COL[i]}"><span class="dlp-s ${f.like >= 75 ? "hi" : f.like >= 50 ? "md" : "lo"}">${f.same ? "<em>that day</em>" : `<b>${f.like}</b>%`}</span><span class="dlp-t"><b>${dateL(f.date)}</b>
         <i>${f.off.replace(/^(\d+):(\d+)$/, (_, h, m) => clock(h * 3600 + m * 60))} · ${dur(f.h)}${f.km >= 10 ? ` · ${Math.round(f.km)} km` : ""}</i></span><span class="dlp-h"><b>${ft(f.max)}</b> ft</span></button>`).join("");
       const [L, ...T] = await Promise.all([leaflet(), ...F.map((f) => once(`data/days/tracks/${f.id}.json`).then(unpack))]);
       if (gone()) return;
@@ -138,12 +138,9 @@
 
   /* the button: on days with a site scored 2.5 or better; the popup has every site from 2.0 with flights on file */
   const ASK = {}, GOOD = 2.45, SHOW = 1.95; let HAVE = null;
-  /* the sites worth showing: only those with a flown day close enough to this one */
-  const match = (a, x) => { const t = HAVE[x.id] && today(a.d.date, a.d.sites[x.id], a.hours(x.id, a.d.date), a.d.sites[x.id].launch_ft || 0); return !!t && find(t, HAVE[x.id], isRidge(x.id)).length > 0; };
-  const fits = (k) => { const a = ASK[k], l = a.all.filter((x) => match(a, x)); return l.length && l[0].rating >= GOOD ? l : null; };
-  once("data/days/sites.json").then((ids) => Promise.all(ids.map((s) => once(`data/days/${s}.json`).then((j) => [s, j.days])))).then((P) => {
-    HAVE = Object.fromEntries(P); document.querySelectorAll(".dl-b").forEach((b) => { b.hidden = !fits(b.dataset.dl); });
-  }).catch(() => {});
+  /* every site with flights on file, however poor the match: the percentage says so */
+  const fits = (k) => { const l = ASK[k].all.filter((x) => HAVE.includes(x.id)); return l.length && l[0].rating >= GOOD ? l : null; };
+  get("data/days/sites.json").then((ids) => { HAVE = ids; document.querySelectorAll(".dl-b").forEach((b) => { b.hidden = !fits(b.dataset.dl); }); }).catch(() => {});
   /* sites: [{ id, name, rating, col }] of the day; hours(id, date): that day's SkyGram hours, if there are any */
   root.daysLikeButton = (d, sites, hours) => {
     const all = sites.filter((x) => x.rating >= SHOW).sort((a, b) => b.rating - a.rating);
@@ -154,6 +151,6 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest(".dl-b"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    const a = ASK[b.dataset.dl]; if (!ov) open({ ...a, sites: fits(b.dataset.dl) || a.all.filter((x) => HAVE[x.id]) });
+    const a = ASK[b.dataset.dl]; if (!ov) open({ ...a, sites: fits(b.dataset.dl) });
   }, true);
 })(typeof window === "undefined" ? globalThis : window);

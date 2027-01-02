@@ -20,7 +20,7 @@ sub("return fetch(`data/forecast.json?t=${Date.now()}`, { cache: \"no-store\" })
 # lab only: the "Days like this" button on the day cards (forecast and archive)
 sub('<span class="sum">${daySummary(d, big, other)}${watchPill(d)}</span>',
     '<span class="sum">${daySummary(d, big, other)}${watchPill(d)}</span>${window.daysLikeButton ? window.daysLikeButton(d, everySite.filter((s) => d.sites[s.id] && d.sites[s.id].rating != null).map((s) => ({ id: s.id, name: siteName(s), rating: d.sites[s.id].rating, col: qv(d.sites[s.id].rating) })), (id, date) => (((((REGIONS_D || {}).regions || []).find((x) => x.id === SITE_REGION[id]) || {}).days || []).find((x) => x.date === date) || {}).hours) : ""}')
-sub('<script src="scripts/ui/sched.js', '<script src="scripts/ui/dayslike.js?v=202701020200"></script>\n<script src="scripts/ui/sched.js')
+sub('<script src="scripts/ui/sched.js', '<script src="scripts/ui/dayslike.js?v=202701020300"></script>\n<script src="scripts/ui/sched.js')
 sub("</body>", "<script>\n" + lab_js + "\n</script>\n</body>")
 (root / "lab.html").write_text(s)
 print("lab.html written")
