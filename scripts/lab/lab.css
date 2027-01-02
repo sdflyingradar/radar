@@ -20,3 +20,20 @@
 
 /* phones: the lab bar shows no list of experiments, so its buttons fit */
 @media (max-width: 560px) { #labbar .lt { display: none; } }
+
+/* ===== Days like this ===== */
+.dl-b { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 11px; border-radius: 999px; border: 1px solid rgba(15,25,40,.2); background: #fff; font: 600 .84rem/1 system-ui, sans-serif; color: #1f2a37; }
+.dl-b svg { width: 17px; height: 17px; } .dl-b[aria-expanded="true"] { background: #1f2937; color: #fff; }
+.dl-p { margin-top: 8px; background: #fff; border: 1px solid rgba(15,25,40,.12); border-radius: 12px; padding: 4px 8px 6px; max-width: 560px; }
+.dl-p table { width: 100%; border-collapse: collapse; font: .82rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.dl-p th { font-size: .64rem; font-weight: 500; color: #7a8594; text-align: left; padding: 4px 4px 0; }
+.dl-p td { padding: 6px 4px; border-top: 1px solid #eef0f3; white-space: nowrap; }
+.dl-h td { border: 0; padding: 8px 4px 4px; font-size: .74rem; font-weight: 650; color: #475467; }
+.dl-d i { font-style: normal; color: #98a2b3; } .fl .dl-d { font-weight: 600; }
+.dl-r { display: inline-block; min-width: 27px; text-align: center; padding: 3px 4px; border-radius: 6px; color: #fff; font-size: .76rem; }
+.dl-w svg { width: 9px; height: 11px; margin-right: 3px; color: #667085; vertical-align: -1px; }
+.dl-f { text-align: right; } .dl-f b { font-weight: 650; } .dl-f a { margin-left: 8px; color: #2563eb; text-decoration: none; font-size: .74rem; padding: 6px 2px; }
+.dl-m { display: inline-flex; gap: 2px; } .dl-m i { width: 5px; height: 5px; border-radius: 50%; background: #d8dee6; } .dl-m i.on { background: #2f7fcf; }
+.dl-n { margin: 8px 4px; font-size: .84rem; color: #667085; }
+.dlk { min-width: 0; } .dl-b { width: auto; justify-self: start; align-self: flex-start; }
+@media (max-width: 560px) { .dl-p { padding: 4px 5px 6px; } .dl-t, .dl-f a span { display: none; } .dl-g { display: inline-block; vertical-align: middle; line-height: 1.15; } .dl-g b { display: block; } .dl-f a { display: inline-block; padding: 6px 8px; margin: -6px -2px -6px 4px; font-size: .9rem; } }

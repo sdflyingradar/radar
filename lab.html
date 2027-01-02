@@ -1031,6 +1031,23 @@ html body #assets .asset b { font-size: .74rem; } html body #assets .asset small
 /* phones: the lab bar shows no list of experiments, so its buttons fit */
 @media (max-width: 560px) { #labbar .lt { display: none; } }
 
+/* ===== Days like this ===== */
+.dl-b { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 11px; border-radius: 999px; border: 1px solid rgba(15,25,40,.2); background: #fff; font: 600 .84rem/1 system-ui, sans-serif; color: #1f2a37; }
+.dl-b svg { width: 17px; height: 17px; } .dl-b[aria-expanded="true"] { background: #1f2937; color: #fff; }
+.dl-p { margin-top: 8px; background: #fff; border: 1px solid rgba(15,25,40,.12); border-radius: 12px; padding: 4px 8px 6px; max-width: 560px; }
+.dl-p table { width: 100%; border-collapse: collapse; font: .82rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.dl-p th { font-size: .64rem; font-weight: 500; color: #7a8594; text-align: left; padding: 4px 4px 0; }
+.dl-p td { padding: 6px 4px; border-top: 1px solid #eef0f3; white-space: nowrap; }
+.dl-h td { border: 0; padding: 8px 4px 4px; font-size: .74rem; font-weight: 650; color: #475467; }
+.dl-d i { font-style: normal; color: #98a2b3; } .fl .dl-d { font-weight: 600; }
+.dl-r { display: inline-block; min-width: 27px; text-align: center; padding: 3px 4px; border-radius: 6px; color: #fff; font-size: .76rem; }
+.dl-w svg { width: 9px; height: 11px; margin-right: 3px; color: #667085; vertical-align: -1px; }
+.dl-f { text-align: right; } .dl-f b { font-weight: 650; } .dl-f a { margin-left: 8px; color: #2563eb; text-decoration: none; font-size: .74rem; padding: 6px 2px; }
+.dl-m { display: inline-flex; gap: 2px; } .dl-m i { width: 5px; height: 5px; border-radius: 50%; background: #d8dee6; } .dl-m i.on { background: #2f7fcf; }
+.dl-n { margin: 8px 4px; font-size: .84rem; color: #667085; }
+.dlk { min-width: 0; } .dl-b { width: auto; justify-self: start; align-self: flex-start; }
+@media (max-width: 560px) { .dl-p { padding: 4px 5px 6px; } .dl-t, .dl-f a span { display: none; } .dl-g { display: inline-block; vertical-align: middle; line-height: 1.15; } .dl-g b { display: block; } .dl-f a { display: inline-block; padding: 6px 8px; margin: -6px -2px -6px 4px; font-size: .9rem; } }
+
 </style>
 </head>
 <body>
@@ -1861,6 +1878,7 @@ function detail(d, s, inline) {
     ${hm ? `<div class="dsec"><span class="dh">Launch wind by model</span>${modelWindTable(c)}</div>` : ""}
     ${tp ? `<div class="dsec">${tp}</div>` : hourStrip ? `<div class="dsec"><span class="dh">Hour by hour</span>${hourStrip}</div>` : ""}
     ${window.scoreLedger ? window.scoreLedger(c, qv) : ""}
+    ${window.daysLikeButton ? window.daysLikeButton(d, s, qgrad) : ""}
     ${agreeF ? `<div class="dsec lg-agree"><div class="factors">${barRow("Models agree", agreeF.q, agreeF.v, agreeF.sub)}</div></div>` : ""}`;
 }
 
@@ -2056,6 +2074,7 @@ document.addEventListener("click", (e) => {
 })();
 </script>
 <script src="scripts/ui/facts.js?v=202611182152"></script>
+<script src="scripts/ui/dayslike.js?v=202701012300"></script>
 <script src="scripts/ui/sched.js?v=202612261135"></script>
 <script src="scripts/ui/grid.js?v=202612231700"></script>
 <script src="scripts/ui/first.js?v=202611082340"></script>
@@ -2093,7 +2112,7 @@ document.addEventListener("click", (e) => {
   const bar = document.createElement("div");
   bar.id = "labbar";
   /* what the lab tries besides scoring rules (keep this list current) */
-  const TRYING = [];
+  const TRYING = ["Days like this"];
   bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html">Live ›</a>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -2129,6 +2148,14 @@ document.addEventListener("click", (e) => {
       dl.showModal();
     };
   });
+})();
+
+/* "Days like this" needs the launch position for its XContest link; sites without past days get no button */
+(() => {
+  const LL = { torrey: [32.89032, -117.25186], lb: [32.98796, -117.12232], blossom: [32.87661, -116.84838], elsinore: [33.62981, -117.37144], soboba: [33.8223, -116.9588],
+    otay: [32.57401, -116.89399], whalesv: [32.6454, -116.8867], lagunahorse: [32.7747, -116.477], marshall: [34.20999, -117.30286] };
+  const btn = window.daysLikeButton;
+  window.daysLikeButton = (d, s, col) => (LL[s.id] ? btn(d, { ...s, lat: LL[s.id][0], lon: LL[s.id][1] }, col) : "");
 })();
 
 </script>

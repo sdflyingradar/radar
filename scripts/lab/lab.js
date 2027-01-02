@@ -4,7 +4,7 @@
   const bar = document.createElement("div");
   bar.id = "labbar";
   /* what the lab tries besides scoring rules (keep this list current) */
-  const TRYING = [];
+  const TRYING = ["Days like this"];
   bar.innerHTML = `<b>LAB</b><span>scores = live</span><i class="lt">+ ${TRYING.map(esc).join(", ")}</i><a href="live.html">Live ›</a>`;
   document.body.appendChild(bar);
   const get = (u) => fetch(`${u}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -40,4 +40,12 @@
       dl.showModal();
     };
   });
+})();
+
+/* "Days like this" needs the launch position for its XContest link; sites without past days get no button */
+(() => {
+  const LL = { torrey: [32.89032, -117.25186], lb: [32.98796, -117.12232], blossom: [32.87661, -116.84838], elsinore: [33.62981, -117.37144], soboba: [33.8223, -116.9588],
+    otay: [32.57401, -116.89399], whalesv: [32.6454, -116.8867], lagunahorse: [32.7747, -116.477], marshall: [34.20999, -117.30286] };
+  const btn = window.daysLikeButton;
+  window.daysLikeButton = (d, s, col) => (LL[s.id] ? btn(d, { ...s, lat: LL[s.id][0], lon: LL[s.id][1] }, col) : "");
 })();
