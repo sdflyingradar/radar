@@ -1,19 +1,19 @@
 {
-  "title": "vbg_1200Z_01_Jan_2027",
-  "source": "https://weather.uwyo.edu/wsgi/sounding?datetime=2027-01-01%2012:00:00&id=72393&type=TEXT:LIST&src=UNKNOWN",
-  "fetched": "2027-01-01T13:48Z",
+  "title": "vbg_1200Z_02_Jan_2027",
+  "source": "https://mesonet.agron.iastate.edu/cgi-bin/request/raob.py?station=KVBG&sts=2027-01-02T12:00Z&ets=2027-01-02T12:59Z",
+  "fetched": "2027-01-02T13:47Z",
   "surface_ft": 397,
-  "surface_temp_f": 54,
-  "surface_dewpoint_f": 53,
-  "cloudbase_ft_msl": 4200,
-  "trigger_temp_f": 70,
+  "surface_temp_f": 50,
+  "surface_dewpoint_f": 48,
+  "cloudbase_ft_msl": 1900,
+  "trigger_temp_f": 54,
   "forecast_high": {
-    "day": "2027-01-01",
+    "day": "2027-01-02",
     "label": "today",
-    "median_f": 56.6,
-    "p10_f": 54.6,
-    "p90_f": 58.6,
-    "hrrr_f": 56.4,
+    "median_f": 57.3,
+    "p10_f": 56.4,
+    "p90_f": 57.9,
+    "hrrr_f": 54.8,
     "members": 122,
     "models": [
       "GFS ens (31)",
@@ -24,11 +24,11 @@
     "lon": -120.57,
     "window": "10:00-17:00 local",
     "source": "https://open-meteo.com/en/docs/ensemble-api",
-    "fetched": "2027-01-02T07:44Z",
+    "fetched": "2027-01-02T13:48Z",
     "thermal_tops": {
-      "median_ft": 700,
-      "low_ft": 400,
-      "high_ft": 900
+      "median_ft": 2600,
+      "low_ft": 2100,
+      "high_ft": 2900
     }
   },
   "thermal_tops_ft": [
@@ -38,15 +38,15 @@
     },
     {
       "surface_f": 55,
-      "top_ft": 400
+      "top_ft": 1400
     },
     {
       "surface_f": 60,
-      "top_ft": 900
+      "top_ft": 4000
     },
     {
       "surface_f": 65,
-      "top_ft": 2000
+      "top_ft": 6500
     }
   ]
 }
