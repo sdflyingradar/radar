@@ -34,14 +34,13 @@
     const prof = ABOVE.map((up) => (H.length ? vec(H.map((wl) => at(wl, launchFt + up))) : aloft));
     return { date, rating: c.rating, top: mean((g) => g.top), w: mean((g) => g.w), wind: [...vec(M.map((g) => g.wind)), mean((g) => g.wind[2])], prof, wet: mean((g) => g.wet) };
   }
-  /* the 5 best flights: the closest days first, one flight (the longest) per day, a second one only to fill up to 3 */
-  const MAX = 5;
+  /* the 5 closest days, one flight (the longest) each; a day's second flight only to fill up to 3. Under OK % they are greyed */
+  const MAX = 5, OK = 70;
   function find(t, days, ridge) {
     const D = days.map((x) => ({ ...x, like: x.date === t.date ? 100 : alike(t, x, ridge), same: x.date === t.date })).sort((a, b) => b.like - a.like);
-    const P = D.map((x) => ({ x, fl: [...x.fl].sort((a, b) => b.h - a.h) })), out = P.slice(0, MAX).map((p) => ({ ...p.fl[0], date: p.x.date, like: p.x.like, same: p.x.same }));
-    for (const p of P) { if (out.length >= 3) break; if (p.fl[1]) out.push({ ...p.fl[1], date: p.x.date, like: p.x.like, same: p.x.same }); }
-    const far = (f) => (f.km >= 10 ? 1000 + f.km : f.h);                // the XC flights by distance, then the local ones by airtime
-    return out.sort((a, b) => far(b) - far(a));
+    const P = D.map((x) => ({ x, fl: [...x.fl].sort((a, b) => b.h - a.h) })), out = P.slice(0, MAX).map((p) => ({ ...p.fl[0], date: p.x.date, like: p.x.like, same: p.x.same, day: p.x }));
+    for (const p of P) { if (out.length >= 3) break; if (p.fl[1]) out.push({ ...p.fl[1], date: p.x.date, like: p.x.like, same: p.x.same, day: p.x }); }
+    return out.sort((a, b) => b.like - a.like || b.h - a.h);
   }
   root.DaysLike = { alike, today, find, isRidge };
   if (typeof document === "undefined") return;
@@ -64,33 +63,42 @@
   window.addEventListener("popstate", () => close(true));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-  async function open({ d, sites, hours }) {
+  async function open({ d, sites, hours, col }) {
     ov = document.createElement("div"); ov.id = "dlpop";
     const day = new Date(d.date + "T12:00"), old = Date.now() - day > 7 * 864e5 || d.frozen_at && Date.now() - day > 864e5;
     ov.innerHTML = `<div class="dlp-card" role="dialog" aria-label="Days like this"><div class="dlp-hd"><b>Days like ${day.toLocaleDateString("en-US", old ? { month: "short", day: "numeric" } : { weekday: "long" })}</b><button type="button" class="dlp-x" aria-label="Close"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M2.5 2.5 L11.5 11.5 M11.5 2.5 L2.5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-      <div class="dlp-tabs" role="tablist">${sites.map((s, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="false"><i style="background:${s.col}"></i>${s.name} <span>${s.rating.toFixed(1)}</span></button>`).join("")}</div>
+      <div class="dlp-tabs" role="tablist"></div><div class="dlp-c"></div>
       <div class="dlp-b"></div></div>`;
     document.body.appendChild(ov); document.documentElement.style.overflow = "hidden"; history.pushState({ dl: 1 }, "");
+    const me = ov; let tabs = [];
     ov.addEventListener("click", (e) => {
       if (e.target === ov || e.target.closest(".dlp-x")) { close(); return; }
-      const t = e.target.closest("[data-t]"); if (t) show(d, sites[+t.dataset.t], hours);
+      const t = e.target.closest("[data-t]"); if (t) show(d, tabs[+t.dataset.t], col);
     });
-    show(d, sites[0], hours);
+    /* the sites by their best match, Torrey always last */
+    try {
+      tabs = (await Promise.all(sites.map(async (s) => {
+        const t = today(d.date, d.sites[s.id], hours(s.id, d.date), d.sites[s.id].launch_ft || 0), F = t ? find(t, (await once(`data/days/${s.id}.json`)).days, isRidge(s.id)) : [];
+        return { ...s, t, F, like: F.length ? F[0].like : 0 };
+      }))).filter((s) => s.F.length).sort((a, b) => isRidge(a.id) - isRidge(b.id) || b.like - a.like);
+    } catch (e) { if (ov === me) me.querySelector(".dlp-b").innerHTML = `<p class="dlp-n">The flights didn't load. Close this and try again.</p>`; return; }
+    if (ov !== me) return;
+    me.querySelector(".dlp-tabs").innerHTML = tabs.map((s, i) => `<button type="button" role="tab" data-t="${i}" class="${s.like < OK ? "dim" : ""}" aria-selected="false"><i style="background:${s.col}"></i>${s.name} <span>${s.like}%</span></button>`).join("");
+    if (tabs.length) show(d, tabs[0], col);
   }
-  async function show(d, s, hours) {
+  async function show(d, s, col) {
     if (map) { map.remove(); map = null; }
     ov.querySelectorAll("[data-t]").forEach((b) => b.setAttribute("aria-selected", String(b.textContent.startsWith(s.name + " "))));
     const me = document.createElement("div"); me.className = "dlp-b";
-    me.innerHTML = `<div class="dlp-l"><p class="dlp-n">Looking…</p></div><div class="dlp-r"><div class="dlp-m"></div><div class="dlp-a"></div></div>`;
+    me.innerHTML = `<div class="dlp-l"></div><div class="dlp-r"><div class="dlp-m"></div><div class="dlp-a"></div></div>`;
     ov.querySelector(".dlp-b").replaceWith(me);
     const gone = () => !me.isConnected;
     const list = me.querySelector(".dlp-l"), right = me.querySelector(".dlp-r");
     try {
-      const t = today(d.date, d.sites[s.id], hours(s.id, d.date), d.sites[s.id].launch_ft || 0), F = t ? find(t, (await once(`data/days/${s.id}.json`)).days, isRidge(s.id)) : [];
-      if (gone()) return;
-      if (!F.length) { list.innerHTML = `<p class="dlp-n">No flight on file from a day like this yet.</p>`; right.remove(); return; }
-      list.innerHTML = F.map((f, i) => `<button type="button" class="dlp-f" data-i="${i}" style="--c:${COL[i]}"><span class="dlp-s ${f.like >= 75 ? "hi" : f.like >= 50 ? "md" : "lo"}">${f.same ? "<em>that day</em>" : `<b>${f.like}</b>%`}</span><span class="dlp-t"><b>${dateL(f.date)}</b>
-        <i>${f.off.replace(/^(\d+):(\d+)$/, (_, h, m) => clock(h * 3600 + m * 60))} · ${dur(f.h)}${f.km >= 10 ? ` · ${Math.round(f.km)} km` : ""}</i></span><span class="dlp-h"><b>${ft(f.max)}</b> ft</span></button>`).join("");
+      const { t, F } = s, ridge = isRidge(s.id);
+      ov.querySelector(".dlp-c").innerHTML = "";
+      list.innerHTML = F.map((f, i) => `<button type="button" class="dlp-f${f.like < OK && !f.same ? " dim" : ""}" data-i="${i}" style="--c:${COL[i]}"><span class="dlp-s ${f.like >= 85 ? "hi" : f.like >= OK ? "md" : "lo"}">${f.same ? "<em>that day</em>" : `<b>${f.like}</b>%`}</span><span class="dlp-t"><b>${dateL(f.date)}</b>
+        <i>${f.off.replace(/^(\d+):(\d+)$/, (_, h, m) => clock(h * 3600 + m * 60))} · ${dur(f.h)}${f.km >= 10 ? ` · ${Math.round(f.km)} km` : ""}</i></span><span class="dlp-h"><b>${ft(f.max)}</b> ft</span><b class="dlp-q" style="background:${col(f.day.rating)}" title="the radar's score that day">${f.day.rating.toFixed(1)}</b></button>`).join("");
       const [L, ...T] = await Promise.all([leaflet(), ...F.map((f) => once(`data/days/tracks/${f.id}.json`).then(unpack))]);
       if (gone()) return;
       map = L.map(right.querySelector(".dlp-m"), { zoomControl: false, attributionControl: true, preferCanvas: false, zoomSnap: .25 });
@@ -107,18 +115,30 @@
         list.querySelectorAll(".dlp-f").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
         lines.forEach(({ ln, g }, k) => { ln[0].setStyle({ opacity: k === i ? .9 : .35, weight: k === i ? 4.5 : 3.5 }); ln[1].setStyle({ opacity: k === i ? 1 : .45, weight: k === i ? 2.4 : 1.8 }); if (k === i) g.eachLayer((x) => x.bringToFront()); });
         map.fitBounds(lines[i].b, { padding: [22, 22], maxZoom: 15 });
-        drawAlt(T[i], F[i], COL[i]); at(T[i].reduce((m, p, k) => (p.ft > T[i][m].ft ? k : m), 0));
+        compare(F[i], COL[i]); drawAlt(T[i], F[i], COL[i]); at(T[i].reduce((m, p, k) => (p.ft > T[i][m].ft ? k : m), 0));
+      };
+      /* the radar's numbers for the day shown and for the selected flight's day; the second row is coloured by how close */
+      const arrow = (w, g) => `<svg viewBox="0 0 10 12" aria-hidden="true" style="transform:rotate(${Math.round(w[0] + 180) % 360}deg)"><path d="M5 0 L9 6 H6.2 V12 H3.8 V6 H1 Z" fill="currentColor"/></svg>${Math.round(w[1])}${g ? `<small>g${Math.round(w[2] || 0)}</small>` : ""}`;
+      const C0 = d.sites[s.id], climb = (w) => Math.max(0, (C0.core || 1.4) * w - (C0.sink || 1.1)).toFixed(1), UP = 1;
+      const compare = (f, c) => {
+        const x = f.day, near = (q) => (q < .7 ? "g" : q < 1.5 ? "y" : "r");
+        const K = [["score", (v) => `<b class="dlp-q" style="background:${col(v.rating)}">${v.rating.toFixed(1)}</b>`, Math.abs(t.rating - x.rating) / .8],
+          ...(ridge ? [] : [["top ft", (v) => ft(v.top), Math.abs(t.top - x.top) / 700], ["climb m/s", (v) => climb(v.w), Math.abs(t.w - x.w) / .45]]),
+          ["launch wind", (v) => arrow(v.wind, true), Math.hypot(gap(t.wind, x.wind) / 5, ((t.wind[2] || 0) - (x.wind[2] || 0)) / 12)], ["wind 2k up", (v) => arrow(v.prof[UP]), gap(t.prof[UP], x.prof[UP]) / 7]];
+        const sd = (v) => new Date(v + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        ov.querySelector(".dlp-c").innerHTML = `<table><tr><th></th>${K.map((q) => `<th>${q[0]}</th>`).join("")}</tr><tr><td>${sd(d.date)}</td>${K.map((q) => `<td>${q[1](t)}</td>`).join("")}</tr>
+          <tr><td style="color:${c}">${sd(f.date)} <small>’${f.date.slice(2, 4)}</small></td>${K.map((q) => `<td class="${f.same ? "" : near(q[2])}">${q[1](x)}</td>`).join("")}</tr></table>`;
       };
       let geo = null;
       const drawAlt = (p, f, col) => {
         const w = alt.clientWidth, h = alt.clientHeight, x0 = 44, x1 = w - 10, y0 = 24, y1 = h - 20, t0 = p[0].t, t1 = p[p.length - 1].t;
-        const hi = Math.ceil((Math.max(...p.map((q) => q.ft)) + 100) / 500) * 500, lo = Math.floor(Math.min(...p.map((q) => q.ft)) / 500) * 500;
+        const rt = ridge ? 0 : f.day.top, hi = Math.ceil((Math.max(rt, ...p.map((q) => q.ft)) + 100) / 500) * 500, lo = Math.floor(Math.min(...p.map((q) => q.ft)) / 500) * 500;
         const X = (v) => x0 + (v - t0) / (t1 - t0 || 1) * (x1 - x0), Y = (v) => y1 - (v - lo) / (hi - lo) * (y1 - y0);
         const sy = [500, 1000, 2000, 2500, 5000].find((q) => (hi - lo) / q <= 4) || 5000, sx = [300, 600, 900, 1800, 3600, 7200].find((q) => (t1 - t0) / q <= Math.max(3, w / 90)) || 7200;
         let o = ""; for (let v = Math.ceil(lo / sy) * sy; v <= hi; v += sy) o += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e7eaee"/><text x="${x0 - 6}" y="${Y(v) + 3.5}" text-anchor="end">${v.toLocaleString("en-US")}</text>`;
         for (let v = Math.ceil(t0 / sx) * sx; v <= t1; v += sx) { const q = X(v); if (q > x0 + 12 && q < x1 - 14) o += `<text x="${q}" y="${h - 5}" text-anchor="middle">${clock(v).replace(/ [ap]m$/, "")}</text>`; }
         const d = p.map((q) => `${X(q.t).toFixed(1)},${Y(q.ft).toFixed(1)}`).join(" L");
-        alt.innerHTML = `<svg width="${w}" height="${h}" role="img" aria-label="Height over time">${o}${f.launch_ft > lo && f.launch_ft < hi ? `<line x1="${x0}" x2="${x1}" y1="${Y(f.launch_ft)}" y2="${Y(f.launch_ft)}" stroke="#98a2b3" stroke-dasharray="3 4"/><text x="${x1}" y="${Y(f.launch_ft) - 4}" text-anchor="end">launch</text>` : ""}
+        alt.innerHTML = `<svg width="${w}" height="${h}" role="img" aria-label="Height over time">${o}${f.launch_ft > lo && f.launch_ft < hi ? `<line x1="${x0}" x2="${x1}" y1="${Y(f.launch_ft)}" y2="${Y(f.launch_ft)}" stroke="#98a2b3" stroke-dasharray="3 4"/><text x="${x1}" y="${Y(f.launch_ft) - 4}" text-anchor="end">launch</text>` : ""}${rt > lo ? `<line x1="${x0}" x2="${x1}" y1="${Y(rt)}" y2="${Y(rt)}" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="6 4"/><text x="${x0 + 4}" y="${Y(rt) + 12}" style="fill:#c2410c">radar top</text>` : ""}
           <path d="M${d} L${X(t1)},${y1} L${x0},${y1} Z" fill="${col}" opacity=".13"/><path d="M${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/><line class="cx" y1="${y0}" y2="${y1}" stroke="#111" stroke-width="1"/><circle class="cd" r="4" fill="#111" stroke="#fff" stroke-width="1.5"/><text class="ct" y="14"></text></svg>`;
         geo = { X, Y, x0, x1, t0, t1, w };
       };
@@ -142,9 +162,9 @@
   const fits = (k) => { const l = ASK[k].all.filter((x) => HAVE.includes(x.id)); return l.length && l[0].rating >= GOOD ? l : null; };
   get("data/days/sites.json").then((ids) => { HAVE = ids; document.querySelectorAll(".dl-b").forEach((b) => { b.hidden = !fits(b.dataset.dl); }); }).catch(() => {});
   /* sites: [{ id, name, rating, col }] of the day; hours(id, date): that day's SkyGram hours, if there are any */
-  root.daysLikeButton = (d, sites, hours) => {
+  root.daysLikeButton = (d, sites, hours, col) => {
     const all = sites.filter((x) => x.rating >= SHOW).sort((a, b) => b.rating - a.rating);
-    ASK[d.date] = { d, all, hours };
+    ASK[d.date] = { d, all, hours, col };
     return `<button type="button" class="dl-b" data-dl="${d.date}"${HAVE && fits(d.date) ? "" : " hidden"}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2a4.8 4.8 0 1 1-4.5 3.1M3 3v3.5h3.5M8 5.3V8l2 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Days like this</button>`;
   };
   /* before the card's own handler, so the tap doesn't also open or close the day */
