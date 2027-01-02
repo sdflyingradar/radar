@@ -1,7 +1,6 @@
 """The flown days behind the "Days like this" button: one file per site with each flown day's weather, and the tracks.
 
-Only the radar admin's own flights (by the pilot name in the IGC header) get a track: the repo is public, and other
-pilots' files were shared for tuning, not for publishing. No names are written.
+All pilots' flights go in, without names: the output holds only date, site, times, heights and the track.
 
     python3 scripts/history/days_like.py score <part> <parts> <work folder> [from-date]   # replay, one process per part
     python3 scripts/history/days_like.py build <work folder> <igc folder> [...]           # data/days/<site>.json + tracks/
@@ -9,8 +8,6 @@ pilots' files were shared for tuning, not for publishing. No names are written.
 import gzip
 import json
 import math
-import os
-import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -18,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 SITES = ("torrey", "lb", "blossom", "elsinore", "soboba", "otay", "whalesv", "lagunahorse", "marshall")
-OWN = re.compile(r"^(jerome|jerry) mertens$", re.I)
 ABOVE = (1000, 2000, 3000, 4500)            # the wind profile: these heights over launch, 11 am-2 pm
 
 
@@ -103,9 +99,6 @@ def build(work, *igc):
     L, rows = fl.launches(), []
     for folder in igc:
         for p in sorted(q for q in Path(folder).rglob("*") if q.suffix.lower() == ".igc"):
-            m = re.search(r"^H[FOP]PLT[^:\n]*:?(.*)$", open(p, errors="ignore").read(4000), re.M)
-            if not m or not OWN.match(m.group(1).strip()):
-                continue
             try:
                 r = fl.measure(str(p), L)
             except Exception as e:  # noqa: BLE001

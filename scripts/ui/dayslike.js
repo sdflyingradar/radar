@@ -138,8 +138,12 @@
 
   /* the button: on days with a site scored 2.5 or better; the popup has every site from 2.0 with flights on file */
   const ASK = {}, GOOD = 2.45, SHOW = 1.95; let HAVE = null;
-  const fits = (k) => { const a = ASK[k].all.filter((x) => HAVE.includes(x.id)); return a.length && a[0].rating >= GOOD ? a : null; };
-  get("data/days/sites.json").then((j) => { HAVE = j; document.querySelectorAll(".dl-b").forEach((b) => { b.hidden = !fits(b.dataset.dl); }); }).catch(() => {});
+  /* the sites worth showing: only those with a flown day close enough to this one */
+  const match = (a, x) => { const t = HAVE[x.id] && today(a.d.date, a.d.sites[x.id], a.hours(x.id, a.d.date), a.d.sites[x.id].launch_ft || 0); return !!t && find(t, HAVE[x.id], isRidge(x.id)).length > 0; };
+  const fits = (k) => { const a = ASK[k], l = a.all.filter((x) => match(a, x)); return l.length && l[0].rating >= GOOD ? l : null; };
+  once("data/days/sites.json").then((ids) => Promise.all(ids.map((s) => once(`data/days/${s}.json`).then((j) => [s, j.days])))).then((P) => {
+    HAVE = Object.fromEntries(P); document.querySelectorAll(".dl-b").forEach((b) => { b.hidden = !fits(b.dataset.dl); });
+  }).catch(() => {});
   /* sites: [{ id, name, rating, col }] of the day; hours(id, date): that day's SkyGram hours, if there are any */
   root.daysLikeButton = (d, sites, hours) => {
     const all = sites.filter((x) => x.rating >= SHOW).sort((a, b) => b.rating - a.rating);
@@ -150,6 +154,6 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest(".dl-b"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    const a = ASK[b.dataset.dl]; if (!ov) open({ ...a, sites: fits(b.dataset.dl) });
+    const a = ASK[b.dataset.dl]; if (!ov) open({ ...a, sites: fits(b.dataset.dl) || a.all.filter((x) => HAVE[x.id]) });
   }, true);
 })(typeof window === "undefined" ? globalThis : window);
